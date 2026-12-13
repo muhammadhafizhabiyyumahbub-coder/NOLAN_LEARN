@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOLAN LEARNING CENTER — LAPORAN LENGKAP</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>NOLAN LEARNING CENTER — LAPORAN LENGKAP</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; NOLAN LEARNING CENTE</span><span>GEN</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>NOLAN LEARNING CENTER — LAPORAN LENGKAP</h1>
+<p><strong>Tanggal:</strong> 9 Desember 2026 | <strong>Lokasi:</strong> <code>D:\NOLAN_LEARNING_CENTER\</code> | <strong>Status:</strong> PRODUCTION + PHASE 1-4 COMPLETE</p>
+<hr>
+<h2 class="sec">BAGIAN A: STRUKTUR FOLDER LENGKAP</h2>
+<figure class="formula formula--data"><pre><code>D:\NOLAN_LEARNING_CENTER\
+│
+├── LAPORAN_AKHIR.md                    (3KB, ringkasan pendek)
+├── LAPORAN_LENGKAP.md                  (file ini, rangkuman lengkap)
+├── RANGKUMAN_PRODUKSI.md               (6KB, rangkuman produksi awal)
+│
+├── 00_SYSTEM_MANAGEMENT\
+│   ├── MASTER_CURRICULUM\
+│   │   ├── CURRICULUM_48WEEK.md        (kurikulum 48 minggu, 144 baris)
+│   │   ├── BATCH_PRODUCTION_PLAN.md    (12 batch plan, 184 baris)
+│   │   └── PREREQUISITE_MAP.md        (prasyarat antar modul)
+│   ├── QUALITY_STANDARDS\
+│   │   ├── MODULE_TEMPLATE.md          (template 11 file per modul)
+│   │   └── GATE_CRITERIA.md          (kriteria 7 gate)
+│   ├── TEAM_ASSIGNMENTS\
+│   │   └── ASSIGNMENT_MATRIX.md        (8 agen: peran + tanggung jawab)
+│   ├── AUDIT\                          (Phase 1 — gap audit)
+│   │   ├── CURRICULUM_GAP_AUDIT.md     (audit gap, 13 bagian)
+│   │   ├── CURRICULUM_COVERAGE_MATRIX.csv
+│   │   ├── MODULE_ACADEMIC_QUALITY_AUDIT.md
+│   │   ├── DUPLICATION_AND_DEPENDENCY_AUDIT.md
+│   │   └── UPGRADE_PRIORITY_REPORT.md
+│   ├── AUDIT_PHASE2\                   (Phase 2 — quality upgrade)
+│   │   ├── PHASE2_QUALITY_AUDIT.md
+│   │   ├── PHASE2_MODULE_SCORECARD.csv
+│   │   ├── PHASE2_ACADEMIC_FINDINGS.md
+│   │   └── PHASE2_RECOMMENDATIONS.md
+│   ├── AUDIT_PHASE3\                   (Phase 3 — academic depth)
+│   │   ├── CONTENT_COMPLETENESS_AUDIT.md
+│   │   ├── ADVANCED_CURRICULUM_GAP_MAP.md
+│   │   ├── CONTENT_PLACEMENT_PLAN.md
+│   │   ├── ACADEMIC_DEVELOPMENT_ROADMAP.md
+│   │   ├── MODULE_UPGRADE_LOG.md
+│   │   └── NEW_MODULE_PROPOSALS.md
+│   ├── AUDIT_PHASE4\                   (Phase 4 — advanced completion)
+│   │   ├── PHASE4_CONTENT_AUDIT.md
+│   │   ├── PHASE4_ADVANCED_GAP_MAP.md
+│   │   ├── PHASE4_CONTENT_PLACEMENT.md
+│   │   ├── PHASE4_PRODUCTION_ROADMAP.md
+│   │   ├── PHASE4_UPGRADE_LOG.md
+│   │   └── PHASE4_ACADEMIC_REVIEW.md
+│   ├── STUDENT_TESTING\
+│   │   ├── 01_TEST_PLAN.md            (rencana pilot 2 minggu)
+│   │   ├── 02_TEST_RESULTS.md         (template hasil, kosong)
+│   │   ├── 03_REMEDIATION_PLAN.md     (template perbaikan, kosong)
+│   │   └── 04_FINAL_REPORT.md         (template laporan, kosong)
+│   ├── PROGRESS_TRACKING\
+│   ├── PROJECT_REPORTS\
+│   ├── PROJECT_TREE.json              (struktur folder, mesin-baca)
+│   └── MODULE_INVENTORY.json          (46 modul, mesin-baca)
+│
+├── 01_NAVAL_ARCHITECTURE\            (18 modul + 4 report)
+│   ├── 01_SHIP_FUNDAMENTALS/          (15 file)
+│   ├── 02_SHIP_GEOMETRY/             (11 file)
+│   ├── 03_LINES_PLAN/                (11 file + §14-16 Phase 4)
+│   ├── 04_HYDROSTATICS_I/            (8 file + §14 Phase 4)
+│   ├── 04_HYDROSTATICS_II/           (8 file + §13 Phase 4)
+│   ├── 05_SHIP_STABILITY/            (8 file + §15-18 Phase 4)
+│   ├── 06_SHIP_DESIGN/               (7 file)
+│   ├── 07_SHIP_CONSTRUCTION_I/       (7 file)
+│   ├── 07_SHIP_CONSTRUCTION_II/      (7 file)
+│   ├── 08_SHIP_RESISTANCE/           (8 file + §16-19 Phase 3/4)
+│   ├── 09_SHIP_PROPULSION_I/         (8 file + §14-15 Phase 4)
+│   ├── 09_SHIP_PROPULSION_II/        (8 file + §12 Phase 4)
+│   ├── 10_SHIP_STRUCTURES_I/         (7 file + §13 Phase 4)
+│   ├── 10_SHIP_STRUCTURES_II/        (7 file + §12-18 Phase 3/4)
+│   ├── 11_CAD_FEA_OPTIMIZATION/      (9 file + 2 subfolder + §13-15 Phase 4)
+│   │   ├── 11_CAD_ADVANCED/
+│   │   └── 11_OPTIMIZATION/
+│   ├── 11_FEA_INTRO/                 (7 file + §13-17 Phase 3/4)
+│   ├── REPORT_GATE2_BATCH5.md
+│   ├── REPORT_GATE2_BATCH6.md
+│   ├── REPORT_GATE2_BATCH7.md
+│   └── REPORT_GATE2_BATCH8.md
+│
+├── 02_PROGRAMMING\                   (11 modul)
+│   ├── 01_COMPUTER_FUNDAMENTALS/     (8 file)
+│   ├── 03_PYTHON_BASICS/             (9 file + type hints + venv Phase 3)
+│   ├── 04_OOP/                       (9 file + §15 SOLID Phase 3)
+│   ├── 05_NUMPY_PANDAS/              (9 file)
+│   ├── 06_DATA_VISUALIZATION/        (9 file)
+│   ├── 07_NUMERICAL_METHODS/         (9 file + §ODE Phase 3 + §T/N/E Phase 4)
+│   ├── 11_PYTHON_OPTIMIZATION/       (8 file + §13 NSGA-II Phase 3)
+│   ├── 12_DATA_STRUCTURES_ALGORITHMS/ (8 file)
+│   ├── 13_UNIT_TESTING/              (8 file)
+│   ├── 14_DATABASE_SQL/              (8 file + §9 migrations + §ACID/perf Phase 4)
+│   ├── 15_FRONTEND_HTML_CSS_JS/      (8 file + §12 React + §17-18 Phase 4)
+│   └── 09_QA_REPORT.md
+│
+├── 03_ARTIFICIAL_INTELLIGENCE/       (12 modul)
+│   ├── 01_AI_FUNDAMENTALS/           (8 file)
+│   ├── 02_MATHEMATICS_FOR_ML/        (8 file + §multivariable Phase 4)
+│   ├── 03_MACHINE_LEARNING/          (9 file + §leakage/trees/tuning Phase 3 + §calibration/SHAP/MLflow Phase 4)
+│   ├── 04_DEEP_LEARNING/             (8 file + §training/init/reg Phase 4)
+│   ├── 05_GENERATIVE_AI/             (7 file)
+│   ├── 06_LLM_RAG_AGENTS/            (8 file + §context/structured/tool Phase 4)
+│   ├── 16_ENGLISH_FOR_ENGINEERING/   (7 file)
+│   ├── 17_DEEP_LEARNING_ADVANCED/    (8 file + §transformer Phase 3 + §norm/GPU/mixed Phase 4)
+│   ├── 18_GENERATIVE_AI_APPLIED/     (8 file + §WGAN Phase 3 + §fine-tune/LoRA/quant/compress Phase 4)
+│   ├── 19_RAG_ADVANCED/              (8 file + §guardrails Phase 3 + §benchmark/chunk/halluc/observability Phase 4)
+│   ├── 20_AI_TUTOR_DESIGN/           (7 file)
+│   └── 21_AI_TUTOR_IMPLEMENTATION/   (8 file)
+│
+├── 04_INTEGRATED_PROJECTS\           (7 modul)
+│   ├── 04_AI_NAVAL_ASSISTANT/        (8 file)
+│   ├── 05_AI_AGENTS_ADVANCED/        (6 file)
+│   ├── 05_FINAL_CAPSTONE/            (8 file)
+│   ├── 06_ENGINEERING_SOFTWARE_ARCHITECTURE/ (6 file + §auth/jwt Phase 3 + §REST/CI/CD/backup Phase 4)
+│   ├── 07_CAPSTONE_PREP/             (6 file)
+│   ├── 08_NAVAL_ENGINEERING_CALCULATOR/ (6 file)
+│   └── 09_SHIP_PERFORMANCE_ANALYSIS/ (6 file)
+│
+└── 05_EXAMS_AND_ASSESSMENTS/         (12 jenis + QA)
+    ├── 01_DIAGNOSTIC_TEST/           (soal.md + kunci.md)
+    ├── 02_MODULE_PRE_TEST/           (soal.md + kunci.md)
+    ├── 03_MODULE_POST_TEST/          (soal.md + kunci.md)
+    ├── 04_TOPIC_QUIZZES/             (soal.md + kunci.md)
+    ├── 05_COMPUTATIONAL_EXERCISES/   (soal.md + kunci.md)
+    ├── 06_ENGINEERING_CALCULATION_EXAMS/ (soal.md + kunci.md)
+    ├── 07_PROGRAMMING_PRACTICAL_EXAMS/ (soal.md + kunci.md)
+    ├── 08_INTEGRATED_PROJECT_ASSESSMENT/ (rubrik.md)
+    ├── 09_MIDTERM_ASSESSMENT/        (soal.md + kunci.md)
+    ├── 10_FINAL_EXAMINATION/         (soal.md + kunci.md)
+    ├── 11_CAPSTONE_EVALUATION/       (rubrik.md)
+    ├── 12_REMEDIAL_ASSESSMENT/       (soal.md + kunci.md)
+    └── _QA/                          (verify script, solutions, pytest, test_*.py)
+</code></pre></figure>
+<p><strong>Total: ~450+ file, 46 modul, 12 assessment, 60+ commit, 7 gate, 103 subbab Phase 3+4</strong></p>
+<hr>
+<h2 class="sec">BAGIAN B: ISI PER MODUL (Rangkuman)</h2>
+<h3 class="subsec">TRACK NAVAL (18 modul)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Isi Utama</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Ship Fundamentals</td>
+<td>Jenis kapal, parameter (LOA, B, T, Cb, VC), unit konversi</td>
+<td>Kapal 180m, Cb=0,70</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Ship Geometry</td>
+<td>Waterplane, midship, offset, shear, body plan</td>
+<td>Hitung volume, Cb, Cp</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Lines Plan</td>
+<td>Membaca lines plan, station, waterline, shear + coordinate/spline/curve fitting (P4)</td>
+<td>Interpretasi + fit offset</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Hydrostatics I</td>
+<td>Archimedes, buoyancy, displacement, TPC, MCT + numerical integration (P4)</td>
+<td>∇=49.392m³, TPC=85,2t/m</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Hydrostatics II</td>
+<td>Moment, GM, KG, metacentric + hydrostatic curve (P4)</td>
+<td>GM=1,32m</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Ship Stability</td>
+<td>GZ curve, righting, IMO criteria, damage + large angle/KN/damage/flooding (P4)</td>
+<td>IMO: GM≥0,15, GZ@30°≥0,20</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Ship Design</td>
+<td>Concept→preliminary→detailed, P-F matching</td>
+<td>Psh=9,6MW (kapal 180m)</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Construction I</td>
+<td>Material, welding, block &amp; outfitting</td>
+<td>Steel grade, weld code</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Construction II</td>
+<td>Launching, sea trial, classification</td>
+<td>IMO SOLAS, class society</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Ship Resistance</td>
+<td>Friction, form, wave, ITTC 1958 + BL/wave-making/scale (P4)</td>
+<td>CF=0,0015, Rn=1,247×10⁹</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Propulsion I</td>
+<td>Propeller, thrust, P-F + OWC/wake/thrust deduction (P4)</td>
+<td>KQ, KT, efficiency</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Propulsion II</td>
+<td>Engine, matching, shafting + propulsive efficiency (P4)</td>
+<td>Psh→Pe matching</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Structures I</td>
+<td>Stress, strain, bending, shear + still water bending (P4)</td>
+<td>σ=108,7MPa (S=20m³, SF=1,6)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Structures II</td>
+<td>Plate girder, framing, scantling + longitudinal/buckling/stiffened/reliability/load combo (P4)</td>
+<td>Section modulus, β=3,4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CAD/FEA/Opt</td>
+<td>NURBS, hull lofting, Nelder-Mead, DE + CFD RANS/NSGA-II/Navier-Stokes/FVM/GCI/validation (P3/P4)</td>
+<td>Psh min, DWT≥40.000</td>
+</tr>
+<tr>
+<td>11</td>
+<td>FEA Intro</td>
+<td>Mesh, boundary, von Mises, convergence + V&amp;V/mesh conv/FEM element/weak form/Gauss/mesh quality/sensitivity (P3/P4)</td>
+<td>σ_vM=108,8MPa, mesh 2,5mm</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">TRACK PROGRAMMING (11 modul)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Isi Utama</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Computer Fundamentals</td>
+<td>Bit, byte, binary, memory, CPU</td>
+<td>1 byte=8 bit, address</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Python Basics</td>
+<td>Variabel, list, dict, file I/O, OOP + type hints + venv/packaging (P3)</td>
+<td>Skrip hello-world</td>
+</tr>
+<tr>
+<td>04</td>
+<td>OOP</td>
+<td>Class, inheritance, polymorphism + SOLID + clean code (P3)</td>
+<td>Ship class, Hull class</td>
+</tr>
+<tr>
+<td>05</td>
+<td>NumPy &amp; Pandas</td>
+<td>Array, dataframe, vektorisasi</td>
+<td>Dataset ship params</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Data Visualization</td>
+<td>Matplotlib, plot, chart</td>
+<td>GZ curve, hull curves</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Numerical Methods</td>
+<td>Euler, Simpson, bisection, Newton + ODE (P3) + LU/SVD/eigen/error/stability/condition/root/interp/iterative/PDE (P4)</td>
+<td>∫, root finding</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Python Optimization</td>
+<td>scipy DE, NSGA-II, constraint + NSGA-II detail/Pareto (P3)</td>
+<td>Psh min, DWT≥40.000</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DSA</td>
+<td>List vs dict, sorting, BFS/DFS</td>
+<td>Shortest path graph</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Unit Testing</td>
+<td>pytest, mock, fixture, CI</td>
+<td>Test calc_Cb</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Database SQL</td>
+<td>SELECT, JOIN, normalization, index + migrations (P3) + ACID/SQL perf (P4)</td>
+<td>Query 50 kapal</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Frontend</td>
+<td>HTML, CSS flexbox/grid, JS DOM + React/Hooks/State (P3) + TS/React arch/forms/API/Next.js/testing (P4)</td>
+<td>Web calc Cb (JS)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">TRACK AI (12 modul)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Isi Utama</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>AI Fundamentals</td>
+<td>ML, AI, DL konsep, bias, feature</td>
+<td>Confusion matrix F1=0,92</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Math for ML</td>
+<td>Linear algebra, probability, gradient + multivariable calc (P4)</td>
+<td>Dot product, SGD</td>
+</tr>
+<tr>
+<td>03</td>
+<td>ML I</td>
+<td>Regression, classification, sklearn, CV + leakage/trees/tuning (P3) + calibration/SHAP/MLflow/versioning/eval (P4)</td>
+<td>LinearRegression, F1=0,82</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Deep Learning</td>
+<td>NN, backprop, PyTorch, dropout + training init/regularization (P4)</td>
+<td>100 epoch, RMSE=0,197</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Generative AI</td>
+<td>GAN, diffusion, transformer, attention</td>
+<td>GAN 1D 300 steps</td>
+</tr>
+<tr>
+<td>06</td>
+<td>LLM/RAG/Agents</td>
+<td>Embedding, RAG TF-IDF, ReAct + context/structured output/tool calling (P4)</td>
+<td>Query "Cb tanker"</td>
+</tr>
+<tr>
+<td>16</td>
+<td>English for Eng</td>
+<td>77 istilah, reading, writing, presenting</td>
+<td>Summary 200 kata</td>
+</tr>
+<tr>
+<td>17</td>
+<td>DL Advanced</td>
+<td>CNN, LSTM, transformer, residual + transformer complexity (P3) + GPU mem/mixed precision (P4)</td>
+<td>CNN MNIST, LSTM</td>
+</tr>
+<tr>
+<td>18</td>
+<td>GenAI Applied</td>
+<td>DCGAN, DDPM, CLIP, LoRA + WGAN (P3) + fine-tune/LoRA/quant/inference/compression (P4)</td>
+<td>GAN + diffusion + LoRA</td>
+</tr>
+<tr>
+<td>19</td>
+<td>RAG Advanced</td>
+<td>Hybrid BM25+dense, FAISS, RAGAS + guardrails (P3) + benchmark/chunk/embedding/rerank/halluc/observability/RAGAS impl (P4)</td>
+<td>P@2=0,667</td>
+</tr>
+<tr>
+<td>20</td>
+<td>AI Tutor Design</td>
+<td>9 mode, architecture, progress</td>
+<td>Socratic "Apa Cb?"</td>
+</tr>
+<tr>
+<td>21</td>
+<td>AI Tutor Impl</td>
+<td>FastAPI, RAG, socratic, JSON</td>
+<td>POST /ask, TF-IDF</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">TRACK INTEGRATED (7 modul)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Isi Utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04</td>
+<td>AI Naval Assistant</td>
+<td>RAG pipeline naval, FastAPI, RAGAS</td>
+</tr>
+<tr>
+<td>05</td>
+<td>AI Agents Advanced</td>
+<td>LangGraph, tool use, ReAct loop</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Final Capstone</td>
+<td>Ship Performance Calculator (integrated)</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Software Architecture</td>
+<td>Microservice, API, Docker + auth/JWT (P3) + REST/versioning/CI-CD/deploy/logging/backup/perf (P4)</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Capstone Prep</td>
+<td>Scoping, requirements, rubrik 86,00</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Naval Calc</td>
+<td>Resistance, power, stability, GUI</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Perf Analysis</td>
+<td>Cb vs Psh, GZ curve, L/B resistance</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">ASSESSMENT (12 jenis, 139 soal)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Jenis</th>
+<th>Soal</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Diagnostic</td>
+<td>8</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Pre-Test</td>
+<td>7</td>
+<td>Per modul</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Post-Test</td>
+<td>11</td>
+<td>Per modul</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Topic Quizzes</td>
+<td>7</td>
+<td>Per topik</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Computational</td>
+<td>43</td>
+<td>Coding</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Engineering Calc</td>
+<td>9</td>
+<td>Naval rumus</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Programming Practical</td>
+<td>33</td>
+<td>Coding + test</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Integrated Project</td>
+<td>rubrik</td>
+<td>Capstone</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Midterm</td>
+<td>7</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Final Exam</td>
+<td>7</td>
+<td>All track</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Capstone Eval</td>
+<td>rubrik</td>
+<td>5 skala</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Remedial</td>
+<td>7</td>
+<td>Per topik gagal</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">BAGIAN C: QUALITY GATE</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Fungsi</th>
+<th>Agen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Riset + referensi</td>
+<td>bima</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Content lengkap</td>
+<td>raka/sakti</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Design visual</td>
+<td>laras</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Assessment</td>
+<td>tara</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Review teknis</td>
+<td>bima</td>
+</tr>
+<tr>
+<td>6</td>
+<td>QA angka + cross-module</td>
+<td>nadia</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Approval</td>
+<td>Nolan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status: 55+ gate lulus (16 batch × 7 gate + additional QA)</strong></p>
+<hr>
+<h2 class="sec">BAGIAN D: ENVIRONMENT</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><code>C:\Users\muham\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\</code></td>
+</tr>
+<tr>
+<td>Venv</td>
+<td><code>D:\multi-agent\.venv\</code> (numpy, scipy, sklearn 1.9.1, torch 2.15, matplotlib 3.11.2, pandas)</td>
+</tr>
+<tr>
+<td>Git</td>
+<td><code>C:\Users\muham\AppData\Local\hermes\tools\git-2.56.1</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>/c/Users/muham/AppData/Roaming/npm/opencode</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>127.0.0.1:5432</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">BAGIAN E: MASTER DIRECTIVE STATUS</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Poin</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Misi (audit dulu)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>B. Kondisi proyek (46 modul)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>C. Phase 1 Audit</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>D. Phase 2 Gap Closure</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>E. Phase 3 Academic Depth</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>F. Phase 4 Assessment</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>G. Phase 5 English</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>H. Phase 6 Integrated Projects</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>I. Phase 7 QA</td>
+<td>⚠️ Partial</td>
+</tr>
+<tr>
+<td>J. Phase 8 AI Tutor</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>K. Phase 9 Student Testing</td>
+<td>✅ Rencana</td>
+</tr>
+<tr>
+<td>L. Strategi produksi</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M. Prioritas</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>N. Output sebelum produksi</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>O. Batasan</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>P. Definisi selesai</td>
+<td>✅ (9/11, 2 ⚠️)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">BAGIAN F: CARA GPT MEMAKAI</h2>
+<ol>
+<li><strong>Ringkasan:</strong> Baca <code>LAPORAN_AKHIR.md</code> (3KB)</li>
+<li><strong>Struktur folder:</strong> Baca bagian A file ini</li>
+<li><strong>Isi modul:</strong> Baca bagian B (rangkuman) atau file <code>00_MODULE_OVERVIEW.md</code> per modul</li>
+<li><strong>Kurikulum:</strong> <code>00_SYSTEM_MANAGEMENT/MASTER_CURRICULUM/CURRICULUM_48WEEK.md</code></li>
+<li><strong>Gap + prioritas:</strong> <code>00_SYSTEM_MANAGEMENT/AUDIT/CURRICULUM_GAP_AUDIT.md</code></li>
+<li><strong>Assessment:</strong> <code>05_EXAMS_AND_ASSESSMENTS/</code> (12 folder)</li>
+<li><strong>AI Tutor:</strong> <code>03_ARTIFICIAL_INTELLIGENCE/20_AI_TUTOR_DESIGN/</code> + <code>21_AI_TUTOR_IMPLEMENTATION/</code></li>
+<li><strong>Student testing:</strong> <code>00_SYSTEM_MANAGEMENT/STUDENT_TESTING/01_TEST_PLAN.md</code></li>
+<li><strong>Inventory mesin-baca:</strong> <code>00_SYSTEM_MANAGEMENT/PROJECT_TREE.json</code> + <code>MODULE_INVENTORY.json</code></li>
+<li><strong>Phase 3 Audit:</strong> <code>00_SYSTEM_MANAGEMENT/AUDIT_PHASE3/</code> (6 file)</li>
+<li><strong>Phase 4 Audit:</strong> <code>00_SYSTEM_MANAGEMENT/AUDIT_PHASE4/</code> (6 file)</li>
+<li><strong>Upgrade Log:</strong> <code>AUDIT_PHASE3/MODULE_UPGRADE_LOG.md</code> + <code>AUDIT_PHASE4/PHASE4_UPGRADE_LOG.md</code></li>
+</ol>
+<hr>
+<h2 class="sec">BAGIAN G: PHASE 2 (Quality Upgrade) — SELESAI</h2>
+<h3 class="subsec">P1: 7 Modul Naval Upgrade (+286 baris)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03_LINES_PLAN</td>
+<td>§5.4 derivation offset + assumption + common mistakes</td>
+</tr>
+<tr>
+<td>04_HYDROSTATICS_II</td>
+<td>§5.1 GM derivation + assumption</td>
+</tr>
+<tr>
+<td>05_SHIP_STABILITY</td>
+<td>§4.4 derivation GZ + assumption + common mistakes</td>
+</tr>
+<tr>
+<td>07_SHIP_CONSTRUCTION_II</td>
+<td>§3.5 launching moment + assumption</td>
+</tr>
+<tr>
+<td>08_SHIP_RESISTANCE</td>
+<td>§4.3 ITTC 1958 + assumption</td>
+</tr>
+<tr>
+<td>09_SHIP_PROPULSION_I</td>
+<td>§5.4 P-F matching + assumption</td>
+</tr>
+<tr>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>§5.5 Z=M/σ + assumption</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">P2: 5 Modul + 04/05</h3>
+<ul>
+<li>05_AI_AGENTS, 06_SOFTWARE_ARCH, 07_CAPSTONE_PREP, 08_NAVAL_CALC, 09_PERF_ANALYSIS</li>
+<li>10 file baru (04 + 05 per modul)</li>
+</ul>
+<h3 class="subsec">P3: Final Exam</h3>
+<ul>
+<li>30 soal sudah ada (N1-12, P1-8, A1-6, I1-4) — verified</li>
+</ul>
+<h3 class="subsec">P4: QA Automation (6 file)</h3>
+<ul>
+<li>test_formulas.py, test_coverage.py, test_cross_module.py</li>
+<li>test_link_checker.py, test_reference_metadata.py, run_all.py</li>
+</ul>
+<h3 class="subsec">P5: 3 Notebook Naval</h3>
+<ul>
+<li>04_HYDROSTATICS_I/06 (TPC vs draft)</li>
+<li>05_SHIP_STABILITY/06 (GZ curve + IMO check)</li>
+<li>08_SHIP_RESISTANCE/06 (Psh vs speed)</li>
+</ul>
+<hr>
+<h2 class="sec">BAGIAN H: PHASE 3 — ACADEMIC DEPTH UPGRADE</h2>
+<h3 class="subsec">CORE UPGRADE (13 subbab, 9 modul → v3)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>08_SHIP_RESISTANCE</td>
+<td>§16 Fluid Mechanics (Bernoulli, Re, Fr)</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>§12 Fatigue S-N + Miner</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>11_FEA_INTRO</td>
+<td>§13 V&amp;V</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>11_FEA_INTRO</td>
+<td>§14 Mesh Convergence</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>03_PYTHON_BASICS</td>
+<td>Type Hints</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>03_PYTHON_BASICS</td>
+<td>Virtual Env + Packaging</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>04_OOP</td>
+<td>§15 SOLID + Clean Code</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>§14 Auth (JWT/OAuth)</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>14_DATABASE_SQL</td>
+<td>§9 Migrations</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Data Leakage</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Decision Tree + RF</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Hyperparameter Tuning</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>ODE Solvers (Euler, RK4)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">ADVANCED SPECIALIZATION (8 subbab, 8 modul → v3)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>11_CAD_FEA_OPT</td>
+<td>CFD RANS, k-ε, k-ω</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>11_FEA_INTRO</td>
+<td>FEM Element, Shape Function</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>11_PYTHON_OPT</td>
+<td>NSGA-II, Pareto front</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>18_GENAI_APP</td>
+<td>WGAN, Gradient penalty</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>17_DL_ADV</td>
+<td>Transformer complexity</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>15_FRONTEND</td>
+<td>React, Hooks, State mgmt</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Docker compose, network</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>19_RAG_ADV</td>
+<td>Guardrails, RAGAS faithfulness</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total Phase 3: 21 subbab, 17 modul, +~1100 baris</strong></p>
+<hr>
+<h2 class="sec">BAGIAN I: PHASE 4 — ADVANCED CURRICULUM COMPLETION</h2>
+<h3 class="subsec">CORE UPGRADE (50 subbab, 20 modul → v4)</h3>
+<h4>Naval (15 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>03_LINES_PLAN</td>
+<td>Coordinate System</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>03_LINES_PLAN</td>
+<td>Offset Interpolation (Spline)</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>03_LINES_PLAN</td>
+<td>Curve Fitting (Least Squares)</td>
+</tr>
+<tr>
+<td>Y1</td>
+<td>04_HYDROSTATICS_I</td>
+<td>Numerical Integration Accuracy</td>
+</tr>
+<tr>
+<td>Y2</td>
+<td>04_HYDROSTATICS_II</td>
+<td>Hydrostatic Curve Generation</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>08_SHIP_RESISTANCE</td>
+<td>Boundary Layer Fundamentals</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>08_SHIP_RESISTANCE</td>
+<td>Wave-Making Resistance</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>08_SHIP_RESISTANCE</td>
+<td>Scale Effects</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>09_SHIP_PROPULSION_I</td>
+<td>OWC Characteristics</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>09_SHIP_PROPULSION_I</td>
+<td>Wake + Thrust Deduction</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>09_SHIP_PROPULSION_II</td>
+<td>Propulsive Efficiency</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Longitudinal Strength</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>10_SHIP_STRUCTURES_I</td>
+<td>Still Water Bending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Wave-Induced Bending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Buckling</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Full-Stack (15 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>15_FRONTEND</td>
+<td>TypeScript Fundamentals</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>15_FRONTEND</td>
+<td>React Architecture</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>15_FRONTEND</td>
+<td>Forms + Validation</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>15_FRONTEND</td>
+<td>API Integration</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>REST API Design</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>API Versioning</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>JWT Security</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>OAuth2</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Request Validation</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>14_DATABASE_SQL</td>
+<td>Transactions (ACID)</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>14_DATABASE_SQL</td>
+<td>SQL Performance</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>CI/CD</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Deployment</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Logging + Monitoring</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>(1 subbab di modul lain)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>AI (15 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>04_DEEP_LEARNING</td>
+<td>Training Optimization</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>04_DEEP_LEARNING</td>
+<td>Initialization</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>17_DL_ADVANCED</td>
+<td>Normalization (BN/LN)</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>04_DEEP_LEARNING</td>
+<td>Regularization</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>18_GENAI_APP</td>
+<td>Fine-tuning Workflow</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>18_GENAI_APP</td>
+<td>LoRA Implementation</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>18_GENAI_APP</td>
+<td>Quantization</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>06_LLM_RAG_AGENTS</td>
+<td>Context Management</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>19_RAG_ADVANCED</td>
+<td>Retrieval Benchmark</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>19_RAG_ADVANCED</td>
+<td>Chunking Evaluation</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Class Imbalance</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Error Analysis</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Reproducibility</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>02_MATHEMATICS_FOR_ML</td>
+<td>Multivariable Calculus</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>(1 subbab di modul lain)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Computational (10 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Matrix Decomposition (LU/SVD)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Eigenvalue</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Error Analysis</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Numerical Stability</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Condition Number</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Root Finding</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Interpolation</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>11_FEA_INTRO</td>
+<td>Weak Formulation</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>11_FEA_INTRO</td>
+<td>Numerical Integration (Gauss)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>11_CAD_FEA_OPT</td>
+<td>Navier-Stokes</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>11_CAD_FEA_OPT</td>
+<td>Finite Volume Method</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>11_CAD_FEA_OPT</td>
+<td>Residual Convergence</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">ADVANCED UPGRADE (32 subbab, 12 modul → v5)</h3>
+<h4>Naval (7 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y3</td>
+<td>05_SHIP_STABILITY</td>
+<td>Large Angle Stability</td>
+</tr>
+<tr>
+<td>Y4</td>
+<td>05_SHIP_STABILITY</td>
+<td>KN Curves</td>
+</tr>
+<tr>
+<td>Y5</td>
+<td>05_SHIP_STABILITY</td>
+<td>Damage Stability</td>
+</tr>
+<tr>
+<td>Y6</td>
+<td>05_SHIP_STABILITY</td>
+<td>Flooding Assumptions</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Stiffened Panel</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Structural Reliability</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>10_SHIP_STRUCTURES_II</td>
+<td>Load Combinations</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Full-Stack (10 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F5</td>
+<td>15_FRONTEND</td>
+<td>Next.js + Routing + SSR</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>15_FRONTEND</td>
+<td>Frontend Testing</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Background Tasks</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Caching</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>API Testing</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Error Tracking</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Backup + Recovery</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>06_SOFTWARE_ARCH</td>
+<td>Performance Optimization</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>17_DL_ADVANCED</td>
+<td>GPU Memory Management</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>17_DL_ADVANCED</td>
+<td>Mixed Precision</td>
+</tr>
+</tbody>
+</table></div>
+<h4>AI (10 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D7</td>
+<td>18_GENAI_APP</td>
+<td>Inference Optimization</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>18_GENAI_APP</td>
+<td>Model Compression</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Model Calibration</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>03_MACHINE_LEARNING</td>
+<td>Interpretability (SHAP)</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>06_LLM_RAG_AGENTS</td>
+<td>Structured Output</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>06_LLM_RAG_AGENTS</td>
+<td>Tool Calling</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>19_RAG_ADVANCED</td>
+<td>Hallucination Analysis</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>19_RAG_ADVANCED</td>
+<td>Embedding Comparison</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>19_RAG_ADVANCED</td>
+<td>Reranking</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>19_RAG_ADVANCED</td>
+<td>RAG Observability</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Computational (5 subbab)</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Modul</th>
+<th>Tambah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N7</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>Iterative Methods</td>
+</tr>
+<tr>
+<td>N8</td>
+<td>07_NUMERICAL_METHODS</td>
+<td>PDE Discretization</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>11_FEA_INTRO</td>
+<td>Mesh Quality</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>11_FEA_INTRO</td>
+<td>Sensitivity Analysis</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>11_CAD_FEA_OPT</td>
+<td>Mesh Independence (GCI)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>11_CAD_FEA_OPT</td>
+<td>CFD Validation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">TOTAL PHASE 4</h3>
+<ul>
+<li><strong>82 subbab baru, 28 modul (v4 + v5)</strong></li>
+<li><strong>4 bidang: Naval, Full-Stack, AI, Computational</strong></li>
+<li>CORE 50 ✅ + ADVANCED 32 ✅ + OPTIONAL ⏸</li>
+</ul>
+<hr>
+<h2 class="sec">RINGKASAN KESELURUHAN PROYEK</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produksi 46 modul</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>12 assessment (139 soal)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Phase 1 Audit</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Phase 2 Quality Upgrade (P1-P5)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Phase 3 Academic Depth (21 subbab)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Phase 4 Advanced Completion (82 subbab)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Total subbab upgrade</strong></td>
+<td><strong>103</strong></td>
+</tr>
+<tr>
+<td>Student testing</td>
+<td>⏸ Rencana</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>⚠️ Partial</td>
+</tr>
+<tr>
+<td>Link HTTP</td>
+<td>⚠️ 24 verified, 30+ unverified</td>
+</tr>
+<tr>
+<td>GAN konvergen</td>
+<td>⚠️ 300 steps (catatan)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total: 46 modul, 12 assessment, ~450+ file, 60+ commit, 7 gate, 103 subbab Phase 2-4</strong></p>
+<hr>
+<p><em>Produksi: Nolan (coordinator) + 8 agen (bima, raka, sakti, laras, tara, damar, nadia, galih)</em>
+<em>File: <code>D:\NOLAN_LEARNING_CENTER\LAPORAN_LENGKAP.md</code></em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

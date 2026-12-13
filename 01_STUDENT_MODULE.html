@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-12 - SHIP STABILITY (STATIC & DYNAMIC)</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>MODUL NAV-12 - SHIP STABILITY (STATIC & DYNAMIC)</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; MODUL NAV-12 - SHIP </span><span>NAV-12</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-12 - SHIP STABILITY (STATIC &amp; DYNAMIC)</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance (Ch 4), MIT OCW 2.700 Principles of Naval Architecture (L6-L9), OpenNAOE Hydrostatics &amp; Stability, IMO IS Code 2008 (Intact Stability). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Batas GM</h3>
+<p>Hydrostatics II mengukur stabilitas dengan GM, satu angka. Tetapi GM hanya berlaku untuk kemiringan kecil, saat titik metasentra M boleh dianggap tetap. Begitu kapal miring lebih dari sekitar 10 derajat, M bergeser dan hubungan linear itu runtuh. Kapal nyata menghadapi kemiringan besar setiap hari: roll di gelombang, kemiringan karena angin, muatan bergeser, atau air masuk.</p>
+<p>Untuk kemiringan besar, stabilitas tidak lagi satu angka, melainkan sebuah kurva. Kurva ini menyatakan <strong>lengan penegak (GZ)</strong> pada setiap sudut kemiringan. Dari kurva GZ, kita membaca stabilitas kapal di seluruh rentang sudut, bukan hanya di sekitar tegak.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Dua wajah stabilitas</h3>
+<ul>
+<li><strong>Stabilitas statis</strong> menjawab: pada sudut θ tertentu, berapa besar momen yang mengembalikan kapal ke tegak. Satuannya t·m. Sumbernya kurva GZ.</li>
+<li><strong>Stabilitas dinamis</strong> menjawab: berapa besar energi (kerja) yang harus diserap kapal untuk miring sampai sudut tertentu, atau berapa energi yang tersedia untuk kembali tegak. Satuannya t·m·rad, dan nilainya sama dengan luas area di bawah kurva GZ dikali displacement.</li>
+</ul>
+<p>Modul ini membahas keduanya berurutan, lalu menutup dengan cara menilai stabilitas (kriteria IMO) dan dasar stabilitas kerusakan.</p>
+<h3 class="subsec"><span class="h3num">1.3</span> Kapal contoh dan tabel KN</h3>
+<p>Kapal contoh sama dengan Hydrostatics I &amp; II: LBP 120 m, B 20 m, T 8 m, ∇ 14.432 m³, Δ 14.792,8 t, KG 7,00 m.</p>
+<p>Kurva GZ dibangun dari <strong>KN</strong>, yaitu jarak tegak lurus dari garis dasar ke garis kerja gaya apung pada sudut θ, dibaca dari kurva silang (cross curves) kapal. Kurva silang biasanya disediakan untuk displacement tertentu. Nilai KN di bawah <strong>diasumsikan wajar</strong> untuk kapal contoh, agar kurva GZ dapat dibangun.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (derajat)</th>
+<th>0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>75</th>
+<th>90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KN (m)</td>
+<td>0</td>
+<td>2,20</td>
+<td>4,30</td>
+<td>6,10</td>
+<td>7,40</td>
+<td>8,10</td>
+<td>8,30</td>
+<td>7,90</td>
+<td>6,90</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Sudut dalam derajat, lengan (KN, GZ) dalam meter.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lengan penegak</td>
+<td>Righting lever (GZ)</td>
+<td>Jarak horizontal G ke garis kerja gaya apung; penentu momen penegak</td>
+</tr>
+<tr>
+<td>Lengan penegak dari KN</td>
+<td>KN (cross curve lever)</td>
+<td>Jarak dari garis dasar ke garis gaya apung pada sudut θ</td>
+</tr>
+<tr>
+<td>Kurva GZ</td>
+<td>GZ curve / stability curve</td>
+<td>Grafik GZ terhadap sudut kemiringan</td>
+</tr>
+<tr>
+<td>Momen penegak</td>
+<td>Righting moment (RM)</td>
+<td>RM = Δ·GZ (t·m)</td>
+</tr>
+<tr>
+<td>Stabilitas dinamis</td>
+<td>Dynamical stability</td>
+<td>Energi penegak = Δ × luas di bawah kurva GZ (t·m·rad)</td>
+</tr>
+<tr>
+<td>Sudut GZ maksimum</td>
+<td>Angle of maximum GZ</td>
+<td>Sudut saat GZ terbesar</td>
+</tr>
+<tr>
+<td>Sudut hilangnya stabilitas</td>
+<td>Angle of vanishing stability</td>
+<td>Sudut saat GZ kembali nol; batas rentang stabilitas</td>
+</tr>
+<tr>
+<td>Rentang stabilitas</td>
+<td>Range of stability</td>
+<td>Rentang sudut dari tegak sampai sudut hilangnya stabilitas</td>
+</tr>
+<tr>
+<td>Kriteria cuaca</td>
+<td>Weather criterion</td>
+<td>Syarat IMO tentang kemampuan kapal melawan angin dan roll</td>
+</tr>
+<tr>
+<td>Stabilitas kerusakan</td>
+<td>Damage stability</td>
+<td>Kemampuan bertahan setelah satu kompartemen kemasukan air</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Stabilitas pada Sudut Besar</h2>
+<p>Saat kapal miring pada sudut θ, titik apung B bergeser ke sisi yang tercelup. Gaya apung tetap bekerja vertikal melalui B, sedangkan gaya berat bekerja vertikal melalui G. Jarak horizontal antara kedua garis kerja itu adalah lengan penegak <strong>GZ</strong>.</p>
+<p>Jika GZ &gt; 0, kedua gaya membentuk pasangan yang mengembalikan kapal ke tegak (momen penegak). Jika GZ &lt; 0, keduanya justru memiringkan kapal lebih jauh (momen pengguling). Jadi tanda GZ menentukan arah momen, dan besar GZ menentukan besarannya.</p>
+<p>Hubungan GZ dengan geometri kapal:</p>
+<figure class="formula"><p class="lead-in"><code>GZ = KN − KG × sin θ
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>KN</code> = jarak dari garis dasar ke garis gaya apung pada sudut θ (m), dari kurva silang.
+- <code>KG</code> = tinggi titik berat dari garis dasar (m).
+- <code>θ</code> = sudut kemiringan (derajat).
+- <code>GZ</code> = lengan penegak (m).</p>
+<p class="lead-in"><strong>Asumsi:</strong> KN berasal dari kurva silang pada displacement yang benar. Kurva silang berbeda untuk tiap displacement, jadi tabel KN hanya sah untuk satu kondisi pemuatan.</p>
+<p><strong>Peran KG.</strong> Pada sudut apapun, menaikkan KG memperkecil GZ (mengurangi stabilitas); menurunkan KG memperbesar GZ. Inilah cara kuantitatif membaca akibat "muat berat di atas": GZ turun di semua sudut.</p>
+<hr>
+<h2 class="sec">4. Kurva GZ</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Bentuk kurva</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva GZ &amp; KN <span style="font-size:.7em;color:#f08a24">(tambahan — ilustrasi matematis)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="380" fill="#f8f6f0"/>
+<!-- Grid -->
+<line x1="80.0" y1="320" x2="80.0" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="142.22222222222223" y1="320" x2="142.22222222222223" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="204.44444444444446" y1="320" x2="204.44444444444446" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="266.66666666666663" y1="320" x2="266.66666666666663" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="328.8888888888889" y1="320" x2="328.8888888888889" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="391.11111111111114" y1="320" x2="391.11111111111114" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="453.3333333333333" y1="320" x2="453.3333333333333" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="546.6666666666667" y1="320" x2="546.6666666666667" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="640.0" y1="320" x2="640.0" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/>
+<line x1="80" y1="320.0" x2="640.0" y2="320.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="80" y1="226.66666666666669" x2="640.0" y2="226.66666666666669" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="80" y1="133.33333333333334" x2="640.0" y2="133.33333333333334" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/> <line x1="80" y1="40.0" x2="640.0" y2="40.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/>
+<!-- Axis labels -->
+<text x="80.0" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">0°</text> <text x="142.22222222222223" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">10°</text> <text x="204.44444444444446" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">20°</text> <text x="266.66666666666663" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">30°</text> <text x="328.8888888888889" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">40°</text> <text x="391.11111111111114" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">50°</text> <text x="453.3333333333333" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">60°</text> <text x="546.6666666666667" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">75°</text> <text x="640.0" y="338" text-anchor="middle" fill="#0b2a4a" font-size="11">90°</text>
+<text x="72" y="324.0" text-anchor="end" fill="#1673b8" font-size="10">0</text> <text x="72" y="230.66666666666669" text-anchor="end" fill="#1673b8" font-size="10">1</text> <text x="72" y="137.33333333333334" text-anchor="end" fill="#1673b8" font-size="10">2</text> <text x="72" y="44.0" text-anchor="end" fill="#1673b8" font-size="10">3</text>
+<!-- Zero line -->
+<line x1="80" y1="320" x2="640.0" y2="320" stroke="#0b2a4a" stroke-width="1"/>
+<!-- GZ curve (solid orange) -->
+<polyline points="80.0,320.0 142.22222222222223,228.11680940906115 204.44444444444446,142.11982697277023 266.66666666666663,77.33333333333334 328.8888888888889,49.287904995205565 391.11111111111114,64.48236950439903 453.3333333333333,111.13659713916653 546.6666666666667,213.7382065088579 640.0,329.3333333333333" fill="none" stroke="#f08a24" stroke-width="3"/>
+<!-- KN curve (dashed blue, for reference) -->
+<polyline points="80.0,320.0 142.22222222222223,114.66666666666666 204.44444444444446,-81.33333333333331 266.66666666666663,-249.33333333333326 328.8888888888889,-370.66666666666663 391.11111111111114,-435.9999999999999 453.3333333333333,-454.66666666666674 546.6666666666667,-417.33333333333337 640.0,-324.0" fill="none" stroke="#1673b8" stroke-width="1.5" stroke-dasharray="6,3"/>
+<!-- GZ data points -->
+<circle cx="142.22222222222223" cy="228.11680940906115" r="4" fill="#c2452d"/> <circle cx="204.44444444444446" cy="142.11982697277023" r="4" fill="#c2452d"/> <circle cx="266.66666666666663" cy="77.33333333333334" r="4" fill="#c2452d"/> <circle cx="328.8888888888889" cy="49.287904995205565" r="4" fill="#c2452d"/> <circle cx="391.11111111111114" cy="64.48236950439903" r="4" fill="#c2452d"/> <circle cx="453.3333333333333" cy="111.13659713916653" r="4" fill="#c2452d"/> <circle cx="546.6666666666667" cy="213.7382065088579" r="4" fill="#c2452d"/>
+<!-- GZ max marker -->
+<circle cx="328.8888888888889" cy="49.287904995205565" r="5" fill="#c2452d" stroke="white" stroke-width="2"/>
+<text x="336.8888888888889" y="41.287904995205565" fill="#c2452d" font-size="11" font-weight="bold">GZ maks = 2.90 m @ 40°</text>
+<!-- Labels -->
+<text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva GZ &amp; KN — Stabilitas Kapal Contoh (NAV-12)</text>
+<text x="360.0" y="375" text-anchor="middle" fill="#0b2a4a" font-size="12">Sudut miring θ</text>
+<text x="25" y="170" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,25,170)">GZ / KN (m)</text>
+<!-- Legend -->
+<line x1="460" y1="86.66666666666669" x2="500" y2="86.66666666666669" stroke="#f08a24" stroke-width="3"/>
+<text x="505" y="90.66666666666669" fill="#0b2a4a" font-size="11">GZ = KN − KG·sinθ</text>
+<line x1="460" y1="114.66666666666666" x2="500" y2="114.66666666666666" stroke="#1673b8" stroke-width="1.5" stroke-dasharray="6,3"/>
+<text x="505" y="118.66666666666666" fill="#0b2a4a" font-size="11">KN (cross curve)</text>
+<!-- Formula box -->
+<rect x="490" y="60" width="190" height="100" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+<text x="500" y="80" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+<text x="500" y="100" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">GZ = KN − KG·sinθ</text>
+<text x="500" y="120" fill="#1673b8" font-size="11">KG = 7,00 m (kapal contoh)</text>
+<text x="500" y="138" fill="#1673b8" font-size="11">Δ = 14,792,8 t</text>
+<!-- Area box -->
+<rect x="490" y="170" width="190" height="80" rx="4" fill="#fff" stroke="#d0d5dd" stroke-width="1"/>
+<text x="500" y="190" fill="#f08a24" font-size="11" font-weight="bold">LUAS (Simpson)</text>
+<text x="500" y="210" fill="#0b2a4a" font-size="11">0–30°: 1.211 m·rad</text>
+<text x="500" y="228" fill="#0b2a4a" font-size="11">0–40°: 1.225 m·rad</text>
+<text x="500" y="246" fill="#1673b8" font-size="10">Ambang IMO: 0–30° ≥ 0,055</text>
+<!-- Disclaimer -->
+<text x="80" y="360" fill="#888" font-size="10" font-style="italic">
+  Data KN &amp; GZ: ilustrasi matematis (diasumsikan wajar), bukan hasil integrasi lambung kapal.
+  Sumber: tabel KN 05_SHIP_STABILITY NLC.
+</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">
+<strong>Ilustrasi matematis.</strong> Nilai KN diasumsikan wajar untuk kapal contoh (LBP 120 m, B 20 m, T 8 m).
+GZ dihitung dari rumus GZ = KN − KG·sinθ dengan KG = 7,00 m. Bukan hasil integrasi lambung kapal sungguhan.
+</p>
+</div>
+</div>
+
+<p>Kurva GZ digambar dengan sudut kemiringan pada sumbu horizontal dan GZ pada sumbu vertikal. Untuk kapal yang wajar:</p>
+<ul>
+<li>Mulai dari nol di θ = 0 (kapal tegak, GZ = 0).</li>
+<li>Naik sampai maksimum di sekitar 30-50 derajat.</li>
+<li>Turun kembali dan memotong nol di <strong>sudut hilangnya stabilitas</strong>.</li>
+<li>Kemudian negatif (kapal akan terbalik bila sudut melampaui batas ini).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.2</span> Sudut-sudut penting</h3>
+<ul>
+<li><strong>Sudut GZ maksimum:</strong> sudut saat lengan penegak terbesar. Kriteria IMO menuntut sudut ini minimal 25 derajat.</li>
+<li><strong>Sudut hilangnya stabilitas:</strong> sudut saat GZ kembali nol. Ini batas kanan rentang stabilitas.</li>
+<li><strong>Rentang stabilitas:</strong> selisih antara sudut hilangnya stabilitas dan nol. Makin lebar, makin besar cadangan stabilitas kapal.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.3</span> Kemiringan awal kurva dan GM</h3>
+<p>Kemiringan kurva GZ di titik asal (θ = 0) sama dengan GM (dalam radian). Kapal dengan GM besar punya kurva yang naik tajam di awal; kapal dengan GM kecil kurvanya landai. Karena itu GM dan kurva GZ saling terkait: GM adalah informasi awal, kurva GZ informasi penuh.</p>
+<blockquote class="quote"><p><strong>Cek hubungan:</strong> di dekat θ = 0, <code>GZ ≈ GM × sin θ ≈ GM × θ</code>. Turunan kurva di titik asal adalah GM. Ini menghubungkan modul ini dengan Hydrostatics II.</p></blockquote>
+<h3 class="subsec"><span class="h3num">4.4</span> Derivation: GZ dari Geometri Lambung</h3>
+<p><strong>Intuisi:</strong> Saat kapal miring θ, gaya apung (bekerja di B) dan berat (bekerja di G) membentuk pasangan. Jarak horizontal antar garis kerja = GZ.</p>
+<p><strong>Derivation formal:</strong></p>
+<ol>
+<li>Gaya apung Δ bekerja vertikal melalui B(θ). B(θ) adalah pusat volume tercelup pada sudut θ.</li>
+<li>G tetap di posisi (kg, 0) pada kapal tegak. Saat miring θ, G bergeser ke (kg·sin θ, kg·cos θ) relatif ke baseline.</li>
+<li>KN(θ) = jarak dari baseline (garis dasar) ke garis kerja gaya apung. Dibaca dari cross curves.</li>
+<li>GZ(θ) = KN(θ) − KG·sin θ</li>
+</ol>
+<p><strong>Bukti limit θ→0:</strong></p>
+<figure class="formula"><pre><code>GZ(θ) ≈ GM·θ  (sudut kecil, radian)
+GM = KB − KG   (definisi metasentris)
+KB = ∇/(2·Δ) · (1 + B²/(12·∇))  (hull rectangular approximation)
+</code></pre></figure>
+<p><strong>Interpretasi:</strong>
+- Jika GM &gt; 0: GZ naik dari nol → stabil
+- Jika GM &lt; 0: GZ turun dari nol → tidak stabil
+- Sudut hilangnya: GZ(θ_v) = 0 → KN(θ_v) = KG·sin θ_v</p>
+<p><strong>Limitasi derivation:</strong>
+- Cross curves KN valid untuk displacement tertentu. Jika Δ berubah, kurva KN berubah.
+- Asumsi small-angle (θ &lt; 10°) untuk GM = lim(θ→0) GZ/θ.
+- Untuk sudut besar (&gt;10°), efek free surface + trim mengubah B(θ) secara signifikan.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Asumsi &amp; Limitasi Modul Ini</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asumsi</th>
+<th>Valid</th>
+<th>Tidak Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KN dari cross curves</td>
+<td>Displacement tetap, trim = 0</td>
+<td>Displacement berubah, trim ≠ 0</td>
+</tr>
+<tr>
+<td>Simpson h/3 untuk area GZ</td>
+<td>GZ smooth, n interval genap</td>
+<td>GZ break (sudut vanishing), n ganjil</td>
+</tr>
+<tr>
+<td>IMO IS Code 2008</td>
+<td>Kapal kargo, &gt;20 m</td>
+<td>Kapal tanker, kapal &lt;20 m (pakai kriterium lain)</td>
+</tr>
+<tr>
+<td>Free surface effect = moment / Δ</td>
+<td>Tanki setengah penuh, permukaan rata</td>
+<td>Tanki full/empty, fluida non-homogen</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">5. Momen Penegak (Righting Moment)</h2>
+<p class="lead-in"><strong>Definisi:</strong> momen penegak adalah lengan penegak dikali displacement.</p>
+<figure class="formula"><p class="lead-in"><code>RM = Δ × GZ
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>Δ</code> = displacement massa (t).
+- <code>GZ</code> = lengan penegak (m).
+- <code>RM</code> = momen penegak (t·m).</p>
+<p>Momen penegak mencapai maksimum pada sudut GZ maksimum, karena Δ tetap. Setelah itu menurun ketika GZ menyusut.</p>
+<p><strong>Interpretasi.</strong> Momen penegak adalah torsi yang menahan kapal pada kemiringannya. Untuk menganalisis apakah kapal bertahan terhadap angin atau muatan bergeser, momen penegak di setiap sudut dibandingkan dengan momen pengganggu pada sudut itu. Selama momen penegak lebih besar, kapal aman.</p>
+<hr>
+<h2 class="sec">6. Stabilitas Dinamis (Area di Bawah Kurva GZ)</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Definisi</h3>
+<p>Stabilitas dinamis adalah <strong>kerja</strong> yang dibutuhkan untuk memiringkan kapal dari satu sudut ke sudut lain, atau energi yang dikembalikan saat kapal kembali tegak. Ia sama dengan luas area di bawah kurva GZ pada rentang sudut itu, dikali displacement:</p>
+<figure class="formula"><p class="lead-in"><code>Stabilitas dinamis = Δ × ∫ GZ dθ
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>∫ GZ dθ</code> = luas di bawah kurva GZ (m·rad).
+- <code>Δ</code> = displacement (t).
+- Hasil dalam t·m·rad.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Menghitung luas dengan aturan Simpson</h3>
+<p>Kurva GZ diintegrasikan memakai aturan Simpson yang sudah dipakai di Ship Geometry, tetapi ordinatnya GZ dan jaraknya sudut (radian).</p>
+<figure class="formula"><pre><code>Luas = (h/3) × [GZ₀ + 4(GZ₁ + GZ₃ + ...) + 2(GZ₂ + GZ₄ + ...) + GZₙ]
+</code></pre></figure>
+<p>dengan <code>h</code> = jarak ordinat dalam radian. Sudut dalam derajat diubah ke radian: <code>θ_rad = θ_deg × π / 180</code>.</p>
+<p>Contoh: jarak 10 derajat = 0,1745 radian.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Mengapa area penting</h3>
+<p>Dua kapal bisa punya GM sama tetapi kurva GZ berbeda: satu punya area besar (cadangan energi besar), satu punya area kecil (mudah terbalik di gelombang besar). Karena itu kriteria IMO menilai <strong>area</strong>, bukan hanya GZ maksimum. Area di bawah kurva GZ adalah ukuran cadangan energi yang melawan guling.</p>
+<hr>
+<h2 class="sec">7. Kriteria Stabilitas IMO (IS Code 2008)</h2>
+<p>IMO menetapkan kriteria stabilitas utuh (intact stability) dalam International Code on Intact Stability 2008 (IS Code), Part A, untuk kapal kargo dan penumpang. Enam kriteria utama:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Ambang minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luas di bawah kurva GZ sampai 30°</td>
+<td>0,055 m·rad</td>
+</tr>
+<tr>
+<td>Luas di bawah kurva GZ sampai 40°</td>
+<td>0,090 m·rad</td>
+</tr>
+<tr>
+<td>Luas di bawah kurva GZ antara 30° dan 40°</td>
+<td>0,030 m·rad</td>
+</tr>
+<tr>
+<td>GZ pada sudut 30°</td>
+<td>0,20 m</td>
+</tr>
+<tr>
+<td>GZ maksimum</td>
+<td>0,20 m (dan terjadi pada θ ≥ 25°)</td>
+</tr>
+<tr>
+<td>Tinggi metasentrik awal (GM)</td>
+<td>0,15 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kriteria ini <strong>bukan</strong> jaminan kapal aman dalam semua keadaan; ia ambang minimum yang harus dilampaui, dan penilaian akhir tetap milik perancang dengan data kapal yang lengkap. Modul ini memeriksa kurva contoh terhadap ambang tersebut sebagai latihan.</p>
+<hr>
+<h2 class="sec">8. Kriteria Cuaca (Weather Criterion)</h2>
+<p>Kriteria cuaca (IS Code 2008, Part A, §2.3) menguji kemampuan kapal melawan kombinasi <strong>angin tetap (steady wind)</strong> dan <strong>guling balik (rolling)</strong>.</p>
+<p>Alur konsepnya:</p>
+<ol>
+<li>Angin tetap menekan sisi kapal dan menimbulkan lengan pengemiring tetap <code>lw1</code>. Kapal miring sebesar sudut <code>θ0</code> (sudut kemiringan tetap karena angin), yaitu sudut saat GZ = lw1.</li>
+<li>Kapal lalu terguling ke arah angin sebesar sudut guling balik θ1 (roll back angle), dihitung dari karakteristik guling kapal.</li>
+<li>Saat kapal kembali, angin datang sebagai hembusan (gust) dengan lengan <code>lw2 = 1,5 × lw1</code>.</li>
+</ol>
+<p>Kriteria: area <code>b</code> harus lebih besar atau sama dengan area <code>a</code>.</p>
+<figure class="formula"><pre><code>b ≥ a
+</code></pre></figure>
+<ul>
+<li><code>a</code> = luas daerah antara kurva GZ dan lengan angin tetap (lw1), pada rentang sudut dari θ0 ke θ1.</li>
+<li><code>b</code> = luas daerah antara kurva GZ dan lengan hembusan (lw2), dari θ1 sampai θ2 (θ2 adalah sudut terkecil antara sudut berpotongnya lw2 dengan kurva GZ, sudut air masuk, atau 50 derajat).</li>
+</ul>
+<p>Tambahan: sudut kemiringan tetap θ0 tidak boleh melebihi 16 derajat atau 0,8 × sudut masuknya geladak (deck edge immersion), mana yang lebih kecil.</p>
+<p><strong>Mengapa penting.</strong> Dua kapal dengan stabilitas awal sama bisa berbeda di kriteria cuaca: kapal dengan cadangan area besar di sudut menengah lebih sanggup melawan hembusan angin. Inilah bagian "dinamis" dari penilaian: dinilai dari area, bukan satu titik.</p>
+<hr>
+<h2 class="sec">9. Stabilitas Kerusakan (Damage Stability) Dasar</h2>
+<p>Sampai sini kapal dianggap utuh (intact). Kenyataannya, lambung bisa bocor (tabrakan, kandas). Stabilitas kerusakan mengukur kemampuan kapal bertahan setelah satu atau lebih kompartemen kemasukan air.</p>
+<h3 class="subsec"><span class="h3num">9.1</span> Konsep dasar</h3>
+<ul>
+<li><strong>Subdivisi kedap air (watertight subdivision):</strong> membagi lambung dengan sekat menjadi kompartemen, sehingga bocor di satu kompartemen tidak mengisi seluruh kapal.</li>
+<li><strong>Sekat tubrukan (collision bulkhead):</strong> sekat kedap air di depan, wajib, menahan air masuk dari tubrukan haluan.</li>
+<li><strong>Garis margin (margin line):</strong> garis khayal di sisi lambung, biasanya 76 mm di bawah geladak kedap air utama. Setelah kebocoran, garis margin tidak boleh terendam. Ini menjaga cadangan daya apung sisa.</li>
+<li><strong>Permeabilitas (µ):</strong> fraksi ruang kompartemen yang benar-benar dapat diisi air (sisanya terisi muatan atau struktur):</li>
+</ul>
+<figure class="formula"><pre><code>µ = (volume yang dapat terisi air) / (volume total kompartemen)
+</code></pre></figure>
+<p>Nilai tipikal: ruang mesin 0,85; kamar 0,95; ruang muat 0,60 (muatan menempati sebagian).</p>
+<h3 class="subsec"><span class="h3num">9.2</span> Dua pendekatan penilaian</h3>
+<ul>
+<li><strong>Deterministik (floodable length):</strong> menghitung <strong>panjang kebanjiran (floodable length)</strong> di setiap titik, yaitu panjang kompartemen terpanjang yang boleh bocor di titik itu tanpa merendam garis margin. Panjang kompartemen aktual harus lebih pendek dari panjang kebanjiran, dengan margin untuk faktor permeabilitas dan pembagian kompartemen. Ini pendekatan lama (kriteria pembagian SOLAS).</li>
+<li><strong>Probabilistik (indeks A ≥ R):</strong> pendekatan modern (SOLAS Ch II-1 Part B-1). Kapal diberi nilai <strong>attained subdivision index A = Σ pᵢ·sᵢ</strong>, hasil kali peluang kebanjiran kompartemen (pᵢ) dan peluang kapal bertahan setelah banjir itu (sᵢ). Nilai A harus melampaui nilai <strong>required subdivision index R</strong> yang bergantung panjang kapal.</li>
+</ul>
+<p>Modul ini hanya memperkenalkan konsep dan istilahnya; penghitungan floodable length dan indeks A membutuhkan tabel kebanjiran lengkap dan menjadi topik modul lanjutan. Yang perlu diingat: stabilitas kerusakan dinilai dari kemampuan bertahan setelah kerusakan, bukan hanya dari stabilitas utuh.</p>
+<hr>
+<h2 class="sec">10. Contoh Pengerjaan</h2>
+<p>Tiga contoh langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li>Menyusun kurva GZ dari tabel KN dan KG.</li>
+<li>Menghitung momen penegak, GZ maksimum, sudut hilangnya stabilitas, dan luas area di bawah kurva GZ (stabilitas dinamis).</li>
+<li>Memeriksa kurva terhadap kriteria IMO dan menghitung rasio area kriteria cuaca (b/a).</li>
+</ol>
+<hr>
+<h2 class="sec">11. Studi Kasus: Mengapa Kapal Bisa Terbalik Meski GM Positif</h2>
+<p>Sebuah kapal bisa punya GM positif (stabil pada sudut kecil) tetapi tetap terbalik di gelombang besar. Penyebabnya ada di kurva GZ, bukan di GM:</p>
+<ol>
+<li><strong>Area kecil.</strong> GM cukup, tetapi area di bawah kurva kecil. Kapal menyerap sedikit energi sebelum miring jauh, sehingga gelombang atau angin besar melewati sudut hilangnya stabilitas.</li>
+<li><strong>Sudut hilangnya stabilitas rendah.</strong> Bila kurva GZ menyentuh nol di sudut kecil, rentang stabilitas sempit dan cadangan kecil.</li>
+<li><strong>Efek permukaan bebas.</strong> Tangki setengah penuh menurunkan seluruh kurva GZ, mengurangi area, walaupun GM awal tidak berubah banyak.</li>
+<li><strong>Muatan bergeser.</strong> Beban yang bergeser ke samping menambah momen pengguling yang tidak diimbangi kenaikan GZ.</li>
+</ol>
+<p>Karena itu penilaian stabilitas tidak berhenti pada GM. Ia memeriksa seluruh kurva: GZ maksimum, sudut GZ maksimum, area, dan sudut hilangnya stabilitas. Inilah alasan kriteria IMO berbasis area.</p>
+<hr>
+<h2 class="sec">12. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Menilai stabilitas hanya dari GM.</strong>
+- Penyebab: GM mudah dihitung dan diingat.
+- Perbaikan: GM hanya berlaku untuk sudut kecil. Sudut besar dinilai dari kurva GZ (GZ maksimum, area, sudut hilangnya stabilitas).</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Memakai KN dari displacement yang salah.</strong>
+- Penyebab: tabel KN dikira berlaku umum untuk kapal.
+- Perbaikan: KN bergantung displacement. Setiap kondisi pemuatan punya kurva silang (atau tabel KN) sendiri.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menukar KN dan GZ.</strong>
+- Penyebab: keduanya lengan dalam meter.
+- Perbaikan: KN diukur dari garis dasar; GZ diukur dari G. Hubungannya <code>GZ = KN − KG·sin θ</code>. Pada θ = 0, GZ selalu nol, KN belum tentu.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Mengintegrasikan sudut dalam derajat.</strong>
+- Penyebab: δθ dimasukkan sebagai derajat ke rumus Simpson.
+- Perbaikan: ubah sudut ke radian (θ_rad = θ_deg × π/180) sebelum mengalikan <code>h</code>.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Menganggap area kurva GZ sama untuk semua kapal dengan GM sama.</strong>
+- Penyebab: GM dianggap mewakili seluruh kurva.
+- Perbaikan: dua kapal bisa punya GM sama tetapi area berbeda. Area adalah ukuran cadangan energi yang terpisah.</div>
+<hr>
+<h2 class="sec">13. Ringkasan</h2>
+<ul>
+<li>Stabilitas sudut besar tidak lagi satu angka; dipakai kurva GZ. <code>GZ = KN − KG·sin θ</code>.</li>
+<li>Kemiringan kurva GZ di titik asal sama dengan GM: <code>GZ ≈ GM·sin θ</code> (sudut kecil).</li>
+<li>Momen penegak: <code>RM = Δ·GZ</code>. Maksimum pada sudut GZ maksimum.</li>
+<li>Stabilitas dinamis: <code>Δ × luas di bawah kurva GZ</code> (t·m·rad). Luas dihitung dengan aturan Simpson, sudut dalam radian.</li>
+<li>Titik penting kurva: sudut GZ maksimum (≥ 25° per IMO), sudut hilangnya stabilitas, rentang stabilitas.</li>
+<li>Kriteria IMO (IS Code 2008): luas 0-30° ≥ 0,055 m·rad; 0-40° ≥ 0,090; 30-40° ≥ 0,030; GZ 30° ≥ 0,20 m; GZ maks ≥ 0,20 m; GM ≥ 0,15 m.</li>
+<li>Kriteria cuaca: area b (hembusan) ≥ area a (angin tetap), dengan lw2 = 1,5·lw1.</li>
+<li>Stabilitas kerusakan: subdivisi kedap air, garis margin, permeabilitas; penilaian deterministik (floodable length) atau probabilistik (indeks A ≥ R).</li>
+</ul>
+<hr>
+<h2 class="sec">14. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">15. ADVANCED (Y3): Stabilitas Sudut Besar (Large Angle Stability)</h2>
+<p><em>Pelengkap §3 dan §4. Angka contoh tidak diubah; tabel KN tetap seperti §1.3.</em></p>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Pada sudut kecil, titik metasentra M boleh dianggap tetap, sehingga satu angka GM cukup menggambarkan stabilitas. Pada <strong>sudut besar</strong> (di atas sekitar 10°), permukaan air memotong bentuk lambung yang berubah, M bergeser, dan hubungan linear GM−θ tidak berlaku lagi. Yang tetap berlaku adalah kurva GZ: lengan penegak nyata pada setiap sudut. Jadi GM menjawab "apakah kapal stabil di sekitar tegak"; kurva GZ menjawab "seberapa besar lengan penegak di sudut mana pun".</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Teori</h3>
+<p>Tiga hal yang membedakan sudut besar dari sudut kecil:</p>
+<ol>
+<li><strong>GZ tidak linear terhadap θ.</strong> GM hanya menentukan kemiringan kurva GZ di titik asal (θ = 0). Di sudut besar, GZ menyimpang dari garis lurus itu.</li>
+<li><strong>GZ naik, memuncak, lalu turun.</strong> Lengan penegak bertambah sampai <strong>sudut GZ maksimum</strong>, lalu menyusut sampai nol di sudut hilangnya stabilitas.</li>
+<li><strong>Stabilitas dinamis ditentukan oleh area, bukan oleh satu titik.</strong> Energi yang menahan kapal sama dengan luas di bawah kurva GZ (dikalikan Δ). Dua kapal dengan GM sama bisa punya area berbeda.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.3</span> Rumus</h3>
+<p>GZ dihitung dari KN untuk tiap sudut (berlaku di semua sudut, bukan hanya sudut kecil):</p>
+<figure class="formula"><pre><code>GZ(θ) = KN(θ) − KG · sin θ
+</code></pre></figure>
+<p>Luas di bawah kurva GZ (stabilitas dinamis) dihitung dengan aturan Simpson, ordinat GZ dan jarak sudut dalam radian:</p>
+<figure class="formula"><pre><code>Luas(θa→θb) = (h/3) · [ GZ₀ + 4(GZ₁ + GZ₃ + …) + 2(GZ₂ + GZ₄ + …) + GZₙ ]
+h = Δθ (radian),  θ_rad = θ_deg × π/180
+</code></pre></figure>
+<p>Kemiringan kurva di titik asal sama dengan GM (radian): <code>GZ ≈ GM·θ</code> untuk θ kecil.</p>
+<p class="lead-in"><strong>Simbol dan satuan:</strong> <code>KN</code> = jarak dari garis dasar ke garis gaya apung pada sudut θ (m); <code>KG</code> = tinggi titik berat dari garis dasar (m); <code>θ</code> = sudut kemiringan (derajat); <code>GZ</code> = lengan penegak (m); <code>Δ</code> = displacement (t).</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Contoh (kapal contoh, KG = 7,00 m)</h3>
+<p>Dari tabel KN §1.3, dengan KG 7,00 m:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (°)</th>
+<th>KN (m)</th>
+<th>KG·sinθ (m)</th>
+<th>GZ (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2,20</td>
+<td>1,22</td>
+<td>0,98</td>
+</tr>
+<tr>
+<td>20</td>
+<td>4,30</td>
+<td>2,39</td>
+<td>1,91</td>
+</tr>
+<tr>
+<td>30</td>
+<td>6,10</td>
+<td>3,50</td>
+<td>2,60</td>
+</tr>
+<tr>
+<td>40</td>
+<td>7,40</td>
+<td>4,50</td>
+<td>2,90</td>
+</tr>
+<tr>
+<td>50</td>
+<td>8,10</td>
+<td>5,36</td>
+<td>2,74</td>
+</tr>
+<tr>
+<td>60</td>
+<td>8,30</td>
+<td>6,06</td>
+<td>2,24</td>
+</tr>
+<tr>
+<td>75</td>
+<td>7,90</td>
+<td>6,76</td>
+<td>1,14</td>
+</tr>
+<tr>
+<td>90</td>
+<td>6,90</td>
+<td>7,00</td>
+<td>−0,10</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GZ maksimum</strong> ≈ 2,90 m pada sekitar 40° (≥ 25°, memenuhi IMO).</li>
+<li><strong>Sudut hilangnya stabilitas:</strong> GZ = 0 di antara 75° dan 90° (≈ 88°).</li>
+<li><strong>Luas 0→30°</strong> (tiga interval 10°, aturan Simpson 3/8, h = 0,1745 rad):</li>
+</ul>
+<figure class="formula"><pre><code>Luas = (3h/8) · [ GZ₀ + 3·GZ₁₀ + 3·GZ₂₀ + GZ₃₀ ]
+     = (3×0,1745/8) · [ 0 + 3(0,98) + 3(1,91) + 2,60 ]
+     = 0,06545 × 11,27 ≈ 0,74 m·rad
+</code></pre></figure>
+<p>Bandingkan dengan ambang IMO luas 0→30° = <strong>0,055 m·rad</strong>: kapal contoh jauh di atas ambang. Angka GZ besar karena tabel KN diberi label "diasumsikan wajar"; yang ditekankan di sini metodenya, bukan angkanya.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Menilai stabilitas sudut besar dengan GM saja.</strong> GM adalah sifat sudut kecil; ia bukan lengan penegak di sudut besar.</li>
+<li><strong>Menganggap GZ linear terhadap θ.</strong> Linearitas hanya berlaku untuk θ → 0; di sudut besar kurva melengkung.</li>
+<li><strong>Memakai <code>GZ = GM·sinθ</code> untuk sudut besar.</strong> Rumus itu pendekatan sudut kecil (asumsi kecil sudut); untuk sudut besar pakai KN.</li>
+<li><strong>Mengintegrasikan sudut dalam derajat.</strong> Simpson menuntut <code>h</code> dalam radian.</li>
+<li><strong>Lupa bahwa KN hanya sah untuk displacement tabel itu.</strong></li>
+</ul>
+<h3 class="subsec"><span class="h3num">15.6</span> Limitasi</h3>
+<ul>
+<li>KN tabel berlaku untuk satu displacement dan trim nol; kondisi pemuatan lain butuh kurva silang sendiri.</li>
+<li>Tabel KN kapal contoh "diasumsikan wajar", bukan hasil olahan kapal sungguhan.</li>
+<li>Luas dengan Simpson mengasumsikan kurva GZ mulus di rentang itu (bukan di dekat titik putus/tak kontinu).</li>
+<li>Efek permukaan bebas dan muatan bergeser tidak tercakup di kurva GZ dasar.</li>
+</ul>
+<hr>
+<h2 class="sec">16. ADVANCED (Y4): Kurva KN (Cross Curves)</h2>
+<p><em>Pelengkap §1.3 dan §3.</em></p>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>KN adalah jembatan antara bentuk lambung dan lengan penegak. Ia diukur dari titik <strong>K (keel, garis dasar)</strong> ke garis kerja gaya apung pada sudut θ, dan hanya bergantung pada bentuk lambung tercelup, displacement, dan trim, bukan pada letak G. Karena itu KN bersifat <strong>netral</strong>: ia sama dengan GZ seandainya titik berat berada tepat di K (KG = 0). Begitu G punya ketinggian nyata, KN dikoreksi menjadi GZ.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Teori</h3>
+<p>Untuk tiap sudut θ, kurva silang (cross curves) memberi KN(θ), yaitu jarak tegak lurus dari K ke garis kerja gaya apung (garis vertikal melalui B pada sudut θ). Kemiringan menggeser garis kerja itu, sehingga KN naik dengan θ. Titik acuan (anchor) pengukurannya adalah <strong>K, bukan G</strong>; itulah sebabnya KN tidak bergantung KG dan koreksinya cukup pengurangan <code>KG·sinθ</code>.</p>
+<p>Bila G berada di K (KG = 0), maka <code>GZ(θ) = KN(θ)</code>; jadi kurva KN adalah kurva GZ untuk kapal dengan titik berat di lunas. Ketinggian G yang nyata menggeser seluruh kurva KN turun sebesar <code>KG·sinθ</code>.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Rumus</h3>
+<figure class="formula"><pre><code>GZ(θ) = KN(θ) − KG · sin θ
+</code></pre></figure>
+<p>Inversnya, bila GZ terukur dan KG diketahui:</p>
+<figure class="formula"><pre><code>KN(θ) = GZ(θ) + KG · sin θ
+</code></pre></figure>
+<p><strong>GM saat heeled</strong> dipakai sebagai ukuran stabilitas lokal pada sudut θ, yaitu kemiringan (turunan) kurva GZ di sudut itu:</p>
+<figure class="formula"><p class="lead-in"><code>GM(θ) = dGZ/dθ ≈ [ GZ(θ+Δθ) − GZ(θ−Δθ) ] / (2·Δθ)      (Δθ dalam radian)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>KN</code> (m), <code>GZ</code> (m), <code>KG</code> (m), <code>θ</code> (derajat), <code>GM(θ)</code> = GM lokal pada sudut θ (m).</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Contoh</h3>
+<p>Dari tabel KN, <strong>KN(30°) = 6,10 m</strong>. Dengan KG = 7,00 m:</p>
+<figure class="formula"><pre><code>GZ(30°) = 6,10 − 7,00 × sin 30° = 6,10 − 3,50 = 2,60 m
+</code></pre></figure>
+<p><strong>GM saat heeled</strong> dari secant kurva GZ:</p>
+<ul>
+<li>Di sekitar 30° (secant 20°→40°, Δθ = 20° = 0,3491 rad):</li>
+</ul>
+<figure class="formula"><pre><code>GM(30°) ≈ (GZ₄₀ − GZ₂₀)/0,3491 = (2,90 − 1,91)/0,3491 ≈ 2,84 m
+</code></pre></figure>
+<ul>
+<li>Di sekitar 0° (secant 0°→10°): <code>GM(0°) ≈ 0,98/0,1745 ≈ 5,6 m</code>.</li>
+</ul>
+<p>Jadi stabilitas lokal menyusut saat kapal miring: GM turun dari sekitar 5,6 m di tegak menjadi sekitar 2,8 m di 30°, karena kurva GZ makin mendatar. Di sinilah bahaya menilai kapal yang sudah miring dengan GM tegak.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Menukar KN dan GZ.</strong> KN diukur dari K, GZ diukur dari G; hubungannya <code>GZ = KN − KG·sinθ</code>.</li>
+<li><strong>Menganggap KN bergantung KG.</strong> KN tidak bergantung KG; hanya GZ yang bergantung KG.</li>
+<li><strong>Memakai satu tabel KN untuk semua displacement.</strong> KN berbeda tiap displacement.</li>
+<li><strong>Memakai KN(θ) langsung sebagai GZ.</strong> Harus dikoreksi <code>KG·sinθ</code> (pada θ = 0, GZ selalu nol, KN belum tentu).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">16.6</span> Limitasi</h3>
+<ul>
+<li>Tabel KN valid untuk satu displacement dan trim nol.</li>
+<li>KN tabel kapal contoh "diasumsikan wajar".</li>
+<li>GM lokal dari turunan menuntut kurva mulus; pada data kasar (interval 10°) hasilnya hanya perkiraan.</li>
+<li>KN tidak memasukkan efek permukaan bebas maupun muatan bergeser.</li>
+</ul>
+<hr>
+<h2 class="sec">17. ADVANCED (Y5): Stabilitas Kerusakan (Damage Stability)</h2>
+<p><em>Pelengkap §9. Menambah dua metode perhitungan kerusakan dan kesalahan lump vs free surface.</em></p>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Kapal <strong>utuh (intact)</strong> mengapung pada displacement yang direncanakan. Bila satu kompartemen bocor dan terisi air, kapal mengapung pada garis air baru: bertambah berat, atau kehilangan daya apung di tempat bocor. Stabilitas setelah kerusakan dinilai pada kondisi baru itu, memakai kurva GZ baru, bukan kurva intact.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Teori</h3>
+<p>Dua metode menghitung kondisi setelah banjir:</p>
+<ol>
+<li><strong>Metode berat tambahan (added weight / virtual weight).</strong> Air yang masuk dianggap <strong>berat tambahan</strong> <code>w</code> yang diletakkan pada titik berat kompartemen banjir. Displacement bertambah <code>Δ1 = Δ0 + w</code>, lalu KG dan GM dihitung ulang. Cocok untuk kompartemen tertutup yang terisi penuh.</li>
+<li><strong>Metode kehilangan daya apung (lost buoyancy).</strong> Displacement tetap; volume kompartemen dicoret dari bentuk lambung, sehingga luas bidang air dan KB berubah. Cocok untuk kompartemen yang tetap terhubung ke laut (permukaan air dalam = permukaan air luar).</li>
+</ol>
+<p>Bila permukaan air di kompartemen tetap bebas (tidak penuh), tambahkan <strong>efek permukaan bebas</strong>:</p>
+<figure class="formula"><pre><code>FSC = ρ · i / Δ          (m)
+</code></pre></figure>
+<p><code>i</code> = momen inersia bidang air kompartemen terhadap sumbu memanjang.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Rumus</h3>
+<p>Metode berat tambahan:</p>
+<figure class="formula"><p class="lead-in"><code>w   = ρ · μ · v
+Δ₁  = Δ₀ + w
+KG₁ = (Δ₀·KG₀ + w·kg) / Δ₁
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ρ</code> = massa jenis air (1,025 t/m³), <code>μ</code> = permeabilitas (0–1), <code>v</code> = volume kompartemen (m³), <code>w</code> = berat air banjir (t), <code>kg</code> = tinggi titik berat volume banjir (m), <code>Δ₀, KG₀</code> = kondisi sebelum kerusakan, <code>Δ₁, KG₁</code> = kondisi setelah kerusakan.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Contoh (kapal contoh)</h3>
+<p>Data: <code>v = 500 m³</code>, <code>μ = 0,60</code>, <code>kg = 4,00 m</code>, <code>Δ₀ = 14.792,8 t</code>, <code>KG₀ = 7,00 m</code>.</p>
+<figure class="formula"><pre><code>w   = 1,025 × 0,60 × 500 = 307,5 t
+Δ₁  = 14.792,8 + 307,5 = 15.100,3 t
+KG₁ = (14.792,8×7,00 + 307,5×4,00) / 15.100,3
+    = (103.549,6 + 1.230,0) / 15.100,3 = 104.779,6 / 15.100,3 ≈ 6,94 m
+</code></pre></figure>
+<p>KG turun sedikit karena air masuk rendah. GM baru dihitung dari <code>KM₁ − KG₁</code>, dengan <code>KM₁</code> diambil dari hydrostatik pada garis air baru. Bila kompartemen tidak penuh, tambahkan <code>FSC</code> pada KG.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Mencampur "lump" dan "free surface".</strong> Air banjir diperlakukan sebagai berat mati (lump) padahal permukaannya bebas: berat ditambahkan di satu titik, lalu FSC lupa ditambahkan. Akibatnya GM dinilai terlalu tinggi (terlalu optimis).</li>
+<li><strong>Memakai μ = 1</strong> untuk ruang bermuatan (mis. ruang muat μ ≈ 0,60).</li>
+<li><strong>Menilai stabilitas kerusakan dengan kurva GZ utuh</strong>, bukan kurva kondisi baru.</li>
+<li><strong>Mengabaikan perubahan KM</strong> saat garis air baru terbentuk.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">17.6</span> Limitasi</h3>
+<ul>
+<li>Model berat tambahan menuntut tinggi titik berat volume banjir <code>kg</code>, yang bergantung geometri kompartemen.</li>
+<li>Permeabilitas μ bervariasi (mesin 0,85; kamar 0,95; ruang muat 0,60) dan di sini belum diverifikasi per kompartemen.</li>
+<li>Contoh hanya satu kompartemen; banjir berkelanjutan (progressive flooding) dan kebocoran ganda tidak dibahas.</li>
+</ul>
+<hr>
+<h2 class="sec">18. ADVANCED (Y6): Asumsi Banjir (Flooding Assumptions)</h2>
+<p><em>Pelengkap §17. Menyatakan asumsi yang membuat perhitungan kerusakan sah, dan faktor 0,97.</em></p>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>Perhitungan kerusakan selalu memakai asumsi tentang bagaimana air masuk dan mengisi ruang. Dua asumsi dasar: air diperlakukan sebagai <strong>berat tambahan (lump)</strong> atau sebagai <strong>ruang bebas yang terhubung ke laut (free)</strong>. Asumsi yang salah membuat GM dinilai terlalu optimis, jadi penting tahu kapan tiap asumsi sah.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> Teori</h3>
+<ul>
+<li><strong>Lump (added weight).</strong> Air mengisi kompartemen dan tidak terhubung ke laut; beratnya tetap dan tidak menambah permukaan bebas. Sah bila kompartemen benar-benar tertutup dan terisi penuh (mis. tanki bocor tanpa hubungan ke luar).</li>
+<li><strong>Free (lost buoyancy).</strong> Permukaan air dalam kompartemen sama tinggi dengan air luar; ada permukaan bebas. Sah bila kompartemen terbuka ke laut (lubang lambung). Untuk kasus ini, FSC (§17.2) harus diperhitungkan.</li>
+<li><strong>Faktor 0,97.</strong> Pada perhitungan volume kebanjiran, volume geometris kompartemen dikoreksi ke <strong>0,97 × v</strong> untuk memperhitungkan ruang yang ditempati struktur dan udara yang terjebak, sehingga kompartemen tidak terisi air 100%.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">18.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>v_eff = 0,97 · v_geometris
+w     = ρ · μ · v_eff
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>v_geometris</code> = volume geometris kompartemen (m³), <code>v_eff</code> = volume banjir efektif (m³), <code>ρ</code> (t/m³), <code>μ</code> (0–1), <code>w</code> = berat air banjir (t).</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Contoh</h3>
+<p><code>v_geometris = 500 m³</code>:</p>
+<figure class="formula"><pre><code>v_eff = 0,97 × 500 = 485 m³
+w     = 1,025 × 0,60 × 485 = 298,3 t
+</code></pre></figure>
+<p>Bandingkan tanpa faktor 0,97 (§17.4): <code>w = 307,5 t</code>. Selisih ≈ 9,2 t (≈ 3%), cukup menggeser GM sedikit ke arah lebih stabil.</p>
+<h3 class="subsec"><span class="h3num">18.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai faktor 0,97 di luar maksudnya</strong> (mis. pada perhitungan KM atau luas bidang air).</li>
+<li><strong>Menerapkan asumsi lump pada kompartemen terbuka ke laut</strong> (seharusnya free, dengan FSC).</li>
+<li><strong>Menyamakan 0,97 dengan permeabilitas μ.</strong> Keduanya berbeda: 0,97 = ruang struktur, μ = fraksi ruang yang dapat terisi air.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">18.6</span> Limitasi</h3>
+<ul>
+<li>Faktor 0,97 adalah konvensi aturan; nilainya bisa berbeda menurut standar yang dipakai.</li>
+<li>Pilihan free/lump bergantung apakah kompartemen benar-benar terhubung ke laut; ini sulit dipastikan pada kerusakan nyata.</li>
+<li>Contoh satu kompartemen, tanpa koreksi trim.</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (LBP 120 m, B 20 m, T 8 m, ∇ 14.432 m³, Δ 14.792,8 t, KG 7,00 m) sama dengan Hydrostatics I &amp; II. Tabel KN dan kurva GZ diberi label "diasumsikan wajar" dan bukan hasil olahan kapal sungguhan. Ambang kriteria IMO mengikuti nilai baku IS Code 2008 Part A.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>
