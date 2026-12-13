@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STATUS - PYTHON FOR OPTIMIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>STATUS - PYTHON FOR OPTIMIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; STATUS - PYTHON FOR </span><span>PRG-11</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>STATUS - PYTHON FOR OPTIMIZATION</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode modul</td>
+<td>PRG-11</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><code>D:/NOLAN_LEARNING_CENTER/02_PROGRAMMING/11_PYTHON_OPTIMIZATION/</code></td>
+</tr>
+<tr>
+<td>Dikerjakan</td>
+<td>Raka (Penulis Kode &amp; Skrip Hitung), GATE 2 CONTENT</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Standar acuan</td>
+<td><code>00_SYSTEM_MANAGEMENT/QUALITY_STANDARDS/MODULE_TEMPLATE.md</code></td>
+</tr>
+<tr>
+<td>Acuan kualitas</td>
+<td>NumPy &amp; Pandas (PRG-05), Optimization (NAV-17), modul Batch 1-7 (APPROVED)</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code> (prosa tanpa em dash), <code>antislop-copywriting</code>, <code>ponytail</code> full. Tidak ada skill UI: deliverable Markdown dan notebook.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Gate Checklist</h2>
+<ul>
+<li>[ ] <strong>GATE 1 RESEARCH (bima):</strong> sumber terverifikasi, <code>08_REFERENCES_AND_SOURCES.md</code> ada.
+  Belum. Rujukan sementara: dokumentasi resmi SciPy (<code>scipy.optimize</code>), dasar optimasi numerik, materi Optimization (NAV-17).</li>
+<li>[x] <strong>GATE 2 CONTENT (raka/sakti):</strong> <code>01_STUDENT_MODULE.md</code> + <code>03_WORKED_EXAMPLES.md</code> ada, rumus dan kode benar.
+  Raka menulis kedua file. Sakti (2026-12-08) menguji ulang secara independen: 11 sel kode notebook dieksekusi tanpa galat (sel grafik dilewati), lima kunci L2 dan kunci L4 PASS, tabel Pareto serta hasil DE diulang dengan angka sama. Tiga cacat dokumen ditemukan dan diperbaiki (tanda <code>ineq</code> di §3.3, klaim DE tidak menerima constraint, <code>nfev</code> SLSQP yang basi). Rincian di bagian Verifikasi Independen.</li>
+<li>[ ] <strong>GATE 3 LEARNING DESIGN (laras):</strong> <code>00_MODULE_OVERVIEW.md</code> + <code>07_GLOSSARY.md</code> ada, struktur jelas.
+  Raka menulis draf 00 dan 07 (68 istilah); verifikasi desain pembelajaran oleh Laras belum. <code>02_VISUAL_GUIDE.md</code> disarankan (diagram feasible region, alur SLSQP, tradeoff DWT-daya).</li>
+<li>[ ] <strong>GATE 4 ASSESSMENT (tara):</strong> <code>04_PRACTICE_QUESTIONS.md</code> + <code>05_ANSWER_KEY.md</code> ada, 4 level lengkap.
+  Belum diproduksi. Bukan lingkup GATE 2. Latihan kode ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>.</li>
+<li>[ ] <strong>GATE 5 TECHNICAL REVIEW (damar):</strong> <code>09_REVIEW_REPORT.md</code> ada, semua rumus dan kode benar.
+  Belum diproduksi.</li>
+<li>[ ] <strong>GATE 6 FINAL QA (nadia):</strong> semua file ada, sitasi lengkap, folder benar.
+  Belum dijalankan. 6 dari 11 file ada (00, 01, 03, 06, 07, 10).</li>
+<li>[ ] <strong>GATE 7 APPROVAL (Nolan):</strong> disetujui, status PUBLISHED.
+  Belum.</li>
+</ul>
+<h2 class="sec">Daftar File</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_MODULE_OVERVIEW.md</code></td>
+<td>Ada (draf GATE 2/3)</td>
+</tr>
+<tr>
+<td><code>01_STUDENT_MODULE.md</code></td>
+<td>Ada (GATE 2)</td>
+</tr>
+<tr>
+<td><code>02_VISUAL_GUIDE.md</code></td>
+<td>Belum (GATE 3, disarankan)</td>
+</tr>
+<tr>
+<td><code>03_WORKED_EXAMPLES.md</code></td>
+<td>Ada (GATE 2)</td>
+</tr>
+<tr>
+<td><code>04_PRACTICE_QUESTIONS.md</code></td>
+<td>Belum (GATE 4)</td>
+</tr>
+<tr>
+<td><code>05_ANSWER_KEY.md</code></td>
+<td>Belum (GATE 4)</td>
+</tr>
+<tr>
+<td><code>06_PRACTICAL_EXERCISE.ipynb</code></td>
+<td>Ada (GATE 2), demo + 5 soal L2 + 1 mini project L4</td>
+</tr>
+<tr>
+<td><code>07_GLOSSARY.md</code></td>
+<td>Ada (draf GATE 2/3), 68 istilah</td>
+</tr>
+<tr>
+<td><code>08_REFERENCES_AND_SOURCES.md</code></td>
+<td>Belum (GATE 1)</td>
+</tr>
+<tr>
+<td><code>09_REVIEW_REPORT.md</code></td>
+<td>Belum (GATE 5)</td>
+</tr>
+<tr>
+<td><code>10_MODULE_STATUS.md</code></td>
+<td>File ini</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Verifikasi Angka dan Kode (self-check GATE 2)</h2>
+<p>Parameter tetap: <code>rho = 1025 kg/m³</code> (1,025 t/m³), <code>nu = 1,19e-6 m²/s</code>, <code>g = 9,81 m/s²</code>, <code>eta = 0,60</code>, <code>Vs = 15 knot = 7,716 m/s</code>. SciPy 1.18.1, NumPy 2.5.5, Python 3.13.7 dan 3.14.9.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+<th>Cara cek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline volume</td>
+<td>54.067,2 m³</td>
+<td>0,80 * 192 * 32 * 11</td>
+</tr>
+<tr>
+<td>Baseline DWT</td>
+<td>47.106,0 t</td>
+<td>0,85 * 1,025 * 54.067,2</td>
+</tr>
+<tr>
+<td>Baseline S</td>
+<td>8.505,6 m²</td>
+<td>192 * (1,7<em>11 + 0,80</em>32)</td>
+</tr>
+<tr>
+<td>Baseline Fn</td>
+<td>0,17781</td>
+<td>7,716 / sqrt(9,81*192)</td>
+</tr>
+<tr>
+<td>Baseline Rt</td>
+<td>646,15 kN</td>
+<td>model tahanan di titik awal</td>
+</tr>
+<tr>
+<td>Baseline Psh</td>
+<td>8,310 MW</td>
+<td>646,15*7,716/0,60 / 1000</td>
+</tr>
+<tr>
+<td>SLSQP <code>x</code></td>
+<td>193,1404; 29,7139; 11,4284; 0,7000</td>
+<td><code>minimize(..., "SLSQP", bounds, constraints)</code></td>
+</tr>
+<tr>
+<td>SLSQP Psh</td>
+<td>7,5520 MW</td>
+<td><code>res.fun</code></td>
+</tr>
+<tr>
+<td>SLSQP DWT</td>
+<td>40.000,0 t</td>
+<td><code>ship(res.x)["dwt"]</code></td>
+</tr>
+<tr>
+<td>SLSQP S</td>
+<td>7.769,7 m²</td>
+<td>193,14 * (1,7<em>11,43 + 0,70</em>29,71)</td>
+</tr>
+<tr>
+<td>SLSQP Fn</td>
+<td>0,17728</td>
+<td>7,716 / sqrt(9,81*193,14)</td>
+</tr>
+<tr>
+<td>SLSQP Rt</td>
+<td>587,20 kN</td>
+<td>model tahanan di solusi</td>
+</tr>
+<tr>
+<td>SLSQP L/B, B/T</td>
+<td>6,50; 2,60</td>
+<td>193,14/29,71; 29,71/11,43</td>
+</tr>
+<tr>
+<td>SLSQP <code>nit</code>, <code>nfev</code></td>
+<td>13; 65</td>
+<td><code>res.nit</code>, <code>res.nfev</code> (x0 <code>[192;32;11;0,80]</code>, <code>ftol</code> 1e-12)</td>
+</tr>
+<tr>
+<td>SLSQP penurunan Psh</td>
+<td>9,1%</td>
+<td>(8,310 - 7,552) / 8,310</td>
+</tr>
+<tr>
+<td>DE Psh</td>
+<td>7,55203 MW</td>
+<td><code>differential_evolution</code> akar sama, seed 5</td>
+</tr>
+<tr>
+<td>DE DWT</td>
+<td>39.999,96 t</td>
+<td>sisa pelanggaran 0,036 t akibat penalty</td>
+</tr>
+<tr>
+<td>DE <code>nit</code>, <code>nfev</code></td>
+<td>210; 15.207</td>
+<td><code>de.nit</code>, <code>de.nfev</code></td>
+</tr>
+<tr>
+<td>Pareto 40.000 t</td>
+<td>7,552 MW; Cb 0,700</td>
+<td>sapuan epsilon-constraint</td>
+</tr>
+<tr>
+<td>Pareto 45.000 t</td>
+<td>7,899 MW; Cb 0,700</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Pareto 50.000 t</td>
+<td>8,233 MW; Cb 0,700</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Pareto 55.000 t</td>
+<td>8,621 MW; Cb 0,744</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Pareto 60.000 t</td>
+<td>9,037 MW; Cb 0,807</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>L2.1 Nelder-Mead</td>
+<td>(3, -1)</td>
+<td>minimum <code>(x-3)^2+(y+1)^2</code></td>
+</tr>
+<tr>
+<td>L2.2 L-BFGS-B</td>
+<td>4,0</td>
+<td>minimum <code>(x-10)^2</code> pada <code>[0,4]</code></td>
+</tr>
+<tr>
+<td>L2.3 SLSQP</td>
+<td>(5, 5)</td>
+<td>maksimum <code>x*y</code> dengan <code>x+y&lt;=10</code></td>
+</tr>
+<tr>
+<td>L2.4 DWT model</td>
+<td>47.106,048 t</td>
+<td><code>dwt_kapal(192,32,11,0,80)</code></td>
+</tr>
+<tr>
+<td>L2.5 DE Rosenbrock</td>
+<td>sekitar (1, 1)</td>
+<td><code>seed=1</code>, <code>tol=1e-10</code></td>
+</tr>
+<tr>
+<td>L4 SLSQP</td>
+<td>Psh 7,552 MW, DWT 40.000 t</td>
+<td><code>optimalkan_kapal()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Seluruh angka dihitung ulang lewat runtime (Python 3.13.7 dan 3.14.9, NumPy 2.5.5, SciPy 1.18.1); cocok dengan file. Notebook <code>06_PRACTICAL_EXERCISE.ipynb</code> memvalidasi kelima soal L2 dan mini project L4 lewat flag <code>CHECK</code>/<code>CHECK_L4</code> (diuji sampai PASS pada lingkungan ini). Kontaminasi em dash (U+2014): nihil. Desimal koma, ribuan titik di prosa; desimal titik di kode.</p>
+<h2 class="sec">Verifikasi Independen (Sakti)</h2>
+<p>Lingkungan uji: Windows, Python 3.14.9, NumPy 2.5.5, SciPy 1.18.1. Diulang pada CPython 3.13.7 (<code>AppData\Local\Programs\Python\Python313\python.exe</code>): angka optimum, <code>nit</code> 13, dan <code>nfev</code> 65 identik. Notebook dibaca dari JSON: 11 dari 12 sel kode dieksekusi berurutan (sel grafik dilewati karena butuh backend grafis), lalu kunci L2 dan kunci L4 dijalankan terpisah.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Yang diuji</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sel kode notebook (11 sel, sel grafik dilewati)</td>
+<td>0 galat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kunci L2.1 sampai L2.5</td>
+<td>5/5 PASS lewat <code>assert</code> notebook</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kunci L4 <code>optimalkan_kapal()</code></td>
+<td><code>success = True</code>, <code>Psh</code> 7,5520 MW, <code>DWT</code> 40.000,0 t</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Contoh A diulang</td>
+<td><code>x = [193,1404; 29,7139; 11,4284; 0,7000]</code>, <code>Psh</code> 7,552037 MW, <code>nit</code> 13, <code>nfev</code> 65</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Contoh B (DE, <code>seed=5</code>)</td>
+<td><code>Psh</code> 7,552032 MW, <code>DWT</code> 39.999,964 t, <code>nit</code> 210, <code>nfev</code> 15.207; sama dengan dokumen</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Contoh C (epsilon-constraint)</td>
+<td>7,552 / 7,899 / 8,233 / 8,621 / 9,037 MW; <code>L</code>, <code>B</code>, <code>T</code>, <code>Cb</code> sama dengan tabel</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DE dengan <code>NonlinearConstraint</code> (§5.4 baru)</td>
+<td><code>Psh</code> 7,552 MW, <code>DWT</code> 40.000,0 t, <code>nfev</code> 11.618</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Kontaminasi em dash (U+2014) di enam file</td>
+<td>nihil</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Constraint aktif pada Contoh A</td>
+<td>DWT, <code>L/B</code>, <code>B/T</code>, dan <code>Cb</code> batas bawah aktif; <code>T &lt;= 12,5</code> pasif dengan sisa 1,07</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Cacat yang ditemukan dan ditutup</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Lokasi</th>
+<th>Masalah</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q-1</td>
+<td><code>01</code> §3.3</td>
+<td>Contoh constraint memakai <code>40000 - x[0]</code> dengan komentar <code>x[0] &gt;= 40000</code>, dan kalimat berikutnya membalik arti tanda. Bertentangan dengan §4.2 yang benar.</td>
+<td>Contoh diganti <code>x[0] - 40000.0</code>, kalimat diperbaiki.</td>
+</tr>
+<tr>
+<td>Q-2</td>
+<td><code>01</code> §5.1, §11; <code>03</code> Contoh B</td>
+<td>"DE tidak menerima constraint" salah untuk SciPy 1.11 ke atas.</td>
+<td>Ditambah §5.4 dengan <code>NonlinearConstraint</code> dan keluaran nyata; klaim di ketiga tempat diperbaiki.</td>
+</tr>
+<tr>
+<td>Q-3</td>
+<td><code>03</code> Contoh A dan ringkasan; tabel angka di file ini</td>
+<td><code>nit</code>/<code>nfev</code> SLSQP basi (16/85 dan 96), tidak cocok dengan <code>res.nit</code>/<code>res.nfev</code> nyata.</td>
+<td>Diganti 13/65; rasio evaluasi DE menjadi 234 kali.</td>
+</tr>
+<tr>
+<td>Q-4</td>
+<td><code>01</code> §7; <code>03</code>; tabel angka di file ini</td>
+<td>Satuan <code>rho = 1.025 kg/m³</code> salah; nilainya 1025 kg/m³ atau 1,025 t/m³.</td>
+<td>Satuan diperbaiki di ketiga tempat.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tidak ada kode notebook yang diubah: seluruh cacat ada di prosa dan tabel dokumen.</p>
+<h2 class="sec">Temuan Terbuka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tingkat</th>
+<th>Lokasi</th>
+<th>Masalah</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1-1</td>
+<td>Catatan</td>
+<td><code>01_STUDENT_MODULE.md</code> §7</td>
+<td>Model hambatan (<code>S</code>, <code>Cw = Fn^4</code>, <code>LWT = 0,15*Delta</code>, <code>eta = 0,60</code>) adalah penyederhanaan, bukan rumus desain.</td>
+<td>Diberi label. Untuk desain, pakai model terverifikasi (Holtrop, uji tangki).</td>
+</tr>
+<tr>
+<td>P1-2</td>
+<td>Konsistensi</td>
+<td><code>01_STUDENT_MODULE.md</code> §4.2, §8, §9</td>
+<td>Batas atas panjang dinaikkan dari <code>L &lt;= 205</code> ke <code>L &lt;= 210</code> agar target DWT 55.000 dan 60.000 pada Pareto front dapat dicapai. Tabel §9 disamakan dengan hasil eksekusi.</td>
+<td>Diberi label. Desain nyata meninjau ulang batas panjang sebelum menaikkan muatan lebih jauh.</td>
+</tr>
+<tr>
+<td>P1-3</td>
+<td>Konsistensi</td>
+<td>seluruh modul</td>
+<td><strong>Kode PRG-11</strong> baru. Batch 7 mencatat NAV-16/17/18 pernah disebut di berkas GATE 4 Batch 6.</td>
+<td>Konfirmasi penomoran PRG dengan Nolan sebelum PUBLISHED.</td>
+</tr>
+<tr>
+<td>P1-4</td>
+<td>Catatan</td>
+<td><code>03_WORKED_EXAMPLES.md</code> Contoh B</td>
+<td>Diagnostik DE (<code>nit</code>, <code>nfev</code>) bergantung versi SciPy dan <code>seed</code>; angka dapat berbeda sedikit pada mesin lain.</td>
+<td>Diberi catatan. Nilai optimum (sekitar 7,552 MW) stabil karena <code>polish=True</code>.</td>
+</tr>
+<tr>
+<td>P1-5</td>
+<td>Catatan</td>
+<td>Contoh B</td>
+<td>Hasil DE melanggar <code>DWT</code> sebesar 0,036 t karena metode penalty hanya menghukum, bukan memaksa tepat di batas.</td>
+<td>Diberi catatan. Solusi akhir harus diperiksa kelayakannya, bukan dipercaya buta.</td>
+</tr>
+<tr>
+<td>P1-6</td>
+<td>Penamaan</td>
+<td>folder modul</td>
+<td>Direktif menyebut <code>00_OVERVIEW</code> dan <code>10_STATUS</code>; modul memakai nama baku template <code>00_MODULE_OVERVIEW.md</code> dan <code>10_MODULE_STATUS.md</code>.</td>
+<td>Samakan saat GATE 6 bila Nolan menghendaki nama pendek.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Status: DRAFT (GATE 2 CONTENT)</h2>
+<ul>
+<li>00, 01, 03, 06, 07, 10 ditulis. Seluruh butir hitung dan cuplikan kode di tabel verifikasi PASS.</li>
+<li>Sakti sudah menjalankan GATE 2 secara independen (bagian Verifikasi Independen). Damar dan Nadia belum.</li>
+<li>Tanggal update: 2026-12-08.</li>
+</ul>
+<p><em>Disusun oleh Raka (GATE 2), Kantor 1, lalu diuji dan dikoreksi oleh Sakti (QA). Skill: <code>antislop</code>, <code>antislop-copywriting</code>, <code>ponytail</code> full.</em></p>
+<div class="extra flashcards" id="flashcards">
+<h2 class="sec">Flashcard Istilah (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; ketuk kartu untuk membalik. 10 istilah dari glosarium.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Q-1</div><div class="flashcard-face flashcard-back">`01` §3.3<br><small>Contoh constraint memakai `40000 - x[0]` dengan komentar `x[0] >= 40000`, dan kalimat berikutnya membalik arti tanda. Bertentangan dengan §4.2 yang benar.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Q-2</div><div class="flashcard-face flashcard-back">`01` §5.1, §11; `03` Contoh B<br><small>"DE tidak menerima constraint" salah untuk SciPy 1.11 ke atas.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Q-3</div><div class="flashcard-face flashcard-back">`03` Contoh A dan ringkasan; tabel angka di file ini<br><small>`nit`/`nfev` SLSQP basi (16/85 dan 96), tidak cocok dengan `res.nit`/`res.nfev` nyata.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Q-4</div><div class="flashcard-face flashcard-back">`01` §7; `03`; tabel angka di file ini<br><small>Satuan `rho = 1.025 kg/m³` salah; nilainya 1025 kg/m³ atau 1,025 t/m³.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-1</div><div class="flashcard-face flashcard-back">Catatan<br><small>`01_STUDENT_MODULE.md` §7</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-2</div><div class="flashcard-face flashcard-back">Konsistensi<br><small>`01_STUDENT_MODULE.md` §4.2, §8, §9</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-3</div><div class="flashcard-face flashcard-back">Konsistensi<br><small>seluruh modul</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-4</div><div class="flashcard-face flashcard-back">Catatan<br><small>`03_WORKED_EXAMPLES.md` Contoh B</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-5</div><div class="flashcard-face flashcard-back">Catatan<br><small>Contoh B</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">P1-6</div><div class="flashcard-face flashcard-back">Penamaan<br><small>folder modul</small></div></div></div>
+</div></div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

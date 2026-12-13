@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATE 6 — LAPORAN QA AKHIR (SALINAN MODUL 06)</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>GATE 6 — LAPORAN QA AKHIR (SALINAN MODUL 06)</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; GATE 6 — LAPORAN QA </span><span>GEN</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GATE 6 — LAPORAN QA AKHIR (SALINAN MODUL 06)</h1>
+<h2 class="sec">Batch 4 (Programming) — Modul 04 OOP, 06 Data Visualization, 07 Numerical Methods</h2>
+<p><em>Salinan laporan induk <code>04_OOP/09_QA_REPORT.md</code>. Isi identik; temuan modul ini ada di bagian 2.</em></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gerbang</td>
+<td>GATE 6 FINAL QA (Nadia)</td>
+</tr>
+<tr>
+<td>Lingkup</td>
+<td>3 modul × 8 file = 24 file di <code>D:/NOLAN_LEARNING_CENTER/02_PROGRAMMING/</code></td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Lingkungan uji</td>
+<td>CPython 3.13.7, NumPy 2.5.5, Matplotlib 3.11.2 (backend <code>Agg</code>), Windows</td>
+</tr>
+<tr>
+<td>Sifat</td>
+<td>Verifikasi baca + eksekusi ulang. Tidak ada file materi yang diubah.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Metode</h3>
+<ol>
+<li>Semua 24 file dibaca utuh (materi, contoh, soal, kunci, glosarium, notebook, status).</li>
+<li>Seluruh sel kode 3 notebook (<code>04</code>, <code>06</code>, <code>07</code>) dieksekusi ulang berurutan: 0 error.</li>
+<li>Semua angka dihitung ulang independen: Cb, rerata, korelasi, histogram, luas trapesium/Simpson, integral analitik, Euler, bisection, Newton.</li>
+<li>Cuplikan kunci <code>05_ANSWER_KEY.md</code> yang mencurigakan dijalankan apa adanya untuk membuktikan gagal/benar.</li>
+<li>Pemindaian mojibake + validasi UTF-8 atas seluruh 24 file.</li>
+</ol>
+<p>Catatan metode: <code>import numpy</code> gagal pada shell default karena polusi path mesin (<code>No module named 'bpy'</code>); eksekusi numerik dilakukan dengan <code>python -I</code> (isolated) pada interpreter yang sama, sehingga versi pustaka tetap 3.13.7 / 2.5.5 / 3.11.2.</p>
+<hr>
+<h2 class="sec">Ringkasan Status</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>BLOCKER</th>
+<th>MODERATE</th>
+<th>Status akhir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04 OOP</td>
+<td>2</td>
+<td>8</td>
+<td><strong>PERLU_REVISI</strong></td>
+</tr>
+<tr>
+<td>06 Data Visualization</td>
+<td>2</td>
+<td>5</td>
+<td><strong>PERLU_REVISI</strong></td>
+</tr>
+<tr>
+<td>07 Numerical Methods</td>
+<td>4</td>
+<td>9</td>
+<td><strong>PERLU_REVISI</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Materi inti (<code>01</code>, <code>03</code>) ketiga modul kuat: angka cocok dengan eksekusi, satuan konsisten, mojibake nihil. BLOCKER terkonsentrasi di <code>05_ANSWER_KEY.md</code> (Gate 4) dan satu kalimat konsep di <code>06</code> §5.1.</p>
+<hr>
+<h1>1. Modul 04 — OOP</h1>
+<h2 class="sec">1.1 BLOCKER</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti (file:baris)</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OOP-B1</td>
+<td>Soal Q2.1 dan kunci memakai signature <code>Ship</code> berbeda. Soal meminta atribut <code>loa, lbp, b, t, displacement</code> dan menguji <code>Ship("K1", 200, 190, 32, 12, 52000)</code> (6 argumen); class di kunci hanya <code>__init__(self, nama, lbp, b, t, displacement)</code> (5 argumen). Panggilan pada soal dijalankan pada class kunci: <code>TypeError: Ship.__init__() takes 6 positional arguments but 7 were given</code>. Q2.2/Q2.3 juga memakai panggilan 5 argumen, sehingga soal dan kunci tidak dapat dipakai bersama.</td>
+<td><code>04_OOP/04_PRACTICE_QUESTIONS.md:27</code>; <code>04_OOP/05_ANSWER_KEY.md:36-42</code>, <code>:53-54</code></td>
+<td>Samakan satu signature. Pilihan termurah: ikuti <code>01</code> §3.1 (name, loa, lbp, b, t, displacement) dan perbaiki Q2.1-Q2.3 di kunci.</td>
+</tr>
+<tr>
+<td>OOP-B2</td>
+<td>Angka Cb pada komentar kunci salah dan bertentangan dengan modul. Q2.1 ditulis <code># 0.6711</code>; hitungan sebenarnya 0.6953 (sama dengan <code>01</code> §4.1). Q2.2 ditulis <code># 0.7762 ✓</code>; sebenarnya 0.7817. Contoh kegagalan ditulis <code># ValueError (Cb 0.4883)</code>; sebenarnya 0.3049 (tetap di luar rentang, jadi galatnya tetap muncul, tetapi angkanya salah).</td>
+<td><code>04_OOP/05_ANSWER_KEY.md:42</code>, <code>:53</code>, <code>:54</code></td>
+<td>Hitung ulang dan ganti ketiga angka; atau hapus komentar keluaran dan suruh pelajar membandingkan dengan <code>01</code> §4.1.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">1.2 MODERATE</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OOP-M1</td>
+<td>Q2.2 meminta uji "tanker Cb=0.80 dan Cb=0.50"; kunci tidak pernah menghasilkan 0.80/0.50 (yang diuji 0.7817 dan 0.3049). Tujuan soal (batas rentang) tercapai, spesifikasi tidak.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:30</code>; <code>05_ANSWER_KEY.md:53-54</code></td>
+<td>Ubah soal menjadi "uji satu Cb dalam rentang dan satu di luar", atau tambahkan data yang benar-benar menghasilkan 0.80/0.50.</td>
+</tr>
+<tr>
+<td>OOP-M2</td>
+<td>Q2.3 kunci memakai <code>tanker</code>, <code>bulk</code>, <code>ship_biasa</code> yang tidak pernah dibuat di blok itu; kode gagal <code>NameError</code> bila disalin.</td>
+<td><code>05_ANSWER_KEY.md:65-69</code></td>
+<td>Tambahkan 3 baris instansiasi sebelum loop.</td>
+</tr>
+<tr>
+<td>OOP-M3</td>
+<td>Q2.4 meminta <code>_level</code> dijaga pada 0-100, tetapi <code>isi()</code> hanya membatasi batas atas (<code>min(100, ...)</code>) dan <code>__init__</code> menulis <code>_level</code> langsung tanpa validasi. <code>Fuel(level=-10)</code> atau <code>f.isi(-200)</code> menghasilkan level di luar 0-100.</td>
+<td><code>05_ANSWER_KEY.md:75-80</code></td>
+<td>Validasi dua arah di setter/properti, atau jelaskan bahwa <code>_level</code> hanya konvensi dan <code>isi</code> wajib memeriksa <code>0 &lt;= x</code>.</td>
+</tr>
+<tr>
+<td>OOP-M4</td>
+<td>Kunci Q4 tidak lengkap: <code>Container</code> dan <code>BulkCarrier</code> tidak didefinisikan (hanya komentar "serupa"), validasi memakai <code>assert</code> (hilang bila <code>python -O</code>), <code>valid()</code> tidak dipakai, dan butir 7 soal (rata-rata Cb valid <strong>per jenis</strong>) tidak dihitung.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:72-80</code>; <code>05_ANSWER_KEY.md:119-131</code></td>
+<td>Tulis ketiga subclass utuh, ganti <code>assert</code> dengan <code>raise ValueError</code>, dan tambah agregasi per jenis.</td>
+</tr>
+<tr>
+<td>OOP-M5</td>
+<td>Blok method §4.1 ditulis menjorok sebagai lanjutan class §3.1. Disalin sendiri → <code>IndentationError</code>. Bahaya ini sudah diakui di kepala dokumen, tetapi tetap jebakan bagi pelajar.</td>
+<td><code>01_STUDENT_MODULE.md:5</code>, <code>:133-137</code></td>
+<td>Beri komentar <code># lanjutan class Ship di §3.1</code> tepat di atas blok, atau ulangi <code>class Ship:</code> lengkap.</td>
+</tr>
+<tr>
+<td>OOP-M6</td>
+<td>Glosarium tidak memuat istilah yang dipakai materi: <strong>komposisi</strong> (§6.3), <strong>Liskov substitution</strong> (§6.2), <strong>dispatch dinamis</strong> (§6.1).</td>
+<td><code>01_STUDENT_MODULE.md:327</code>, <code>:335</code>, <code>:339</code>; <code>07_GLOSSARY.md:5-28</code></td>
+<td>Tambah 3 entri; istilah ini muncul di teks dan tidak dijelaskan di tempat lain.</td>
+</tr>
+<tr>
+<td>OOP-M7</td>
+<td>Notebook L4 tidak memuat rubrik. Rubrik hanya ada di <code>04_PRACTICE_QUESTIONS.md</code>, sehingga pelajar yang hanya membuka notebook tidak tahu bobot penilaian.</td>
+<td><code>06_PRACTICAL_EXERCISE.ipynb:178-232</code></td>
+<td>Salin tabel rubrik ke markdown mini project (seperti modul 06).</td>
+</tr>
+<tr>
+<td>OOP-M8</td>
+<td>Status usang: <code>10_MODULE_STATUS.md</code> menyatakan GATE 4 "Belum dibuat" padahal <code>04</code>/<code>05</code> ada dan sudah diperiksa; <code>00</code> masih berlabel "GATE 2 CONTENT (draft)".</td>
+<td><code>10_MODULE_STATUS.md:21</code>; <code>00_MODULE_OVERVIEW.md:3</code></td>
+<td>Perbarui baris gate dan label setelah revisi.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1>2. Modul 06 — Data Visualization</h1>
+<h2 class="sec">2.1 BLOCKER</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti (file:baris)</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIS-B1</td>
+<td>Kunci Q2.4 gagal dijalankan. <code>gz</code> dari Q2.1 adalah <strong>list</strong>, sehingga <code>rm = gz * 14792</code> mereplikasi list menjadi 88.752 elemen; <code>ax[1].plot(sudut, rm)</code> lalu melempar <code>ValueError: x and y must have same first dimension, but have shapes (6,) and (88752,)</code> (dibuktikan dengan eksekusi). Angka 14.792 t juga tidak dijelaskan dan tidak sama dengan displacement kapal latihan modul (12.000 t).</td>
+<td><code>06_DATA_VISUALIZATION/05_ANSWER_KEY.md:74-79</code></td>
+<td><code>gz = np.array([...])</code> lalu <code>rm = gz * 12000</code> (sebutkan Δ), atau <code>np.array(gz) * 14792</code> dengan penjelasan asal angka.</td>
+</tr>
+<tr>
+<td>VIS-B2</td>
+<td>§5.1 menyatakan hal yang terbalik: "Bila sumbu dimulai dari 0,6, batang ferry akan tampak <strong>hanya sedikit lebih pendek</strong> daripada bulk, padahal selisihnya 0,15." Dengan batas 0,6-0,85 tinggi visual ferry 0,146 vs bulk 0,762 (≈5,2× lebih pendek). Kalimat ini bertentangan dengan §5.1 sendiri, dengan Contoh E (rasio 4,68), dan dengan pesan etika modul.</td>
+<td><code>06_DATA_VISUALIZATION/01_STUDENT_MODULE.md:401</code></td>
+<td>Ganti "hanya sedikit lebih pendek" → "jauh lebih pendek (sekitar lima kali)".</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">2.2 MODERATE</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIS-M1</td>
+<td>Kunci Q2.2-Q2.4 bergantung pada namespace Q2.1 (<code>plt</code>, <code>sudut</code>, <code>gz</code>) tanpa menyebutkan; Q2.3 hanya <code>import numpy</code> lalu memakai <code>plt.scatter</code>. Disalin terpisah → <code>NameError</code>.</td>
+<td><code>05_ANSWER_KEY.md:45-70</code></td>
+<td>Tambah <code>import matplotlib.pyplot as plt</code> dan <code>sudut/gz</code> di setiap blok, atau tulis "lanjutan Q2.1".</td>
+</tr>
+<tr>
+<td>VIS-M2</td>
+<td>Kunci Q4 tidak memanggil <code>ax.legend()</code>/<code>fig.legend()</code> meski <code>bar(..., label="Cb")</code> diberi label, dan tidak memberi judul panel; <code>kolom</code> dideklarasikan tetapi tidak dipakai. Rubrik menilai "legend" dan "judul" 30 poin.</td>
+<td><code>05_ANSWER_KEY.md:110-130</code></td>
+<td>Tambah judul per panel + legenda (atau hapus <code>label=</code>), hapus <code>kolom</code>.</td>
+</tr>
+<tr>
+<td>VIS-M3</td>
+<td>Jumlah entri glosarium tidak konsisten: <code>10_MODULE_STATUS.md:19</code> menulis 59, <code>:43</code> menulis 58. Hitungan aktual 59 baris entri.</td>
+<td><code>10_MODULE_STATUS.md:19</code>, <code>:43</code>; <code>07_GLOSSARY.md:7-65</code></td>
+<td>Samakan menjadi 59.</td>
+</tr>
+<tr>
+<td>VIS-M4</td>
+<td>Tabel <code>loc</code> memuat nilai <code>"outside"</code> seolah nilai tunggal. Dokumentasi Matplotlib: <code>outside</code> adalah <strong>prefiks</strong> (<code>"outside upper right"</code>, <code>"outside right upper"</code>, dst) dan butuh constrained layout; <code>loc="outside"</code> bukan nilai yang sah.</td>
+<td><code>01_STUDENT_MODULE.md:507-512</code></td>
+<td>Ganti contoh menjadi <code>"outside upper right"</code> dan sebut syarat constrained layout.</td>
+</tr>
+<tr>
+<td>VIS-M5</td>
+<td>Kunci Q3.1 menambah penilaian editorial "kapal bisa bangkit lagi sampai 120°, <strong>sangat stabil</strong>". Sudut hilang 120° memang tinggi, tetapi "sangat stabil" bukan kesimpulan yang boleh diambil dari satu angka; modul sendiri melarang klaim stabilitas dari data latihan.</td>
+<td><code>05_ANSWER_KEY.md:88</code></td>
+<td>Hapus "sangat stabil"; ganti dengan "sudut hilang besar, tetapi kelayakan tetap dinilai kriteria lain".</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1>3. Modul 07 — Numerical Methods</h1>
+<h2 class="sec">3.1 BLOCKER</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti (file:baris)</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NUM-B1</td>
+<td>Kunci Q4 gagal total pada NumPy versi yang dipin modul: <code>np.trapz</code> sudah dihapus di NumPy 2.5.5 → <code>AttributeError: module 'numpy' has no attribute 'trapz'</code>. Dibuktikan dengan eksekusi pada 3.13.7/2.5.5.</td>
+<td><code>07_NUMERICAL_METHODS/05_ANSWER_KEY.md:89</code>, <code>:91</code></td>
+<td>Ganti <code>np.trapz</code> → <code>np.trapezoid</code>.</td>
+</tr>
+<tr>
+<td>NUM-B2</td>
+<td>Kunci Q4 mengintegralkan dengan <code>x</code> dalam <strong>derajat</strong>: <code>np.trapz(gzs, sudut)</code> → 22,871 (bukan 0,399 m·rad), tepat 57,3× terlalu besar. Ini persis kesalahan yang diperingatkan modul §3.5 dan §7 butir 1.</td>
+<td><code>05_ANSWER_KEY.md:89-91</code>; <code>01_STUDENT_MODULE.md:109-127</code></td>
+<td>Pakai <code>h = np.radians(step)</code> dan <code>np.trapezoid(gzs, dx=h)</code>; cetak satuan <code>m·rad</code>.</td>
+</tr>
+<tr>
+<td>NUM-B3</td>
+<td>"Area Simpson" pada kunci bukan Simpson: <code>np.trapz(gzs,sudut)*(2/3) + (gzs[0]+gzs[-1])*(sudut[1]-sudut[0])/6</code> adalah campuran trapesium + koreksi ujung, diberi komentar "aproksimasi". Soal meminta Simpson; tidak ada satu pun koefisien 4/2.</td>
+<td><code>05_ANSWER_KEY.md:91</code></td>
+<td>Pakai fungsi <code>simpson</code> yang sudah ada di modul/notebook (<code>h/3*(y0+4Σganjil+2Σgenap+yn)</code>) dengan grid 19 titik (18 interval).</td>
+</tr>
+<tr>
+<td>NUM-B4</td>
+<td>Bisection pada kunci Q4 tidak memeriksa bracket dan memakai <code>[0, 90]</code> di mana <code>target(0)=-0,10</code>, <code>target(90)=0,0</code>. Hasilnya selalu 90,00° (batas), bukan akar sebenarnya 8,29°; akar 90° hanya kebetulan karena <code>gz(90)=0,10</code> tepat. Fungsi dengan bracket salah juga tidak melempar <code>ValueError</code>, melanggar pola §4.2.</td>
+<td><code>05_ANSWER_KEY.md:93-99</code>; <code>01_STUDENT_MODULE.md:151-165</code></td>
+<td>Periksa <code>f(a)*f(b) &lt; 0</code>, pakai bracket <code>[0, 40]</code> (naik) atau <code>[40, 90]</code> (turun), dan laporkan akar 8,29°.</td>
+</tr>
+<tr>
+<td>NUM-B5</td>
+<td>Formula <code>gz</code> di kunci Q4 tidak cocok dengan docstring-nya: "maks di 40°, nol di 0 dan 120°". Hasil eksekusi: maksimum 0,372 pada 48,5°, <code>gz(120°) = -0,1732</code> (bukan nol), dan <code>gz</code> tidak pernah nol lagi. Docstring menyesatkan.</td>
+<td><code>05_ANSWER_KEY.md:80-83</code></td>
+<td>Ganti dengan model modul <code>(GM/2)sin2φ - (GM/10)(1-cos2φ)</code> (GM=1,8 → maks 0,7376 di 40°, nol di 78,69°), atau perbaiki docstring sesuai formula.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3.2 MODERATE</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Temuan</th>
+<th>Bukti</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NUM-M1</td>
+<td>Jawaban Q1.3 diberi judul <code>### Q3.1 — Konvergensi</code> di dalam LEVEL 1; akibatnya judul Q3.1 muncul dua kali dan Q1.3 tidak pernah ada.</td>
+<td><code>05_ANSWER_KEY.md:19</code> (bandingkan <code>04_PRACTICE_QUESTIONS.md:18-19</code>)</td>
+<td>Ganti judul menjadi <code>Q1.3</code>.</td>
+</tr>
+<tr>
+<td>NUM-M2</td>
+<td>Q2.3 meminta "bisection 3 iterasi"; kunci berhenti pada iterasi 1 karena <code>f(2)=0</code>. Kunci juga memuat catatan sisa "Soal asli [2,3] tidak valid bracket" yang tidak ada di soal.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:34-35</code>; <code>05_ANSWER_KEY.md:38-41</code></td>
+<td>Tambahkan tabel 3 iterasi (a, b, m, f(m)) dan hapus catatan [2,3].</td>
+</tr>
+<tr>
+<td>NUM-M3</td>
+<td>Q3.2 menyebut kode contoh "salah", padahal untuk <code>n=2</code> (satu-satunya kasus yang ditampilkan) koefisien 4 untuk <code>i=1</code> justru benar; bug baru muncul saat <code>n&gt;2</code>. Perbaikan di kunci juga tidak menolak <code>n</code> ganjil.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:47-56</code>; <code>05_ANSWER_KEY.md:55-68</code></td>
+<td>Tampilkan contoh <code>n=4</code> agar bug terlihat, dan tambah guard <code>if n % 2: raise ValueError</code>.</td>
+</tr>
+<tr>
+<td>NUM-M4</td>
+<td>Alur belajar <code>00</code> salah memetakan contoh: §3 → "Contoh A dan B" (benar), §4 → "Contoh C dan D" (C adalah Euler), §5 → "Contoh E" (E adalah Newton).</td>
+<td><code>00_MODULE_OVERVIEW.md:17-18</code></td>
+<td>§4 → Contoh D; §5 → Contoh C; Contoh E masuk §4.5 (Newton).</td>
+</tr>
+<tr>
+<td>NUM-M5</td>
+<td>Pembagian waktu di <code>00</code> tidak cocok dengan struktur modul: "§1-§5 (galat, integrasi)" dan "§6-§8 (akar, Euler)". §4 adalah akar, §5 Euler; §6 studi kasus, §7 kesalahan, §8 ringkasan.</td>
+<td><code>00_MODULE_OVERVIEW.md:47-48</code></td>
+<td>Bagi: §1-§3 integrasi, §4 akar, §5 Euler, §6-§8 studi kasus/ringkasan.</td>
+</tr>
+<tr>
+<td>NUM-M6</td>
+<td>Catatan kejujuran menyebut "<strong>Tujuh</strong> titik GZ", padahal tabel §6.1 berisi 17 titik (0-80°, langkah 5°).</td>
+<td><code>00_MODULE_OVERVIEW.md:100</code>; <code>01_STUDENT_MODULE.md:294-300</code></td>
+<td>Ganti menjadi 17 titik (grid 5°) dan 9 titik pada grid 10°.</td>
+</tr>
+<tr>
+<td>NUM-M7</td>
+<td>Dua klaim teknis salah di catatan kejujuran: (a) "memakai <code>math</code> dari standard library" — kode hanya <code>import numpy</code>, tidak ada <code>import math</code>; (b) "Euler di Contoh E memakai model perlambatan <strong>linear</strong> <code>v'=-kv</code>" — Euler ada di Contoh C dan modelnya <strong>kuadratik</strong> <code>-k v²</code>.</td>
+<td><code>00_MODULE_OVERVIEW.md:11</code>, <code>:102</code>; <code>01_STUDENT_MODULE.md:57</code>, <code>:246</code></td>
+<td>Perbaiki kedua kalimat.</td>
+</tr>
+<tr>
+<td>NUM-M8</td>
+<td>Prasyarat menyebut Data Visualization "grafik dipakai untuk memeriksa konvergensi", tetapi modul dan notebook tidak memuat satu grafik pun (status sendiri menyebut "bebas grafik").</td>
+<td><code>00_MODULE_OVERVIEW.md:42</code>; <code>10_MODULE_STATUS.md:51</code></td>
+<td>Hapus klaim grafik, atau tandai sebagai opsional.</td>
+</tr>
+<tr>
+<td>NUM-M9</td>
+<td>Notebook L4 tidak memuat rubrik (rubrik hanya di <code>04_PRACTICE_QUESTIONS.md</code>); status juga tidak konsisten: penyusun ditulis "Penguji QA &amp; Keamanan" (modul lain "Programming &amp; AI Specialist") dan GATE 4 disebut "Belum dibuat" padahal <code>04</code>/<code>05</code> ada.</td>
+<td><code>06_PRACTICAL_EXERCISE.ipynb:281-298</code>; <code>10_MODULE_STATUS.md:7</code>, <code>:21</code></td>
+<td>Salin rubrik ke notebook; samakan peran penyusun dan status gate.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1>4. Pemeriksaan Lintas Modul</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Hasil</th>
+<th>Bukti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mojibake / encoding</td>
+<td><strong>Bersih.</strong> 24/24 file UTF-8 valid, 0 pola <code>Ã</code>, <code>Â</code>, <code>â€</code>, <code>ï¿½</code>, U+FFFD.</td>
+<td>Pemindaian biner seluruh folder</td>
+</tr>
+<tr>
+<td>Struktur file</td>
+<td>Konsisten: <code>00</code>, <code>01</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06</code>, <code>07</code>, <code>10</code> ada di ketiga modul. <code>02</code>/<code>08</code>/<code>09</code> tidak ada dan sudah dinyatakan "tidak diminta" di <code>00</code>.</td>
+<td>Ketiga <code>00_MODULE_OVERVIEW.md</code></td>
+</tr>
+<tr>
+<td>Notebook</td>
+<td>Ketiga notebook dieksekusi ulang: 0 sel gagal. <code>04</code> 26 sel/12 kode, <code>06</code> 31/15, <code>07</code> 40/22 — cocok dengan <code>10_MODULE_STATUS.md</code>.</td>
+<td>Eksekusi <code>json</code> + <code>exec</code></td>
+</tr>
+<tr>
+<td>Glosarium</td>
+<td>04: 22 entri (klaim 22 ✓). 06: 59 entri (klaim 59 di satu baris, 58 di baris lain ✗). 07: 39 (klaim 39 ✓).</td>
+<td><code>07_GLOSSARY.md</code>, <code>10_MODULE_STATUS.md</code></td>
+</tr>
+<tr>
+<td>Rubrik</td>
+<td><code>04</code> dan <code>07</code> tidak memuat rubrik di notebook L4; <code>06</code> memuat (30+25+20+15+10 = 100). Bobot di <code>04</code>/<code>06</code>/<code>07</code> soal berjumlah 100.</td>
+<td><code>06_PRACTICAL_EXERCISE.ipynb</code>, <code>04_PRACTICE_QUESTIONS.md:82-88</code></td>
+</tr>
+<tr>
+<td>Konsistensi angka Cb</td>
+<td>04 dan 06 memakai rumus Cb identik <code>(Δ/1,025)/(LBP·B·T)</code> dan angka yang sama untuk 5 kapal pertama (0.6675/0.6406/0.8145/0.8109/0.6208).</td>
+<td><code>04/01</code> §4.1; <code>06/01</code> §4.1</td>
+</tr>
+<tr>
+<td>Kurva GZ antar modul</td>
+<td>06 memakai GZ sintetis puncak 1,30 m @30°, hilang @60°. 07 memakai model lain: 0,7376 m @40°, hilang @78,69°. Keduanya sah sebagai data latihan, tetapi tidak ada kalimat yang menyatakan kapalnya berbeda.</td>
+<td><code>06/01</code> §3; <code>07/01</code> §6.1</td>
+</tr>
+<tr>
+<td>Status gate</td>
+<td>Ketiga <code>10_MODULE_STATUS.md</code> masih menandai GATE 6 "belum" dan tidak mencatat laporan ini. Wajar (laporan baru), tetapi harus diperbarui setelah revisi.</td>
+<td><code>10_MODULE_STATUS.md</code> masing-masing</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h1>5. Prioritas Revisi</h1>
+<ol>
+<li><strong>Wajib (BLOCKER) sebelum publish</strong>
+   - <code>04/05</code>: signature Q2.1 + tiga angka Cb.
+   - <code>06/05</code>: Q2.4 <code>gz * 14792</code>; <code>06/01:401</code> kalimat sumbu terpotong.
+   - <code>07/05</code>: Q4 utuh (<code>np.trapezoid</code>, radian, Simpson asli, bracket, model GZ).</li>
+<li><strong>Wajib untuk integritas assessment</strong>
+   - <code>07/05:19</code> nomor Q1.3; Q2.3 tiga iterasi; Q3.2 contoh <code>n=4</code>.
+   - <code>04/05</code> Q2.3/Q2.4/Q4 kelengkapan.</li>
+<li><strong>Dokumentasi</strong>
+   - <code>00</code> modul 07 (alur, waktu, tujuh titik, <code>math</code>, Euler linear, grafik).
+   - Hitungan glosarium 06; status gate 04/06/07; rubrik notebook 04/07.</li>
+</ol>
+<hr>
+<h1>6. Status Akhir</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Status</th>
+<th>Alasan ringkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>04 OOP</strong></td>
+<td><strong>PERLU_REVISI</strong></td>
+<td>Q2.1 soal vs kunci tidak dapat dijalankan bersama (OOP-B1); tiga angka Cb di kunci salah (OOP-B2). Materi <code>01</code>/<code>03</code> dan notebook lulus.</td>
+</tr>
+<tr>
+<td><strong>06 Data Visualization</strong></td>
+<td><strong>PERLU_REVISI</strong></td>
+<td>Kunci Q2.4 melempar <code>ValueError</code> (VIS-B1); §5.1 mengajarkan kebalikan dari pesan modul (VIS-B2). Materi, contoh, dan notebook lulus; semua angka Cb/korelasi/histogram/rasio terverifikasi.</td>
+</tr>
+<tr>
+<td><strong>07 Numerical Methods</strong></td>
+<td><strong>PERLU_REVISI</strong></td>
+<td>Kunci Q4 tidak berjalan di NumPy 2.5.5 dan salah satuan (NUM-B1/B2), "Simpson" bukan Simpson (B3), bisection salah akar (B4), model GZ tidak cocok docstring (B5). Materi, 5 contoh, dan notebook lulus; semua angka §3-§6 terverifikasi.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Disusun oleh Nadia (QA), GATE 6, Batch 4. Tidak ada perubahan pada materi; hanya laporan ini yang ditulis.</em></p>
+<div class="extra flashcards" id="flashcards">
+<h2 class="sec">Flashcard Istilah (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; ketuk kartu untuk membalik. 44 istilah dari glosarium.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-B1</div><div class="flashcard-face flashcard-back">Soal Q2.1 dan kunci memakai signature `Ship` berbeda. Soal meminta atribut `loa, lbp, b, t, displacement` dan menguji `Ship("K1", 200, 190, 32, 12, 52000)` (6 argumen); class di kunci hanya `__init__(self, nama, lbp, b, t, displacement)` (5 argumen). Panggilan pada soal dijalankan pada class kunci: `TypeError: Ship.__init__() takes 6 positional arguments but 7 were given`. Q2.2/Q2.3 juga memakai panggilan 5 argumen, sehingga soal dan kunci tidak dapat dipakai bersama.<br><small>`04_OOP/04_PRACTICE_QUESTIONS.md:27`; `04_OOP/05_ANSWER_KEY.md:36-42`, `:53-54`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-B2</div><div class="flashcard-face flashcard-back">Angka Cb pada komentar kunci salah dan bertentangan dengan modul. Q2.1 ditulis `# 0.6711`; hitungan sebenarnya 0.6953 (sama dengan `01` §4.1). Q2.2 ditulis `# 0.7762 ✓`; sebenarnya 0.7817. Contoh kegagalan ditulis `# ValueError (Cb 0.4883)`; sebenarnya 0.3049 (tetap di luar rentang, jadi galatnya tetap muncul, tetapi angkanya salah).<br><small>`04_OOP/05_ANSWER_KEY.md:42`, `:53`, `:54`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M1</div><div class="flashcard-face flashcard-back">Q2.2 meminta uji "tanker Cb=0.80 dan Cb=0.50"; kunci tidak pernah menghasilkan 0.80/0.50 (yang diuji 0.7817 dan 0.3049). Tujuan soal (batas rentang) tercapai, spesifikasi tidak.<br><small>`04_PRACTICE_QUESTIONS.md:30`; `05_ANSWER_KEY.md:53-54`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M2</div><div class="flashcard-face flashcard-back">Q2.3 kunci memakai `tanker`, `bulk`, `ship_biasa` yang tidak pernah dibuat di blok itu; kode gagal `NameError` bila disalin.<br><small>`05_ANSWER_KEY.md:65-69`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M3</div><div class="flashcard-face flashcard-back">Q2.4 meminta `_level` dijaga pada 0-100, tetapi `isi()` hanya membatasi batas atas (`min(100, ...)`) dan `__init__` menulis `_level` langsung tanpa validasi. `Fuel(level=-10)` atau `f.isi(-200)` menghasilkan level di luar 0-100.<br><small>`05_ANSWER_KEY.md:75-80`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M4</div><div class="flashcard-face flashcard-back">Kunci Q4 tidak lengkap: `Container` dan `BulkCarrier` tidak didefinisikan (hanya komentar "serupa"), validasi memakai `assert` (hilang bila `python -O`), `valid()` tidak dipakai, dan butir 7 soal (rata-rata Cb valid **per jenis**) tidak dihitung.<br><small>`04_PRACTICE_QUESTIONS.md:72-80`; `05_ANSWER_KEY.md:119-131`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M5</div><div class="flashcard-face flashcard-back">Blok method §4.1 ditulis menjorok sebagai lanjutan class §3.1. Disalin sendiri → `IndentationError`. Bahaya ini sudah diakui di kepala dokumen, tetapi tetap jebakan bagi pelajar.<br><small>`01_STUDENT_MODULE.md:5`, `:133-137`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M6</div><div class="flashcard-face flashcard-back">Glosarium tidak memuat istilah yang dipakai materi: **komposisi** (§6.3), **Liskov substitution** (§6.2), **dispatch dinamis** (§6.1).<br><small>`01_STUDENT_MODULE.md:327`, `:335`, `:339`; `07_GLOSSARY.md:5-28`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M7</div><div class="flashcard-face flashcard-back">Notebook L4 tidak memuat rubrik. Rubrik hanya ada di `04_PRACTICE_QUESTIONS.md`, sehingga pelajar yang hanya membuka notebook tidak tahu bobot penilaian.<br><small>`06_PRACTICAL_EXERCISE.ipynb:178-232`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">OOP-M8</div><div class="flashcard-face flashcard-back">Status usang: `10_MODULE_STATUS.md` menyatakan GATE 4 "Belum dibuat" padahal `04`/`05` ada dan sudah diperiksa; `00` masih berlabel "GATE 2 CONTENT (draft)".<br><small>`10_MODULE_STATUS.md:21`; `00_MODULE_OVERVIEW.md:3`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-B1</div><div class="flashcard-face flashcard-back">Kunci Q2.4 gagal dijalankan. `gz` dari Q2.1 adalah **list**, sehingga `rm = gz * 14792` mereplikasi list menjadi 88.752 elemen; `ax[1].plot(sudut, rm)` lalu melempar `ValueError: x and y must have same first dimension, but have shapes (6,) and (88752,)` (dibuktikan dengan eksekusi). Angka 14.792 t juga tidak dijelaskan dan tidak sama dengan displacement kapal latihan modul (12.000 t).<br><small>`06_DATA_VISUALIZATION/05_ANSWER_KEY.md:74-79`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-B2</div><div class="flashcard-face flashcard-back">§5.1 menyatakan hal yang terbalik: "Bila sumbu dimulai dari 0,6, batang ferry akan tampak **hanya sedikit lebih pendek** daripada bulk, padahal selisihnya 0,15." Dengan batas 0,6-0,85 tinggi visual ferry 0,146 vs bulk 0,762 (≈5,2× lebih pendek). Kalimat ini bertentangan dengan §5.1 sendiri, dengan Contoh E (rasio 4,68), dan dengan pesan etika modul.<br><small>`06_DATA_VISUALIZATION/01_STUDENT_MODULE.md:401`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-M1</div><div class="flashcard-face flashcard-back">Kunci Q2.2-Q2.4 bergantung pada namespace Q2.1 (`plt`, `sudut`, `gz`) tanpa menyebutkan; Q2.3 hanya `import numpy` lalu memakai `plt.scatter`. Disalin terpisah → `NameError`.<br><small>`05_ANSWER_KEY.md:45-70`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-M2</div><div class="flashcard-face flashcard-back">Kunci Q4 tidak memanggil `ax.legend()`/`fig.legend()` meski `bar(..., label="Cb")` diberi label, dan tidak memberi judul panel; `kolom` dideklarasikan tetapi tidak dipakai. Rubrik menilai "legend" dan "judul" 30 poin.<br><small>`05_ANSWER_KEY.md:110-130`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-M3</div><div class="flashcard-face flashcard-back">Jumlah entri glosarium tidak konsisten: `10_MODULE_STATUS.md:19` menulis 59, `:43` menulis 58. Hitungan aktual 59 baris entri.<br><small>`10_MODULE_STATUS.md:19`, `:43`; `07_GLOSSARY.md:7-65`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-M4</div><div class="flashcard-face flashcard-back">Tabel `loc` memuat nilai `"outside"` seolah nilai tunggal. Dokumentasi Matplotlib: `outside` adalah **prefiks** (`"outside upper right"`, `"outside right upper"`, dst) dan butuh constrained layout; `loc="outside"` bukan nilai yang sah.<br><small>`01_STUDENT_MODULE.md:507-512`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">VIS-M5</div><div class="flashcard-face flashcard-back">Kunci Q3.1 menambah penilaian editorial "kapal bisa bangkit lagi sampai 120°, **sangat stabil**". Sudut hilang 120° memang tinggi, tetapi "sangat stabil" bukan kesimpulan yang boleh diambil dari satu angka; modul sendiri melarang klaim stabilitas dari data latihan.<br><small>`05_ANSWER_KEY.md:88`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-B1</div><div class="flashcard-face flashcard-back">Kunci Q4 gagal total pada NumPy versi yang dipin modul: `np.trapz` sudah dihapus di NumPy 2.5.5 → `AttributeError: module 'numpy' has no attribute 'trapz'`. Dibuktikan dengan eksekusi pada 3.13.7/2.5.5.<br><small>`07_NUMERICAL_METHODS/05_ANSWER_KEY.md:89`, `:91`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-B2</div><div class="flashcard-face flashcard-back">Kunci Q4 mengintegralkan dengan `x` dalam **derajat**: `np.trapz(gzs, sudut)` → 22,871 (bukan 0,399 m·rad), tepat 57,3× terlalu besar. Ini persis kesalahan yang diperingatkan modul §3.5 dan §7 butir 1.<br><small>`05_ANSWER_KEY.md:89-91`; `01_STUDENT_MODULE.md:109-127`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-B3</div><div class="flashcard-face flashcard-back">"Area Simpson" pada kunci bukan Simpson: `np.trapz(gzs,sudut)*(2/3) + (gzs[0]+gzs[-1])*(sudut[1]-sudut[0])/6` adalah campuran trapesium + koreksi ujung, diberi komentar "aproksimasi". Soal meminta Simpson; tidak ada satu pun koefisien 4/2.<br><small>`05_ANSWER_KEY.md:91`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-B4</div><div class="flashcard-face flashcard-back">Bisection pada kunci Q4 tidak memeriksa bracket dan memakai `[0, 90]` di mana `target(0)=-0,10`, `target(90)=0,0`. Hasilnya selalu 90,00° (batas), bukan akar sebenarnya 8,29°; akar 90° hanya kebetulan karena `gz(90)=0,10` tepat. Fungsi dengan bracket salah juga tidak melempar `ValueError`, melanggar pola §4.2.<br><small>`05_ANSWER_KEY.md:93-99`; `01_STUDENT_MODULE.md:151-165`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-B5</div><div class="flashcard-face flashcard-back">Formula `gz` di kunci Q4 tidak cocok dengan docstring-nya: "maks di 40°, nol di 0 dan 120°". Hasil eksekusi: maksimum 0,372 pada 48,5°, `gz(120°) = -0,1732` (bukan nol), dan `gz` tidak pernah nol lagi. Docstring menyesatkan.<br><small>`05_ANSWER_KEY.md:80-83`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M1</div><div class="flashcard-face flashcard-back">Jawaban Q1.3 diberi judul `### Q3.1 — Konvergensi` di dalam LEVEL 1; akibatnya judul Q3.1 muncul dua kali dan Q1.3 tidak pernah ada.<br><small>`05_ANSWER_KEY.md:19` (bandingkan `04_PRACTICE_QUESTIONS.md:18-19`)</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M2</div><div class="flashcard-face flashcard-back">Q2.3 meminta "bisection 3 iterasi"; kunci berhenti pada iterasi 1 karena `f(2)=0`. Kunci juga memuat catatan sisa "Soal asli [2,3] tidak valid bracket" yang tidak ada di soal.<br><small>`04_PRACTICE_QUESTIONS.md:34-35`; `05_ANSWER_KEY.md:38-41`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M3</div><div class="flashcard-face flashcard-back">Q3.2 menyebut kode contoh "salah", padahal untuk `n=2` (satu-satunya kasus yang ditampilkan) koefisien 4 untuk `i=1` justru benar; bug baru muncul saat `n>2`. Perbaikan di kunci juga tidak menolak `n` ganjil.<br><small>`04_PRACTICE_QUESTIONS.md:47-56`; `05_ANSWER_KEY.md:55-68`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M4</div><div class="flashcard-face flashcard-back">Alur belajar `00` salah memetakan contoh: §3 → "Contoh A dan B" (benar), §4 → "Contoh C dan D" (C adalah Euler), §5 → "Contoh E" (E adalah Newton).<br><small>`00_MODULE_OVERVIEW.md:17-18`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M5</div><div class="flashcard-face flashcard-back">Pembagian waktu di `00` tidak cocok dengan struktur modul: "§1-§5 (galat, integrasi)" dan "§6-§8 (akar, Euler)". §4 adalah akar, §5 Euler; §6 studi kasus, §7 kesalahan, §8 ringkasan.<br><small>`00_MODULE_OVERVIEW.md:47-48`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M6</div><div class="flashcard-face flashcard-back">Catatan kejujuran menyebut "**Tujuh** titik GZ", padahal tabel §6.1 berisi 17 titik (0-80°, langkah 5°).<br><small>`00_MODULE_OVERVIEW.md:100`; `01_STUDENT_MODULE.md:294-300`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M7</div><div class="flashcard-face flashcard-back">Dua klaim teknis salah di catatan kejujuran: (a) "memakai `math` dari standard library" — kode hanya `import numpy`, tidak ada `import math`; (b) "Euler di Contoh E memakai model perlambatan **linear** `v'=-kv`" — Euler ada di Contoh C dan modelnya **kuadratik** `-k v²`.<br><small>`00_MODULE_OVERVIEW.md:11`, `:102`; `01_STUDENT_MODULE.md:57`, `:246`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M8</div><div class="flashcard-face flashcard-back">Prasyarat menyebut Data Visualization "grafik dipakai untuk memeriksa konvergensi", tetapi modul dan notebook tidak memuat satu grafik pun (status sendiri menyebut "bebas grafik").<br><small>`00_MODULE_OVERVIEW.md:42`; `10_MODULE_STATUS.md:51`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">NUM-M9</div><div class="flashcard-face flashcard-back">Notebook L4 tidak memuat rubrik (rubrik hanya di `04_PRACTICE_QUESTIONS.md`); status juga tidak konsisten: penyusun ditulis "Penguji QA & Keamanan" (modul lain "Programming & AI Specialist") dan GATE 4 disebut "Belum dibuat" padahal `04`/`05` ada.<br><small>`06_PRACTICAL_EXERCISE.ipynb:281-298`; `10_MODULE_STATUS.md:7`, `:21`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Aspek</div><div class="flashcard-face flashcard-back">Hasil<br><small>Bukti</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Mojibake / encoding</div><div class="flashcard-face flashcard-back">**Bersih.** 24/24 file UTF-8 valid, 0 pola `Ã`, `Â`, `â€`, `ï¿½`, U+FFFD.<br><small>Pemindaian biner seluruh folder</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Struktur file</div><div class="flashcard-face flashcard-back">Konsisten: `00`, `01`, `03`, `04`, `05`, `06`, `07`, `10` ada di ketiga modul. `02`/`08`/`09` tidak ada dan sudah dinyatakan "tidak diminta" di `00`.<br><small>Ketiga `00_MODULE_OVERVIEW.md`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Notebook</div><div class="flashcard-face flashcard-back">Ketiga notebook dieksekusi ulang: 0 sel gagal. `04` 26 sel/12 kode, `06` 31/15, `07` 40/22 — cocok dengan `10_MODULE_STATUS.md`.<br><small>Eksekusi `json` + `exec`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Glosarium</div><div class="flashcard-face flashcard-back">04: 22 entri (klaim 22 ✓). 06: 59 entri (klaim 59 di satu baris, 58 di baris lain ✗). 07: 39 (klaim 39 ✓).<br><small>`07_GLOSSARY.md`, `10_MODULE_STATUS.md`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Rubrik</div><div class="flashcard-face flashcard-back">`04` dan `07` tidak memuat rubrik di notebook L4; `06` memuat (30+25+20+15+10 = 100). Bobot di `04`/`06`/`07` soal berjumlah 100.<br><small>`06_PRACTICAL_EXERCISE.ipynb`, `04_PRACTICE_QUESTIONS.md:82-88`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Konsistensi angka Cb</div><div class="flashcard-face flashcard-back">04 dan 06 memakai rumus Cb identik `(Δ/1,025)/(LBP·B·T)` dan angka yang sama untuk 5 kapal pertama (0.6675/0.6406/0.8145/0.8109/0.6208).<br><small>`04/01` §4.1; `06/01` §4.1</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Kurva GZ antar modul</div><div class="flashcard-face flashcard-back">06 memakai GZ sintetis puncak 1,30 m @30°, hilang @60°. 07 memakai model lain: 0,7376 m @40°, hilang @78,69°. Keduanya sah sebagai data latihan, tetapi tidak ada kalimat yang menyatakan kapalnya berbeda.<br><small>`06/01` §3; `07/01` §6.1</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Status gate</div><div class="flashcard-face flashcard-back">Ketiga `10_MODULE_STATUS.md` masih menandai GATE 6 "belum" dan tidak mencatat laporan ini. Wajar (laporan baru), tetapi harus diperbarui setelah revisi.<br><small>`10_MODULE_STATUS.md` masing-masing</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Modul</div><div class="flashcard-face flashcard-back">Status<br><small>Alasan ringkas</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">**04 OOP**</div><div class="flashcard-face flashcard-back">**PERLU_REVISI**<br><small>Q2.1 soal vs kunci tidak dapat dijalankan bersama (OOP-B1); tiga angka Cb di kunci salah (OOP-B2). Materi `01`/`03` dan notebook lulus.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">**06 Data Visualization**</div><div class="flashcard-face flashcard-back">**PERLU_REVISI**<br><small>Kunci Q2.4 melempar `ValueError` (VIS-B1); §5.1 mengajarkan kebalikan dari pesan modul (VIS-B2). Materi, contoh, dan notebook lulus; semua angka Cb/korelasi/histogram/rasio terverifikasi.</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">**07 Numerical Methods**</div><div class="flashcard-face flashcard-back">**PERLU_REVISI**<br><small>Kunci Q4 tidak berjalan di NumPy 2.5.5 dan salah satuan (NUM-B1/B2), "Simpson" bukan Simpson (B3), bisection salah akar (B4), model GZ tidak cocok docstring (B5). Materi, 5 contoh, dan notebook lulus; semua angka §3-§6 terverifikasi.</small></div></div></div>
+</div></div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

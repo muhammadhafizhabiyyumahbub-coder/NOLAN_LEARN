@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL 06 - DATA VISUALIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>MODUL 06 - DATA VISUALIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; MODUL 06 - DATA VISU</span><span>PRG-06</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL 06 - DATA VISUALIZATION</h1>
+<p><em>Sumber utama: Matplotlib Quick start guide, dokumentasi <code>Axes.plot</code>, <code>Axes.scatter</code>, <code>Axes.bar</code>, <code>Figure.savefig</code>, dan galeri <code>subplots</code>. Tautan di akhir dokumen.</em></p>
+<p><em>Semua cuplikan dijalankan pada Matplotlib 3.11.2, NumPy 2.5.5, Python 3.13.7 dengan backend <code>Agg</code>. Keluaran di bawah adalah keluaran nyata. Gambar disimpan ke PNG; modul ini tidak menampilkan jendela interaktif.</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Mengapa tabel saja tidak cukup</h3>
+<p>Tabel Cb 12 kapal bisa dibaca satu per satu, tetapi pertanyaan seperti "jenis mana yang Cb-nya paling tinggi" atau "apakah kapal yang lebih panjang cenderung lebih berat" jauh lebih cepat dijawab lewat gambar. Mata manusia menangkap posisi, panjang, dan kemiringan lebih cepat daripada angka.</p>
+<p>Grafik juga bisa menipu. Batang yang dipotong, sumbu tanpa satuan, atau warna yang tidak dijelaskan membuat pembaca menarik kesimpulan yang salah. Karena itu modul ini tidak hanya mengajarkan cara menggambar, tetapi juga cara memeriksa gambar sebelum dikirim ke laporan.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Anatomi figure</h3>
+<p>Satu gambar Matplotlib terdiri dari lapisan berikut:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lapisan</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Figure</code></td>
+<td>Kanvas tempat semua panel digambar. Punya ukuran inci dan DPI.</td>
+</tr>
+<tr>
+<td><code>Axes</code></td>
+<td>Satu panel grafik. Hampir semua method menggambar dipanggil pada objek ini (<code>ax.plot</code>). Satu <code>Figure</code> boleh punya banyak <code>Axes</code>.</td>
+</tr>
+<tr>
+<td><code>Axis</code></td>
+<td>Sumbu X dan Y di dalam satu <code>Axes</code>, mengatur tick, label, dan skala.</td>
+</tr>
+<tr>
+<td><code>Artist</code></td>
+<td>Semua yang terlihat: garis, titik, teks, legenda, batang.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nama <code>Axes</code> sering tertukar dengan "axis". Ingat: <code>Axes</code> = panel, <code>Axis</code> = sumbu.</p>
+<h3 class="subsec"><span class="h3num">1.3</span> Dua gaya API</h3>
+<p>Matplotlib punya dua gaya penulisan:</p>
+<figure class="formula formula--data"><pre><code># Gaya pyplot: nyaman untuk satu grafik cepat, memakai state global
+plt.plot(x, y)
+plt.xlabel(&quot;x&quot;)
+
+# Gaya berorientasi objek: eksplisit, wajib untuk subplot dan fungsi
+fig, ax = plt.subplots()
+ax.plot(x, y)
+ax.set_xlabel(&quot;x&quot;)
+</code></pre></figure>
+<p>Modul ini memakai gaya berorientasi objek. Alasannya: <code>ax</code> selalu menunjuk panel yang benar, sehingga kode tetap bekerja saat ada 4 panel, dan fungsi bisa menerima <code>ax</code> sebagai argumen.</p>
+<h3 class="subsec"><span class="h3num">1.4</span> Backend</h3>
+<p>Backend adalah mesin yang merender gambar. Dua yang sering dipakai:</p>
+<ul>
+<li><strong>Inline</strong> (Jupyter): gambar muncul di bawah sel. Tidak perlu <code>plt.show()</code>.</li>
+<li><strong>Agg</strong>: merender ke memori atau berkas tanpa layar. Dipakai di server, CI, dan skrip yang hanya menyimpan PNG.</li>
+</ul>
+<p>Bila mesin tidak punya layar dan muncul pesan tentang backend, pilih Agg sebelum <code>pyplot</code> diimpor:</p>
+<figure class="formula formula--data"><pre><code>import matplotlib
+matplotlib.use(&quot;Agg&quot;)          # harus sebelum import pyplot
+import matplotlib.pyplot as plt
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">1.5</span> Grafik pertama</h3>
+<figure class="formula formula--data"><pre><code>import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot([0, 1, 2, 3], [0, 1, 4, 9], marker=&quot;o&quot;)
+ax.set_xlabel(&quot;x&quot;)
+ax.set_ylabel(&quot;y&quot;)
+ax.set_title(&quot;Grafik pertama&quot;)
+fig.savefig(&quot;grafik_pertama.png&quot;, dpi=120)
+print(type(fig).__name__, type(ax).__name__, len(fig.axes))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>Figure Axes 1
+</code></pre></figure>
+<p><code>figsize=(6, 4)</code> berarti 6 inci x 4 inci. Pada DPI 120, berkasnya sekitar 720 x 480 piksel. <code>len(fig.axes)</code> bernilai 1 karena baru ada satu panel.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci</h2>
+<p>Daftar lengkap di <code>07_GLOSSARY.md</code>. Istilah inti:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gambar</td>
+<td>Figure</td>
+<td>Kanvas tempat panel digambar</td>
+</tr>
+<tr>
+<td>Panel</td>
+<td>Axes</td>
+<td>Satu bidang grafik dengan sumbu sendiri</td>
+</tr>
+<tr>
+<td>Sumbu</td>
+<td>Axis</td>
+<td>Sumbu X atau Y, termasuk tick dan label</td>
+</tr>
+<tr>
+<td>Legenda</td>
+<td>Legend</td>
+<td>Keterangan simbol/warna pada grafik</td>
+</tr>
+<tr>
+<td>Penanda</td>
+<td>Marker</td>
+<td>Simbol titik pada grafik garis</td>
+</tr>
+<tr>
+<td>Gaya garis</td>
+<td>Linestyle</td>
+<td>Pola garis: solid, putus-putus, titik-titik</td>
+</tr>
+<tr>
+<td>Batang</td>
+<td>Bar</td>
+<td>Persegi panjang yang panjangnya mewakili nilai</td>
+</tr>
+<tr>
+<td>Sebaran</td>
+<td>Scatter</td>
+<td>Kumpulan titik untuk dua variabel</td>
+</tr>
+<tr>
+<td>Subplot</td>
+<td>Subplot</td>
+<td>Beberapa panel dalam satu figure</td>
+</tr>
+<tr>
+<td>Label sumbu</td>
+<td>Axis label</td>
+<td>Teks beserta satuan di sumbu</td>
+</tr>
+<tr>
+<td>Batas sumbu</td>
+<td>Axis limits</td>
+<td>Nilai minimum dan maksimum yang ditampilkan</td>
+</tr>
+<tr>
+<td>Tick</td>
+<td>Tick</td>
+<td>Penanda angka pada sumbu</td>
+</tr>
+<tr>
+<td>DPI</td>
+<td>Dots per inch</td>
+<td>Kerapatan piksel saat gambar disimpan</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Backend</td>
+<td>Mesin render: inline, Agg, Qt, dan lain-lain</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Grafik Garis dengan <code>plot</code></h2>
+<p>Grafik garis dipakai saat sumbu X adalah besaran kontinu dan berurutan: waktu, sudut, kedalaman, frekuensi. Jangan memakai garis untuk kategori yang tidak punya urutan (jenis kapal, galangan).</p>
+<h3 class="subsec"><span class="h3num">3.1</span> Data kurva GZ</h3>
+<p>Kurva GZ menggambarkan lengan stabilitas (GZ, meter) pada berbagai sudut oleng. Data latihan berikut punya 13 titik dari 0° sampai 60°:</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+sudut = np.array([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60], dtype=float)
+gz = np.array([0.00, 0.21, 0.47, 0.76, 1.02, 1.21, 1.30, 1.29, 1.17, 0.96, 0.66, 0.30, 0.00])
+
+print(sudut)
+print(gz)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>[ 0.  5. 10. 15. 20. 25. 30. 35. 40. 45. 50. 55. 60.]
+[0.   0.21 0.47 0.76 1.02 1.21 1.3  1.29 1.17 0.96 0.66 0.3  0.  ]
+</code></pre></figure>
+<p>Nilai GZ kembali ke nol pada 60°. Titik itu disebut sudut hilangnya stabilitas (vanishing angle) untuk data ini.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Menggambar garis</h3>
+<figure class="formula formula--data"><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(sudut, gz, marker=&quot;o&quot;, color=&quot;#1f4e79&quot;, label=&quot;GZ&quot;)
+
+ax.set_xlabel(&quot;Sudut oleng (derajat)&quot;)
+ax.set_ylabel(&quot;Lengan stabilitas GZ (m)&quot;)
+ax.set_title(&quot;Kurva GZ - MV Samudra&quot;)
+ax.grid(True, alpha=0.3)
+ax.legend(loc=&quot;upper right&quot;)
+
+fig.savefig(&quot;fig_gz.png&quot;, dpi=120)
+print(&quot;GZ maks&quot;, gz.max(), &quot;m&quot;)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>GZ maks 1.3 m
+</code></pre></figure>
+<p>Empat hal yang membuat grafik ini bisa dibaca:</p>
+<ol>
+<li><strong>Label sumbu menyebut besaran dan satuan.</strong> "Sudut oleng (derajat)" lebih baik daripada "x".</li>
+<li><strong>Legenda ada walau hanya satu seri.</strong> Saat nanti ada dua kapal, legenda sudah siap.</li>
+<li><strong>Grid tipis</strong> membantu membaca nilai tanpa mengalahkan garis data.</li>
+<li><strong>Warna dan marker dipilih sekali,</strong> lalu dipakai konsisten di semua gambar modul ini.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">3.3</span> Properti garis</h3>
+<p>Argumen <code>plot</code> yang paling sering dipakai:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Argumen</th>
+<th>Contoh</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td><code>"#1f4e79"</code>, <code>"tab:red"</code></td>
+<td>Warna garis</td>
+</tr>
+<tr>
+<td><code>linewidth</code></td>
+<td><code>2</code></td>
+<td>Tebal garis dalam poin</td>
+</tr>
+<tr>
+<td><code>linestyle</code></td>
+<td><code>"-"</code>, <code>"--"</code>, <code>":"</code></td>
+<td>Pola garis</td>
+</tr>
+<tr>
+<td><code>marker</code></td>
+<td><code>"o"</code>, <code>"s"</code>, <code>"^"</code></td>
+<td>Bentuk penanda titik</td>
+</tr>
+<tr>
+<td><code>markersize</code></td>
+<td><code>4</code></td>
+<td>Ukuran penanda</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td><code>0.7</code></td>
+<td>Transparansi</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>"GZ"</code></td>
+<td>Nama untuk legenda</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh dua seri dalam satu panel:</p>
+<figure class="formula formula--data"><pre><code>kapal_b = np.array([0.00, 0.18, 0.41, 0.67, 0.90, 1.08, 1.18, 1.15, 1.02, 0.80, 0.50, 0.20, 0.00])
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(sudut, gz, marker=&quot;o&quot;, color=&quot;#1f4e79&quot;, label=&quot;MV Samudra&quot;)
+ax.plot(sudut, kapal_b, marker=&quot;s&quot;, linestyle=&quot;--&quot;, color=&quot;#c1666b&quot;, label=&quot;MV Bahari&quot;)
+ax.set_xlabel(&quot;Sudut oleng (derajat)&quot;)
+ax.set_ylabel(&quot;GZ (m)&quot;)
+ax.legend()
+print(&quot;jumlah garis:&quot;, len(ax.lines))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>jumlah garis: 2
+</code></pre></figure>
+<p><code>ax.lines</code> menyimpan semua objek garis pada panel. Ini berguna saat menulis pemeriksaan otomatis.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Menandai puncak</h3>
+<p>Puncak kurva GZ adalah nilai stabilitas maksimum pada data. Pembaca tidak perlu menebak dari grid:</p>
+<figure class="formula formula--data"><pre><code>i_max = int(np.argmax(gz))
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(sudut, gz, marker=&quot;o&quot;, color=&quot;#1f4e79&quot;, label=&quot;GZ&quot;)
+ax.annotate(
+    f&quot;GZ maks = {gz[i_max]:.2f} m&quot;,
+    xy=(sudut[i_max], gz[i_max]),
+    xytext=(36, 0.70),
+    arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;black&quot;},
+)
+ax.set_xlabel(&quot;Sudut oleng (derajat)&quot;)
+ax.set_ylabel(&quot;GZ (m)&quot;)
+ax.legend()
+print(f&quot;puncak: {gz[i_max]:.2f} m pada {sudut[i_max]:.0f} derajat&quot;)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>puncak: 1.30 m pada 30 derajat
+</code></pre></figure>
+<p><code>xy</code> adalah titik yang ditunjuk panah, <code>xytext</code> adalah posisi teks. Bila teks menimpa garis, geser <code>xytext</code>; jangan biarkan panah menunjuk titik yang salah.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Membaca kurva GZ</h3>
+<p>Tiga hal yang biasanya diambil dari kurva:</p>
+<ul>
+<li><strong>Kemiringan awal</strong> dekat 0° menunjukkan stabilitas awal. Kurva yang langsung naik berarti kapal kaku.</li>
+<li><strong>GZ maksimum</strong> adalah puncak kurva, di data ini 1,30 m pada 30°.</li>
+<li><strong>Sudut hilang</strong> adalah titik GZ kembali nol, di data ini 60°.</li>
+</ul>
+<p>Modul ini tidak menghitung luas di bawah kurva dan tidak menilai kriteria stabilitas IMO. Itu topik stabilitas kapal, bukan topik visualisasi. Yang dilatih di sini adalah menampilkan data dengan jujur dan jelas.</p>
+<hr>
+<h2 class="sec">4. Sebaran dengan <code>scatter</code></h2>
+<p><code>scatter</code> dipakai untuk melihat hubungan dua variabel numerik. Setiap titik adalah satu pengamatan. Berbeda dari <code>plot</code>, urutan titik tidak penting.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Data armada</h3>
+<figure class="formula formula--data"><pre><code>nama = np.array([&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;, &quot;Bulk A&quot;, &quot;Ferry A&quot;,
+                 &quot;Container C&quot;, &quot;Tanker B&quot;, &quot;Bulk B&quot;, &quot;Ferry B&quot;, &quot;Container D&quot;,
+                 &quot;Tanker C&quot;, &quot;Bulk C&quot;])
+tipe = np.array([&quot;container&quot;, &quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;,
+                 &quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;, &quot;container&quot;,
+                 &quot;tanker&quot;, &quot;bulk&quot;])
+lbp = np.array([285, 198, 245, 175, 110, 230, 260, 190, 95, 170, 220, 170], float)
+b = np.array([40, 32, 44, 30, 20, 36, 46, 32, 18, 28, 44, 28], float)
+t = np.array([15.0, 12.5, 14.0, 11.0, 5.0, 13.5, 15.5, 12.0, 4.2, 10.0, 14.0, 10.0])
+lightweight = np.array([32000, 18000, 26000, 12000, 4000, 25000, 30000, 15000, 3000, 13000, 22000, 9000], float)
+dwt = np.array([85000, 34000, 100000, 36000, 3000, 60000, 115000, 45000, 1800, 25000, 80000, 28000], float)
+
+delta = lightweight + dwt
+cb = (delta / 1.025) / (lbp * b * t)
+</code></pre></figure>
+<p>Nilai Cb yang dihasilkan:</p>
+<figure class="formula"><pre><code>for n, c in zip(nama, cb):
+    print(f&quot;{n:&lt;12} {c:.4f}&quot;)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>Container A  0.6675
+Container B  0.6406
+Tanker A     0.8145
+Bulk A       0.8109
+Ferry A      0.6208
+Container C  0.7419
+Tanker B     0.7631
+Bulk B       0.8023
+Ferry B      0.6520
+Container D  0.7788
+Tanker C     0.7343
+Bulk C       0.7584
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">4.2</span> Scatter dengan warna per kategori</h3>
+<figure class="formula formula--data"><pre><code>warna = {&quot;container&quot;: &quot;#2a6f97&quot;, &quot;tanker&quot;: &quot;#c1666b&quot;,
+         &quot;bulk&quot;: &quot;#4d8b31&quot;, &quot;ferry&quot;: &quot;#e0a458&quot;}
+
+fig, ax = plt.subplots(figsize=(6, 4))
+for k in warna:
+    mask = tipe == k
+    ax.scatter(lbp[mask], delta[mask] / 1000, s=60, color=warna[k],
+               edgecolor=&quot;black&quot;, label=k)
+
+ax.set_xlabel(&quot;LBP (m)&quot;)
+ax.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+ax.set_title(&quot;LBP vs displacement, 12 kapal&quot;)
+ax.grid(True, alpha=0.3)
+ax.legend(title=&quot;Jenis&quot;)
+
+fig.savefig(&quot;fig_scatter.png&quot;, dpi=120)
+print(&quot;titik:&quot;, sum(len(c.get_offsets()) for c in ax.collections),
+      &quot;| seri:&quot;, len(ax.collections))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>titik: 12 | seri: 4
+</code></pre></figure>
+<p>Karena scatter dipanggil empat kali (satu per jenis), <code>ax.collections</code> punya empat kumpulan titik. Jumlah semua titiknya 12.</p>
+<p>Arah hubungan terlihat jelas: kapal yang lebih panjang umumnya punya displacement lebih besar. Korelasi Pearson data ini:</p>
+<figure class="formula"><pre><code>print(&quot;korelasi LBP-displacement:&quot;, round(float(np.corrcoef(lbp, delta)[0, 1]), 3))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>korelasi LBP-displacement: 0.941
+</code></pre></figure>
+<p>Korelasi 0,941 berarti hubungan linear positif kuat <strong>pada 12 data latihan ini</strong>. Bukan bukti sebab-akibat, dan bukan angka populasi kapal. Dengan 12 titik, satu kapal janggal bisa mengubah nilai.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Warna numerik dan colorbar</h3>
+<p>Selain kategori, warna bisa mewakili nilai kontinu:</p>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots(figsize=(6, 4))
+sc = ax.scatter(lbp, delta / 1000, c=delta / 1000, s=60, cmap=&quot;viridis&quot;)
+cbar = fig.colorbar(sc, ax=ax)
+cbar.set_label(&quot;Displacement (ribu ton)&quot;)
+ax.set_xlabel(&quot;LBP (m)&quot;)
+ax.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+print(&quot;colorbar:&quot;, cbar is not None)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>colorbar: True
+</code></pre></figure>
+<p>Jangan memakai warna untuk dua arti sekaligus. Bila warna sudah berarti jenis kapal, jangan ulangi warna itu untuk displacement; pakai ukuran titik (<code>s=</code>) atau panel terpisah.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Kesalahan umum pada scatter</h3>
+<ul>
+<li><strong>Titik menumpuk</strong> karena data duplikat. Pakai <code>alpha=0.5</code> atau <code>s</code> lebih kecil.</li>
+<li><strong>Sumbu dipotong</strong> sehingga hubungan terlihat lebih kuat daripada kenyataan. Biarkan autoscale, atau mulai dari nol bila masuk akal.</li>
+<li><strong>Legenda tidak ada</strong> padahal warna mewakili kategori.</li>
+<li><strong>Menyimpulkan sebab-akibat</strong> dari korelasi. Dua variabel bisa bergerak bersama karena variabel ketiga.</li>
+</ul>
+<hr>
+<h2 class="sec">5. Grafik Batang dengan <code>bar</code></h2>
+<p>Grafik batang membandingkan nilai antar kategori. Panjang batang harus proporsional dengan nilai, jadi sumbu nilai <strong>wajib mulai dari nol</strong> kecuali ada alasan kuat yang ditulis.</p>
+<h3 class="subsec"><span class="h3num">5.1</span> Rerata Cb per jenis</h3>
+<figure class="formula formula--data"><pre><code>jenis = [&quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;]
+rerata_cb = np.array([cb[tipe == k].mean() for k in jenis])
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.bar(jenis, rerata_cb, color=[&quot;#2a6f97&quot;, &quot;#c1666b&quot;, &quot;#4d8b31&quot;, &quot;#e0a458&quot;])
+
+ax.set_xlabel(&quot;Jenis kapal&quot;)
+ax.set_ylabel(&quot;Rerata Cb (-)&quot;)
+ax.set_title(&quot;Rerata Cb per jenis kapal&quot;)
+ax.set_ylim(0, 1.0)
+ax.grid(axis=&quot;y&quot;, alpha=0.3)
+
+for i, v in enumerate(rerata_cb):
+    ax.text(i, v + 0.02, f&quot;{v:.3f}&quot;, ha=&quot;center&quot;, fontsize=9)
+
+fig.savefig(&quot;fig_bar.png&quot;, dpi=120)
+print([f&quot;{k}: {v:.4f}&quot; for k, v in zip(jenis, rerata_cb)])
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>['container: 0.7072', 'tanker: 0.7706', 'bulk: 0.7905', 'ferry: 0.6364']
+</code></pre></figure>
+<p><code>set_ylim(0, 1.0)</code> dipilih karena Cb secara teori berada antara 0 dan 1. Batas ini membuat perbedaan antar jenis terlihat apa adanya. Bila sumbu dimulai dari 0,6, batang ferry akan tampak hanya sedikit lebih pendek daripada bulk, padahal selisihnya 0,15.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Batang horizontal</h3>
+<p>Label kategori yang panjang lebih mudah dibaca pada batang horizontal:</p>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots(figsize=(6, 3.5))
+ax.barh(jenis, rerata_cb, color=&quot;#2a6f97&quot;)
+ax.set_xlabel(&quot;Rerata Cb (-)&quot;)
+ax.set_ylabel(&quot;Jenis kapal&quot;)
+ax.set_xlim(0, 1.0)
+print(&quot;batang:&quot;, len(ax.patches))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>batang: 4
+</code></pre></figure>
+<p><code>ax.patches</code> menyimpan objek batang. Jumlahnya 4 karena ada 4 kategori.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Nilai di atas batang</h3>
+<p>Angka di atas batang mempercepat pembacaan, tetapi jangan menaruhnya bila batangnya sempit atau labelnya bertabrakan. Aturan praktis: maksimal sekitar 8 batang, satu baris teks pendek.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Kapan tidak memakai batang</h3>
+<ul>
+<li><strong>Terlalu banyak kategori</strong> (lebih dari 15): pakai tabel atau grafik batang horizontal dengan tinggi panel yang cukup.</li>
+<li><strong>Data kontinu</strong>: garis lebih tepat, karena batang menyiratkan kategori terpisah.</li>
+<li><strong>Persentase yang tidak berjumlah 100</strong>: jangan memakai diagram lingkaran; batang lebih jujur.</li>
+</ul>
+<hr>
+<h2 class="sec">6. Sumbu, Label, dan Skala</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Label wajib menyebut satuan</h3>
+<figure class="formula"><pre><code>ax.set_xlabel(&quot;LBP (m)&quot;)
+ax.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+</code></pre></figure>
+<p>Pembaca tidak boleh menebak apakah angka 120 berarti meter, kaki, atau ribu ton. Satuan di judul sumbu lebih baik daripada di legenda, karena legenda bisa hilang saat gambar diperkecil.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Batas dan tick</h3>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots()
+ax.plot(sudut, gz, marker=&quot;o&quot;)
+ax.set_xlim(0, 60)
+ax.set_ylim(0, 1.5)
+ax.set_xticks(np.arange(0, 61, 10))
+ax.set_yticks(np.arange(0, 1.6, 0.5))
+print(ax.get_xlim(), ax.get_ylim())
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>(0.0, 60.0) (0.0, 1.5)
+</code></pre></figure>
+<p>Tanpa <code>set_xlim</code>/<code>set_ylim</code>, Matplotlib menambahkan margin sekitar 5% di kiri dan kanan data. Margin nyaman untuk garis, tetapi batang hampir selalu butuh <code>set_ylim(bottom=0)</code> agar tidak menggantung.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Label panjang dan rotasi</h3>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots()
+ax.bar([&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;], [0.67, 0.64, 0.81])
+ax.set_xticks(range(3))
+ax.set_xticklabels([&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;], rotation=30, ha=&quot;right&quot;)
+print(&quot;rotasi:&quot;, ax.get_xticklabels()[0].get_rotation())
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>rotasi: 30.0
+</code></pre></figure>
+<p><code>ha="right"</code> membuat ujung kanan label sejajar dengan tick, sehingga label miring tidak menabrak panel sebelah.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Skala log</h3>
+<p>Untuk data yang membentang beberapa orde (mis. displacement 1.000 t sampai 1.000.000 t), skala log lebih jujur daripada memaksa semuanya muat di skala linear:</p>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots()
+ax.plot([1, 10, 100, 1000], [1, 100, 10000, 1000000])
+ax.set_yscale(&quot;log&quot;)
+ax.set_ylabel(&quot;Nilai (skala log)&quot;)
+print(&quot;skala y:&quot;, ax.get_yscale())
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>skala y: log
+</code></pre></figure>
+<p>Skala log tidak boleh dipakai untuk nilai nol atau negatif. Beri label eksplisit "skala log" agar pembaca tidak salah membaca jarak.</p>
+<h3 class="subsec"><span class="h3num">6.5</span> Legenda</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>loc</code></th>
+<th>Posisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"best"</code></td>
+<td>Matplotlib memilih tempat paling kosong (default)</td>
+</tr>
+<tr>
+<td><code>"upper right"</code></td>
+<td>Kanan atas</td>
+</tr>
+<tr>
+<td><code>"lower left"</code></td>
+<td>Kiri bawah</td>
+</tr>
+<tr>
+<td><code>"outside"</code></td>
+<td>Di luar panel, butuh <code>bbox_to_anchor</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bila legenda menutupi data, pindahkan ke luar panel:</p>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots()
+ax.plot([0, 1], [0, 1], label=&quot;data&quot;)
+ax.legend(loc=&quot;upper left&quot;, bbox_to_anchor=(1.02, 1.0))
+fig.tight_layout()
+</code></pre></figure>
+<hr>
+<h2 class="sec">7. Beberapa Panel dengan <code>subplot</code></h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Pola dasar 2x2</h3>
+<p><code>plt.subplots(2, 2)</code> mengembalikan <code>Figure</code> dan array <code>Axes</code> berbentuk (2, 2). Cara paling aman mengambil keempat panel adalah <code>axes.flat</code>:</p>
+<figure class="formula formula--data"><pre><code>fig, axes = plt.subplots(2, 2, figsize=(10, 7))
+ax1, ax2, ax3, ax4 = axes.flat
+
+ax1.plot(sudut, gz, color=&quot;#1f4e79&quot;, marker=&quot;o&quot;, markersize=3)
+ax1.set_title(&quot;(a) Kurva GZ&quot;)
+ax1.set_xlabel(&quot;Sudut (deg)&quot;)
+ax1.set_ylabel(&quot;GZ (m)&quot;)
+
+ax2.bar(jenis, rerata_cb, color=[&quot;#2a6f97&quot;, &quot;#c1666b&quot;, &quot;#4d8b31&quot;, &quot;#e0a458&quot;])
+ax2.set_title(&quot;(b) Cb per jenis&quot;)
+ax2.set_xlabel(&quot;Jenis&quot;)
+ax2.set_ylabel(&quot;Cb (-)&quot;)
+ax2.set_ylim(0, 1.0)
+
+ax3.scatter(lbp, delta / 1000, color=&quot;#c1666b&quot;)
+ax3.set_title(&quot;(c) LBP vs displacement&quot;)
+ax3.set_xlabel(&quot;LBP (m)&quot;)
+ax3.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+
+ax4.hist(cb, bins=6, color=&quot;#4d8b31&quot;, edgecolor=&quot;white&quot;)
+ax4.set_title(&quot;(d) Sebaran Cb&quot;)
+ax4.set_xlabel(&quot;Cb (-)&quot;)
+ax4.set_ylabel(&quot;Jumlah kapal&quot;)
+ax4.set_yticks(np.arange(0, 4))
+
+fig.suptitle(&quot;Ringkasan armada latihan&quot;)
+fig.tight_layout()
+fig.savefig(&quot;fig_subplots.png&quot;, dpi=110)
+print(&quot;panel:&quot;, len(fig.axes), &quot;| bentuk:&quot;, axes.shape)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>panel: 4 | bentuk: (2, 2)
+</code></pre></figure>
+<p><code>ax1, ax2, ax3, ax4 = axes</code> <strong>gagal</strong> karena <code>axes</code> adalah array 2x2; iterasi pertama menghasilkan satu baris, bukan satu panel. <code>axes.flat</code> meratakan array sehingga urutannya jelas: kiri atas, kanan atas, kiri bawah, kanan bawah.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Skala bersama</h3>
+<p>Bila dua panel membandingkan besaran yang sama, samakan sumbu Y agar perbedaan tidak ilusi:</p>
+<figure class="formula formula--data"><pre><code>fig, axes = plt.subplots(1, 2, sharey=True)
+axes[0].plot([1, 2, 3], [10, 20, 30])
+axes[1].plot([1, 2, 3], [15, 25, 35])
+print(&quot;sharey:&quot;, axes[0].get_shared_y_axes().joined(axes[0], axes[1]))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>sharey: True
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.3</span> Jarak antar panel</h3>
+<p><code>fig.tight_layout()</code> merapikan jarak otomatis. Bila judul panel tetap bertabrakan, naikkan <code>figsize</code> atau pakai <code>fig.subplots_adjust(hspace=0.4, wspace=0.3)</code>. Jangan mengandalkan <code>plt.tight_layout()</code> setelah <code>savefig</code>; panggil sebelum menyimpan.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Kapan subplot membantu, kapan merugikan</h3>
+<ul>
+<li><strong>Membantu</strong> bila beberapa grafik dibaca bersama: kurva GZ, Cb per jenis, sebaran, dan histogram dalam satu halaman laporan.</li>
+<li><strong>Merugikan</strong> bila panel terlalu kecil sampai label tidak terbaca. Empat panel pada 10x7 inci masih nyaman; 9 panel pada ukuran yang sama biasanya sudah sesak.</li>
+<li><strong>Jangan</strong> memakai subplot hanya agar terlihat penuh. Satu grafik besar lebih baik daripada empat grafik yang tidak dibaca.</li>
+</ul>
+<hr>
+<h2 class="sec">8. Menyimpan Gambar</h2>
+<figure class="formula formula--data"><pre><code>import os
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(sudut, gz, marker=&quot;o&quot;)
+path = &quot;gz_laporan.png&quot;
+fig.savefig(path, dpi=150, bbox_inches=&quot;tight&quot;)
+print(&quot;tersimpan:&quot;, os.path.exists(path))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>tersimpan: True
+</code></pre></figure>
+<p>Pilihan yang penting:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Argumen</th>
+<th>Saran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dpi</code></td>
+<td>120 untuk web/notebook, 150-300 untuk laporan cetak</td>
+</tr>
+<tr>
+<td><code>bbox_inches="tight"</code></td>
+<td>Memangkas ruang kosong; berguna untuk gambar dengan label panjang</td>
+</tr>
+<tr>
+<td><code>transparent=True</code></td>
+<td>Hanya bila latar transparan memang dibutuhkan</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>Ditentukan ekstensi: <code>.png</code>, <code>.svg</code>, <code>.pdf</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk laporan yang dicetak, <code>.png</code> 200-300 DPI cukup. <code>.svg</code> lebih tajam tetapi ukuran berkas lebih besar dan bisa berbeda saat dibuka di aplikasi lain. <code>.pdf</code> cocok untuk dokumen LaTeX.</p>
+<h3 class="subsec"><span class="h3num">8.1</span> <code>savefig</code> dan <code>show</code></h3>
+<p>Di skrip, urutannya:</p>
+<figure class="formula"><pre><code>fig.savefig(&quot;gz.png&quot;, dpi=150)
+plt.close(fig)
+</code></pre></figure>
+<p><code>plt.show()</code> memblokir sampai jendela ditutup pada backend interaktif. Di server tanpa layar, <code>plt.show()</code> tidak menampilkan apa pun. Simpan dulu, baru tampilkan bila memang perlu.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Menutup figure</h3>
+<p>Dalam loop yang membuat banyak gambar, figure yang tidak ditutup menumpuk di memori:</p>
+<figure class="formula formula--data"><pre><code>for i in range(3):
+    fig, ax = plt.subplots()
+    ax.plot([0, 1], [0, i])
+    fig.savefig(f&quot;loop_{i}.png&quot;)
+    plt.close(fig)
+print(&quot;selesai&quot;)
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>selesai
+</code></pre></figure>
+<p>Tanpa <code>plt.close(fig)</code>, peringatan "More than 20 figures have been opened" bisa muncul pada loop panjang.</p>
+<hr>
+<h2 class="sec">9. Sepuluh Kesalahan Umum</h2>
+<ol>
+<li><strong>Lupa sumbu Y mulai dari nol pada grafik batang.</strong> Perbedaan kecil terlihat besar. Perbaikan: <code>ax.set_ylim(0, ...)</code>.</li>
+<li><strong>Label tanpa satuan.</strong> "Displacement" saja ambigu. Perbaikan: <code>"Displacement (ribu ton)"</code>.</li>
+<li><strong>Memakai garis untuk kategori.</strong> Garis menyiratkan urutan yang tidak ada. Perbaikan: <code>bar</code> atau <code>scatter</code>.</li>
+<li><strong>Legenda ada tetapi tidak menjelaskan apa pun.</strong> Warna berbeda tanpa label memaksa pembaca menebak. Perbaikan: <code>label=</code> dan <code>ax.legend()</code>.</li>
+<li><strong>Subplot diambil dengan indeks yang salah.</strong> <code>axes[0]</code> pada array 2x2 adalah baris, bukan panel. Perbaikan: <code>axes.flat</code>.</li>
+<li><strong>Terlalu banyak seri dalam satu panel.</strong> Lebih dari 4-5 garis sulit dibedakan. Perbaikan: panel terpisah atau sorot satu seri.</li>
+<li><strong>Menyimpan gambar setelah <code>plt.close</code>.</strong> Berkas kosong atau error. Perbaikan: <code>savefig</code> sebelum <code>close</code>.</li>
+<li><strong>Grafik batang dengan 30 kategori.</strong> Label bertabrakan. Perbaikan: batang horizontal, urutkan nilai, atau tampilkan tabel.</li>
+<li><strong>Skala log pada data nol/negatif.</strong> Nilai hilang dari grafik. Perbaikan: periksa data, atau tetap linear.</li>
+<li><strong>Menyimpulkan korelasi sebagai sebab-akibat.</strong> Dua variabel naik bersama bukan bukti salah satunya menyebabkan yang lain. Perbaikan: tulis "berhubungan", bukan "menyebabkan".</li>
+</ol>
+<hr>
+<h2 class="sec">10. Checklist Sebelum Gambar Masuk Laporan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Ya/Tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jenis grafik sesuai data (garis, batang, sebaran)?</td>
+<td></td>
+</tr>
+<tr>
+<td>Label X dan Y menyebut besaran dan satuan?</td>
+<td></td>
+</tr>
+<tr>
+<td>Sumbu batang mulai dari nol?</td>
+<td></td>
+</tr>
+<tr>
+<td>Legenda ada bila ada lebih dari satu warna/seri?</td>
+<td></td>
+</tr>
+<tr>
+<td>Judul menyebut objek dan konteks, bukan "Grafik"?</td>
+<td></td>
+</tr>
+<tr>
+<td>Ukuran teks terbaca saat gambar diperkecil?</td>
+<td></td>
+</tr>
+<tr>
+<td>Data latihan/asumsi disebut di caption?</td>
+<td></td>
+</tr>
+<tr>
+<td>Angka puncak atau nilai penting ditandai?</td>
+<td></td>
+</tr>
+<tr>
+<td>Berkas disimpan pada DPI yang cukup?</td>
+<td></td>
+</tr>
+<tr>
+<td>Tidak ada data yang dipotong tanpa tanda?</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">11. Sumber</h2>
+<ul>
+<li>Matplotlib, <em>Quick start guide</em>: https://matplotlib.org/stable/users/explain/quick_start.html</li>
+<li>Matplotlib, <code>Axes.plot</code>: https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html</li>
+<li>Matplotlib, <code>Axes.scatter</code>: https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html</li>
+<li>Matplotlib, <code>Axes.bar</code>: https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.bar.html</li>
+<li>Matplotlib, <code>Figure.savefig</code>: https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html</li>
+<li>Matplotlib, <em>Subplots demo</em>: https://matplotlib.org/stable/gallery/subplots_axes_and_figures/subplots_demo.html</li>
+</ul>
+<p>Tautan menunjuk dokumentasi resmi. Versi halaman dapat berubah; API yang dipakai modul ini tersedia sejak Matplotlib 3.7.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

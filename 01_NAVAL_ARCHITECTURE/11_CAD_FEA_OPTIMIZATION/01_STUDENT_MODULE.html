@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-21 - OPTIMIZATION BASICS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>MODUL NAV-21 - OPTIMIZATION BASICS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; MODUL NAV-21 - OPTIM</span><span>NAV-21</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-21 - OPTIMIZATION BASICS</h1>
+<p><em>Sumber utama: buku optimasi teknik (metode tanpa turunan), dokumentasi <code>scipy.optimize</code>, catatan Nelder-Mead (1965), Kennedy-Eberhart (1995, PSO), Holland (1975, genetic algorithm), catatan design optimization kelautan. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari analisis ke sintesis</h3>
+<p>Modul sebelumnya bersifat <strong>analisis</strong>: diberi satu rancangan, hitung hasilnya. Optimasi bersifat <strong>sintesis</strong>: diberi tujuan, cari rancangan terbaik. Insinyur selalu bergerak bolak-balik antara keduanya dalam <strong>design spiral</strong>, tetapi optimasi numerik membuat langkah "cari yang terbaik" menjadi sistematis, bukan tebak-tebakan.</p>
+<p>Optimasi desain punya tiga bahan wajib:</p>
+<ul>
+<li><strong>Variabel desain</strong> (design variables): besaran yang boleh diubah, misalnya Cb, L/B, atau tebal pelat.</li>
+<li><strong>Fungsi tujuan</strong> (objective function): besaran yang ditekan atau dimaksimalkan, misalnya daya poros P_S atau berat baja.</li>
+<li><strong>Kendala</strong> (constraint): batas yang tidak boleh dilanggar, misalnya DWT minimum, tegangan izin, atau stabilitas minimum.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika modul</h3>
+<figure class="formula formula--data"><pre><code>Pilih variabel  ──▶  Tulis tujuan  ──▶  Tulis kendala  ──▶  Cek kelayakan kandidat
+                                                                   │
+                            Metode tanpa gradien:  Nelder-Mead / PSO / GA
+                                                                   │
+                            optimum (biasanya di tepi kendala)  ──▶  verifikasi model asli
+</code></pre></figure>
+<p>Tiga metode yang dibahas bersifat <strong>tanpa gradien</strong> (derivative-free): ia hanya memanggil nilai fungsi. Ini penting karena pada kapal, fungsi objektif sering berasal dari solver FEA, tahanan berbasis CFD, atau program stabilitas, yang memberi angka tanpa turunan.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variabel desain</td>
+<td>Design variable</td>
+<td>Besaran yang boleh diubah oleh optimasi</td>
+</tr>
+<tr>
+<td>Fungsi tujuan</td>
+<td>Objective function</td>
+<td>Besaran yang ditekan atau dimaksimalkan</td>
+</tr>
+<tr>
+<td>Kendala</td>
+<td>Constraint</td>
+<td>Batas yang harus dipenuhi</td>
+</tr>
+<tr>
+<td>Batas variabel</td>
+<td>Variable bound</td>
+<td>Nilai minimum dan maksimum satu variabel</td>
+</tr>
+<tr>
+<td>Ruang desain</td>
+<td>Design space</td>
+<td>Himpunan semua nilai variabel yang mungkin</td>
+</tr>
+<tr>
+<td>Ruang layak</td>
+<td>Feasible region</td>
+<td>Bagian ruang desain yang memenuhi semua kendala</td>
+</tr>
+<tr>
+<td>Titik layak</td>
+<td>Feasible point</td>
+<td>Kandidat yang memenuhi semua kendala</td>
+</tr>
+<tr>
+<td>Kendala aktif</td>
+<td>Active constraint</td>
+<td>Kendala yang terpenuhi tepat di batasnya</td>
+</tr>
+<tr>
+<td>Optimum tanpa kendala</td>
+<td>Unconstrained optimum</td>
+<td>Titik terbaik bila kendala diabaikan</td>
+</tr>
+<tr>
+<td>Optimum berkendala</td>
+<td>Constrained optimum</td>
+<td>Titik terbaik di dalam ruang layak</td>
+</tr>
+<tr>
+<td>Minimum lokal</td>
+<td>Local minimum</td>
+<td>Terbaik di sekitar titik itu, belum tentu global</td>
+</tr>
+<tr>
+<td>Minimum global</td>
+<td>Global minimum</td>
+<td>Terbaik di seluruh ruang desain</td>
+</tr>
+<tr>
+<td>Fungsi multimodal</td>
+<td>Multimodal function</td>
+<td>Fungsi dengan banyak minimum lokal</td>
+</tr>
+<tr>
+<td>Simpleks</td>
+<td>Simplex</td>
+<td>Himpunan n+1 titik pembentuk polihedron di ruang n dimensi</td>
+</tr>
+<tr>
+<td>Nelder-Mead</td>
+<td>Nelder-Mead method</td>
+<td>Metode simpleks tanpa gradien</td>
+</tr>
+<tr>
+<td>Refleksi</td>
+<td>Reflection</td>
+<td>Pencerminan titik terburuk terhadap sentroid</td>
+</tr>
+<tr>
+<td>Ekspansi</td>
+<td>Expansion</td>
+<td>Perpanjangan langkah saat arah refleksi baik</td>
+</tr>
+<tr>
+<td>Kontraksi</td>
+<td>Contraction</td>
+<td>Langkah mundur bila refleksi tidak baik</td>
+</tr>
+<tr>
+<td>Pengerutan</td>
+<td>Shrink</td>
+<td>Penarikan seluruh simpleks ke titik terbaik</td>
+</tr>
+<tr>
+<td>Sentroid</td>
+<td>Centroid</td>
+<td>Titik rata-rata sekumpulan titik</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>Particle swarm optimization</td>
+<td>Optimasi kawanan partikel tanpa gradien</td>
+</tr>
+<tr>
+<td>Partikel</td>
+<td>Particle</td>
+<td>Satu kandidat solusi di dalam PSO</td>
+</tr>
+<tr>
+<td>Kecepatan partikel</td>
+<td>Particle velocity</td>
+<td>Pergeseran posisi partikel tiap iterasi</td>
+</tr>
+<tr>
+<td>Posisi terbaik pribadi</td>
+<td>Personal best (pbest)</td>
+<td>Titik terbaik yang pernah dicapai satu partikel</td>
+</tr>
+<tr>
+<td>Posisi terbaik global</td>
+<td>Global best (gbest)</td>
+<td>Titik terbaik yang pernah dicapai seluruh kawanan</td>
+</tr>
+<tr>
+<td>Bobot inersia</td>
+<td>Inertia weight</td>
+<td>Bobot yang menjaga arah gerak lama partikel</td>
+</tr>
+<tr>
+<td>Koefisien kognitif</td>
+<td>Cognitive coefficient</td>
+<td>Tarikan partikel ke pbest-nya</td>
+</tr>
+<tr>
+<td>Koefisien sosial</td>
+<td>Social coefficient</td>
+<td>Tarikan partikel ke gbest</td>
+</tr>
+<tr>
+<td>Genetic algorithm</td>
+<td>Genetic algorithm (GA)</td>
+<td>Optimasi meniru seleksi dan genetika</td>
+</tr>
+<tr>
+<td>Populasi</td>
+<td>Population</td>
+<td>Himpunan kandidat dalam GA</td>
+</tr>
+<tr>
+<td>Kromosom</td>
+<td>Chromosome</td>
+<td>Satu kandidat solusi (vektor variabel)</td>
+</tr>
+<tr>
+<td>Gen</td>
+<td>Gene</td>
+<td>Satu variabel di dalam kromosom</td>
+</tr>
+<tr>
+<td>Nilai kelayakan</td>
+<td>Fitness</td>
+<td>Ukuran kualitas kandidat (biasanya kebalikan biaya)</td>
+</tr>
+<tr>
+<td>Seleksi</td>
+<td>Selection</td>
+<td>Pemilihan induk berdasarkan fitness</td>
+</tr>
+<tr>
+<td>Seleksi roulette</td>
+<td>Roulette-wheel selection</td>
+<td>Pemilihan dengan peluang sebanding fitness</td>
+</tr>
+<tr>
+<td>Seleksi turnamen</td>
+<td>Tournament selection</td>
+<td>Pemilihan pemenang dari beberapa undian acak</td>
+</tr>
+<tr>
+<td>Kawin silang</td>
+<td>Crossover</td>
+<td>Pertukaran gen antar dua induk</td>
+</tr>
+<tr>
+<td>Mutasi</td>
+<td>Mutation</td>
+<td>Perubahan gen acak untuk menjaga keragaman</td>
+</tr>
+<tr>
+<td>Elitisme</td>
+<td>Elitism</td>
+<td>Menjaga kandidat terbaik tetap hidup ke generasi berikut</td>
+</tr>
+<tr>
+<td>Generasi</td>
+<td>Generation</td>
+<td>Satu daur seleksi, kawin silang, dan mutasi</td>
+</tr>
+<tr>
+<td>Konvergensi</td>
+<td>Convergence</td>
+<td>Keadaan hasil berhenti berubah berarti</td>
+</tr>
+<tr>
+<td>Kriteria berhenti</td>
+<td>Stopping criterion</td>
+<td>Syarat menghentikan iterasi</td>
+</tr>
+<tr>
+<td>Penanganan kendala</td>
+<td>Constraint handling</td>
+<td>Cara membuat optimasi menghormati kendala</td>
+</tr>
+<tr>
+<td>Fungsi penalti</td>
+<td>Penalty function</td>
+<td>Tujuan yang ditambah denda atas pelanggaran kendala</td>
+</tr>
+<tr>
+<td>Multiplier penalti</td>
+<td>Penalty weight</td>
+<td>Besar denda per satuan pelanggaran</td>
+</tr>
+<tr>
+<td>Perbaikan solusi</td>
+<td>Repair</td>
+<td>Mengubah kandidat agar kembali layak</td>
+</tr>
+<tr>
+<td>Metamodel</td>
+<td>Metamodel</td>
+<td>Model pengganti murah untuk fungsi mahal</td>
+</tr>
+<tr>
+<td>Gray box</td>
+<td>Gray-box model</td>
+<td>Model yang sebagian strukturnya diketahui</td>
+</tr>
+<tr>
+<td>Black box</td>
+<td>Black-box model</td>
+<td>Model yang hanya memberi angka keluaran</td>
+</tr>
+<tr>
+<td>Optimum Pareto</td>
+<td>Pareto optimum</td>
+<td>Titik terbaik pada optimasi multi-tujuan</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Formulasi Masalah Optimasi</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Bentuk baku</h3>
+<p>Masalah optimasi ditulis dalam bentuk baku:</p>
+<figure class="formula formula--data"><p class="lead-in"><code>minimum   f(x)
+terhadap  g_i(x) ≤ 0        (kendala pertidaksamaan, i = 1..m)
+          h_j(x) = 0        (kendala kesamaan, j = 1..p)
+          x_L ≤ x ≤ x_U     (batas variabel)
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>x</code> = vektor variabel desain (mis. <code>x = [Cb, L/B]</code>), <code>f(x)</code> = fungsi tujuan, <code>g_i(x)</code> = kendala pertidaksamaan, <code>h_j(x)</code> = kendala kesamaan, <code>x_L</code> dan <code>x_U</code> = batas bawah dan atas tiap variabel.</p>
+<p>Fungsi tujuan bisa berarti memaksimalkan kekuatan: cukup tulis tujuan sebagai negatifnya (<code>minimum −kekuatan</code>). Semua masalah dapat dibawa ke bentuk baku ini.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Variabel desain</h3>
+<p>Variabel desain adalah <strong>derajat kebebasan</strong> yang diizinkan berubah. Pilihan yang salah membuat hasil tidak berguna. Pedoman:</p>
+<ul>
+<li>Pilih variabel yang benar-benar dapat diatur oleh desainer pada tahap ini (Cb dan L/B dapat; gaya berat jenis air tidak).</li>
+<li>Jaga jumlahnya kecil dan saling bebas. Menambah variabel memperbesar ruang desain dan memperlambat optimasi.</li>
+<li>Beri batas (bounds) yang realistis. Batas Cb 0,60 sampai 0,80 mencerminkan bentuk kapal yang masuk akal; tanpa batas, optimasi dapat melompat ke bentuk tak masuk akal.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.3</span> Kendala dan kelayakan</h3>
+<p>Kendala membatasi ruang layak. Titik yang memenuhi semua kendala disebut <strong>layak</strong> (feasible); yang lain <strong>tidak layak</strong> (infeasible). Pada desain kapal, kendala umum:</p>
+<ul>
+<li><strong>DWT minimum</strong> (berat dayung/cargo): <code>DWT(x) ≥ DWT_target</code>.</li>
+<li><strong>Tegangan izin</strong>: <code>σ(x) ≤ σ_allow</code> (dari FEA, NAV-19).</li>
+<li><strong>Stabilitas minimum</strong>: <code>GM(x) ≥ GM_min</code> atau luas kurva GZ pada sudut tertentu.</li>
+<li><strong>Draf maksimum</strong>: <code>T(x) ≤ T_max</code> (batas pelabuhan atau kanal).</li>
+<li><strong>Ruang muat, trim, dan kecepatan dinas.</strong></li>
+</ul>
+<p>Bentuk baku menulis <code>DWT(x) ≥ DWT_target</code> sebagai <code>g(x) = DWT_target − DWT(x) ≤ 0</code>.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Optimum berkendala berada di tepi</h3>
+<p>Untuk fungsi tujuan halus dan ruang layak yang tidak kosong, optimum berkendala terletak di salah satu dari dua tempat:</p>
+<ol>
+<li><strong>Titik stasioner di dalam</strong> ruang layak (semua kendala tidak aktif).</li>
+<li><strong>Tepi (boundary) kendala</strong> yang aktif.</li>
+</ol>
+<p>Pada masalah desain kapal, kasus 2 jauh lebih sering. Karena itu langkah penting setelah optimasi adalah <strong>memeriksa kendala mana yang aktif</strong>: kendala aktif menandakan bahwa kendala itulah yang membatasi, dan melonggarkannya (bila mungkin) akan memperbaiki tujuan.</p>
+<hr>
+<h2 class="sec">4. Nelder-Mead (Metode Simpleks)</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Gagasan</h3>
+<p>Nelder-Mead tidak memakai turunan. Ia memelihara <strong>simpleks</strong>: di ruang n dimensi, kumpulan <code>n + 1</code> titik. Di dua dimensi, simpleks adalah segitiga. Pada setiap iterasi, titik dengan nilai tujuan terburuk digantikan oleh titik baru yang lebih baik, dengan menggabungkan operasi <strong>refleksi</strong>, <strong>ekspansi</strong>, <strong>kontraksi</strong>, dan <strong>pengerutan</strong>.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Langkah algoritme</h3>
+<p>Tetapkan parameter standar: <code>α = 1</code> (refleksi), <code>γ = 2</code> (ekspansi), <code>ρ = 0,5</code> (kontraksi), <code>σ = 0,5</code> (pengerutan).</p>
+<ol>
+<li><strong>Urutkan</strong> titik <code>x_1 ... x_(n+1)</code> dari <code>f</code> terkecil (terbaik) sampai terbesar (terburuk).</li>
+<li><strong>Sentroid</strong> dari <code>n</code> titik terbaik:
+   <code>c = (1/n) · Σ_(i=1..n) x_i</code></li>
+<li><strong>Refleksi</strong> titik terburuk <code>x_(n+1)</code>:
+   <code>x_r = c + α · (c − x_(n+1))</code>
+   Bila <code>f(x_1) ≤ f(x_r) &lt; f(x_n)</code>: terima <code>x_r</code>, ulangi.</li>
+<li><strong>Ekspansi</strong> bila refleksi sangat baik (<code>f(x_r) &lt; f(x_1)</code>):
+   <code>x_e = c + γ · (c − x_(n+1))</code>
+   Terima <code>x_e</code> bila <code>f(x_e) &lt; f(x_r)</code>, jika tidak terima <code>x_r</code>.</li>
+<li><strong>Kontraksi</strong> bila refleksi tidak cukup baik:
+   - Luar: <code>x_oc = c + ρ · (c − x_(n+1))</code> bila <code>f(x_n) ≤ f(x_r) &lt; f(x_(n+1))</code>.
+   - Dalam: <code>x_ic = c − ρ · (c − x_(n+1))</code> bila <code>f(x_r) ≥ f(x_(n+1))</code>.
+   Terima titik kontraksi bila lebih baik dari titik buruk sebelumnya.</li>
+<li><strong>Pengerutan</strong> bila semua gagal: tarik semua titik ke titik terbaik,
+   <code>x_i = x_1 + σ · (x_i − x_1),  i = 2..n+1</code></li>
+<li><strong>Berhenti</strong> bila ukuran simpleks atau selisih nilai fungsi sudah di bawah ambang.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">4.3</span> Kekuatan dan batas</h3>
+<ul>
+<li><strong>Kekuatan:</strong> butuh sangat sedikit pemanggilan fungsi, tidak butuh turunan, dan mudah dipakai untuk 2 sampai 10 variabel.</li>
+<li><strong>Batas:</strong> hanya menjamin <strong>minimum lokal</strong>. Bisa terjebak pada fungsi multimodal (banyak lembah). Untuk masalah multimodal, jalankan dari beberapa titik awal, atau pakai metode populasi (§5 dan §6).</li>
+<li><strong>Tidak menangani kendala secara langsung.</strong> Kendala dimasukkan lewat penalti (§7) atau fungsi perbaikan.</li>
+</ul>
+<hr>
+<h2 class="sec">5. Particle Swarm Optimization (PSO)</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Gagasan</h3>
+<p>PSO meniru kawanan burung atau ikan mencari makan. Setiap <strong>partikel</strong> membawa posisi <code>x_i</code> (satu kandidat solusi) dan <strong>kecepatan</strong> <code>v_i</code>. Tiap partikel mengingat titik terbaiknya sendiri (<code>pbest_i</code>), dan kawanan mengingat titik terbaik keseluruhan (<code>gbest</code>). Posisi diperbarui tiap iterasi dengan menarik partikel ke dua titik terbaik itu.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Persamaan pembaruan</h3>
+<figure class="formula"><p class="lead-in"><code>v_i ← w · v_i + c1 · r1 ⊙ (pbest_i − x_i) + c2 · r2 ⊙ (gbest − x_i)
+x_i ← x_i + v_i
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>w</code> = bobot inersia (biasanya 0,4 sampai 0,9), <code>c1</code> = koefisien kognitif (biasanya sekitar 1,5), <code>c2</code> = koefisien sosial (biasanya sekitar 1,5), <code>r1</code> dan <code>r2</code> = bilangan acak seragam di <code>[0, 1]</code> per komponen, <code>⊙</code> = perkalian per komponen. Setelah posisi diperbarui, <code>pbest_i</code> diganti bila <code>f(x_i)</code> lebih baik, dan <code>gbest</code> diganti bila ada <code>pbest</code> baru yang lebih baik.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Kekuatan dan batas</h3>
+<ul>
+<li><strong>Kekuatan:</strong> populasi membuatnya lebih tahan terjebak di minimum lokal daripada Nelder-Mead; sederhana untuk diimplementasikan; tidak butuh gradien.</li>
+<li><strong>Batas:</strong> bersifat stokastik, jadi dua kali jalan dapat memberi hasil sedikit berbeda. Butuh lebih banyak pemanggilan fungsi daripada Nelder-Mead. Parameter (<code>w</code>, <code>c1</code>, <code>c2</code>) perlu disetel.</li>
+</ul>
+<hr>
+<h2 class="sec">6. Genetic Algorithm (GA)</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Gagasan</h3>
+<p>GA meniru evolusi. Sebuah <strong>populasi</strong> kromosom (kandidat solusi) berevolusi melalui <strong>seleksi</strong>, <strong>kawin silang</strong> (crossover), dan <strong>mutasi</strong>. Kandidat yang lebih bugar (fitness tinggi) lebih besar peluangnya menurunkan sifat ke generasi berikut.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Langkah satu generasi</h3>
+<ol>
+<li><strong>Inisialisasi</strong> populasi acak di dalam batas variabel.</li>
+<li><strong>Evaluasi fitness</strong> tiap kromosom. Untuk masalah minimum, fitness sering dipakai <code>fitness = 1 / (1 + f(x))</code>, sehingga <code>f</code> kecil berarti fitness mendekati 1.</li>
+<li><strong>Seleksi</strong> induk. Dua cara umum:
+   - <strong>Roulette:</strong> peluang terpilih sebanding fitness, <code>p_i = fitness_i / Σ fitness</code>.
+   - <strong>Turnamen:</strong> ambil beberapa kandidat acak, pilih yang fitness-nya tertinggi.</li>
+<li><strong>Kawin silang.</strong> Untuk kode nyata (real-coded), dua induk <code>a</code> dan <code>b</code> digabung menjadi anak:
+   <code>anak_1 = λ · a + (1 − λ) · b
+   anak_2 = (1 − λ) · a + λ · b</code>
+   <strong>Simbol:</strong> <code>λ</code> = bilangan acak di <code>[0, 1]</code> (aritmetik crossover). Untuk kode biner, kawin silang menukar potongan bit.</li>
+<li><strong>Mutasi.</strong> Ubah sedikit gen anak dengan peluang kecil, misalnya <code>x ← x + N(0, s)</code>, dengan <code>s</code> = simpangan mutasi.</li>
+<li><strong>Elitisme.</strong> Sisipkan kembali kandidat terbaik generasi lama agar tidak hilang.</li>
+<li><strong>Berhenti</strong> setelah jumlah generasi maksimum atau fitness tidak berubah.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">6.3</span> Kekuatan dan batas</h3>
+<ul>
+<li><strong>Kekuatan:</strong> tahan pada fungsi multimodal dan diskret; mudah diparalelkan; dapat menerima variabel campuran (kontinu dan diskret).</li>
+<li><strong>Batas:</strong> lebih banyak pemanggilan fungsi; hasil stokastik; parameter (ukuran populasi, peluang kawin silang, peluang mutasi) perlu disetel. Pada masalah halus dan berdimensi rendah, Nelder-Mead biasanya lebih cepat.</li>
+</ul>
+<hr>
+<h2 class="sec">7. Penanganan Kendala</h2>
+<p>Metode pada §4 sampai §6 pada dasarnya mencari optimum <strong>tanpa kendala</strong>. Kendala dimasukkan ke dalam pencarian dengan beberapa cara.</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Fungsi penalti</h3>
+<p>Pelanggaran kendala didenda dan ditambahkan ke tujuan:</p>
+<figure class="formula"><p class="lead-in"><code>F(x) = f(x) + w · Σ_i max(0, g_i(x))²
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>F(x)</code> = tujuan yang diperbesar, <code>w</code> = bobot penalti (penalty weight), <code>max(0, g_i(x))</code> = besar pelanggaran kendala ke-i. Titik yang layak tidak didenda; titik yang melanggar tujuan "dihukum" sebesar kuadrat pelanggarannya. Bila <code>w</code> terlalu kecil, solusi akhir bisa melanggar sedikit. Bila <code>w</code> terlalu besar, rupa fungsi menjadi curam dan sulit ditelusuri. Praktik umum: mulai dari <code>w</code> sedang, lalu perbesar bertahap (augmented Lagrangian).</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Fungsi perbaikan (repair)</h3>
+<p>Kandidat yang tidak layak diproyeksikan kembali ke ruang layak sebelum dinilai. Misalnya, bila DWT kurang, perbesar Cb sampai DWT tepat memenuhi. Cara ini menjaga semua kandidat layak, tetapi butuh logika perbaikan khusus untuk tiap kendala.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Aturan kelayakan</h3>
+<p>Pada perbandingan dua kandidat: kandidat <strong>layak</strong> selalu menang atas kandidat <strong>tidak layak</strong>; bila keduanya layak, yang tujuan lebih baik menang; bila keduanya tidak layak, yang pelanggarannya lebih kecil menang. Aturan ini kuat untuk GA dan PSO.</p>
+<hr>
+<h2 class="sec">8. Studi Kasus: Cb dan L/B versus Daya Poros P_S</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Rumusan masalah</h3>
+<p>Sebuah kapal dipatok pada displacement volume <code>∇ = 14.432 m³</code>, sarat <code>T = 8 m</code>, dan kecepatan dinas tetap. Yang boleh diubah adalah <strong>Cb</strong> dan <strong>L/B</strong>. Tujuannya menekan <strong>daya poros P_S</strong>. Kendalanya adalah <strong>DWT</strong> tidak boleh di bawah <code>10.500 t</code>.</p>
+<figure class="formula formula--data"><pre><code>minimum   P_S(Cb, L/B)
+terhadap  DWT(Cb, L/B) ≥ 10.500 t
+          0,60 ≤ Cb ≤ 0,80
+          5,0 ≤ L/B ≤ 7,5
+</code></pre></figure>
+<p><strong>Data tetap:</strong> <code>∇ = 14.432 m³</code>, <code>T = 8 m</code>, <code>Δ = ρ · ∇ = 1,025 × 14.432 = 14.792,8 t</code>.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Geometri dari variabel</h3>
+<p>Karena <code>∇</code> dan <code>T</code> tetap, luas geladak ekivalen mengikuti:</p>
+<figure class="formula"><pre><code>L · B = ∇ / (Cb · T)
+</code></pre></figure>
+<p>Dari <code>L/B</code> dan <code>L · B</code> diperoleh panjang dan lebar:</p>
+<figure class="formula"><div class="callout callout--contoh"><code>L = √( (L/B) · (L · B) )      B = L / (L/B)
+</code></pre></figure>
+<p><strong>Contoh baseline</strong> (Cb 0,752, L/B 6,0): <code>L · B = 14.432 / (0,752 × 8) = 2.398,9 m²</code>, <code>L = √(6,0 × 2.398,9) = 120,0 m</code>, <code>B = 20,0 m</code>. Cocok dengan data batch 1.</div>
+<h3 class="subsec"><span class="h3num">8.3</span> Fungsi tujuan (surrogate)</h3>
+<p>Daya poros dipakai bentuk surrogate kuadratik yang halus, dengan minimum di <code>Cb = 0,68</code> dan <code>L/B = 6,5</code>:</p>
+<figure class="formula"><pre><code>P_S = 2.000 · [ 1 + 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)² ]   [kW]
+</code></pre></figure>
+<blockquote class="quote"><p><strong>Label:</strong> ini bukan rumus resistance. Bentuk kuadratik adalah surrogate lokal agar mekanika metode mudah diikuti. Pada kapal nyata, <code>P_S</code> dari NAV-08/NAV-09 atau CFD, dan bentuk fungsinya tidak harus kuadratik.</p></blockquote>
+<p>Minimum tanpa kendala: <code>P_S = 2.000 kW</code> di <code>(0,68; 6,5)</code>.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> Kendala DWT</h3>
+<p>Berat kapal kosong (lightweight) didekati dari luas dan panjang:</p>
+<figure class="formula"><pre><code>LWT = 1,3 · (L · B) + 9 · L      [t]
+DWT = Δ − LWT
+</code></pre></figure>
+<p>Lebih panjang dan lebih lebar berarti lebih banyak baja, berarti DWT lebih kecil. Karena itu kendala <code>DWT ≥ 10.500 t</code> <strong>menarik ke arah Cb besar</strong> (kapal lebih penuh, lebih pendek) dan <code>L/B</code> kecil. Fungsi tujuan, sebaliknya, menarik ke arah Cb kecil (kapal lebih ramping). Konflik inilah inti masalah.</p>
+<h3 class="subsec"><span class="h3num">8.5</span> Hasil (dirinci di <code>03_WORKED_EXAMPLES.md</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Desain</th>
+<th>Cb</th>
+<th>L/B</th>
+<th>P_S (kW)</th>
+<th>DWT (t)</th>
+<th>Layak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>0,752</td>
+<td>6,00</td>
+<td>2.072,2</td>
+<td>10.594,4</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>Optimum tanpa kendala</td>
+<td>0,680</td>
+<td>6,50</td>
+<td>2.000,0</td>
+<td>10.162,1</td>
+<td><strong>tidak</strong></td>
+</tr>
+<tr>
+<td>Optimum berkendala</td>
+<td>0,7368</td>
+<td>6,21</td>
+<td>2.042,1</td>
+<td>10.500,1</td>
+<td>ya (kendala aktif)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tiga pelajaran:</p>
+<ol>
+<li><strong>Optimum tanpa kendala tidak layak.</strong> Titik yang paling hemat daya justru melanggar DWT. Ini kejadian umum.</li>
+<li><strong>Optimum berkendala duduk di tepi DWT.</strong> Pada titik akhir, <code>DWT = 10.500,1 t ≈ 10.500 t</code>: kendala <strong>aktif</strong>. Menambah muatan sedikit saja akan langsung menaikkan P_S.</li>
+<li><strong>Perbaikan terbatas.</strong> Terhadap baseline, penurunan P_S hanya 1,45%. Optimasi tidak selalu menghasilkan lompatan besar; sering hanya menghaluskan pilihan.</li>
+</ol>
+<hr>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Tidak memberi batas variabel.</strong>
+- Penyebab: mengira optimasi tahu bentuk kapal yang masuk akal.
+- Perbaikan: selalu beri batas realistis. Tanpa batas, solver memberi Cb 1,2 atau L/B 2.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Memakai surrogate tanpa memverifikasi model asli.</strong>
+- Penyebab: percaya angka fungsi surrogate.
+- Perbaikan: nilai optimum akhir dengan model asli (resistance, FEA, stabilitas). Bila selisih besar, surrogate tidak sahih.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menganggap hasil = minimum global.</strong>
+- Penyebab: hanya menjalankan satu kali dari satu titik awal.
+- Perbaikan: jalankan dari beberapa titik awal atau dengan metode populasi, lalu bandingkan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Bobot penalti terlalu kecil atau terlalu besar.</strong>
+- Penyebab: tidak menyetel <code>w</code>.
+- Perbaikan: mulai sedang, perbesar bertahap; periksa pelanggaran kendala pada hasil akhir.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Skala variabel sangat berbeda.</strong>
+- Penyebab: satu variabel dalam ribuan, lainnya dalam perpuluhan, sehingga jarak tidak seimbang.
+- Perbaikan: normalisasi tiap variabel ke rentang 0 sampai 1 sebelum optimasi.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Mengoptimasi satu tujuan dan mengabaikan yang lain.</strong>
+- Penyebab: hanya menekan daya, lalu stabilitas atau tegangan jebol.
+- Perbaikan: cantumkan sebagai kendala, atau selesaikan multi-tujuan dan lihat kurva Pareto.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Berhenti karena satu iterasi tidak berubah.</strong>
+- Penyebab: kriteria berhenti terlalu ketat atau salah skala.
+- Perbaikan: pakai kriteria berhenti gabungan (ukuran langkah dan jumlah evaluasi), bukan satu iterasi.</div>
+<hr>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Optimasi desain = <strong>variabel desain</strong> + <strong>fungsi tujuan</strong> + <strong>kendala</strong>, dengan <strong>batas variabel</strong>.</li>
+<li>Bentuk baku: <code>minimum f(x)</code> terhadap <code>g_i(x) ≤ 0</code>, <code>h_j(x) = 0</code>, <code>x_L ≤ x ≤ x_U</code>.</li>
+<li>Optimum berkendala biasanya berada di <strong>tepi kendala</strong>; periksa kendala mana yang <strong>aktif</strong>.</li>
+<li><strong>Nelder-Mead</strong> memakai simpleks (<code>n+1</code> titik) dengan refleksi, ekspansi, kontraksi, pengerutan; cepat, tetapi hanya minimum lokal.</li>
+<li><strong>PSO</strong> menggerakkan partikel dengan inersia, tarikan pbest, dan tarikan gbest; tahan multimodal.</li>
+<li><strong>GA</strong> memakai seleksi, kawin silang, dan mutasi; fleksibel untuk variabel campuran.</li>
+<li>Kendala dimasukkan lewat <strong>penalti</strong>, <strong>perbaikan</strong>, atau <strong>aturan kelayakan</strong>.</li>
+<li>Studi kasus: menekan <code>P_S</code> pada <code>Cb</code> dan <code>L/B</code> dengan kendala <code>DWT</code>. Optimum tanpa kendala tidak layak; optimum berkendala duduk di tepi DWT (kendala aktif), penurunan daya 1,45% dari baseline.</li>
+</ul>
+<hr>
+<h2 class="sec">11. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">12. CFD Dasar: RANS dan Model Turbulensi (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">12.1</span> Dari Navier-Stokes ke CFD</h3>
+<p>Aliran fluida nyata mengikuti <strong>persamaan Navier-Stokes</strong>: hukum kekekalan momentum dan massa untuk fluida kental. Untuk aliran tak mampu-mampat (incompressible):</p>
+<figure class="formula"><p class="lead-in"><code>ρ (∂u/∂t + u · ∇u) = −∇p + μ ∇²u + f
+∇ · u = 0
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>ρ</code> = massa jenis (kg/m³), <code>u</code> = vektor kecepatan (m/s), <code>t</code> = waktu (s), <code>p</code> = tekanan (Pa), <code>μ</code> = viskositas dinamis (Pa·s), <code>f</code> = gaya luar per satuan volume. Suku <code>ρ u · ∇u</code> = <strong>inersia</strong> (nonlinear); suku <code>μ ∇²u</code> = <strong>viskositas</strong>. Sifat nonlinear membuatnya tak punya solusi tertutup untuk bentuk kapal; karena itu diselesaikan numerik dengan <strong>CFD</strong> (Computational Fluid Dynamics) di atas mesh ruang. Untuk kapal, tujuannya: tahanan <code>Rt</code>, aliran sekitar lambung, bangun gelombang, dan distribusi tekanan pada lambung.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> RANS (Reynolds-Averaged Navier-Stokes)</h3>
+<p>Kecepatan diuraikan menjadi <strong>rata-rata</strong> dan <strong>fluktuasi</strong>: <code>u = ū + u'</code>. Setelah dirata-ratakan, muncul suku tegangan tambahan:</p>
+<figure class="formula"><pre><code>ρ (∂ū_i/∂t + ū_j ∂ū_i/∂x_j) =
+   −∂p̄/∂x_i + ∂/∂x_j [ μ (∂ū_i/∂x_j + ∂ū_j/∂x_i) − ρ u'_i u'_j ]
+</code></pre></figure>
+<p>Suku <code>−ρ u'_i u'_j</code> disebut <strong>tegangan Reynolds</strong> (Reynolds stress). Persamaan ini memunculkan variabel baru tanpa persamaan tambahan: masalah <strong>penutupan</strong> (closure problem). Model turbulensi menyediakan penutupan itu, yaitu mengaitkan tegangan Reynolds dengan aliran rata-rata.</p>
+<h3 class="subsec"><span class="h3num">12.3</span> Model Turbulensi: k-ε dan k-ω</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Variabel</th>
+<th>Domain baik</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k-ε standar</td>
+<td>energi kinetik <code>k</code>, disipasi <code>ε</code></td>
+<td>aliran bebas (jauh dinding)</td>
+<td>stabil, murah, banyak divalidasi</td>
+<td>lemah dekat dinding (butuh wall function)</td>
+</tr>
+<tr>
+<td>k-ω</td>
+<td><code>k</code>, laju disipasi spesifik <code>ω</code></td>
+<td>dekat dinding (lapisan batas)</td>
+<td>jitu di boundary layer</td>
+<td>sensitif terhadap nilai <code>ω</code> aliran bebas</td>
+</tr>
+<tr>
+<td>SST k-ω</td>
+<td>gabungan keduanya</td>
+<td>campuran</td>
+<td>terbaik untuk tahanan kapal</td>
+<td>lebih mahal</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kapan mana:</strong> pakai <strong>k-ε</strong> untuk aliran jauh dari dinding (wake, jet baling-baling, aliran luar). Pakai <strong>k-ω</strong> (khususnya <strong>SST k-ω</strong>) untuk dominan dinding, seperti lapisan batas lambung dan gaya viskos; karena itu SST k-ω menjadi pilihan umum untuk tahanan kapal.</p>
+<blockquote class="quote"><p><strong>Label:</strong> peta "k-ε untuk X, k-ω untuk Y" adalah penyederhanaan; pilihan model bergantung Reynolds number, bentuk, dan validasi terhadap data uji (EFD).</p></blockquote>
+<h3 class="subsec"><span class="h3num">12.4</span> Mesh CFD: Boundary Layer dan y+</h3>
+<p>Mesh CFD berbeda dari mesh FEA struktur: ia harus menangkap <strong>lapisan batas</strong> (boundary layer) di dinding, tempat kecepatan berubah cepat dari 0 ke aliran bebas. Ukuran sel pertama dari dinding diatur oleh <strong>y+</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>y+ = (u_τ · y) / ν,     u_τ = √(τ_w / ρ)
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>y</code> = jarak sel pertama dari dinding (m), <code>u_τ</code> = kecepatan geser (m/s), <code>τ_w</code> = tegangan geser dinding (Pa), <code>ν</code> = viskositas kinematik (m²/s). Panduan praktis:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pendekatan</th>
+<th>y+ target</th>
+<th>Konsekuensi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wall-resolved</td>
+<td>y+ ≈ 1</td>
+<td>tanpa wall function, akurat, mesh sangat rapat</td>
+</tr>
+<tr>
+<td>Wall function</td>
+<td>30 ≤ y+ ≤ 300</td>
+<td>lebih murah, menerima aproksimasi dinding</td>
+</tr>
+</tbody>
+</table></div>
+<p>y+ ≈ 1 menuntut lapis sel <strong>prism</strong> (inflation layer) bertingkat dekat dinding; jumlah sel bisa naik puluhan kali. Hindari zona abu-abu (y+ ≈ 5 sampai 30); hasil di sana paling tidak dapat dipercaya.</p>
+<h3 class="subsec"><span class="h3num">12.5</span> Limitasi: Steady vs Unsteady dan Biaya Komputasi</h3>
+<ul>
+<li><strong>Steady (RANS tunak):</strong> satu penyelesaian rata-rata waktu. Cepat, cukup untuk tahanan kapal pada kecepatan tetap, tetapi tidak menangkap olakan tak tetap.</li>
+<li><strong>Unsteady (URANS, LES, DES):</strong> menyelesaikan perubahan waktu. Perlu untuk olakan tak tetap, manuver, seakeeping, atau baling-baling. Biayanya naik drastis (bisa puluhan sampai ratusan kali).</li>
+<li><strong>Biaya komputasi</strong> naik dengan jumlah sel dan iterasi; waktu berbanding <code>N_cell × N_iter</code>. Tidak seperti FEA linier yang sekali selesai, CFD bersifat iteratif.</li>
+</ul>
+<p>Konsekuensi untuk optimasi (inti modul ini): karena satu evaluasi CFD mahal, optimizer tanpa gradien sering diganti <strong>metamodel</strong> (surrogate) yang dilatih dari sedikit titik CFD. Optimum surrogate <strong>wajib</strong> diverifikasi dengan CFD asli sebelum dipercaya.</p>
+<hr>
+<h2 class="sec">13. Navier-Stokes: Momentum dan Kontinuitas</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>Aliran di sekitar lambung diatur dua pernyataan: massa tidak hilang (kontinuitas), dan gaya mengubah momentum (momentum). Keduanya ditulis sebagai persamaan diferensial parsial. CFD menyelesaikannya secara numerik pada mesh, karena bentuk kapal tidak punya solusi tertutup.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Continuity</h3>
+<p>Untuk fluida tak mampu-mampat (densitas konstan):</p>
+<figure class="formula"><pre><code>div u = 0        atau        du/dx + dv/dy + dw/dz = 0
+</code></pre></figure>
+<p>Laju aliran masuk ke satu volume sama dengan laju keluar; tidak ada massa yang tercipta atau hilang. Air praktis tak mampu-mampat pada kecepatan kapal, jadi asumsi ini wajar.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Momentum</h3>
+<figure class="formula"><pre><code>rho (du/dt + u . grad u) = -grad p + mu laplacian u + f
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Suku</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rho du/dt</code></td>
+<td>perubahan momentum lokal</td>
+</tr>
+<tr>
+<td><code>rho (u . grad u)</code></td>
+<td>transport oleh aliran (inersia, nonlinear)</td>
+</tr>
+<tr>
+<td><code>-grad p</code></td>
+<td>gaya tekanan</td>
+</tr>
+<tr>
+<td><code>mu laplacian u</code></td>
+<td>gesekan viskos</td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td>gaya luar per volume (gravitasi, dorongan baling-baling)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Suku inersia nonlinear. Itu sebabnya tidak ada solusi umum tertutup untuk lambung sembarang, dan mengapa aliran bisa berubah dari lambat ke turbulen tanpa perubahan bentuk.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Bilangan Reynolds</h3>
+<figure class="formula"><pre><code>Re = rho U L / mu = U L / nu
+</code></pre></figure>
+<p>Contoh: <code>U = 10 m/s</code>, <code>L = 100 m</code>, <code>nu = 1.0e-6 m2/s</code>: <code>Re = 10 * 100 / 1.0e-6 = 1e9</code>. Angka ini aritmetika dari rumus, bukan pengukuran.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>Re</code></th>
+<th>Rezim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 2000 (pipa)</td>
+<td>laminar, viskositas mendominasi</td>
+</tr>
+<tr>
+<td>2000 sampai 5000</td>
+<td>transisi</td>
+</tr>
+<tr>
+<td>&gt; 5000 (pipa) / &gt; 1e5 (pelat)</td>
+<td>turbulen, olakan dan pencampuran kuat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kapal hampir selalu turbulen (<code>Re</code> orde <code>1e8</code> sampai <code>1e9</code>). Karena itu model turbulensi (§12.3) wajib, bukan opsional.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Boundary layer</h3>
+<p>Dekat dinding, kecepatan turun dari nilai aliran bebas ke nol (kondisi tanpa-slip). Lapisan tipis itu adalah boundary layer, dan di sanalah sebagian besar tahanan gesek terjadi.</p>
+<figure class="formula"><pre><code>delta(x) ~ 0.37 x / Re_x^(1/5)      (turbulen, pelat datar)
+</code></pre></figure>
+<p>Untuk <code>x = 100 m</code>, <code>Re_x = 1e9</code>: <code>Re_x^(1/5) = 10^(1.8) ≈ 63.1</code>, sehingga <code>delta ≈ 0.37 * 100 / 63.1 ≈ 0.586 m</code>. Tebalnya kurang dari satu meter, tetapi gradien kecepatan di dalamnya tajam.</p>
+<p>Konsekuensi mesh: ukuran sel pertama mengikuti <code>y+</code> (§12.4). Inilah sebab mesh CFD kapal berisi jutaan sel meski geometrinya hanya lambung.</p>
+<h3 class="subsec"><span class="h3num">13.6</span> Contoh: aliran pipa laminar</h3>
+<p>Solusi Hagen-Poiseuille untuk pipa horizontal:</p>
+<figure class="formula"><pre><code>Q = pi D^4 (p1 - p2) / (128 mu L)
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def pipe_flow(D, dP, L, mu=1.0e-3):
+    &quot;&quot;&quot;Debit m3/s, pipa horizontal, aliran laminar.&quot;&quot;&quot;
+    return np.pi * D**4 * dP / (128 * mu * L)
+
+D, dP, L = 0.05, 5.0, 10.0
+Q = pipe_flow(D, dP, L)
+A = np.pi * D**2 / 4
+print(Q, Q / A, (Q / A) * D / 1.0e-6)     # debit, kecepatan, Re
+</code></pre></figure>
+<p>Hasil tangan: <code>pi * (0.05)^4 = 1.9635e-5</code>; dikali <code>5.0</code> menjadi <code>9.8175e-5</code>; dibagi <code>128 * 1e-3 * 10 = 1.28</code> memberi <code>Q ≈ 7.67e-5 m3/s</code>. Kecepatan <code>U = Q/A = 7.67e-5 / 1.9635e-3 ≈ 0.0391 m/s</code>, dan <code>Re = 0.0391 * 0.05 / 1e-6 ≈ 1953</code>. Karena <code>Re &lt; 2000</code>, rumus laminar sah dipakai.</p>
+<p>Bila <code>dP</code> dinaikkan ke <code>2000 Pa</code>, hasil rumus memberi <code>Q ≈ 3.07e-2 m3/s</code>, tetapi <code>Re</code> menjadi juta-an: aliran turbulen dan rumus laminar tidak berlaku lagi. Selalu periksa <code>Re</code> sebelum memakai rumus laminar.</p>
+<h3 class="subsec"><span class="h3num">13.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Memakai rumus laminar pada aliran turbulen.</strong> Periksa <code>Re</code> dulu; hasilnya bisa meleset satu orde.</li>
+<li><strong>Melupakan kondisi tanpa-slip.</strong> Dinding dianggap bebas slip, sehingga tahanan gesek hilang.</li>
+<li><strong>Mengabaikan suku inersia pada kecepatan kapal.</strong> Aliran kapal bukan Stokes flow; tekanan dan inersia sama pentingnya.</li>
+<li><strong>Menganggap incompressible selalu benar.</strong> Untuk kavitasi atau kecepatan sangat tinggi, densitas berubah.</li>
+<li><strong>Mesh tanpa inflation layer.</strong> Boundary layer tidak tertangkap, gaya viskos salah.</li>
+<li><strong>Membandingkan gaya tahanan tanpa memeriksa <code>Re</code> yang sama.</strong> Model skala dan kapal penuh punya <code>Re</code> berbeda; ekstrapolasi butuh korelasi khusus.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">13.8</span> Limitasi</h3>
+<ul>
+<li>Contoh memakai pipa lurus laminar; lambung kapal adalah aliran luar turbulen dengan separasi.</li>
+<li>Persamaan di atas untuk fluida Newtonian dengan viskositas konstan; air laut cukup mendekati, lumpur tidak.</li>
+<li>Angka tebal boundary layer adalah estimasi pelat datar, bukan hasil CFD pada lambung.</li>
+</ul>
+<hr>
+<h2 class="sec">14. Finite Volume Method</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>FEA memakai bentuk lemah dan fungsi uji. FVM memakai cara berbeda yang lebih alami untuk fluida: bagi domain menjadi volume kontrol, lalu tulis keseimbangan untuk setiap volume. Apa yang masuk harus keluar atau bertambah di dalam.</p>
+<p>Kelebihan utamanya: kekekalan massa dan momentum berlaku <strong>persis</strong> untuk setiap volume kontrol, bukan hanya secara rata-rata.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Bentuk integral</h3>
+<p>Persamaan transport untuk besaran <code>phi</code>:</p>
+<figure class="formula"><pre><code>d/dt integral_V phi dV + integral_S phi (u . n) dS = integral_S Gamma grad(phi) . n dS + integral_V S dV
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Suku</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d/dt</code></td>
+<td>akumulasi di dalam volume</td>
+</tr>
+<tr>
+<td><code>phi (u . n)</code></td>
+<td>fluks konvektif keluar lewat permukaan</td>
+</tr>
+<tr>
+<td><code>Gamma grad phi . n</code></td>
+<td>fluks difusif lewat permukaan</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>sumber/sink di dalam volume</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk keadaan tunak dan satu dimensi, bentuknya menjadi keseimbangan fluks antarmuka:</p>
+<figure class="formula"><pre><code>F_{i+1/2} - F_{i-1/2} = S_i * dx
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">14.3</span> Volume kontrol</h3>
+<p>Sel menjadi volume kontrol. Untuk grid 1D seragam dengan <code>n</code> sel, pusat sel di <code>x_i = (i + 0.5) * dx</code>. Muka (face) berada di antara dua pusat sel.</p>
+<p>Nilai di muka diperkirakan dari pusat sel:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Skema</th>
+<th>Rumus <code>phi_{i+1/2}</code></th>
+<th>Orde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upwind</td>
+<td><code>phi_i</code> (bila <code>u &gt; 0</code>)</td>
+<td>1, stabil, difusif</td>
+</tr>
+<tr>
+<td>Central</td>
+<td><code>0.5 (phi_i + phi_{i+1})</code></td>
+<td>2, bisa berosilasi</td>
+</tr>
+<tr>
+<td>QUICK</td>
+<td>interpolarsi kuadratik berbobot</td>
+<td>3, butuh pembatas</td>
+</tr>
+<tr>
+<td>TVD/limiter</td>
+<td>campuran, tergantung gradien</td>
+<td>2, bebas osilasi berlebih</td>
+</tr>
+</tbody>
+</table></div>
+<p>Upwind aman tetapi menambah difusi numerik. Central akurat tetapi bisa menghasilkan nilai negatif pada besaran yang seharusnya positif (misalnya konsentrasi).</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Contoh: difusi 1D tunak</h3>
+<figure class="formula"><pre><code>d/dx (Gamma dphi/dx) = 0,   phi(0) = 0, phi(L) = 1
+</code></pre></figure>
+<p>Solusi eksak: garis lurus <code>phi = x/L</code>. Diskretisasi FVM dengan grid seragam:</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def diffusion_1d(n=5, length=1.0, phi_left=0.0, phi_right=1.0):
+    dx = length / n
+    A = np.zeros((n, n))
+    b = np.zeros(n)
+
+    # koefisien difusi antarmuka (Gamma = 1, luas muka = 1)
+    for i in range(n):
+        # muka kiri i-1/2 dan kanan i+1/2
+        aw = 1.0 / dx
+        ae = 1.0 / dx
+        ap = aw + ae
+        A[i, i] = ap
+        if i &gt; 0:
+            A[i, i - 1] = -aw
+        else:
+            b[i] += aw * phi_left        # suku batas pindah ke ruas kanan
+        if i &lt; n - 1:
+            A[i, i + 1] = -ae
+        else:
+            b[i] += ae * phi_right
+
+    return np.linalg.solve(A, b)
+
+phi = diffusion_1d(n=4)
+print(np.round(phi, 6))
+</code></pre></figure>
+<p>Untuk <code>n = 4</code>, pusat sel di <code>x = 0.125, 0.375, 0.625, 0.875</code>, dan solusi eksak memberi <code>0.125, 0.375, 0.625, 0.875</code>. Skema difusi terpusat eksak untuk kasus linear ini; hasil FVM harus sama. Angka ini dihitung dari solusi eksak, bukan dari proses yang dijalankan.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Kekekalan dan konservatif</h3>
+<p>Sifat yang membedakan FVM: bila persamaan dijumlahkan untuk semua sel, fluks antarmuka internal saling menghapus. Yang tersisa hanya fluks batas. Artinya massa (atau besaran lain) kekal secara diskret, bukan hanya di batas <code>dx -&gt; 0</code>.</p>
+<p>FEA Galerkin tidak otomatis memiliki sifat ini untuk persamaan transport, sehingga FVM lebih disukai untuk fluida.</p>
+<h3 class="subsec"><span class="h3num">14.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Tanda fluks antarmuka tertukar.</strong> Kekekalan rusak dan solusi menyimpang.</li>
+<li><strong>Upwind dipakai tanpa menyadari difusi numerik.</strong> Pada grid kasar, hasil terlalu halus dan puncak hilang. Perbaiki dengan grid lebih halus atau skema orde lebih tinggi.</li>
+<li><strong>Central pada aliran konveksi dominan.</strong> Muncul osilasi yang tidak fisik (Cell Peclet &gt; 2); pakai upwind atau limiter.</li>
+<li><strong>Syarat batas dimasukkan sebagai sel hantu dengan nilai salah.</strong> Lebih aman memindahkan suku batas ke ruas kanan seperti pada contoh.</li>
+<li><strong>Grid tidak seragam tanpa menyesuaikan koefisien.</strong> <code>dx</code> tiap sel berbeda; <code>1/dx</code> harus memakai jarak antarmuka yang benar.</li>
+<li><strong>Menganggap FVM selalu lebih akurat dari FEA.</strong> Akurasi bergantung skema dan grid; yang berbeda adalah sifat kekekalan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">14.7</span> Limitasi</h3>
+<ul>
+<li>Contoh hanya difusi 1D tunak; konveksi, 2D/3D, dan transient butuh penanganan tambahan.</li>
+<li>Skema orde tinggi membutuhkan limiter agar tetap stabil; tanpa itu, solusi bisa berosilasi.</li>
+<li>Pada mesh tak terstruktur, arah normal muka dan volume sel harus dihitung dengan benar; itu sumber bug paling umum pada implementasi.</li>
+</ul>
+<hr>
+<h2 class="sec">15. Residual Convergence</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Solver CFD iteratif tidak menyelesaikan sistem sekali jadi. Ia memperbaiki tebakan berulang. Residual mengukur seberapa jauh tebakan sekarang dari memenuhi persamaan: nol berarti sudah memenuhi.</p>
+<p>Memantau residual adalah cara tahu apakah iterasi masih berguna atau sudah berhenti berkembang.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Definisi residual</h3>
+<p>Untuk sistem <code>A x = b</code>, residual pada tebakan <code>x_k</code>:</p>
+<figure class="formula"><pre><code>r_k = b - A x_k
+</code></pre></figure>
+<p>Residual ternormalisasi yang biasa dipakai:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bentuk</th>
+<th>Rumus</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>absolut</td>
+<td><code>||r_k||</code></td>
+<td>bergantung skala masalah</td>
+</tr>
+<tr>
+<td>relatif awal</td>
+<td><code>||r_k|| / ||r_0||</code></td>
+<td>paling umum</td>
+</tr>
+<tr>
+<td>relatif ruas kanan</td>
+<td><code>||r_k|| / ||b||</code></td>
+<td>berguna bila <code>x_0 = 0</code></td>
+</tr>
+<tr>
+<td>per persamaan (RMS)</td>
+<td><code>sqrt(mean(r_i^2))</code></td>
+<td>dipakai solver komersial</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk FVM, residual tiap persamaan kontinuitas dan momentum dipantau terpisah. Solusi dianggap konvergen bila <strong>semua</strong> residual turun di bawah ambang, bukan hanya satu.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Kriteria konvergensi</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Ambang tipikal</th>
+<th>Bahaya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>residual relatif</td>
+<td><code>1e-4</code> sampai <code>1e-6</code></td>
+<td>terlalu longgar = solusi belum stabil</td>
+</tr>
+<tr>
+<td>besaran fisik stabil</td>
+<td>gaya berubah &lt; 0,1 persen per 100 iterasi</td>
+<td>kriteria paling bermakna</td>
+</tr>
+<tr>
+<td>imbang massa</td>
+<td>selisih masuk-keluar &lt; 1e-4 dari total</td>
+<td>wajib untuk aliran tunak</td>
+</tr>
+<tr>
+<td>batas iterasi</td>
+<td>misal 2000</td>
+<td>mencegah loop tanpa akhir</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan praktis: residual kecil tanpa kestabilan besaran fisik bukan bukti konvergensi. Sebaliknya, besaran fisik yang stabil dengan residual datar di <code>1e-3</code> sering menandakan masalah mesh atau skema.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Pola residual dan tafsirannya</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pola</th>
+<th>Kemungkinan penyebab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>turun monoton lalu datar di <code>1e-3</code></td>
+<td>grid terlalu kasar, atau skema terlalu difusif</td>
+</tr>
+<tr>
+<td>berosilasi periodik</td>
+<td>aliran memang tak tunak; coba transient</td>
+</tr>
+<tr>
+<td>naik lalu <code>NaN</code></td>
+<td>langkah waktu/Courant terlalu besar, atau syarat batas bertabrakan</td>
+</tr>
+<tr>
+<td>satu persamaan datar, lain turun</td>
+<td>persamaan itu kekurangan relaksasi atau bocor di batas</td>
+</tr>
+<tr>
+<td>turun lalu naik lagi</td>
+<td>under-relaxation terlalu kecil atau mesh buruk di satu area</td>
+</tr>
+</tbody>
+</table></div>
+<p>Residual tidak pernah turun ke nol karena galat pembulatan; angka mesinnya sekitar <code>1e-14</code> pada float64, dan solver praktis berhenti jauh sebelum itu.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Contoh: memantau residual</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def jacobi_residual_history(A, b, iters=50):
+    x = np.zeros_like(b)
+    D = np.diag(A)
+    r0 = np.linalg.norm(b - A @ x)
+    history = []
+
+    for k in range(iters):
+        x = x + (b - A @ x) / D          # langkah Jacobi
+        r = np.linalg.norm(b - A @ x)
+        history.append(r / r0)
+        if history[-1] &lt; 1e-8:
+            break
+    return np.array(history)
+
+A = np.array([[4.0, -1.0, 0.0],
+              [-1.0, 4.0, -1.0],
+              [0.0, -1.0, 4.0]])
+b = np.array([15.0, 10.0, 10.0])
+
+h = jacobi_residual_history(A, b)
+print(len(h), f&quot;{h[-1]:.3e}&quot;)
+print(np.round(h[:5], 4))
+</code></pre></figure>
+<p>Residual relatif turun monoton pada sistem ini karena matriks diagonal dominan. Jumlah iterasi bergantung ambang; modul ini tidak mengklaim angka terukur. Yang harus dibaca: kurva turun stabil dan berhenti saat ambang tercapai.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Under-relaxation</h3>
+<p>Pada masalah nonlinear (Navier-Stokes), pembaruan penuh sering membuat solver meledak. Under-relaxation memperkecil langkah:</p>
+<figure class="formula"><pre><code>x_new = x_old + alpha (x_computed - x_old),     0 &lt; alpha &lt;= 1
+</code></pre></figure>
+<p><code>alpha</code> kecil: stabil tetapi lambat. <code>alpha</code> mendekati 1: cepat tetapi berisiko divergen. Nilai tipikal 0.3 sampai 0.7 untuk tekanan, lebih tinggi untuk momentum.</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Berhenti karena batas iterasi, lalu mengklaim konvergen.</strong> Periksa residual dan besaran fisik.</li>
+<li><strong>Memakai ambang absolut tanpa normalisasi.</strong> Pada masalah dengan skala besar, residual tampak besar padahal relatif kecil.</li>
+<li><strong>Hanya memantau satu persamaan.</strong> Kontinuitas dan momentum harus turun bersama.</li>
+<li><strong>Menurunkan ambang untuk "mempercepat".</strong> Ambang lebih longgar memberi solusi yang belum stabil, dan kesalahan itu terbawa ke optimasi.</li>
+<li><strong>Menaikkan under-relaxation untuk mempercepat.</strong> Sering menyebabkan divergensi pada geometri sulit.</li>
+<li><strong>Mengabaikan mesh.</strong> Residual yang datar pada grid kasar tidak akan membaik dengan iterasi tambahan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.8</span> Limitasi</h3>
+<ul>
+<li>Ambang konvergensi bergantung aplikasi dan skala; nilai <code>1e-4</code> bukan aturan universal.</li>
+<li>Residual kecil tidak menjamin solusi benar; kesalahan model, mesh, atau syarat batas tetap ada.</li>
+<li>Untuk aliran tak tunak, residual tinggi bisa wajar karena solusi memang berubah tiap langkah waktu; kriteria konvergensi per langkah berbeda.</li>
+</ul>
+<hr>
+<h2 class="sec"><em>Semua angka contoh memakai data kapal batch 1 (NAV-02). Fungsi tujuan dan kendala adalah bentuk surrogate untuk latihan, bukan rumus resistance atau weight estimate; diberi label. Koefisien LWT, batas variabel, target DWT, dan bobot penalti adalah asumsi label. Pada desain nyata, nilai mengikat dari perhitungan resistance, weight estimate, dan kode yang berlaku. Metode (Nelder-Mead, PSO, GA) adalah metode umum; rujukan sumber diverifikasi di GATE 1. Angka pada §13 sampai §15 dihitung tangan dari rumus, bukan keluaran solver CFD yang dijalankan.</em></h2>
+<h2 class="sec">§14. Mesh Independence (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Hasil FEM/CFD depend mesh. Konvergen? GCI (Grid Convergence Index).</p>
+<h3 class="subsec"><span class="h3num">14.2</span> GCI</h3>
+<p>GCI = C·ε·|f₃-f₂|/(r^p-1). r = 2 (halving), p ≈ 2, ε = 0.25.</p>
+<h3 class="subsec"><span class="h3num">14.3</span> h Refinement</h3>
+<p>4 level: h, h/2, h/4. ε₁ = |f₁-f₂|/f₂, ε₂ = |f₂-f₃|/f₃. p = ln(ε₁/ε₂)/ln(2).</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Contoh</h3>
+<p>σ: 10mm→100.0, 5mm→99.8, 2.5mm→99.6. ε₁=0.002, ε₂=0.002. p≈2. GCI≈0.08%.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Common Mistakes</h3>
+<ol>
+<li>2 level (tidak cukup) 2. Tanpa p (asumsi) 3. GCI besar (&gt;10%)</li>
+</ol>
+<hr>
+<h2 class="sec">§15. CFD Validation (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>CFD valid? Bandingkan vs eksperimen/analitik. Quantify uncertainty.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Validation</h3>
+<p>Reference: model tank test, ITTC. Deviasi: RMSE.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Uncertainty</h3>
+<p>Mesh + turbulence + boundary. Propagate (±2-5%).</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Contoh</h3>
+<p>CFD Psh = 9.8 MW, ref = 9.6 MW. Deviasi 2.1%. Within uncertainty 3%.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Common Mistakes</h3>
+<ol>
+<li>Tanpa reference 2. Uncertainty tidak dihitung 3. Mesh tidak independent</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

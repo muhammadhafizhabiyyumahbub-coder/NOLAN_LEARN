@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-17 - OPTIMIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>MODUL NAV-17 - OPTIMIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; MODUL NAV-17 - OPTIM</span><span>NAV-17</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-17 - OPTIMIZATION</h1>
+<p><em>Sumber utama: dasar optimasi numerik (Nocedal &amp; Wright, konsep), dokumentasi SciPy (untuk modul lanjutan), materi Ship Resistance (NAV-08) dan Ship Design (NAV-13). Rincian sitasi di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Optimasi adalah cara formal memilih kompromi</h3>
+<p>Desain kapal penuh kompromi. Menambah L menurunkan Froude number sehingga tahanan gelombang turun, tetapi luas permukaan basah naik sehingga tahanan gesek naik. Menambah Cb menampung muatan lebih banyak, tetapi menaikkan tahanan dan mengubah stabilitas. Insinyur dapat memilih kompromi ini dengan coba-coba, atau merumuskannya sebagai masalah optimasi dan menyelesaikannya secara sistematis.</p>
+<p><strong>Masalah optimasi</strong> terdiri dari empat bagian:</p>
+<figure class="formula formula--data"><p class="lead-in"><code>minimize    f(x)            objective function
+subject to  g_i(x) &lt;= 0     inequality constraint
+            h_j(x) = 0      equality constraint
+            x_L &lt;= x &lt;= x_U bounds
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>x</code> = vektor design variable (yang boleh diubah), <code>f(x)</code> = objective function (yang diminimumkan), <code>g_i(x) &lt;= 0</code> = batas pertidaksamaan, <code>h_j(x) = 0</code> = batas kesamaan, <code>x_L</code> dan <code>x_U</code> = batas bawah dan atas tiap variabel. Semua yang memenuhi constraint disebut <strong>feasible</strong> (layak); kumpulannya adalah <strong>feasible region</strong>.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika modul</h3>
+<figure class="formula formula--data"><pre><code>definisikan variabel  -&gt;  tulis objective  -&gt;  tulis constraint  -&gt;  pilih metode  -&gt;  periksa hasil
+                                                                                          |
+                                                   local vs global  &lt;-  feasible?  &lt;-  konvergen?
+</code></pre></figure>
+<p>Kesalahan paling mahal dalam optimasi bukan pada pemilihan metode, melainkan pada formulasi. Masalah yang salah dirumuskan diselesaikan dengan sempurna dan menghasilkan jawaban yang salah.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optimasi</td>
+<td>Optimization</td>
+<td>Pencarian nilai terbaik yang memenuhi batas</td>
+</tr>
+<tr>
+<td>Design variable</td>
+<td>Design variable</td>
+<td>Besaran yang boleh diubah oleh optimizer</td>
+</tr>
+<tr>
+<td>Objective function</td>
+<td>Objective function</td>
+<td>Besaran yang diminimumkan atau dimaksimumkan</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>Constraint</td>
+<td>Batas yang harus dipenuhi solusi</td>
+</tr>
+<tr>
+<td>Constraint pertidaksamaan</td>
+<td>Inequality constraint</td>
+<td>Batas berbentuk <code>g(x) &lt;= 0</code> atau <code>&gt;= 0</code></td>
+</tr>
+<tr>
+<td>Constraint kesamaan</td>
+<td>Equality constraint</td>
+<td>Batas berbentuk <code>h(x) = 0</code></td>
+</tr>
+<tr>
+<td>Bound</td>
+<td>Bound</td>
+<td>Batas bawah dan atas satu variabel</td>
+</tr>
+<tr>
+<td>Feasible region</td>
+<td>Feasible region</td>
+<td>Himpunan titik yang memenuhi semua constraint</td>
+</tr>
+<tr>
+<td>Infeasible</td>
+<td>Infeasible</td>
+<td>Titik yang melanggar minimal satu constraint</td>
+</tr>
+<tr>
+<td>Objective space</td>
+<td>Objective space</td>
+<td>Ruang nilai objective, tempat optimum dicari</td>
+</tr>
+<tr>
+<td>Design space</td>
+<td>Design space</td>
+<td>Ruang nilai variabel, tempat titik desain berada</td>
+</tr>
+<tr>
+<td>Optimum lokal</td>
+<td>Local optimum</td>
+<td>Titik terbaik di lingkungan dekatnya</td>
+</tr>
+<tr>
+<td>Optimum global</td>
+<td>Global optimum</td>
+<td>Titik terbaik di seluruh feasible region</td>
+</tr>
+<tr>
+<td>Multimodal</td>
+<td>Multimodal</td>
+<td>Permukaan objective punya banyak lembah</td>
+</tr>
+<tr>
+<td>Konveks</td>
+<td>Convex</td>
+<td>Permukaan dengan satu lembah; lokal = global</td>
+</tr>
+<tr>
+<td>Gradient-based</td>
+<td>Gradient-based</td>
+<td>Metode yang memakai turunan objective</td>
+</tr>
+<tr>
+<td>Gradient-free</td>
+<td>Gradient-free</td>
+<td>Metode yang tidak memakai turunan</td>
+</tr>
+<tr>
+<td>Nelder-Mead</td>
+<td>Nelder-Mead simplex</td>
+<td>Metode simplex: refleksi, ekspansi, kontraksi, penyusutan</td>
+</tr>
+<tr>
+<td>Simplex</td>
+<td>Simplex</td>
+<td>Poligon atau polihedron dengan n+1 titik di ruang n</td>
+</tr>
+<tr>
+<td>Refleksi</td>
+<td>Reflection</td>
+<td>Langkah mencerminkan titik terburuk</td>
+</tr>
+<tr>
+<td>Ekspansi</td>
+<td>Expansion</td>
+<td>Langkah memperpanjang arah perbaikan</td>
+</tr>
+<tr>
+<td>Kontraksi</td>
+<td>Contraction</td>
+<td>Langkah menarik titik ke arah dalam</td>
+</tr>
+<tr>
+<td>Penyusutan</td>
+<td>Shrink</td>
+<td>Langkah mengecilkan seluruh simplex</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>Particle swarm optimization</td>
+<td>Metode kawanan partikel yang bergerak menuju solusi terbaik</td>
+</tr>
+<tr>
+<td>Partikel</td>
+<td>Particle</td>
+<td>Satu kandidat solusi pada PSO</td>
+</tr>
+<tr>
+<td>Kecepatan</td>
+<td>Velocity</td>
+<td>Arah dan laju perpindahan partikel</td>
+</tr>
+<tr>
+<td>Personal best</td>
+<td>Personal best</td>
+<td>Posisi terbaik yang pernah dicapai satu partikel</td>
+</tr>
+<tr>
+<td>Global best</td>
+<td>Global best</td>
+<td>Posisi terbaik seluruh kawanan</td>
+</tr>
+<tr>
+<td>Inersia</td>
+<td>Inertia weight</td>
+<td>Bobot yang menjaga momentum partikel</td>
+</tr>
+<tr>
+<td>GA</td>
+<td>Genetic algorithm</td>
+<td>Metode evolusi: seleksi, kawin silang, mutasi</td>
+</tr>
+<tr>
+<td>Kromosom</td>
+<td>Chromosome</td>
+<td>Satu kandidat solusi pada GA</td>
+</tr>
+<tr>
+<td>Populasi</td>
+<td>Population</td>
+<td>Kumpulan kromosom</td>
+</tr>
+<tr>
+<td>Seleksi</td>
+<td>Selection</td>
+<td>Memilih induk berdasarkan fitness</td>
+</tr>
+<tr>
+<td>Crossover</td>
+<td>Crossover</td>
+<td>Menggabungkan dua induk menjadi anak</td>
+</tr>
+<tr>
+<td>Mutasi</td>
+<td>Mutation</td>
+<td>Perubahan acak untuk menjaga keragaman</td>
+</tr>
+<tr>
+<td>Fitness</td>
+<td>Fitness</td>
+<td>Ukuran kualitas kandidat (biasanya objective)</td>
+</tr>
+<tr>
+<td>Elitisme</td>
+<td>Elitism</td>
+<td>Menjaga kandidat terbaik agar tidak hilang</td>
+</tr>
+<tr>
+<td>Konvergensi</td>
+<td>Convergence</td>
+<td>Keadaan ketika perbaikan berhenti berarti</td>
+</tr>
+<tr>
+<td>Generasi</td>
+<td>Generation</td>
+<td>Satu putaran evolusi pada GA</td>
+</tr>
+<tr>
+<td>Iterasi</td>
+<td>Iteration</td>
+<td>Satu putaran perbaikan pada metode iteratif</td>
+</tr>
+<tr>
+<td>Penanganan constraint</td>
+<td>Constraint handling</td>
+<td>Cara memaksa solusi memenuhi batas</td>
+</tr>
+<tr>
+<td>Metode penalty</td>
+<td>Penalty method</td>
+<td>Menambahkan denda ke objective bila batas dilanggar</td>
+</tr>
+<tr>
+<td>Bobot penalty</td>
+<td>Penalty weight</td>
+<td>Pengali denda; terlalu kecil batas dilanggar, terlalu besar pencarian kaku</td>
+</tr>
+<tr>
+<td>Repair</td>
+<td>Repair</td>
+<td>Mengembalikan kandidat yang melanggar ke daerah layak</td>
+</tr>
+<tr>
+<td>Restart</td>
+<td>Restart</td>
+<td>Mengulang pencarian dari titik awal berbeda</td>
+</tr>
+<tr>
+<td>Daya poros</td>
+<td>Shaft power (Psh)</td>
+<td>Daya yang dikirim ke poros (W atau MW)</td>
+</tr>
+<tr>
+<td>Daya efektif</td>
+<td>Effective power (EHP)</td>
+<td>Daya untuk mengatasi tahanan total (W atau MW)</td>
+</tr>
+<tr>
+<td>Tahanan total</td>
+<td>Total resistance (Rt)</td>
+<td>Jumlah tahanan gesek dan gelombang (N)</td>
+</tr>
+<tr>
+<td>Froude number</td>
+<td>Froude number (Fn)</td>
+<td>Perbandingan kecepatan dengan akar gL</td>
+</tr>
+<tr>
+<td>Bilangan Reynolds</td>
+<td>Reynolds number (Rn)</td>
+<td>Perbandingan gaya inersia dan viskositas</td>
+</tr>
+<tr>
+<td>Tahanan gesek</td>
+<td>Frictional resistance</td>
+<td>Tahanan akibat gesekan air pada lambung</td>
+</tr>
+<tr>
+<td>Tahanan gelombang</td>
+<td>Wave resistance</td>
+<td>Tahanan akibat gelombang yang dibangkitkan</td>
+</tr>
+<tr>
+<td>Deadweight</td>
+<td>Deadweight (DWT)</td>
+<td>Berat muatan, bahan bakar, dan perlengkapan (t)</td>
+</tr>
+<tr>
+<td>Lightweight</td>
+<td>Lightweight (LWT)</td>
+<td>Berat kapal kosong (t)</td>
+</tr>
+<tr>
+<td>Displacement</td>
+<td>Displacement (Delta)</td>
+<td>Berat air yang dipindahkan (t)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Formulasi Masalah Optimasi</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Design variable</h3>
+<p><strong>Design variable</strong> adalah besaran yang boleh diubah optimizer. Memilih variabel adalah keputusan desain, bukan keputusan teknis semata. Bila variabel terlalu banyak, masalah menjadi mahal dan sulit ditafsirkan. Bila terlalu sedikit, solusi dipaksa pada bentuk yang salah.</p>
+<p>Pada contoh modul ini, variabel utama adalah <strong>Cb</strong> dan <strong>rasio L/B</strong>. Dimensi lain (B dan T) dibekukan agar studi tetap dua dimensi dan mudah digambar. Modul Python for Optimization membebaskan keempat variabel (L, B, T, Cb).</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Objective function</h3>
+<p><strong>Objective function</strong> adalah besaran yang dioptimalkan. Untuk kapal, objective yang umum: minimumkan daya poros, minimumkan berat baja, minimumkan biaya bahan bakar sepanjang umur, atau maksimumkan deadweight. Modul ini memilih <strong>minimumkan daya poros Psh</strong> karena langsung terkait dengan konsumsi bahan bakar.</p>
+<p>Objective harus <strong>dapat dihitung</strong> dari variabel, dan <strong>deterministik</strong> (nilai sama untuk input sama). Objective yang bising (misalnya hasil simulasi CFD dengan mesh acak) membuat metode gradient-free lebih cocok daripada metode turunan.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Constraint</h3>
+<p>Constraint membatasi solusi. Tiga jenis yang dipakai:</p>
+<ul>
+<li><strong>Pertidaksamaan:</strong> <code>DWT(x) &gt;= 40.000</code> (kapasitas muatan minimal).</li>
+<li><strong>Kesamaan:</strong> misalnya <code>L = 6 * B</code> bila rasio dikunci.</li>
+<li><strong>Bound:</strong> <code>0,70 &lt;= Cb &lt;= 0,85</code>, <code>5,5 &lt;= L/B &lt;= 6,5</code>.</li>
+</ul>
+<p>Constraint harus masuk akal dan tidak saling bertentangan. Bila dua constraint tidak bisa dipenuhi bersamaan, feasible region kosong dan optimizer tidak punya solusi. Gejala ini muncul sebagai kegagalan konvergen atau solusi yang selalu melanggar batas.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Bentuk baku</h3>
+<p>Banyak solver menuntut bentuk baku: semua constraint ditulis sebagai <code>g(x) &lt;= 0</code>. Constraint <code>DWT &gt;= 40.000</code> ditulis ulang menjadi <code>40.000 - DWT(x) &lt;= 0</code>. Objective yang semula maksimum diubah menjadi minimum dengan mengalikan minus satu. Menulis ulang ke bentuk baku mencegah kesalahan tanda, sumber bug paling umum di optimasi.</p>
+<hr>
+<h2 class="sec">4. Sifat Masalah Optimasi</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Linear dan nonlinear</h3>
+<p>Bila objective dan semua constraint linear terhadap variabel, masalah disebut <strong>linear programming</strong> dan solusinya terjamin global. Masalah kapal hampir selalu <strong>nonlinear</strong>: tahanan bergantung pada pangkat Fn dan Rn, volume bergantung pada perkalian variabel. Nonlinearitas inilah yang membuat optimasi kapal tidak punya solusi rumus tertutup.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Konveks dan multimodal</h3>
+<p>Pada masalah <strong>konveks</strong>, setiap optimum lokal adalah optimum global. Optimizer turunan maupun gradient-free cukup dijalankan sekali. Pada masalah <strong>multimodal</strong>, permukaan objective punya banyak lembah, dan metode yang mulai dari satu titik bisa terjebak di lembah yang salah.</p>
+<p>Model hambatan di modul ini cukup halus, sehingga kemungkinan besar konveks di daerah layak. Tetapi model yang lebih lengkap (dengan diskontinuitas aturan, kekuatan struktur, dan stabilitas) hampir selalu multimodal. Karena itu PSO dan GA dipakai: keduanya menjelajah banyak titik sekaligus.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Optimum di batas</h3>
+<p>Solusi optimum sering jatuh di <strong>batas constraint</strong> atau <strong>bound</strong>, bukan di tengah. Ini bukan bug. Bila minimum daya tercapai pada Cb sekecil mungkin, optimizer akan mendorong Cb ke batas bawah 0,70. Insinyur harus memeriksa apakah batas itu realistis: batas bawah Cb mungkin ditentukan oleh stabilitas atau volume muatan, bukan oleh selera.</p>
+<p>Contoh di modul ini memang berakhir di batas: <code>Cb = 0,70</code> (batas bawah) dan <code>DWT = 40.000</code> (constraint aktif). Interpretasinya: daya minimum dicapai dengan kapal sekurus mungkin, dan kapal berhenti di Cb 0,70 karena batas desain, bukan karena optimum alami.</p>
+<hr>
+<h2 class="sec">5. Metode Gradient-Free</h2>
+<p>Metode gradient-free tidak memerlukan turunan. Cocok untuk objective kotak hitam, tidak halus, atau mahal dihitung. Harganya: biasanya butuh lebih banyak evaluasi daripada metode turunan.</p>
+<h3 class="subsec"><span class="h3num">5.1</span> Nelder-Mead</h3>
+<p>Nelder-Mead memakai <strong>simplex</strong>: kumpulan <code>n+1</code> titik di ruang <code>n</code> dimensi. Untuk dua variabel, simplex adalah segitiga. Setiap iterasi memindahkan titik terburuk lewat empat operasi:</p>
+<ul>
+<li><strong>Reflection:</strong> mencerminkan titik terburuk terhadap titik berat simplex lain. Langkah dasar.</li>
+<li><strong>Expansion:</strong> bila refleksi memberi titik yang lebih baik, perpanjang arah itu.</li>
+<li><strong>Contraction:</strong> bila refleksi tidak memperbaiki, tarik titik ke arah dalam.</li>
+<li><strong>Shrink:</strong> bila kontraksi gagal, kecilkan seluruh simplex ke arah titik terbaik.</li>
+</ul>
+<p>Simplex bergerak dan mengecil menuju lembah. Nelder-Mead sederhana, tidak butuh turunan, dan kuat untuk masalah berdimensi rendah (2 sampai 5). Kelemahannya: bisa berhenti di optimum lokal dan lambat untuk dimensi tinggi. Ia tidak menangani constraint secara langsung, sehingga constraint biasanya ditangani dengan penalty.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Particle swarm optimization (PSO)</h3>
+<p>PSO meniru kawanan yang berbagi informasi. Setiap <strong>partikel</strong> punya posisi <code>x</code> dan kecepatan <code>v</code>. Kecepatan diperbarui tiap iterasi:</p>
+<figure class="formula"><p class="lead-in"><code>v_baru = w*v + c1*r1*(p_best - x) + c2*r2*(g_best - x)
+x_baru = x + v_baru
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>v</code> = kecepatan partikel, <code>w</code> = bobot inersia (menjaga momentum), <code>c1</code> dan <code>c2</code> = koefisien tarikan ke personal best dan global best, <code>r1</code> dan <code>r2</code> = bilangan acak 0 sampai 1, <code>p_best</code> = posisi terbaik partikel itu, <code>g_best</code> = posisi terbaik seluruh kawanan. Partikel tertarik ke pengalaman sendiri dan pengalaman kawanan.</p>
+<p>PSO tidak butuh turunan, mudah diimplementasikan, dan menjelajah banyak titik sekaligus. Kelemahannya: parameter <code>w</code>, <code>c1</code>, <code>c2</code> perlu disetel; terlalu banyak eksploitasi membuat kawanan menumpuk di satu titik, terlalu banyak eksplorasi membuat tidak konvergen.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Genetic algorithm (GA)</h3>
+<p>GA meniru evolusi. Satu <strong>populasi</strong> kromosom (kandidat solusi) berevolusi lewat:</p>
+<ul>
+<li><strong>Selection:</strong> memilih induk dengan fitness baik (misalnya tournament).</li>
+<li><strong>Crossover:</strong> menggabungkan gen dua induk menjadi anak.</li>
+<li><strong>Mutation:</strong> mengubah gen anak secara acak untuk menjaga keragaman.</li>
+<li><strong>Elitism:</strong> menyalin kandidat terbaik ke generasi berikutnya agar tidak hilang.</li>
+</ul>
+<p>GA kuat untuk masalah multimodal dan variabel diskret. Kelemahannya: banyak parameter (ukuran populasi, laju mutasi, laju crossover) dan butuh banyak evaluasi. Untuk masalah halus berdimensi rendah, Nelder-Mead biasanya lebih cepat.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Perbandingan singkat</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Butuh turunan</th>
+<th>Kekuatan</th>
+<th>Kelemahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nelder-Mead</td>
+<td>Tidak</td>
+<td>Sederhana, cepat di dimensi rendah</td>
+<td>Lokal, tidak menangani constraint langsung</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>Tidak</td>
+<td>Menjelajah banyak titik, mudah</td>
+<td>Perlu setel parameter, bisa konvergen dini</td>
+</tr>
+<tr>
+<td>GA</td>
+<td>Tidak</td>
+<td>Multimodal, variabel diskret</td>
+<td>Banyak evaluasi, banyak parameter</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">6. Penanganan Constraint</h2>
+<p>Metode gradient-free umumnya tidak menangani constraint secara langsung. Tiga cara yang dipakai:</p>
+<h3 class="subsec"><span class="h3num">6.1</span> Metode penalty</h3>
+<p>Tambahkan denda ke objective bila constraint dilanggar:</p>
+<figure class="formula"><p class="lead-in"><code>F(x) = f(x) + r * max(0, g(x))^2
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>F(x)</code> = objective yang diminimumkan optimizer, <code>f(x)</code> = objective asli, <code>g(x)</code> = constraint dalam bentuk <code>g(x) &lt;= 0</code>, <code>r</code> = bobot penalty. Bila constraint terpenuhi, <code>max(0, g(x)) = 0</code> sehingga <code>F = f</code>. Bila dilanggar, denda mendorong solusi kembali ke daerah layak.</p>
+<p>Bobot <code>r</code> menentukan perilaku. Terlalu kecil: solver menerima solusi yang melanggar batas. Terlalu besar: permukaan menjadi curam dan pencarian kaku. Praktik umum: mulai dari <code>r</code> kecil, naikkan bertahap, atau pakai penalti yang diskalakan terhadap besaran objective.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Perbaikan (repair)</h3>
+<p>Kandidat yang melanggar batas diproyeksikan kembali ke daerah layak sebelum dievaluasi. Contoh: bila <code>Cb</code> keluar dari <code>[0,70; 0,85]</code>, potong ke batas terdekat. Repair menjaga semua kandidat layak, tetapi bisa mengurangi keragaman populasi.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Aturan kelayakan</h3>
+<p>Bandingkan dua kandidat: kandidat layak selalu lebih baik daripada kandidat tidak layak, berapa pun objective-nya. Di antara dua kandidat tidak layak, yang pelanggarannya lebih kecil lebih baik. Aturan ini dipakai pada GA dan PSO untuk masalah dengan constraint keras.</p>
+<hr>
+<h2 class="sec">7. Model Hambatan untuk Contoh</h2>
+<p>Model ini dipakai bersama modul Python for Optimization. Semua asumsi diberi label.</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Geometri dan berat</h3>
+<figure class="formula formula--data"><p class="lead-in"><code>nabla = Cb * L * B * T
+Delta = rho * nabla
+LWT   = 0,15 * Delta
+DWT   = Delta - LWT = 0,85 * Delta
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>nabla</code> = volume displasemen (m³), <code>Delta</code> = displacement (t), <code>rho</code> = massa jenis air laut 1,025 t/m³, <code>LWT</code> = lightweight (t), <code>DWT</code> = deadweight (t). Asumsi <code>LWT = 0,15*Delta</code> adalah penyederhanaan; kapal nyata punya rasio LWT/Delta yang bergantung tipe dan ukuran.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Tahanan</h3>
+<figure class="formula formula--data"><p class="lead-in"><code>S  = L * (1,7*T + Cb*B)
+Fn = Vs / sqrt(g*L)
+Rn = Vs * L / nu
+Cf = 0,075 / (log10(Rn) - 2)^2
+Cw = Fn^4
+Rt = 0,5 * rho * Vs^2 * S * (Cf + Cw)
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>S</code> = luas permukaan basah (m²), <code>Vs</code> = kecepatan kapal (m/s), <code>g</code> = 9,81 m/s², <code>nu</code> = viskositas kinematik 1,19e-6 m²/s, <code>Cf</code> = koefisien gesek ITTC-57, <code>Cw</code> = koefisien gelombang (pendekatan <code>Fn^4</code>), <code>Rt</code> = tahanan total (N), <code>rho</code> = 1.025 kg/m³ dalam satuan SI. Asumsi <code>S</code> dan <code>Cw</code> adalah penyederhanaan untuk latihan, bukan rumus desain.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Daya</h3>
+<figure class="formula"><p class="lead-in"><code>EHP = Rt * Vs
+Psh = EHP / eta
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>EHP</code> = daya efektif (W), <code>Psh</code> = daya poros (W), <code>eta</code> = efisiensi total 0,60 (asumsi, mencakup efisiensi propulsif dan mekanis). Untuk kapal nyata, <code>eta</code> dihitung dari efisiensi hull, propeller, dan poros.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Kecepatan dan parameter tetap</h3>
+<p>Kecepatan <code>Vs = 15 knot = 7,716 m/s</code>, <code>rho = 1.025 kg/m³</code>, <code>nu = 1,19e-6 m²/s</code>, <code>g = 9,81 m/s²</code>, <code>eta = 0,60</code>. Semua tetap selama optimasi. Yang berubah hanya variabel desain.</p>
+<hr>
+<h2 class="sec">8. Rumusan Contoh</h2>
+<p><strong>Variabel:</strong> <code>Cb</code> dan <code>r = L/B</code>, dengan <code>B = 32 m</code> dan <code>T = 11 m</code> dibekukan.</p>
+<figure class="formula formula--data"><pre><code>minimize    Psh(Cb, r)
+subject to  DWT(Cb, r) &gt;= 40.000
+            0,70 &lt;= Cb &lt;= 0,85
+            5,5  &lt;= r  &lt;= 6,5
+</code></pre></figure>
+<p>Karena <code>B</code> dan <code>T</code> tetap, <code>L = r*B</code>. Titik desain awal: <code>Cb = 0,80</code>, <code>r = 6,0</code> (L = 192 m). Daya awal <code>Psh = 8,310 MW</code>. Hasil optimasi: <code>Cb = 0,70</code>, <code>r = 5,823</code> (L = 186,3 m), <code>Psh = 7,684 MW</code>, turun 7,5%.</p>
+<hr>
+<h2 class="sec">9. Studi Kasus: Tiga Metode, Satu Jawaban</h2>
+<p>Masalah dua variabel di atas diselesaikan dengan tiga metode gradient-free: Nelder-Mead, PSO, dan GA, masing-masing dengan penanganan constraint penalty.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th><code>Cb</code></th>
+<th><code>r</code></th>
+<th><code>L</code> (m)</th>
+<th><code>Psh</code> (MW)</th>
+<th>Evaluasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nelder-Mead</td>
+<td>0,7000</td>
+<td>5,8229</td>
+<td>186,33</td>
+<td>7,6842</td>
+<td>204</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>0,7000</td>
+<td>5,8227</td>
+<td>186,33</td>
+<td>7,6844</td>
+<td>sekitar 12.000</td>
+</tr>
+<tr>
+<td>GA</td>
+<td>0,7004</td>
+<td>5,8195</td>
+<td>186,22</td>
+<td>7,6863</td>
+<td>sekitar 15.000</td>
+</tr>
+<tr>
+<td>Grid halus</td>
+<td>0,7000</td>
+<td>5,8250</td>
+<td>186,40</td>
+<td>7,6847</td>
+<td>240.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ketiga metode mencapai titik yang praktis sama (Psh 7,684 sampai 7,686 MW), dengan biaya evaluasi berbeda jauh. Grid halus memberi acuan hampir eksak tetapi mahal. Nelder-Mead paling hemat. PSO dan GA lebih mahal tetapi lebih tahan terhadap multimodalitas.</p>
+<p>Pelajaran: bila masalah halus dan berdimensi rendah, Nelder-Mead cukup. PSO dan GA berguna ketika permukaan objective kasar atau punya banyak lembah. Memilih metode termahal untuk masalah sederhana adalah pemborosan; memilih metode lokal untuk masalah multimodal adalah kesalahan.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Formulasi constraint dengan tanda salah.</strong>
+- Penyebab: menulis <code>DWT &gt;= 40.000</code> langsung ke solver yang menuntut <code>g &lt;= 0</code>.
+- Perbaikan: ubah ke <code>40.000 - DWT &lt;= 0</code>. Periksa tanda sebelum menjalankan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Bobot penalty terlalu kecil.</strong>
+- Penyebab: solver mengabaikan constraint dan memberi solusi tidak layak dengan objective rendah.
+- Perbaikan: naikkan bobot penalty atau pakai aturan kelayakan. Selalu periksa apakah solusi akhir memenuhi constraint.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menganggap satu jalan sudah optimum global.</strong>
+- Penyebab: metode lokal berhenti di lembah pertama.
+- Perbaikan: ulangi dari beberapa titik awal (restart), atau pakai PSO/GA untuk masalah multimodal.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Bound variabel tidak realistis.</strong>
+- Penyebab: batas Cb 0,70 sampai 0,85 dipakai tanpa memeriksa stabilitas atau volume.
+- Perbaikan: turunkan bound dari aturan desain, bukan dari angka bulat. Periksa arti fisika setiap batas.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Objective dan constraint saling bertentangan.</strong>
+- Penyebab: menuntut DWT besar dengan L dan B yang terlalu kecil.
+- Perbaikan: periksa apakah feasible region tidak kosong. Uji satu titik layak sebelum menjalankan optimizer.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Mengevaluasi objective di luar batas.</strong>
+- Penyebab: metode tanpa bound (Nelder-Mead) mengambil langkah keluar dari domain fisika (Cb negatif, L negatif).
+- Perbaikan: beri penalty di luar bound atau proyeksikan ke batas (repair). Jangan biarkan solver menghitung akar bilangan negatif.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li><strong>Optimasi</strong> = minimize objective terhadap design variable selama constraint terpenuhi. Formulasi yang benar lebih penting daripada metode yang canggih.</li>
+<li><strong>Constraint</strong> ditulis dalam bentuk baku <code>g(x) &lt;= 0</code>; salah tanda adalah bug paling umum.</li>
+<li><strong>Optimum</strong> bisa jatuh di batas. Periksa apakah batas itu realistis.</li>
+<li><strong>Nelder-Mead</strong> memakai simplex dan hemat evaluasi; cocok untuk dimensi rendah dan permukaan halus.</li>
+<li><strong>PSO</strong> dan <strong>GA</strong> menjelajah banyak titik dan lebih tahan multimodal, dengan biaya evaluasi lebih besar.</li>
+<li><strong>Penanganan constraint</strong> lewat penalty, repair, atau aturan kelayakan; bobot penalty menentukan apakah solusi layak.</li>
+<li>Model hambatan di modul ini disederhanakan. Angka dipakai untuk melatih mekanika optimasi, bukan untuk memutuskan desain kapal nyata.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<p><em>Model hambatan dan seluruh asumsi (<code>LWT = 0,15*Delta</code>, <code>S = L(1,7T + Cb*B)</code>, <code>Cw = Fn^4</code>, <code>eta = 0,60</code>) adalah penyederhanaan untuk latihan, bukan rumus desain atau keluaran program komersial. Kapal acuan optimasi adalah handysize product tanker, berbeda dari kapal 120 m di modul CAD karena syarat DWT 40.000 ton. Semua angka dari perhitungan yang dapat diulang.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

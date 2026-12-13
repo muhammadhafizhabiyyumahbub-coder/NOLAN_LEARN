@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL PRG-11 - PYTHON FOR OPTIMIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>MODUL PRG-11 - PYTHON FOR OPTIMIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; MODUL PRG-11 - PYTHO</span><span>PRG-11</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL PRG-11 - PYTHON FOR OPTIMIZATION</h1>
+<p><em>Sumber utama: dokumentasi SciPy (<code>scipy.optimize</code>), dasar optimasi numerik, materi Optimization (NAV-17). Rincian sitasi di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari konsep ke kode</h3>
+<p>Modul Optimization mengajarkan formulasi dan metode gradient-free dengan contoh dua variabel. Modul ini mengubah konsep itu menjadi kode: alih-alih menulis Nelder-Mead atau PSO sendiri, pelajar memakai pustaka yang sudah teruji. <strong>SciPy</strong> menyediakan <code>minimize</code> untuk pencarian lokal dengan constraint dan <code>differential_evolution</code> untuk pencarian global.</p>
+<p>Alasannya praktis. Menulis optimizer sendiri berguna untuk memahami mekanisme, tetapi untuk pekerjaan nyata pustaka lebih aman: penanganan constraint, toleransi, dan kasus tepi sudah diuji bertahun-tahun. Tugas insinyur adalah merumuskan masalah dengan benar, memilih metode yang sesuai, lalu memeriksa hasilnya dengan kritis.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika modul</h3>
+<figure class="formula formula--data"><pre><code>model kapal (Psh, DWT)  -&gt;  objective + constraint  -&gt;  pilih method  -&gt;  jalankan  -&gt;  periksa hasil
+                                                                             |
+                                              multi-objective (Pareto)  &lt;-  tradeoff
+</code></pre></figure>
+<p>Tiga hal menentukan keberhasilan: <strong>model yang benar</strong>, <strong>rumusan constraint yang benar</strong>, dan <strong>pembacaan hasil yang kritis</strong>. Kesalahan pada salah satunya menghasilkan angka yang terlihat meyakinkan tetapi salah.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SciPy</td>
+<td>SciPy</td>
+<td>Pustaka Python untuk komputasi ilmiah</td>
+</tr>
+<tr>
+<td><code>scipy.optimize</code></td>
+<td>SciPy optimize</td>
+<td>Modul optimasi di SciPy</td>
+</tr>
+<tr>
+<td><code>minimize</code></td>
+<td>minimize</td>
+<td>Fungsi pencarian minimum lokal</td>
+</tr>
+<tr>
+<td><code>differential_evolution</code></td>
+<td>Differential evolution</td>
+<td>Pencarian global berbasis populasi</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Method</td>
+<td>Algoritma yang dipakai <code>minimize</code></td>
+</tr>
+<tr>
+<td>SLSQP</td>
+<td>Sequential least squares programming</td>
+<td>Metode lokal yang menangani constraint</td>
+</tr>
+<tr>
+<td>Nelder-Mead</td>
+<td>Nelder-Mead</td>
+<td>Metode simplex tanpa turunan</td>
+</tr>
+<tr>
+<td>L-BFGS-B</td>
+<td>L-BFGS-B</td>
+<td>Metode kuasi-Newton dengan bounds</td>
+</tr>
+<tr>
+<td>trust-constr</td>
+<td>Trust-region constrained</td>
+<td>Metode trust-region untuk constraint umum</td>
+</tr>
+<tr>
+<td>Bounds</td>
+<td>Bounds</td>
+<td>Batas bawah dan atas variabel</td>
+</tr>
+<tr>
+<td>Constraint <code>ineq</code></td>
+<td>Inequality constraint</td>
+<td>Batas berbentuk <code>fun(x) &gt;= 0</code> di SciPy</td>
+</tr>
+<tr>
+<td>Constraint <code>eq</code></td>
+<td>Equality constraint</td>
+<td>Batas berbentuk <code>fun(x) = 0</code> di SciPy</td>
+</tr>
+<tr>
+<td>Objective</td>
+<td>Objective function</td>
+<td>Fungsi yang diminimumkan</td>
+</tr>
+<tr>
+<td>Penalty</td>
+<td>Penalty</td>
+<td>Denda yang ditambahkan ke objective</td>
+</tr>
+<tr>
+<td>Feasible</td>
+<td>Feasible</td>
+<td>Memenuhi semua constraint</td>
+</tr>
+<tr>
+<td>Infeasible</td>
+<td>Infeasible</td>
+<td>Melanggar minimal satu constraint</td>
+</tr>
+<tr>
+<td>Local optimum</td>
+<td>Local optimum</td>
+<td>Minimum di lingkungan dekatnya</td>
+</tr>
+<tr>
+<td>Global optimum</td>
+<td>Global optimum</td>
+<td>Minimum di seluruh daerah layak</td>
+</tr>
+<tr>
+<td>Multimodal</td>
+<td>Multimodal</td>
+<td>Banyak lembah</td>
+</tr>
+<tr>
+<td>Population</td>
+<td>Population</td>
+<td>Kumpulan kandidat (DE dan GA)</td>
+</tr>
+<tr>
+<td>Mutation</td>
+<td>Mutation</td>
+<td>Perubahan acak pada DE dan GA</td>
+</tr>
+<tr>
+<td>Recombination</td>
+<td>Recombination (crossover)</td>
+<td>Penggabungan gen pada DE</td>
+</tr>
+<tr>
+<td><code>polish</code></td>
+<td>Polish</td>
+<td>Penyempurnaan lokal setelah DE</td>
+</tr>
+<tr>
+<td><code>workers</code></td>
+<td>Workers</td>
+<td>Proses paralel untuk evaluasi</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>Seed</td>
+<td>Benih acak agar hasil dapat diulang</td>
+</tr>
+<tr>
+<td><code>tol</code></td>
+<td>Tolerance</td>
+<td>Ambang berhenti</td>
+</tr>
+<tr>
+<td><code>maxiter</code></td>
+<td>Maximum iterations</td>
+<td>Batas jumlah iterasi</td>
+</tr>
+<tr>
+<td><code>nfev</code></td>
+<td>Number of function evaluations</td>
+<td>Jumlah evaluasi objective</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>Success flag</td>
+<td>Penanda solver selesai normal</td>
+</tr>
+<tr>
+<td><code>nit</code></td>
+<td>Number of iterations</td>
+<td>Jumlah iterasi</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td>Solver message</td>
+<td>Pesan penutup solver</td>
+</tr>
+<tr>
+<td>Constraint aktif</td>
+<td>Active constraint</td>
+<td>Constraint yang terpenuhi tepat di batasnya</td>
+</tr>
+<tr>
+<td>Pareto front</td>
+<td>Pareto front</td>
+<td>Himpunan solusi tidak terdominasi</td>
+</tr>
+<tr>
+<td>Dominasi</td>
+<td>Dominance</td>
+<td>Solusi A mengalahkan B di semua objective</td>
+</tr>
+<tr>
+<td>NSGA-II</td>
+<td>Non-dominated sorting GA II</td>
+<td>Algoritma multi-objective populer</td>
+</tr>
+<tr>
+<td>Crowding distance</td>
+<td>Crowding distance</td>
+<td>Ukuran kerapatan pada NSGA-II</td>
+</tr>
+<tr>
+<td>Weighted sum</td>
+<td>Weighted sum</td>
+<td>Menggabungkan objective dengan bobot</td>
+</tr>
+<tr>
+<td>Epsilon-constraint</td>
+<td>Epsilon-constraint</td>
+<td>Satu objective dibatasi, lainnya dioptimalkan</td>
+</tr>
+<tr>
+<td>Scalarization</td>
+<td>Scalarization</td>
+<td>Mengubah multi-objective menjadi satu objective</td>
+</tr>
+<tr>
+<td>Tradeoff</td>
+<td>Tradeoff</td>
+<td>Pertukaran antar objective</td>
+</tr>
+<tr>
+<td>Daya poros</td>
+<td>Shaft power (Psh)</td>
+<td>Daya ke poros (W)</td>
+</tr>
+<tr>
+<td>Deadweight</td>
+<td>Deadweight (DWT)</td>
+<td>Berat muatan dan persediaan (t)</td>
+</tr>
+<tr>
+<td>Displacement</td>
+<td>Displacement (Delta)</td>
+<td>Berat air yang dipindahkan (t)</td>
+</tr>
+<tr>
+<td>Lightweight</td>
+<td>Lightweight (LWT)</td>
+<td>Berat kapal kosong (t)</td>
+</tr>
+<tr>
+<td>Koefisien blok</td>
+<td>Block coefficient (Cb)</td>
+<td>Rasio volume terhadap kotak L x B x T</td>
+</tr>
+<tr>
+<td>Froude number</td>
+<td>Froude number (Fn)</td>
+<td>Perbandingan kecepatan dengan akar gL</td>
+</tr>
+<tr>
+<td>Reynolds number</td>
+<td>Reynolds number (Rn)</td>
+<td>Perbandingan inersia dan viskositas</td>
+</tr>
+<tr>
+<td>Tahanan total</td>
+<td>Total resistance (Rt)</td>
+<td>Jumlah tahanan gesek dan gelombang (N)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Peta <code>scipy.optimize</code></h2>
+<h3 class="subsec"><span class="h3num">3.1</span> <code>minimize</code>: pencarian lokal</h3>
+<p>Bentuk panggilan <code>minimize</code>:</p>
+<figure class="formula formula--data"><pre><code>from scipy.optimize import minimize
+
+res = minimize(
+    fun,            # objective: fun(x) -&gt; float
+    x0,             # tebakan awal: array
+    method=&quot;SLSQP&quot;, # algoritma
+    bounds=bounds,  # daftar (min, max) per variabel
+    constraints=constraints,
+    options={&quot;maxiter&quot;: 1000, &quot;ftol&quot;: 1e-9},
+)
+</code></pre></figure>
+<p><code>x0</code> adalah titik awal. <code>bounds</code> membatasi tiap variabel. <code>constraints</code> berisi daftar batas. <code>options</code> mengatur toleransi dan batas iterasi. Setelah selesai, <code>res.x</code> adalah solusi, <code>res.fun</code> nilai objective, <code>res.success</code> status, <code>res.nit</code> jumlah iterasi, <code>res.nfev</code> jumlah evaluasi.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Bounds</h3>
+<figure class="formula"><pre><code>bounds = [(160, 210), (28, 36), (10, 13), (0.70, 0.85)]
+</code></pre></figure>
+<p>Setiap tuple adalah (batas bawah, batas atas) untuk satu variabel. Gunakan <code>None</code> untuk satu sisi, misalnya <code>(0, None)</code> berarti non-negatif tanpa batas atas. Batas yang realistis berasal dari aturan desain, bukan dari angka bulat sembarang.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Constraint SciPy</h3>
+<p>SciPy menulis constraint sebagai kamus:</p>
+<figure class="formula formula--data"><pre><code>constraints = [
+    {&quot;type&quot;: &quot;ineq&quot;, &quot;fun&quot;: lambda x: x[0] - 40000.0},   # x[0] &gt;= 40000
+    {&quot;type&quot;: &quot;eq&quot;,   &quot;fun&quot;: lambda x: x[0] - 6.0 * x[1]}, # x[0] = 6*x[1]
+]
+</code></pre></figure>
+<p>Arti yang mudah diingat: <code>"ineq"</code> berarti <code>fun(x) &gt;= 0</code>, dan <code>"eq"</code> berarti <code>fun(x) == 0</code>. Ini <strong>kebalikan</strong> dari bentuk baku buku teks (<code>g(x) &lt;= 0</code>), jadi perhatikan tanda. Menulis <code>DWT - 40000</code> berarti DWT minimal 40000. Menulis <code>40000 - DWT</code> justru berarti DWT maksimal 40000. Salah tanda adalah bug paling umum.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Memilih metode</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Turunan</th>
+<th>Constraint</th>
+<th>Cocok untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nelder-Mead</td>
+<td>Tidak</td>
+<td>Tidak langsung</td>
+<td>Dimensi rendah, objective tidak halus</td>
+</tr>
+<tr>
+<td>L-BFGS-B</td>
+<td>Ya (numerik)</td>
+<td>Hanya bounds</td>
+<td>Masalah besar tanpa constraint umum</td>
+</tr>
+<tr>
+<td>SLSQP</td>
+<td>Ya (numerik)</td>
+<td>Pertidaksamaan dan kesamaan</td>
+<td>Masalah kecil sampai sedang dengan constraint</td>
+</tr>
+<tr>
+<td>trust-constr</td>
+<td>Ya</td>
+<td>Constraint umum, bounds</td>
+<td>Masalah dengan constraint rumit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk masalah kapal dengan constraint DWT dan bounds, <strong>SLSQP</strong> adalah pilihan awal yang baik: cepat, menangani pertidaksamaan dan kesamaan, dan stabil untuk dimensi rendah. Bila tersangka multimodal, jalankan beberapa titik awal atau pakai <code>differential_evolution</code>.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> <code>differential_evolution</code>: pencarian global</h3>
+<figure class="formula formula--data"><pre><code>from scipy.optimize import differential_evolution
+
+res = differential_evolution(
+    fun,                 # objective
+    bounds,              # batas
+    seed=5,              # agar dapat diulang
+    maxiter=500,
+    popsize=18,
+    tol=1e-10,
+    polish=True,         # penyempurnaan lokal di akhir
+)
+</code></pre></figure>
+<p><code>differential_evolution</code> (DE) adalah algoritma evolusi: populasi kandidat, mutasi, dan rekombinasi. Ia menjelajah seluruh ruang batas, sehingga lebih tahan terhadap banyak lembah. Harganya: evaluasi jauh lebih banyak daripada <code>minimize</code>. <code>polish=True</code> menjalankan optimasi lokal di akhir untuk memperhalus solusi.</p>
+<hr>
+<h2 class="sec">4. <code>minimize</code> dengan Constraint</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Merumuskan objective</h3>
+<p>Untuk contoh kapal, objective adalah daya poros:</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+RHO, NU, G, ETA, VS = 1025.0, 1.19e-6, 9.81, 0.60, 15 * 0.514444
+
+def ship(x):
+    L, B, T, Cb = x
+    nabla = Cb * L * B * T
+    delta = RHO * nabla / 1000.0
+    dwt = 0.85 * delta
+    S = L * (1.7 * T + Cb * B)
+    Fn = VS / np.sqrt(G * L)
+    Rn = VS * L / NU
+    Cf = 0.075 / (np.log10(Rn) - 2) ** 2
+    Rt = 0.5 * RHO * VS**2 * S * (Cf + Fn**4)
+    psh = Rt * VS / ETA
+    return {&quot;nabla&quot;: nabla, &quot;delta&quot;: delta, &quot;dwt&quot;: dwt,
+            &quot;S&quot;: S, &quot;Fn&quot;: Fn, &quot;Rt&quot;: Rt, &quot;psh&quot;: psh}
+
+def objective(x):
+    return ship(x)[&quot;psh&quot;] / 1e6      # MW
+</code></pre></figure>
+<p>Mengembalikan kamus dari satu fungsi membuat semua besaran turunan tersedia untuk pemeriksaan, bukan hanya objective. Ini kebiasaan yang berguna: setelah optimasi, periksa DWT, S, dan Rt dari fungsi yang sama, bukan menghitung ulang dengan kode berbeda.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Merumuskan constraint</h3>
+<figure class="formula formula--data"><pre><code>bounds = [(160, 210), (28, 36), (10, 13), (0.70, 0.85)]
+
+constraints = [
+    {&quot;type&quot;: &quot;ineq&quot;, &quot;fun&quot;: lambda x: ship(x)[&quot;dwt&quot;] - 40000.0},  # DWT &gt;= 40000
+    {&quot;type&quot;: &quot;ineq&quot;, &quot;fun&quot;: lambda x: 6.5 - x[0] / x[1]},         # L/B &lt;= 6.5
+    {&quot;type&quot;: &quot;ineq&quot;, &quot;fun&quot;: lambda x: 2.6 - x[1] / x[2]},         # B/T &lt;= 2.6
+    {&quot;type&quot;: &quot;ineq&quot;, &quot;fun&quot;: lambda x: 12.5 - x[2]},               # T &lt;= 12.5
+]
+</code></pre></figure>
+<p>Setiap <code>fun</code> mengembalikan nilai yang harus <code>&gt;= 0</code>. Constraint rasio L/B dan B/T ditulis sebagai selisih agar sesuai format SciPy. Batas <code>0,70 &lt;= Cb &lt;= 0,85</code> cukup lewat <code>bounds</code>, tidak perlu constraint terpisah.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Menjalankan SLSQP</h3>
+<figure class="formula formula--data"><pre><code>res = minimize(
+    objective, [192.0, 32.0, 11.0, 0.80],
+    method=&quot;SLSQP&quot;, bounds=bounds, constraints=constraints,
+    options={&quot;maxiter&quot;: 2000, &quot;ftol&quot;: 1e-12},
+)
+print(res.success, res.x, res.fun)
+</code></pre></figure>
+<p>Setelah selesai, periksa <code>res.success</code>. Bila <code>False</code>, baca <code>res.message</code> dan periksa apakah feasible region kosong, constraint bertentangan, atau titik awal buruk.</p>
+<hr>
+<h2 class="sec">5. <code>differential_evolution</code> dan Penalty</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Kapan memakai DE</h3>
+<p>DE dipakai ketika:
+- Objective kasar atau tidak halus (misalnya hasil simulasi).
+- Diduga ada banyak lembah.
+- Metode lokal dari beberapa titik awal memberi hasil berbeda.</p>
+<p>DE tidak menerima kamus constraint <code>"ineq"</code> seperti <code>minimize</code>, tetapi menerima <code>NonlinearConstraint</code> sejak SciPy 1.11 (§5.4). Pada versi lama, constraint dipindahkan ke fungsi penalty (§5.2). Batas <code>bounds</code> selalu bisa dipakai langsung.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Penalty</h3>
+<figure class="formula formula--data"><pre><code>def penalized(x):
+    L, B, T, Cb = x
+    p = ship(x)
+    pen = max(0.0, 40000.0 - p[&quot;dwt&quot;]) ** 2 * 1e-3
+    pen += 1e4 * max(0.0, x[0] / x[1] - 6.5) ** 2
+    pen += 1e4 * max(0.0, x[1] / x[2] - 2.6) ** 2
+    pen += 1e4 * max(0.0, x[2] - 12.5) ** 2
+    return p[&quot;psh&quot;] / 1e6 + pen
+</code></pre></figure>
+<p>Bobot penalty harus cukup besar untuk menghukum pelanggaran, tetapi tidak terlalu besar sehingga permukaan menjadi curam. Skalakan terhadap besaran objective: objective sekitar 8 (MW), denda pelanggaran 100 ton DWT sekitar <code>(100)^2 * 1e-3 = 10</code>, sudah cukup menonjol.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Batas acak</h3>
+<p><code>seed</code> membuat hasil dapat diulang. Tanpanya, dua kali jalan dapat memberi angka berbeda. Untuk laporan, selalu catat <code>seed</code>, versi SciPy, dan <code>nfev</code> agar hasil dapat direproduksi.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Constraint langsung dengan <code>NonlinearConstraint</code></h3>
+<p>SciPy 1.11 ke atas menerima constraint pada <code>differential_evolution</code>. Batas DWT dan rasio bentuk ditulis sekali, tanpa fungsi penalty:</p>
+<figure class="formula formula--data"><pre><code>from scipy.optimize import differential_evolution, NonlinearConstraint
+
+cons = (
+    NonlinearConstraint(lambda x: ship(x)[&quot;dwt&quot;], 40000.0, np.inf),
+    NonlinearConstraint(lambda x: x[0] / x[1], 0.0, 6.5),
+    NonlinearConstraint(lambda x: x[1] / x[2], 0.0, 2.6),
+    NonlinearConstraint(lambda x: x[2], 0.0, 12.5),
+)
+de = differential_evolution(
+    objective, bounds, constraints=cons,
+    seed=5, maxiter=500, popsize=18, tol=1e-10, polish=True,
+)
+print(de.success, np.round(de.x, 4), round(de.fun, 4), de.nfev)
+print(&quot;DWT =&quot;, round(ship(de.x)[&quot;dwt&quot;], 2), &quot;t&quot;)
+</code></pre></figure>
+<figure class="formula"><pre><code>True [193.1404  29.7139  11.4284   0.7   ] 7.552 11618
+DWT = 40000.0 t
+</code></pre></figure>
+<p>Nilai DWT sekarang tepat 40.000,0 t, sedangkan penalty di §5.2 menyisakan 0,036 t. Argumen ketiga <code>NonlinearConstraint</code> adalah batas atas; <code>np.inf</code> berarti tanpa batas atas. Pada <code>seed</code> yang sama, versi ini memakai 11.618 evaluasi, lebih sedikit daripada penalty (15.207); jangan generalisasi angka itu ke masalah lain.</p>
+<p>Saat <code>polish=True</code>, SciPy kadang menulis <code>UserWarning: delta_grad == 0.0</code> di stderr. Peringatan itu berasal dari optimasi lokal SLSQP di akhir, bukan tanda solusi gagal; periksa <code>de.success</code> dan kelayakan <code>de.x</code>.</p>
+<hr>
+<h2 class="sec">6. Optimasi Multi-Objective</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Masalah dengan banyak tujuan</h3>
+<p>Sering desain punya lebih dari satu tujuan: minimumkan daya <strong>dan</strong> maksimumkan deadweight. Tujuan ini saling tarik-menarik. Tidak ada satu solusi terbaik; ada <strong>keluarga solusi</strong> yang sama-sama tidak terkalahkan. Keluarga itu disebut <strong>Pareto front</strong>.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Dominasi</h3>
+<p>Solusi A <strong>mendominasi</strong> B bila A paling tidak sama baik di semua objective dan lebih baik di minimal satu. Solusi yang tidak didominasi siapa pun adalah <strong>Pareto optimal</strong>. Pareto front adalah kumpulan solusi Pareto optimal di ruang objective.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> NSGA-II</h3>
+<p><strong>NSGA-II</strong> (Non-dominated Sorting Genetic Algorithm II) adalah algoritma multi-objective populer. Ia menyortir populasi menjadi beberapa lapisan berdasarkan dominasi, lalu memakai <strong>crowding distance</strong> untuk menjaga keragaman di sepanjang Pareto front. Hasilnya adalah sekumpulan solusi, bukan satu titik.</p>
+<p>SciPy tidak menyediakan NSGA-II. Untuk memakainya, pasang pustaka khusus seperti <code>pymoo</code>:</p>
+<figure class="formula"><pre><code>pip install pymoo
+</code></pre></figure>
+<p>Modul ini tidak memasang <code>pymoo</code>; NSGA-II dijelaskan sebagai konsep. Pareto front di Contoh C dihitung dengan cara yang lebih sederhana: sapuan batas DWT memakai <code>minimize</code>, yang menghasilkan titik-titik tradeoff (DWT, Psh).</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Scalarization sederhana</h3>
+<p>Cara paling sederhana menghasilkan satu kompromi adalah <strong>weighted sum</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>F(x) = w * f1(x) - (1-w) * f2(x)
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>w</code> = bobot 0 sampai 1, <code>f1</code> = Psh (diminimumkan), <code>f2</code> = DWT (dimaksimumkan, karena itu dikurangi). Mengubah <code>w</code> menghasilkan titik berbeda di sepanjang tradeoff. Kelemahan weighted sum: ia tidak menemukan bagian Pareto front yang cekung. Untuk front lengkap, pakai NSGA-II atau epsilon-constraint.</p>
+<h3 class="subsec"><span class="h3num">6.5</span> Epsilon-constraint</h3>
+<p>Cara lain: optimalkan satu objective, batasi yang lain.</p>
+<figure class="formula"><pre><code>minimize  Psh(x)
+subject to DWT(x) &gt;= DWT_target
+</code></pre></figure>
+<p>Menaikkan <code>DWT_target</code> sedikit demi sedikit menghasilkan satu titik Pareto per target. Cara ini dipakai di Contoh C, dan lebih mudah ditafsirkan daripada weighted sum untuk masalah kapal: "berapa daya minimum untuk membawa 45.000 ton?".</p>
+<hr>
+<h2 class="sec">7. Model Kapal (Sama dengan Modul Optimization)</h2>
+<figure class="formula formula--data"><p class="lead-in"><code>nabla = Cb * L * B * T
+Delta = rho * nabla
+LWT   = 0,15 * Delta
+DWT   = 0,85 * Delta
+S     = L * (1,7*T + Cb*B)
+Fn    = Vs / sqrt(g*L)
+Rn    = Vs * L / nu
+Cf    = 0,075 / (log10(Rn) - 2)^2
+Cw    = Fn^4
+Rt    = 0,5 * rho * Vs^2 * S * (Cf + Cw)
+EHP   = Rt * Vs
+Psh   = EHP / eta
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>rho = 1025 kg/m³</code> (sama dengan 1,025 t/m³), <code>nu = 1,19e-6 m²/s</code>, <code>g = 9,81 m/s²</code>, <code>eta = 0,60</code>, <code>Vs = 15 knot = 7,716 m/s</code>. Model dan asumsinya sama dengan modul Optimization, sehingga hasil kedua modul dapat dibandingkan langsung.</p>
+<hr>
+<h2 class="sec">8. Rumusan Contoh (Empat Variabel)</h2>
+<figure class="formula formula--data"><pre><code>minimize    Psh(L, B, T, Cb)
+subject to  DWT(L, B, T, Cb) &gt;= 40.000
+            L/B &lt;= 6,5
+            B/T &lt;= 2,6
+            T   &lt;= 12,5
+            160 &lt;= L &lt;= 210
+            28  &lt;= B &lt;= 36
+            10  &lt;= T &lt;= 13
+            0,70 &lt;= Cb &lt;= 0,85
+</code></pre></figure>
+<p>Titik awal: <code>L = 192</code>, <code>B = 32</code>, <code>T = 11</code>, <code>Cb = 0,80</code> (titik yang sama dengan modul Optimization). Daya awal <code>Psh = 8,310 MW</code>.</p>
+<p>Hasil SLSQP: <code>L = 193,14 m</code>, <code>B = 29,71 m</code>, <code>T = 11,43 m</code>, <code>Cb = 0,70</code>, <code>Psh = 7,552 MW</code>, <code>DWT = 40.000 t</code>. Turun 9,1% dari titik awal. Empat constraint aktif: DWT, L/B = 6,5, B/T = 2,6, dan Cb = 0,70.</p>
+<hr>
+<h2 class="sec">9. Studi Kasus: Tradeoff DWT dan Daya</h2>
+<p>Dengan epsilon-constraint, daya minimum dihitung untuk beberapa target DWT:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Target DWT (t)</th>
+<th><code>Psh</code> minimum (MW)</th>
+<th><code>Cb</code></th>
+<th><code>L</code> (m)</th>
+<th><code>B</code> (m)</th>
+<th><code>T</code> (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40.000</td>
+<td>7,552</td>
+<td>0,700</td>
+<td>193,1</td>
+<td>29,71</td>
+<td>11,43</td>
+</tr>
+<tr>
+<td>45.000</td>
+<td>7,899</td>
+<td>0,700</td>
+<td>200,9</td>
+<td>30,90</td>
+<td>11,89</td>
+</tr>
+<tr>
+<td>50.000</td>
+<td>8,233</td>
+<td>0,700</td>
+<td>208,1</td>
+<td>32,01</td>
+<td>12,31</td>
+</tr>
+<tr>
+<td>55.000</td>
+<td>8,621</td>
+<td>0,744</td>
+<td>210,0</td>
+<td>32,31</td>
+<td>12,50</td>
+</tr>
+<tr>
+<td>60.000</td>
+<td>9,037</td>
+<td>0,807</td>
+<td>210,0</td>
+<td>32,50</td>
+<td>12,50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semakin besar muatan yang dituntut, semakin besar daya yang dibutuhkan. Setiap titik adalah solusi Pareto: tidak ada yang bisa menambah DWT tanpa menambah Psh, atau menurunkan Psh tanpa mengurangi DWT. Insinyur memilih titik sesuai kebutuhan operasi dan batas pelabuhan. Ini contoh nyata mengapa optimasi kapal jarang punya satu jawaban.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Salah tanda constraint SciPy.</strong>
+- Penyebab: mengira <code>"ineq"</code> berarti <code>&lt;= 0</code> seperti buku teks.
+- Perbaikan: di SciPy, <code>"ineq"</code> berarti <code>fun(x) &gt;= 0</code>. Tulis <code>40000 - DWT</code> untuk DWT minimal.</div>
+<p><strong>Kesalahan 2: Lupa memeriksa <code>res.success</code>.</strong>
+- Penyebab: langsung memakai <code>res.x</code>.
+- Perbaikan: periksa <code>res.success</code> dan <code>res.message</code>. Solver yang gagal tetap mengembalikan angka, dan angka itu bisa menyesatkan.</p>
+<div class="callout callout--hati"><strong>Kesalahan 3: Titik awal di luar daerah layak tanpa disadari.</strong>
+- Penyebab: titik awal melanggar DWT atau bound.
+- Perbaikan: uji satu titik layak sebelum menjalankan. SLSQP bisa mulai dari luar, tetapi titik awal layak lebih stabil.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Bobot penalty terlalu kecil atau terlalu besar.</strong>
+- Penyebab: nilai denda tidak diskalakan terhadap objective.
+- Perbaikan: skalakan denda agar pelanggaran kecil sudah terasa, lalu periksa apakah solusi akhir benar-benar layak.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Memakai DE untuk masalah halus tanpa alasan.</strong>
+- Penyebab: menganggap metode global selalu lebih baik.
+- Perbaikan: untuk masalah halus berdimensi rendah, SLSQP dari beberapa titik awal lebih hemat. Simpan DE untuk masalah kasar atau multimodal.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Melaporkan satu titik Pareto sebagai "solusi terbaik".</strong>
+- Penyebab: salah paham multi-objective.
+- Perbaikan: laporkan seluruh tradeoff dan jelaskan kriteria pemilihan. Tidak ada solusi terbaik tanpa preferensi.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Hasil tidak dapat diulang.</strong>
+- Penyebab: tidak mencatat <code>seed</code> dan versi pustaka.
+- Perbaikan: catat <code>seed</code>, <code>maxiter</code>, <code>popsize</code>, dan versi SciPy. Untuk laporan, simpan skrip utuh.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li><strong><code>minimize</code></strong> menyelesaikan masalah lokal dengan <code>bounds</code> dan <code>constraints</code>; SLSQP pilihan awal untuk masalah berconstraint.</li>
+<li>Di SciPy, <code>"ineq"</code> berarti <code>fun(x) &gt;= 0</code>, kebalikan bentuk baku buku teks. Perhatikan tanda.</li>
+<li><strong><code>differential_evolution</code></strong> menjelajah seluruh ruang batas, tahan multimodal, dengan biaya evaluasi lebih besar. Constraint ditangani lewat <code>NonlinearConstraint</code> (SciPy 1.11 ke atas) atau penalty pada versi lama.</li>
+<li><strong>Multi-objective</strong> menghasilkan Pareto front, bukan satu solusi. NSGA-II menyelesaikan ini; <code>pymoo</code> menyediakannya, SciPy tidak.</li>
+<li><strong>Epsilon-constraint</strong> (sapuan target DWT) adalah cara mudah dan mudah ditafsirkan untuk tradeoff kapal.</li>
+<li>Selalu periksa <code>res.success</code>, kelayakan constraint, dan arti fisika solusi. Angka yang layak secara matematis belum tentu masuk akal sebagai kapal.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Praktik kode ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>.</p>
+<hr>
+<h2 class="sec">13. NSGA-II secara Rinci (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Pareto dominance (formal)</h3>
+<p>Untuk masalah minimum dengan <code>M</code> objective, solusi <code>a</code> <strong>mendominasi</strong> <code>b</code> (<code>a ≺ b</code>) bila:</p>
+<figure class="formula"><pre><code>∀ m :  f_m(a) ≤ f_m(b)      (tidak lebih buruk di semua objective)
+∃ m :  f_m(a) &lt;  f_m(b)      (lebih baik di minimal satu)
+</code></pre></figure>
+<p>Solusi <strong>Pareto optimal</strong> = tidak didominasi solusi lain mana pun. <strong>Pareto front</strong> = himpunan solusi Pareto optimal di ruang objective. Dua solusi yang saling tidak mendominasi disebut <strong>non-dominated</strong>.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Non-dominated sorting (ranking)</h3>
+<p>NSGA-II menyortir populasi menjadi <strong>lapisan</strong> (front):</p>
+<ol>
+<li><strong>Front 1:</strong> semua solusi yang tidak didominasi siapa pun dalam populasi. Beri peringkat 0.</li>
+<li>Buang front 1, ulangi pada sisanya (front 2, peringkat 1), dan seterusnya.</li>
+</ol>
+<p>Hasilnya tiap individu punya <strong>rank</strong> (<code>r</code> kecil = lebih baik). Ini menggantikan "fitness" skalar pada GA biasa.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Crowding distance</h3>
+<p>Ranking saja membuat populasi menumpuk di satu bagian front. NSGA-II menambah <strong>crowding distance</strong> untuk menjaga keragaman: ukuran seberapa terisolasi satu solusi di sepanjang front. Untuk tiap objective, urutkan solusi, lalu:</p>
+<figure class="formula"><pre><code>cd_i = Σ_m ( f_m(i+1) − f_m(i−1) ) / ( f_m^max − f_m^min )
+</code></pre></figure>
+<p>Titik ujung tiap objective diberi <code>cd = ∞</code> agar batas front tak pernah dibuang. <code>cd</code> besar = solusi di daerah jarang, harus dipertahankan.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Algoritma NSGA-II (tournament + kombinasi)</h3>
+<p>Tiap generasi:</p>
+<ol>
+<li><strong>Seleksi turnamen bertingkat (crowded comparison):</strong> pilih dua individu acak; pemenang = rank lebih kecil; bila rank sama, <code>cd</code> lebih besar menang. Ulangi sampai populasi induk penuh.</li>
+<li><strong>Kawin silang dan mutasi</strong> menghasilkan <strong>offspring</strong> (populasi anak).</li>
+<li><strong>Gabung</strong> induk + anak (<code>R = P ∪ Q</code>), lalu lakukan <strong>non-dominated sorting</strong> pada <code>R</code>.</li>
+<li><strong>Isi generasi baru</strong> front demi front (rank 0, 1, 2, ...) sampai penuh. Bila front terakhir tidak muat, urutkan front itu menurut <strong>crowding distance</strong> menurun dan ambil yang teratas.</li>
+<li>Ulangi sampai kriteria berhenti (jumlah generasi atau front stabil).</li>
+</ol>
+<p class="lead-in"><strong>Simbol:</strong> populasi <code>N</code> tetap; kriteria pemilihan = (rank naik) lalu (<code>cd</code> turun). Elitisme otomatis: front terbaik dari gabungan selalu masuk generasi berikut.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Contoh Python: bi-objective (min Psh, max GM)</h3>
+<p>Masalah: variabel <code>(L, B, T, Cb)</code>; tujuan 1 minimumkan daya poros <code>Psh</code>; tujuan 2 maksimumkan stabilitas <code>GM</code>. Model sama dengan §7, <code>GM</code> bentuk surrogate (label). Implementasi NSGA-II ringkas dengan NumPy (tanpa pustaka <code>pymoo</code>), agar mekanismenya terlihat:</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+RHO, NU, G, ETA, VS = 1025.0, 1.19e-6, 9.81, 0.60, 15 * 0.514444
+
+def evaluate(x):
+    &quot;&quot;&quot;Bi-objective: [Psh (MW, dimim), -GM (m, dimim)].&quot;&quot;&quot;
+    L, B, T, Cb = x
+    S = L * (1.7 * T + Cb * B)
+    Fn = VS / np.sqrt(G * L)
+    Rn = VS * L / NU
+    Cf = 0.075 / (np.log10(Rn) - 2) ** 2
+    Rt = 0.5 * RHO * VS**2 * S * (Cf + Fn**4)
+    psh = Rt * VS / ETA / 1e6                   # MW
+    BM = B**2 / (12.0 * Cb * T)                 # m
+    GM = 0.53 * T + BM - 0.55 * T               # m (surrogate, label)
+    return np.array([psh, -GM])                 # minimalkan keduanya
+
+BOUNDS = np.array([[160, 210], [28, 36], [10, 13], [0.70, 0.85]])
+
+def dominates(a, b):
+    return np.all(a &lt;= b) and np.any(a &lt; b)
+
+def fast_nondominated_sort(F):
+    n = len(F); S = [[] for _ in range(n)]; dom = np.zeros(n, int)
+    fronts = [[]]
+    for p in range(n):
+        for q in range(n):
+            if dominates(F[p], F[q]):
+                S[p].append(q)
+            elif dominates(F[q], F[p]):
+                dom[p] += 1
+        if dom[p] == 0:
+            fronts[0].append(p)
+    i = 0
+    while fronts[i]:
+        nxt = []
+        for p in fronts[i]:
+            for q in S[p]:
+                dom[q] -= 1
+                if dom[q] == 0:
+                    nxt.append(q)
+        i += 1; fronts.append(nxt)
+    return fronts[:-1]
+
+def crowding(F, idx):
+    d = np.zeros(len(idx))
+    if len(idx) &lt;= 2:
+        return d + np.inf
+    for m in range(F.shape[1]):
+        order = np.argsort(F[idx, m])
+        d[order[0]] = d[order[-1]] = np.inf
+        span = F[idx[order[-1]], m] - F[idx[order[0]], m]
+        if span == 0:
+            continue
+        for k in range(1, len(idx) - 1):
+            d[order[k]] += (F[idx[order[k+1]], m] - F[idx[order[k-1]], m]) / span
+    return d
+
+def nsga2(pop=60, gens=120, seed=7):
+    rng = np.random.default_rng(seed)
+    lo, hi = BOUNDS[:, 0], BOUNDS[:, 1]
+    P = rng.uniform(lo, hi, (pop, 4))
+    for _ in range(gens):
+        Q = []                                  # offspring
+        while len(Q) &lt; pop:
+            i, j = rng.integers(0, pop, 2)
+            lam = rng.random(4)
+            for c in (lam * P[i] + (1 - lam) * P[j],
+                      lam * P[j] + (1 - lam) * P[i]):
+                if rng.random() &lt; 0.2:          # mutasi
+                    c = c + rng.normal(0, 0.05 * (hi - lo))
+                Q.append(np.clip(c, lo, hi))
+        R = np.vstack([P, np.array(Q)])
+        F = np.array([evaluate(x) for x in R])
+        fronts = fast_nondominated_sort(F)
+        new = []                                # isi front demi front
+        for fr in fronts:
+            if len(new) + len(fr) &lt;= pop:
+                new.extend(fr)
+            else:
+                cd = crowding(F, fr)
+                new.extend(fr[np.argsort(-cd)][:pop - len(new)])
+                break
+        P = R[new]
+    F = np.array([evaluate(x) for x in P])
+    front = fast_nondominated_sort(F)[0]
+    return P[front], F[front]
+
+X, F = nsga2()
+order = np.argsort(F[:, 0])
+plt.plot(-F[order, 1], F[order, 0], &quot;o-&quot;)       # GM (xf) vs Psh (yf)
+plt.xlabel(&quot;GM (m)  [dimaksimumkan]&quot;)
+plt.ylabel(&quot;Psh (MW)  [diminimumkan]&quot;)
+plt.title(&quot;Pareto front: Psh vs GM&quot;)
+plt.grid(True)
+plt.show()
+</code></pre></figure>
+<p>Setiap titik hasil adalah satu desain Pareto: menambah <code>GM</code> selalu menambah <code>Psh</code>, dan sebaliknya. Insinyur memilih titik sesuai batas stabilitas minimum dan kebutuhan daya.</p>
+<blockquote class="quote"><p><strong>Label:</strong> <code>GM</code> dan <code>Psh</code> di sini bentuk surrogate; pada desain nyata <code>Psh</code> dari resistance/CFD dan <code>GM</code> dari perhitungan stabilitas (NAV-06). Kode bergantung NumPy dan Matplotlib; contoh ini <strong>belum dijalankan</strong> di modul ini (ditulis untuk pembaca), dan <code>seed</code> dicatat agar hasil dapat diulang.</p></blockquote>
+<h3 class="subsec"><span class="h3num">13.6</span> Common mistakes</h3>
+<ul>
+<li>Membaca satu titik Pareto sebagai "solusi terbaik"; tanpa preferensi tak ada titik terbaik.</li>
+<li>Memakai crowding distance tanpa normalisasi objective (satu objective bisa mendominasi jarak).</li>
+<li>Menjalankan terlalu sedikit generasi, lalu menganggap front yang tampak sudah konvergen.</li>
+<li>Lupa <code>seed</code>, sehingga front tidak dapat diulang untuk laporan.</li>
+<li>Membandingkan front dari batas variabel atau model yang berbeda.</li>
+</ul>
+<hr>
+<p><em>Semua keluaran berasal dari eksekusi nyata pada Python 3.13.7 dan 3.14.9, NumPy 2.5.5, SciPy 1.18.1. Model hambatan dan asumsi (<code>S</code>, <code>Cw = Fn^4</code>, <code>LWT = 0,15*Delta</code>, <code>eta = 0,60</code>) adalah penyederhanaan untuk latihan, bukan rumus desain. Angka bukan sertifikat desain kapal.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP CONSTRUCTION II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 07</p>
+<h1>CONTOH PENGERJAAN - SHIP CONSTRUCTION II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 07 &middot; CONTOH PENGERJAAN - </span><span>NAV-14</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP CONSTRUCTION II</h1>
+<p>Contoh berikut dikerjakan langkah demi langkah (Contoh A dan B) atau sebagai penafsiran data uji (Contoh B dan C). Format perhitungan: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>, diakhiri pemeriksaan (cek).</p>
+<p>Kerjakan setelah membaca §3 sampai §7 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: USNA EN400 (stabilitas, peluncuran), ISO 15016 (analisis uji kecepatan), praktik galangan, aturan klasifikasi society dan IACS (siklus survei). Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Kapal latar: L 169 m, B 26 m, T 10 m, Δ 36.031 t (rancangan hipotetis NAV-13). Nilai yang diasumsikan diberi label. Toleransi poros dan ambang getaran mengikuti spesifikasi pabrikan/standar, bukan angka baku modul ini.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Peluncuran: Kecepatan, Sarat Terapung, dan Momen Pengungkit</h2>
+<p><strong>Melatih:</strong> §3.3 (kecepatan), §3.4 (tipping, kedalaman air).</p>
+<h3 class="subsec">Soal</h3>
+<p>Data peluncuran (sebagian diasumsikan):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berat peluncuran (W)</td>
+<td>6.000</td>
+<td>t</td>
+</tr>
+<tr>
+<td>Kemiringan landasan</td>
+<td>1 : 20</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Koefisien gesek (μ)</td>
+<td>0,03</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Jarak tempuh landasan (S)</td>
+<td>120</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Posisi fore poppet dari ujung belakang (x_fp)</td>
+<td>20</td>
+<td>m</td>
+</tr>
+<tr>
+<td>LCG dari ujung belakang</td>
+<td>84,5</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Massa jenis air (ρ)</td>
+<td>1,025</td>
+<td>t/m³</td>
+</tr>
+<tr>
+<td>Sarat desain / ∇ desain</td>
+<td>10,0 m / 35.152 m³</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong> kecepatan di ujung landasan, sarat terapung, dan syarat momen pengungkit.</p>
+<h3 class="subsec">Langkah 1: Sudut landasan</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>tan θ = 1/20 = 0,05</code></p>
+<figure class="formula"><pre><code>θ = arctan(0,05) = 2,862°
+sin θ = 0,049938 ; cos θ = 0,998752
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>θ = 2,86°</code>, <code>sin θ = 0,04994</code>, <code>cos θ = 0,99875</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> kemiringan 1:20 berarti naik 1 m tiap 20 m. Sudut kecil, wajar untuk landasan.</p></blockquote>
+<h3 class="subsec">Langkah 2: Kecepatan di ujung landasan</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>v = √( 2 g S (sin θ − μ cos θ) )</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>2 g S = 2 × 9,81 × 120 = 2.354,4
+sin θ − μ cos θ = 0,049938 − 0,03 × 0,998752 = 0,049938 − 0,029963 = 0,019975
+v = √(2.354,4 × 0,019975) = √47,031
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>v = 6,86 m/s = 13,3 knot</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: (m/s²)(m) = m²/s², akar memberi m/s. 6,86 m/s × 1,944 = 13,33 knot. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Sarat terapung (estimasi)</h3>
+<p>Berat peluncuran 6.000 t. Pada sarat desain (10,0 m) displacement 36.031 t. Secara kasar volume terendam sebanding displacement, dan untuk lambung bercadik-sejajar (parallel midbody) linear terhadap sarat:</p>
+<figure class="formula"><pre><code>∇_launch = W / ρ = 6.000 / 1,025 = 5.854 m³
+Sarat terapung ≈ T × (∇_launch / ∇) = 10,0 × (5.854 / 35.152) = 1,67 m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>sarat terapung ≈ 1,7 m</code> (estimasi garis bawah)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> kapal ringan mengapung di sarat rendah. Karena haluan dan buritan berbentuk ramping (Cb setempat lebih kecil), sarat sebenarnya sedikit lebih tinggi dari 1,7 m. Nilai eksak dari kurva hidrostatik.</p></blockquote>
+<p><strong>Kedalaman air minimum (asumsi margin 2,0 m):</strong></p>
+<figure class="formula"><pre><code>Kedalaman ≥ 1,7 + 2,0 = 3,7 m
+</code></pre></figure>
+<p><strong>Hasil:</strong> kedalaman air ≥ sekitar 3,7 m (perlu verifikasi galangan)</p>
+<h3 class="subsec">Langkah 4: Momen pengungkit</h3>
+<p class="lead-in"><strong>Rumus:</strong> mengungkit saat <code>B (x_B − x_fp) ≥ W (LCG − x_fp)</code></p>
+<p>Sisi berat:</p>
+<figure class="formula"><pre><code>M_berat = 6.000 × (84,5 − 20) = 6.000 × 64,5 = 387.000 t·m
+</code></pre></figure>
+<p>Syarat pengungkit: <code>B (x_B − 20) ≥ 387.000</code>. Karena <code>B ≤ W = 6.000</code>, maka paling besar <code>B(x_B−20) = 6.000(x_B−20)</code>. Untuk mencapai 387.000:</p>
+<figure class="formula"><pre><code>x_B − 20 ≥ 387.000 / 6.000 = 64,5
+x_B ≥ 84,5 m
+</code></pre></figure>
+<p><strong>Hasil:</strong> kapal mengungkit hanya bila pusat apung bagian terapung berada pada <code>x_B ≥ 84,5 m</code> dari ujung belakang, yaitu setidaknya di bawah LCG.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> pusat apung bagian terapung selalu berada jauh di belakang LCG saat baru sebagian kecil terapung, dan bergerak maju seiring kapal meluncur. Maka momen pengungkit baru tercapai setelah kapal sebagian besar terapung. Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Kecepatan 6,86 m/s (13,3 knot) di ujung landasan; air akan memperlambat setelah buritan masuk air, dan drag chain menambah hambatan agar jarak henti (run) aman.</li>
+<li>Sarat terapung sekitar 1,7 m; kedalaman air harus cukup (≥ sekitar 3,7 m dengan margin) agar buritan tidak menyentuh dasar.</li>
+<li>Momen pengungkit tercapai saat pusat apung sudah melewati LCG. Perhitungan penuh memakai kurva hidrostatik peluncuran dari galangan.</li>
+<li>Bila salah satu syarat (kedalaman, run, atau waktu pengungkit) tidak aman, cara peluncuran diubah: floating-out di dok, atau peluncuran menyamping.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Uji Laut: Koreksi Kecepatan dan Kelurusan Poros</h2>
+<p><strong>Melatih:</strong> §4.3 (koreksi uji) dan §4.5 (sag dan gap).</p>
+<h3 class="subsec">Bagian 1: Koreksi kecepatan-daya</h3>
+<p><strong>Diketahui:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kecepatan kontrak (V_kontrak)</td>
+<td>14,0</td>
+<td>knot</td>
+</tr>
+<tr>
+<td>Daya servis kontrak (P_kontrak)</td>
+<td>4.890</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>Uji: kecepatan terukur (V_m)</td>
+<td>14,25</td>
+<td>knot</td>
+</tr>
+<tr>
+<td>Uji: daya poros terukur (P_m)</td>
+<td>4.600</td>
+<td>kW</td>
+</tr>
+<tr>
+<td>Displacement uji = displacement desain</td>
+<td>36.031</td>
+<td>t</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead-in"><strong>Rumus (koreksi kubik, displacement tetap):</strong> <code>V ∝ P^(1/3)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>V_terkoreksi = V_m × (P_kontrak / P_m)^(1/3)
+             = 14,25 × (4.890 / 4.600)^(1/3)
+             = 14,25 × (1,06304)^(1/3)
+             = 14,25 × 1,02059
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>V_terkoreksi = 14,54 knot</code></p>
+<p><strong>Perbandingan kontrak:</strong></p>
+<figure class="formula"><pre><code>Margin = 14,54 − 14,0 = 0,54 knot  →  +3,9%
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>LULUS</code> (kecepatan tercapai, margin +3,9%)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> P naik dari 4.600 ke 4.890 kW (faktor 1,063); akar pangkat tiga dari 1,063 adalah 1,021; kecepatan naik 2,1%. Benar.</p>
+<div class="callout callout--catatan"><strong>Catatan kejujuran:</strong> koreksi kubik mengabaikan displacement (di sini sama), cuaca (dianggap tenang), dan efek air dangkal. Analisis resmi (ISO 15016) memperhitungkan semuanya.</div></blockquote>
+<h3 class="subsec">Bagian 2: Kelurusan poros (sag dan gap)</h3>
+<p><strong>Diketahui:</strong> diameter flans D = 400 mm. Toleransi pabrikan (asumsi): selisih gap ≤ 0,05 mm, eksentrisitas radial ≤ 0,05 mm.</p>
+<p><strong>Sag dan gap:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pengukuran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gap atas</td>
+<td>0,10 mm</td>
+</tr>
+<tr>
+<td>Gap bawah</td>
+<td>0,14 mm</td>
+</tr>
+<tr>
+<td>Selisih gap (atas-bawah)</td>
+<td>0,04 mm</td>
+</tr>
+<tr>
+<td>Eksentrisitas radial</td>
+<td>0,03 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Angularitas dari selisih gap:</strong></p>
+<figure class="formula"><pre><code>Angularitas = 0,04 / 400 = 1,0 × 10⁻⁴ rad = 0,0057°
+</code></pre></figure>
+<p><strong>Hasil:</strong> selisih gap 0,04 mm ≤ 0,05 mm, eksentrisitas 0,03 mm ≤ 0,05 mm → <code>LULUS</code></p>
+<p><strong>Uji angkat bantalan (jacking):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bantalan</th>
+<th>Terukur (kN)</th>
+<th>Hitung (kN)</th>
+<th>Deviasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (dekat propeller)</td>
+<td>165</td>
+<td>158</td>
+<td>+4,4%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>140</td>
+<td>145</td>
+<td>−3,4%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>120</td>
+<td>132</td>
+<td>−9,1%</td>
+</tr>
+<tr>
+<td>4 (mesin)</td>
+<td>150</td>
+<td>140</td>
+<td>+7,1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua deviasi di dalam ±15% (asumsi rentang izin) → <code>LULUS</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> bantalan 3 paling ringan (−9,1%), tetapi masih di dalam rentang. Bila deviasi melebihi rentang, poros disetel ulang.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Kecepatan terkoreksi 14,54 knot melampaui kontrak 14,0 knot dengan margin 3,9%. Ini wajar untuk kondisi uji air tenang.</li>
+<li>Kelurusan poros lulus: sag dan gap serta beban bantalan di dalam toleransi. Karena poros memanjang saat panas, pemeriksaan diulang saat mesin hangat.</li>
+<li>Hasil ini memakai toleransi asumsi. Toleransi sebenarnya dari manual pabrikan mesin dan poros.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Getaran dan Jadwal Survei</h2>
+<p><strong>Melatih:</strong> §4.4 (getaran) dan §6.3 (siklus survei).</p>
+<h3 class="subsec">Bagian 1: Frekuensi eksitasi dan resonansi</h3>
+<p><strong>Diketahui:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Putaran poros pada NCR</td>
+<td>100</td>
+<td>rpm</td>
+</tr>
+<tr>
+<td>Jumlah silinder mesin (dua langkah)</td>
+<td>6</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Jumlah sudu baling-baling</td>
+<td>4</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Puncak getaran struktur terukur</td>
+<td>6,5</td>
+<td>Hz</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead-in"><strong>Rumus dan substitusi:</strong></p>
+<figure class="formula"><pre><code>Frekuensi poros = 100 / 60 = 1,667 Hz
+BPF (blade passing) = 1,667 × 4 = 6,667 Hz
+Frekuensi pembakaran mesin = 1,667 × 6 = 10,0 Hz
+</code></pre></figure>
+<p><strong>Hasil:</strong> poros 1,67 Hz; BPF 6,67 Hz; pembakaran mesin 10,0 Hz</p>
+<p><strong>Deviasi puncak terukur (6,5 Hz) terhadap BPF:</strong></p>
+<figure class="formula"><pre><code>Deviasi = (6,667 − 6,5) / 6,667 = 0,0250 = 2,5%
+</code></pre></figure>
+<p><strong>Hasil:</strong> puncak 6,5 Hz berada 2,5% dari BPF → <strong>berpotensi resonansi</strong> dengan blade rate.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> bila puncak dan eksitasi berbeda dalam beberapa persen, sistem mendekati resonansi. Bila puncak bergeser sedikit (mis. karena perubahan jumlah penumpang atau muatan), puncak bisa tepat bertemu BPF dan getaran melonjak. Benar.</p></blockquote>
+<p><strong>Tindakan:</strong> bandingkan RMS getaran pada puncak itu dengan kurva ambang ISO 6954. Bila melampaui batas kenyamanan, perkuat struktur (naikkan frekuensi alami) atau ubah eksitasi (ubah putaran NCR atau jumlah sudu).</p>
+<h3 class="subsec">Bagian 2: Jadwal survei lima tahun</h3>
+<p><strong>Diketahui:</strong> tanggal serah terima (anniversary) = 15 Maret 2027. Siklus kelas = 5 tahun. Jendela survei = ±3 bulan dari anniversary (15 Desember sampai 15 Juni).</p>
+<p><strong>Substitusi (rencana survei):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tahun</th>
+<th>Anniversary</th>
+<th>Survei</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027</td>
+<td>15 Mar</td>
+<td>Survei awal (initial)</td>
+<td>Sertifikat kelas + statutori diterbitkan; survei di dok/galangan</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>15 Mar</td>
+<td>Survei tahunan (ke-1)</td>
+<td>Jendela Des 2027 - Jun 2028</td>
+</tr>
+<tr>
+<td>2029</td>
+<td>15 Mar</td>
+<td>Survei tahunan (ke-2) + intermediate</td>
+<td>Intermediate pada tahun ke-2</td>
+</tr>
+<tr>
+<td>2030</td>
+<td>15 Mar</td>
+<td>Survei tahunan (ke-3) + docking</td>
+<td>Docking ke-1</td>
+</tr>
+<tr>
+<td>2031</td>
+<td>15 Mar</td>
+<td>Survei tahunan (ke-4)</td>
+<td>Jendela Des 2030 - Jun 2031</td>
+</tr>
+<tr>
+<td>2032</td>
+<td>15 Mar</td>
+<td>Survei khusus (pembaruan) + docking</td>
+<td>Docking ke-2; sertifikat kelas diperbarui</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil:</strong> survei khusus berikutnya due paling lambat <strong>15 Maret 2032</strong>; dua docking dalam satu siklus (2030 dan 2032).</p>
+<blockquote class="quote"><p><strong>Cek:</strong> siklus 5 tahun dari 2027 berakhir 2032 (2027 + 5). Survei khusus jatuh pada anniversary berikutnya 2032. Ada 4 survei tahunan antara (2028, 2029, 2030, 2031). Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Puncak getaran 6,5 Hz dekat dengan BPF 6,67 Hz menandakan kemungkinan resonansi blade-rate; ini temuan utama uji getaran dan harus ditindaklanjuti sebelum serah terima bila melampaui ambang ISO 6954.</li>
+<li>Jadwal survei lima tahun menunjukkan disiplin klasifikasi: sertifikat tidak berlaku tanpa survei pada jendelanya. Melewatkan jendela membuat sertifikat gugur dan kapal berisiko ditahan.</li>
+<li>Sertifikat kelas (dari society) berbeda dari sertifikat statutori (SOLAS, MARPOL, load line, tonase), walaupun surveinya sering dijalankan bersamaan.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Topik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Peluncuran</td>
+<td>Kecepatan, sarat, tipping</td>
+<td>v = 6,86 m/s (13,3 kn); sarat terapung ≈ 1,7 m; mengungkit bila x_B ≥ 84,5 m</td>
+</tr>
+<tr>
+<td>B. Uji laut</td>
+<td>Koreksi kecepatan, kelurusan poros</td>
+<td>V_terkoreksi = 14,54 kn (margin +3,9%); sag/gap dan beban bantalan LULUS</td>
+</tr>
+<tr>
+<td>C. Getaran &amp; survei</td>
+<td>BPF, resonansi, jadwal</td>
+<td>BPF = 6,67 Hz; puncak 6,5 Hz (deviasi 2,5%); survei khusus due 2032-03-15</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Berat peluncuran, kemiringan landasan, koefisien gesek, toleransi poros, putaran/silinder mesin, dan tanggal serah terima adalah asumsi untuk latihan. Ambang getaran dan toleransi poros mengikuti standar/pabrikan yang berlaku.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

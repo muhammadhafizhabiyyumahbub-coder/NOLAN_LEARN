@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP STRUCTURES II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 10</p>
+<h1>CONTOH PENGERJAAN - SHIP STRUCTURES II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 10 &middot; CONTOH PENGERJAAN - </span><span>NAV-15</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP STRUCTURES II</h1>
+<p>Contoh berikut dikerjakan langkah demi langkah. Format perhitungan: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>, diakhiri pemeriksaan (cek).</p>
+<p>Kerjakan setelah membaca §3 sampai §7 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: USNA EN400 (bab Ship Structure), teori pelat dan balok, praktik scantling aturan society. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Kapal contoh batch 1 (NAV-02): L 120 m, B 20 m, T 8 m, Cb 0,752, ρ 1,025 t/m³, g 9,81 m/s². Nilai yang diasumsikan diberi label. Model pelat dan balok sederhana, bukan rumus scantling aturan society yang sebenarnya.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Ketebalan Web Frame dari Momen dan Section Modulus</h2>
+<p><strong>Melatih:</strong> §5 (tekanan ke momen), §5.4 (section modulus penegar T).</p>
+<h3 class="subsec">Soal</h3>
+<p>Sebuah web frame di dalam tanki balast sisi memikul tekanan lateral dengan tinggi kolom air (head) 5,0 m. Jarak antar web frame <code>s = 2,4 m</code>, panjang bentang antar bracket <code>l = 6,0 m</code> (ujung ber-bracket, dianggap terjepit). Rencanakan penegar T: web tinggi <code>h_w = 1.000 mm</code>, face plate 200 × 16 mm. Tentukan <strong>ketebalan web <code>t_w</code></strong> minimum, lalu pilih tebal standar.</p>
+<p><strong>Ditanya:</strong> <code>t_w</code>.</p>
+<h3 class="subsec">Langkah 1: Tekanan lateral</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>p = ρ · g · h</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>p = 1.025 × 9,81 × 5,0 = 50.276 Pa = 50,3 kPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>p = 50,3 kPa</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: (kg/m³)(m/s²)(m) = kg/(m·s²) = Pa. Benar. Tekanan head 5 m air laut sekitar setengah atmosfer, wajar untuk tanki balast.</p></blockquote>
+<h3 class="subsec">Langkah 2: Beban terdistribusi pada frame</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>w = p · s</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>w = 50,3 × 2,4 = 120,7 kN/m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>w = 120,7 kN/m</code></p>
+<h3 class="subsec">Langkah 3: Momen maksimum</h3>
+<p class="lead-in"><strong>Rumus (ujung terjepit):</strong> <code>M = w · l² / 12</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>M = 120,7 × 6,0² / 12 = 120,7 × 36 / 12 = 362,0 kN·m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>M = 362,0 kN·m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: (kN/m)(m²) = kN·m. Benar. Bila tumpuan dianggap sederhana, <code>M = w·l²/8 = 543,0 kN·m</code> (lebih besar). Karena ujung diberi bracket, model terjepit lebih tepat.</p></blockquote>
+<h3 class="subsec">Langkah 4: Section modulus minimum</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Z = M / σ_allow</code></p>
+<p><strong>Substitusi (σ_allow = 150 MPa = 150.000 kN/m², asumsi):</strong></p>
+<figure class="formula"><pre><code>Z_req = 362,0 / 150.000 = 2,413 × 10⁻³ m³ = 2.413 cm³
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Z_req ≈ 2.400 cm³</code> (dibulatkan)</p>
+<h3 class="subsec">Langkah 5: Ketebalan web</h3>
+<p class="lead-in"><strong>Rumus:</strong> untuk penampang T (web <code>h_w × t_w</code> + face <code>b_f × t_f</code>), hitung sumbu netral dan <code>Z = I / y_maks</code>, lalu cari <code>t_w</code> terkecil dengan <code>Z ≥ Z_req</code>.</p>
+<p><strong>Substitusi (h_w = 1.000 mm, b_f = 200 mm, t_f = 16 mm):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>t_w</code> (mm)</th>
+<th>Z (cm³)</th>
+<th>σ = M / Z (MPa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>2.341</td>
+<td>154,6</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2.722</td>
+<td>133,0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>3.093</td>
+<td>117,0</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>Z(12 mm) = 2.722 cm³ &gt; Z_req = 2.400 cm³  →  memenuhi
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>t_w = 10,4 mm</code> secara eksak; dibulatkan ke tebal standar <strong><code>t_w = 12 mm</code></strong> (Z = 2.722 cm³).</p>
+<blockquote class="quote"><p><strong>Cek:</strong> dengan <code>t_w = 12 mm</code>, tegangan kerja <code>σ = 362,0 / 2.722 × 10⁶ ... = 133,0 MPa &lt; 150 MPa</code> → <strong>LULUS</strong> (utilisasi 89%).</p>
+<p><strong>Cek geser web:</strong> gaya lintang di tumpuan <code>V = w·l/2 = 362,0 kN</code>. Tegangan geser web <code>τ = V/(h_w·t_w) = 362,0/(1,000 × 0,012) = 30.167 kN/m² = 30,2 MPa</code>, jauh di bawah tegangan geser izin (100 MPa). Geser bukan penentu di sini; lentur yang menentukan.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Web frame memerlukan <code>t_w ≈ 10,4 mm</code>; dipilih 12 mm (tebal standar berikutnya) agar Z = 2.722 cm³ &gt; 2.400 cm³.</li>
+<li>Yang menentukan adalah <strong>lentur</strong> (σ = 133 MPa), bukan geser (τ = 30 MPa) maupun tekuk web, karena bentang relatif pendek dan web tinggi.</li>
+<li>Bila bracket tidak dipasang (tumpuan sederhana), momen naik 50% dan tebal web harus dinaikkan. Bracket adalah cara murah menurunkan momen.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Tekuk Pelat Geladak di Bawah Tegangan Memanjang</h2>
+<p><strong>Melatih:</strong> §6.1 (tekuk pelat), menyambung Ship Structures I §7 (tegangan geladak saat sagging).</p>
+<h3 class="subsec">Soal</h3>
+<p>Saat sagging, pelat geladak tertekan sebesar <code>σ = 71,8 MPa</code> (dari Ship Structures I, Contoh B). Pelat geladak dibagi penegar memanjang selebar <code>b = 800 mm</code>, tebal <code>t = 12 mm</code>. Periksa apakah pelat menekuk sebelum luluh.</p>
+<p><strong>Ditanya:</strong> <code>σ_cr</code> dan utilisasi tekuk.</p>
+<h3 class="subsec">Langkah 1: Tegangan kritis tekuk</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>σ_cr = k · π² · E / (12 (1 − ν²)) · (t / b)²</code></p>
+<p><strong>Substitusi (k = 4,0; E = 206.000 MPa; ν = 0,3):</strong></p>
+<figure class="formula"><pre><code>E / (12 (1 − ν²)) = 206.000 / (12 × 0,91) = 206.000 / 10,92 = 18.864 MPa
+π² × 18.864 = 9,870 × 18.864 = 186.190 MPa
+σ_cr = 4,0 × 186.190 × (12 / 800)² = 4,0 × 186.190 × (0,015)²
+     = 4,0 × 186.190 × 2,25 × 10⁻⁴ = 167,6 MPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>σ_cr = 167,6 MPa</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: <code>E</code> dalam MPa; <code>(t/b)²</code> tanpa satuan, sehingga <code>σ_cr</code> dalam MPa. Benar. Nilai 168 MPa mendekati luluh baja 235 MPa, wajar untuk pelat 12 mm dengan <code>b/t = 66,7</code>.</p></blockquote>
+<h3 class="subsec">Langkah 2: Utilisasi tekuk</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>utilisasi = σ_terapan / σ_cr</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>utilisasi = 71,8 / 167,6 = 0,43
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>utilisasi = 0,43 &lt; 0,80</code> (batas CSR) → <strong>LULUS</strong></p>
+<blockquote class="quote"><p><strong>Cek:</strong> bila jarak penegar diperlebar ke 1.000 mm, <code>(t/b)²</code> turun menjadi <code>(0,012)² = ... σ_cr = 107,3 MPa</code>, utilisasi naik menjadi 0,67 (masih &lt; 0,8). Bila diperlebar ke 1.200 mm, <code>σ_cr ≈ 74,5 MPa</code>, utilisasi 0,96 → <strong>gagal tekuk</strong>. Jarak penegar punya batas.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Pelat geladak 12 mm dengan penegar tiap 800 mm aman terhadap tekuk (utilisasi 0,43).</li>
+<li>Tekuk menjadi penentu bila pelat dibuat lebih tipis atau penegar diperjarang. Inilah alasan aturan membatasi utilisasi tekuk (0,8), bukan hanya tegangan luluh.</li>
+<li>Pelat tertekan (geladak saat sagging, dasar saat hogging) selalu diperiksa terhadap tekuk.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Ketebalan Pelat Dasar dari Tekanan Lateral + Korosi</h2>
+<p><strong>Melatih:</strong> §6 (scantling pelat), penambahan korosi.</p>
+<h3 class="subsec">Soal</h3>
+<p>Pelat dasar kapal memikul tekanan dari luar pada sarat desain <code>T = 8 m</code> ditambah margin gelombang 2 m, sehingga head <code>h = 10 m</code>. Pelat ditopang penegar memanjang dan floor dengan jarak <code>l_p = 0,8 m</code>. Rencanakan ketebalan pelat. Tegangan izin pelat <code>σ_allow = 175 MPa</code>. Penambahan korosi 1,5 mm.</p>
+<p><strong>Ditanya:</strong> <code>t</code> minimum dan <code>t</code> terpasang.</p>
+<h3 class="subsec">Langkah 1: Tekanan pada pelat dasar</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>p = ρ · g · h</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>p = 1.025 × 9,81 × 10 = 100.553 Pa = 100,6 kPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>p = 100,6 kPa</code></p>
+<h3 class="subsec">Langkah 2: Momen pada potongan pelat selebar 1 m</h3>
+<p class="lead-in"><strong>Rumus (ujung terjepit, per satuan lebar):</strong> <code>M = p · l_p² / 12</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>M = 100,6 × 0,8² / 12 = 100,6 × 0,64 / 12 = 5,363 kN·m/m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>M = 5,363 kN·m/m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: (kN/m²)(m²) = kN/m; dikali lebar satuan lenyap, sehingga momen per satuan lebar dalam kN·m/m. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Ketebalan minimum</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>t = √( 6 · M / σ_allow )</code></p>
+<p><strong>Substitusi (M dalam N·m/m = 5.363 N·m/m; σ_allow = 175 × 10⁶ Pa):</strong></p>
+<figure class="formula"><pre><code>6 · M = 6 × 5.363 = 32.178
+6M / σ_allow = 32.178 / 175 × 10⁶ = 1,839 × 10⁻⁴ m²
+t = √(1,839 × 10⁻⁴) = 0,01356 m = 13,6 mm
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>t_min = 13,6 mm</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: rumus <code>σ = 6M/t²</code> memberi <code>t = √(6M/σ)</code>; (N·m/m)/(N/m²) = m². Benar. Tebal 13,6 mm untuk pelat dasar kapal 120 m wajar (rentang 12 sampai 16 mm).</p></blockquote>
+<h3 class="subsec">Langkah 4: Ketebalan terpasang (dengan korosi)</h3>
+<figure class="formula"><pre><code>t_terpasang = t_min + penambahan korosi = 13,6 + 1,5 = 15,1 mm
+</code></pre></figure>
+<p>Dibulatkan ke tebal pelat standar: <strong>16 mm</strong>.</p>
+<p><strong>Hasil:</strong> <code>t_terpasang = 16 mm</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> ketebalan terpasang 16 mm &gt; 15,1 mm, memberi margin tambahan. Tebal 16 mm adalah ukuran pelat standar yang tersedia; tidak ada gunanya memakai 15,1 mm karena bukan ukuran standar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Pelat dasar memerlukan minimum 13,6 mm; dengan penambahan korosi 1,5 mm dan pembulatan standar, dipakai 16 mm.</li>
+<li>Penambahan korosi adalah bagian wajib scantling: pelat menipis sepanjang umur kapal, dan section modulus tidak boleh turun di bawah minimum aturan.</li>
+<li>Bila jarak penegar diperlebar, ketebalan naik dengan kuadrat akar jarak (<code>t ∝ √(l_p²) = l_p</code>), sehingga memperjaran penegar menghemat baja pelat.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Topik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Web frame</td>
+<td>Tekanan → momen → Z → tebal web</td>
+<td><code>M = 362,0 kN·m</code>; <code>Z_req = 2.400 cm³</code>; <code>t_w = 12 mm</code> (Z = 2.722 cm³); <code>σ = 133 MPa</code> LULUS; <code>τ = 30 MPa</code></td>
+</tr>
+<tr>
+<td>B. Tekuk geladak</td>
+<td><code>σ_cr</code> pelat tertekan</td>
+<td><code>σ_cr = 167,6 MPa</code>; utilisasi 0,43 &lt; 0,80 LULUS</td>
+</tr>
+<tr>
+<td>C. Pelat dasar</td>
+<td>Tekanan + korosi</td>
+<td><code>p = 100,6 kPa</code>; <code>t_min = 13,6 mm</code>; +1,5 mm → tebal standar 16 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Head 5 m, jarak web frame 2,4 m, bentang 6,0 m, tegangan izin, dan penambahan korosi adalah asumsi untuk latihan. Model pelat dan balok sederhana; rumus scantling aturan society yang berlaku menjadi acuan yang mengikat.</em></p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva Fatigue S-N <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><line x1="80.0" y1="280" x2="80.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="80.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">103</text><line x1="190.0" y1="280" x2="190.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="190.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">104</text><line x1="300.0" y1="280" x2="300.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="300.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">105</text><line x1="410.0" y1="280" x2="410.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="410.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">106</text><line x1="520.0" y1="280" x2="520.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="520.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">107</text><line x1="630.0" y1="280" x2="630.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="630.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">108</text><text x="72" y="284.0" text-anchor="end" fill="#1673b8" font-size="10">0</text><text x="72" y="224.0" text-anchor="end" fill="#1673b8" font-size="10">50</text><text x="72" y="164.0" text-anchor="end" fill="#1673b8" font-size="10">100</text><text x="72" y="104.0" text-anchor="end" fill="#1673b8" font-size="10">150</text><text x="72" y="44.0" text-anchor="end" fill="#1673b8" font-size="10">200</text><polyline points="80.0,100.0 190.0,136.0 300.0,160.0 410.0,172.0 520.0,184.0 630.0,190.0" fill="none" stroke="#f08a24" stroke-width="3"/><circle cx="80.0" cy="100.0" r="3" fill="#c2452d"/><circle cx="190.0" cy="136.0" r="3" fill="#c2452d"/><circle cx="300.0" cy="160.0" r="3" fill="#c2452d"/><circle cx="410.0" cy="172.0" r="3" fill="#c2452d"/><circle cx="520.0" cy="184.0" r="3" fill="#c2452d"/><circle cx="630.0" cy="190.0" r="3" fill="#c2452d"/>
+    <rect x="490" y="20" width="190" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">σ_a = σ'f × N^(-b)</text>
+    <text x="500" y="82" fill="#1673b8" font-size="12">b ≈ 0.1, N ≥ 10⁶</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva S-N (Fatigue)</text>
+    <text x="350" y="310" text-anchor="middle" fill="#0b2a4a" font-size="12">log siklus N</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">σ (MPa)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

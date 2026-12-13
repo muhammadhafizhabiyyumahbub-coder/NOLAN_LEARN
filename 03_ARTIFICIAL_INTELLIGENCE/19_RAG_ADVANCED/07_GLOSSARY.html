@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOSSARY: RAG ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 19</p>
+<h1>GLOSSARY: RAG ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 19 &middot; GLOSSARY: RAG ADVANC</span><span>AI-19</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GLOSSARY: RAG ADVANCED</h1>
+<p>Istilah disusun per kelompok, alfabetis di dalam kelompok. Kolom "Istilah ID" memakai bahasa Indonesia; kolom "Istilah EN" adalah istilah yang dipakai literatur dan dokumentasi.</p>
+<h2 class="sec">A. Retrieval Leksikal</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval</td>
+<td>Retrieval</td>
+<td>Proses memilih dokumen atau chunk yang relevan untuk query</td>
+</tr>
+<tr>
+<td>Retrieval leksikal</td>
+<td>Lexical retrieval</td>
+<td>Pencocokan berbasis kata, bukan makna</td>
+</tr>
+<tr>
+<td>Retrieval jarang</td>
+<td>Sparse retrieval</td>
+<td>Representasi vektor yang sebagian besar nol</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>Best matching 25</td>
+<td>Fungsi skor leksikal dengan saturasi tf dan normalisasi panjang</td>
+</tr>
+<tr>
+<td>Term frequency</td>
+<td>Term frequency (tf)</td>
+<td>Jumlah kemunculan kata dalam dokumen</td>
+</tr>
+<tr>
+<td>Document frequency</td>
+<td>Document frequency (df)</td>
+<td>Jumlah dokumen yang memuat kata</td>
+</tr>
+<tr>
+<td>IDF</td>
+<td>Inverse document frequency</td>
+<td>Ukuran kelangkaan kata di korpus</td>
+</tr>
+<tr>
+<td>Saturasi</td>
+<td>Saturation</td>
+<td>Pertambahan skor yang melambat saat tf naik</td>
+</tr>
+<tr>
+<td>Normalisasi panjang</td>
+<td>Length normalization</td>
+<td>Koreksi skor terhadap panjang dokumen</td>
+</tr>
+<tr>
+<td>k1</td>
+<td>k1 parameter</td>
+<td>Pengatur saturasi tf pada BM25</td>
+</tr>
+<tr>
+<td>b</td>
+<td>b parameter</td>
+<td>Pengatur kekuatan normalisasi panjang</td>
+</tr>
+<tr>
+<td>Stopword</td>
+<td>Stop word</td>
+<td>Kata umum yang sering dibuang sebelum indexing</td>
+</tr>
+<tr>
+<td>Stemming</td>
+<td>Stemming</td>
+<td>Memotong kata ke bentuk dasar</td>
+</tr>
+<tr>
+<td>Lemmatization</td>
+<td>Lemmatization</td>
+<td>Mengubah kata ke bentuk kamus</td>
+</tr>
+<tr>
+<td>Tokenisasi</td>
+<td>Tokenization</td>
+<td>Memecah teks menjadi token</td>
+</tr>
+<tr>
+<td>Inverted index</td>
+<td>Inverted index</td>
+<td>Peta kata ke daftar dokumen yang memuatnya</td>
+</tr>
+<tr>
+<td>Posting list</td>
+<td>Posting list</td>
+<td>Daftar dokumen untuk satu kata pada inverted index</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">B. Dense dan Indeks Vektor</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval padat</td>
+<td>Dense retrieval</td>
+<td>Pencocokan berbasis vektor hasil encoder</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Embedding</td>
+<td>Vektor representasi teks atau citra</td>
+</tr>
+<tr>
+<td>Encoder</td>
+<td>Encoder</td>
+<td>Jaringan yang mengubah teks menjadi vektor</td>
+</tr>
+<tr>
+<td>Bi-encoder</td>
+<td>Bi-encoder</td>
+<td>Dua encoder terpisah untuk query dan dokumen</td>
+</tr>
+<tr>
+<td>Cross-encoder</td>
+<td>Cross-encoder</td>
+<td>Model yang menilai pasangan query dan dokumen bersama</td>
+</tr>
+<tr>
+<td>Cosine similarity</td>
+<td>Cosine similarity</td>
+<td>Kemiripan sudut dua vektor</td>
+</tr>
+<tr>
+<td>Dot product</td>
+<td>Dot product</td>
+<td>Hasil kali titik, ekuivalen kosinus jika vektor dinormalisasi</td>
+</tr>
+<tr>
+<td>Euclidean distance</td>
+<td>L2 distance</td>
+<td>Jarak garis lurus antar vektor</td>
+</tr>
+<tr>
+<td>ANN</td>
+<td>Approximate nearest neighbor</td>
+<td>Pencarian tetangga terdekat secara aproksimasi</td>
+</tr>
+<tr>
+<td>Exact search</td>
+<td>Exact nearest neighbor</td>
+<td>Pencarian tetangga dengan membandingkan semua vektor</td>
+</tr>
+<tr>
+<td>Flat index</td>
+<td>Flat index</td>
+<td>Indeks exact tanpa struktur tambahan</td>
+</tr>
+<tr>
+<td>IVF</td>
+<td>Inverted file index</td>
+<td>Indeks yang membagi vektor ke cluster</td>
+</tr>
+<tr>
+<td>nlist</td>
+<td>Number of lists</td>
+<td>Jumlah cluster pada IVF</td>
+</tr>
+<tr>
+<td>nprobe</td>
+<td>Number of probes</td>
+<td>Jumlah cluster yang diperiksa saat query</td>
+</tr>
+<tr>
+<td>HNSW</td>
+<td>Hierarchical navigable small world</td>
+<td>Graf berlapis untuk ANN</td>
+</tr>
+<tr>
+<td>M</td>
+<td>HNSW M</td>
+<td>Jumlah koneksi per node pada HNSW</td>
+</tr>
+<tr>
+<td>efConstruction</td>
+<td>HNSW build width</td>
+<td>Lebar pencarian saat membangun graf</td>
+</tr>
+<tr>
+<td>efSearch</td>
+<td>HNSW search width</td>
+<td>Lebar pencarian saat query</td>
+</tr>
+<tr>
+<td>PQ</td>
+<td>Product quantization</td>
+<td>Pemampatan vektor dengan subvektor terkuantisasi</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>Quantization</td>
+<td>Menyimpan vektor pada presisi lebih rendah</td>
+</tr>
+<tr>
+<td>Recall ANN</td>
+<td>ANN recall</td>
+<td>Proporsi tetangga sebenarnya yang ditemukan ANN</td>
+</tr>
+<tr>
+<td>Vector database</td>
+<td>Vector database</td>
+<td>Sistem penyimpanan dan pencarian vektor</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Namespace</td>
+<td>Pemisahan data dalam satu indeks</td>
+</tr>
+<tr>
+<td>Metadata filter</td>
+<td>Metadata filtering</td>
+<td>Penyaringan hasil berdasarkan atribut</td>
+</tr>
+<tr>
+<td>Pinecone</td>
+<td>Managed vector database</td>
+<td>Layanan indeks vektor terkelola</td>
+</tr>
+<tr>
+<td>FAISS</td>
+<td>Facebook AI similarity search</td>
+<td>Pustaka indeks vektor lokal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">C. Hybrid dan Reranking</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hybrid search</td>
+<td>Hybrid search</td>
+<td>Penggabungan retriever leksikal dan dense</td>
+</tr>
+<tr>
+<td>Reciprocal rank fusion</td>
+<td>RRF</td>
+<td>Penggabungan peringkat dengan <code>1/(k+rank)</code></td>
+</tr>
+<tr>
+<td>Skor fusion</td>
+<td>Fusion score</td>
+<td>Skor hasil penggabungan beberapa retriever</td>
+</tr>
+<tr>
+<td>Normalisasi min-max</td>
+<td>Min-max normalization</td>
+<td>Menyamakan rentang skor ke 0 sampai 1</td>
+</tr>
+<tr>
+<td>Z-score</td>
+<td>Z-score normalization</td>
+<td>Menyamakan skor berdasarkan mean dan simpangan baku</td>
+</tr>
+<tr>
+<td>Bobot retriever</td>
+<td>Retriever weight</td>
+<td>Bobot relatif tiap jalur pada penggabungan skor</td>
+</tr>
+<tr>
+<td>Reranker</td>
+<td>Reranker</td>
+<td>Model kedua yang menyusun ulang hasil teratas</td>
+</tr>
+<tr>
+<td>Two-stage retrieval</td>
+<td>Two-stage retrieval</td>
+<td>Ambil banyak kandidat, lalu susun ulang sedikit</td>
+</tr>
+<tr>
+<td>Candidate set</td>
+<td>Candidate set</td>
+<td>Kumpulan awal sebelum reranking</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>Alpha weight</td>
+<td>Bobot campuran skor leksikal dan dense</td>
+</tr>
+<tr>
+<td>Tie</td>
+<td>Tie</td>
+<td>Skor sama yang membuat urutan tidak deterministik</td>
+</tr>
+<tr>
+<td>Diversity</td>
+<td>Diversity</td>
+<td>Keragaman hasil, misalnya lewat MMR</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">D. Chunking dan Pipeline</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunk</td>
+<td>Chunk</td>
+<td>Potongan dokumen yang diindeks</td>
+</tr>
+<tr>
+<td>Chunk size</td>
+<td>Chunk size</td>
+<td>Panjang chunk dalam token atau karakter</td>
+</tr>
+<tr>
+<td>Overlap</td>
+<td>Chunk overlap</td>
+<td>Bagian yang diulang antar chunk</td>
+</tr>
+<tr>
+<td>Stride</td>
+<td>Chunk stride</td>
+<td>Jarak awal antar chunk, <code>size - overlap</code></td>
+</tr>
+<tr>
+<td>Semantic chunking</td>
+<td>Semantic chunking</td>
+<td>Pemecahan berdasarkan perubahan topik atau embedding</td>
+</tr>
+<tr>
+<td>Parent document</td>
+<td>Parent document retrieval</td>
+<td>Mengambil chunk kecil, mengirim konteks induknya</td>
+</tr>
+<tr>
+<td>Ingestion</td>
+<td>Ingestion</td>
+<td>Proses memasukkan dokumen ke indeks</td>
+</tr>
+<tr>
+<td>Parsing</td>
+<td>Parsing</td>
+<td>Mengubah PDF atau HTML menjadi teks</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Metadata</td>
+<td>Atribut dokumen: sumber, tanggal, bagian</td>
+</tr>
+<tr>
+<td>Index refresh</td>
+<td>Index refresh</td>
+<td>Memperbarui indeks setelah dokumen berubah</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>Context window</td>
+<td>Batas token yang dapat dikirim ke LLM</td>
+</tr>
+<tr>
+<td>Context stuffing</td>
+<td>Context stuffing</td>
+<td>Mengisi prompt dengan banyak konteks tanpa seleksi</td>
+</tr>
+<tr>
+<td>Lost in the middle</td>
+<td>Lost in the middle</td>
+<td>Gejala model melewatkan informasi di tengah konteks panjang</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">E. Evaluasi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluasi RAG</td>
+<td>RAG evaluation</td>
+<td>Pengukuran kualitas retrieval dan generasi</td>
+</tr>
+<tr>
+<td>Golden set</td>
+<td>Golden set</td>
+<td>Query dengan dokumen dan jawaban acuan</td>
+</tr>
+<tr>
+<td>Precision@k</td>
+<td>Precision at k</td>
+<td>Proporsi hasil teratas yang relevan</td>
+</tr>
+<tr>
+<td>Recall@k</td>
+<td>Recall at k</td>
+<td>Proporsi dokumen relevan yang ditemukan dalam k teratas</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>Mean reciprocal rank</td>
+<td>Rata-rata kebalikan peringkat hasil relevan pertama</td>
+</tr>
+<tr>
+<td>NDCG</td>
+<td>Normalized discounted cumulative gain</td>
+<td>Metrik peringkat berbobot posisi</td>
+</tr>
+<tr>
+<td>Faithfulness</td>
+<td>Faithfulness</td>
+<td>Proporsi klaim jawaban yang didukung konteks</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td>Answer relevancy</td>
+<td>Seberapa tepat jawaban terhadap pertanyaan</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td>Context precision</td>
+<td>Proporsi konteks terambil yang relevan</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td>Context recall</td>
+<td>Proporsi konteks relevan yang berhasil diambil</td>
+</tr>
+<tr>
+<td>RAGAS</td>
+<td>RAG assessment</td>
+<td>Kerangka evaluasi RAG berbasis komponen</td>
+</tr>
+<tr>
+<td>LLM as judge</td>
+<td>LLM as judge</td>
+<td>Memakai model bahasa sebagai penilai</td>
+</tr>
+<tr>
+<td>Claim decomposition</td>
+<td>Claim decomposition</td>
+<td>Memecah jawaban menjadi klaim untuk dinilai</td>
+</tr>
+<tr>
+<td>Hallucination</td>
+<td>Hallucination</td>
+<td>Klaim yang tidak didukung sumber</td>
+</tr>
+<tr>
+<td>Groundedness</td>
+<td>Groundedness</td>
+<td>Sejauh mana jawaban berpijak pada sumber</td>
+</tr>
+<tr>
+<td>Varian evaluasi</td>
+<td>Evaluation variance</td>
+<td>Perbedaan hasil evaluasi antar pemanggilan model</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">F. Multi-hop dan Graph RAG</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-hop</td>
+<td>Single-hop</td>
+<td>Satu kali retrieval untuk satu pertanyaan</td>
+</tr>
+<tr>
+<td>Multi-hop</td>
+<td>Multi-hop retrieval</td>
+<td>Retrieval bertahap yang butuh beberapa dokumen</td>
+</tr>
+<tr>
+<td>Query decomposition</td>
+<td>Query decomposition</td>
+<td>Memecah pertanyaan menjadi sub-pertanyaan</td>
+</tr>
+<tr>
+<td>Iterative retrieval</td>
+<td>Iterative retrieval</td>
+<td>Ulang retrieval memakai informasi dari hasil sebelumnya</td>
+</tr>
+<tr>
+<td>Self-ask</td>
+<td>Self-ask</td>
+<td>Model menyusun pertanyaan lanjutan sendiri</td>
+</tr>
+<tr>
+<td>Query expansion</td>
+<td>Query expansion</td>
+<td>Menambah sinonim atau istilah terkait ke query</td>
+</tr>
+<tr>
+<td>HyDE</td>
+<td>Hypothetical document embedding</td>
+<td>Membuat dokumen hipotetis lalu memakainya sebagai query</td>
+</tr>
+<tr>
+<td>Graph RAG</td>
+<td>Graph RAG</td>
+<td>Retrieval berbasis graf entitas dan relasi</td>
+</tr>
+<tr>
+<td>Entity extraction</td>
+<td>Entity extraction</td>
+<td>Mengambil entitas dari teks</td>
+</tr>
+<tr>
+<td>Relation extraction</td>
+<td>Relation extraction</td>
+<td>Mengambil relasi antar entitas</td>
+</tr>
+<tr>
+<td>Entity resolution</td>
+<td>Entity resolution</td>
+<td>Menyatukan beberapa sebutan untuk entitas yang sama</td>
+</tr>
+<tr>
+<td>Community summary</td>
+<td>Community summary</td>
+<td>Ringkasan kelompok node pada graf</td>
+</tr>
+<tr>
+<td>Knowledge graph</td>
+<td>Knowledge graph</td>
+<td>Graf entitas dan relasi yang terstruktur</td>
+</tr>
+<tr>
+<td>Graph traversal</td>
+<td>Graph traversal</td>
+<td>Penelusuran graf dari node awal ke tetangga</td>
+</tr>
+<tr>
+<td>Subgraph</td>
+<td>Subgraph</td>
+<td>Bagian graf yang diambil sebagai konteks</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

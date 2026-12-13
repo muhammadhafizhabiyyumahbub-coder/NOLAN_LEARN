@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEEP LEARNING ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 17</p>
+<h1>DEEP LEARNING ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 17 &middot; DEEP LEARNING ADVANC</span><span>AI-17</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>DEEP LEARNING ADVANCED</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Deep Learning (AI-04) memakai jaringan fully connected: setiap neuron terhubung ke seluruh masukan. Untuk tabel 3 kolom, itu wajar. Untuk citra 224x224 dengan 3 kanal (150.528 angka masukan), satu layer fully connected berisi 256 neuron sudah membutuhkan 38,5 juta parameter. Bobot sebesar itu bukan hanya mahal, ia juga menghafal posisi. Geser objek satu piksel ke kanan dan pola aktivasinya berubah total.</p>
+<p>Arsitektur modern menjawab dua masalah berbeda:</p>
+<ul>
+<li><strong>CNN</strong> menjawab masalah gambar: pola lokal yang sama dapat muncul di mana saja. Bobot bersama (weight sharing) membuat satu filter kecil dipakai di seluruh posisi.</li>
+<li><strong>RNN dan LSTM</strong> menjawab masalah urutan: masukan tidak independen, langkah ke-t bergantung pada langkah sebelumnya. State dibawa dari langkah ke langkah.</li>
+<li><strong>Transformer</strong> menjawab masalah jarak: pada RNN, informasi dari 500 langkah lalu harus melewati 500 perkalian matriks. Self-attention menghubungkan dua posisi secara langsung, dengan biaya kuadratik terhadap panjang urutan.</li>
+</ul>
+<p>Modul ini memakai satu prinsip pemeriksaan: setiap rumus arsitektur harus bisa dihitung dengan tangan pada matriks kecil, lalu dicocokkan dengan PyTorch. Jika angkanya tidak cocok, ada yang salah paham, dan itu harus ditemukan sebelum model besar dilatih.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konvolusi</td>
+<td>Convolution</td>
+<td>Operasi menjumlahkan hasil kali kernel dengan potongan masukan</td>
+</tr>
+<tr>
+<td>Kernel / filter</td>
+<td>Kernel / filter</td>
+<td>Matriks bobot kecil yang digeser di seluruh posisi</td>
+</tr>
+<tr>
+<td>Bobot bersama</td>
+<td>Weight sharing</td>
+<td>Satu set bobot dipakai di semua posisi</td>
+</tr>
+<tr>
+<td>Stride</td>
+<td>Stride</td>
+<td>Jarak geser kernel antar posisi</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Padding</td>
+<td>Penambahan nilai di tepi masukan</td>
+</tr>
+<tr>
+<td>Dilation</td>
+<td>Dilation</td>
+<td>Jarak antar elemen kernel</td>
+</tr>
+<tr>
+<td>Receptive field</td>
+<td>Receptive field</td>
+<td>Wilayah masukan yang mempengaruhi satu nilai keluaran</td>
+</tr>
+<tr>
+<td>Feature map</td>
+<td>Feature map</td>
+<td>Keluaran satu filter berupa matriks</td>
+</tr>
+<tr>
+<td>Pooling</td>
+<td>Pooling</td>
+<td>Peringkasan wilayah, misalnya maksimum atau rata-rata</td>
+</tr>
+<tr>
+<td>Residual connection</td>
+<td>Residual / skip connection</td>
+<td>Jalur pintas yang menambahkan masukan ke keluaran blok</td>
+</tr>
+<tr>
+<td>Recurrence</td>
+<td>Recurrence</td>
+<td>Perhitungan berulang yang membawa state antar langkah</td>
+</tr>
+<tr>
+<td>Unroll</td>
+<td>Unroll</td>
+<td>Menjabarkan recurrence menjadi rangkaian langkah</td>
+</tr>
+<tr>
+<td>BPTT</td>
+<td>Backpropagation through time</td>
+<td>Backprop pada jaringan yang di-unroll</td>
+</tr>
+<tr>
+<td>Vanishing gradient</td>
+<td>Vanishing gradient</td>
+<td>Gradien mengecil sampai lapisan awal tidak terlatih</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>Gate</td>
+<td>Gerbang pengali 0 sampai 1 yang mengatur aliran informasi</td>
+</tr>
+<tr>
+<td>State sel</td>
+<td>Cell state</td>
+<td>Jalur memori jangka panjang pada LSTM</td>
+</tr>
+<tr>
+<td>Self-attention</td>
+<td>Self-attention</td>
+<td>Perhatian antar posisi dalam satu urutan</td>
+</tr>
+<tr>
+<td>Query, key, value</td>
+<td>Query, key, value (QKV)</td>
+<td>Tiga proyeksi yang menentukan bobot perhatian dan isi yang diambil</td>
+</tr>
+<tr>
+<td>Scaled dot-product</td>
+<td>Scaled dot-product attention</td>
+<td>Perhatian memakai dot product dibagi akar dimensi</td>
+</tr>
+<tr>
+<td>Multi-head</td>
+<td>Multi-head attention</td>
+<td>Beberapa perhatian paralel dengan proyeksi berbeda</td>
+</tr>
+<tr>
+<td>Positional encoding</td>
+<td>Positional encoding</td>
+<td>Penanda posisi karena attention tidak tahu urutan</td>
+</tr>
+<tr>
+<td>Layer normalization</td>
+<td>Layer normalization</td>
+<td>Normalisasi per sampel, bukan per batch</td>
+</tr>
+<tr>
+<td>Feed-forward network</td>
+<td>Feed-forward network (FFN)</td>
+<td>Dua layer linear dengan aktivasi di dalam blok transformer</td>
+</tr>
+<tr>
+<td>Causal mask</td>
+<td>Causal mask</td>
+<td>Penutup posisi masa depan pada model generatif</td>
+</tr>
+<tr>
+<td>Receptive field efektif</td>
+<td>Effective receptive field</td>
+<td>Wilayah masukan yang benar-benar mempengaruhi keluaran</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Konvolusi</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Definisi</h3>
+<p>Untuk masukan satu kanal <code>X</code> berukuran <code>(H, W)</code> dan kernel <code>K</code> berukuran <code>(k, k)</code>, keluaran satu posisi adalah:</p>
+<figure class="formula"><pre><code>Y[i, j] = sum_{u=0..k-1} sum_{v=0..k-1} X[i*s + u, j*s + v] * K[u, v] + b
+</code></pre></figure>
+<p>Simbol: <code>s</code> stride, <code>b</code> bias skalar per filter. Semua nilai tidak bersatuan. Indeks <code>i, j</code> adalah posisi keluaran.</p>
+<p>Ukuran keluaran:</p>
+<figure class="formula"><pre><code>H_out = floor((H + 2p - d*(k-1) - 1) / s) + 1
+</code></pre></figure>
+<p><code>p</code> padding, <code>d</code> dilation. Untuk <code>H=5, k=3, p=0, s=1, d=1</code>: <code>(5 - 2 - 1)/1 + 1 = 3</code>. Benar, keluaran 3x3.</p>
+<p>Jumlah parameter satu layer konvolusi dengan <code>C_in</code> kanal masukan dan <code>C_out</code> filter:</p>
+<figure class="formula"><pre><code>params = C_out * (C_in * k * k + 1)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">3.2</span> Contoh hitung</h3>
+<p>Masukan 5x5, kernel Sobel vertikal 3x3, bias 0:</p>
+<figure class="formula formula--data"><pre><code>X = [[1, 2, 3, 0, 1],
+     [4, 5, 6, 1, 0],
+     [7, 8, 9, 2, 1],
+     [1, 0, 2, 3, 4],
+     [2, 1, 0, 1, 2]]
+
+K = [[ 1, 0, -1],
+     [ 1, 0, -1],
+     [ 1, 0, -1]]
+</code></pre></figure>
+<p>Posisi kiri atas:</p>
+<figure class="formula formula--data"><pre><code>(1*1 + 2*0 + 3*(-1)) + (4*1 + 5*0 + 6*(-1)) + (7*1 + 8*0 + 9*(-1))
+= (1 - 3) + (4 - 6) + (7 - 9)
+= -2 - 2 - 2
+= -6
+</code></pre></figure>
+<p>Dengan PyTorch hasil lengkapnya:</p>
+<figure class="formula formula--data"><pre><code>[[ -6, 12, 16],
+ [ -5,  7, 12],
+ [ -1,  3,  4]]
+</code></pre></figure>
+<p>Parameter: <code>1 * (1*3*3 + 1) = 10</code>. Bandingkan dengan satu layer fully connected 25 ke 9: 234 parameter. Untuk citra 224x224 dengan 64 filter 3x3 dan 3 kanal masukan: <code>64 * (3*9 + 1) = 1792</code> parameter, bukan puluhan juta.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Bobot bersama dan ekuivariansi</h3>
+<p>Bobot yang sama digeser ke seluruh posisi berarti filter mendeteksi pola yang sama di mana pun. Sifat ini disebut <strong>translational equivariance</strong>: objek yang bergeser menghasilkan feature map yang bergeser dengan pola sama. Fully connected tidak punya sifat ini; ia harus belajar ulang pola di setiap posisi.</p>
+<p>Konsekuensinya juga batasan: convolution dengan sendirinya tidak tahu posisi absolut. Untuk tugas yang butuh posisi (misalnya "deteksi di pojok kiri atas"), perlu kanal posisi tambahan atau arsitektur yang menyertakan koordinat.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Stride, padding, dilation</h3>
+<ul>
+<li><code>stride=2</code> memperkecil keluaran sekitar setengah. Ia pengganti pooling yang dapat dipelajari.</li>
+<li><code>padding=1</code> untuk kernel 3x3 mempertahankan ukuran (<code>same</code> padding).</li>
+<li><code>dilation=2</code> melompati satu elemen, memperbesar receptive field tanpa menambah parameter. Kernel 3x3 dengan dilation 2 mencakup wilayah 5x5.</li>
+</ul>
+<p>Receptive field satu neuron pada layer ke-<code>l</code> bertambah sebesar <code>(k-1) * product(stride sebelumnya)</code>. Dua layer 3x3 stride 1, tanpa pooling, memberi receptive field 5x5. Tiga layer memberi 7x7. Inilah sebabnya jaringan dalam dapat melihat konteks luas tanpa kernel raksasa.</p>
+<h2 class="sec">4. Pooling dan Residual Connection</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Pooling</h3>
+<p>Max pooling mengambil nilai terbesar dalam jendela; average pooling mengambil rata-rata. Keduanya tidak punya parameter.</p>
+<figure class="formula formula--data"><pre><code>A = [[ 0,  1,  2,  3],
+     [ 4,  5,  6,  7],
+     [ 8,  9, 10, 11],
+     [12, 13, 14, 15]]
+
+maxpool 2x2  -&gt; [[ 5,  7], [13, 15]]
+avgpool 2x2  -&gt; [[2.5, 4.5], [10.5, 12.5]]
+</code></pre></figure>
+<p>Pooling memperkecil resolusi spasial, menambah receptive field, dan memberi toleransi kecil terhadap pergeseran. Biayanya: detail posisi hilang. Pada tugas segmentasi, pooling sering diganti stride atau dilation agar resolusi tidak turun.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Residual connection</h3>
+<p>Blok residual:</p>
+<figure class="formula"><pre><code>y = x + F(x)
+</code></pre></figure>
+<p><code>F</code> biasanya dua atau tiga layer konvolusi. Selama dimensi <code>x</code> dan <code>F(x)</code> sama, penjumlahan langsung sah. Jika kanal berubah, <code>x</code> dilewatkan proyeksi 1x1:</p>
+<figure class="formula"><pre><code>y = W_s x + F(x),   W_s berukuran (C_out, C_in)
+</code></pre></figure>
+<p>Alasan gradien: turunan <code>y</code> terhadap <code>x</code> adalah <code>1 + dF/dx</code>. Jalur <code>1</code> memastikan gradien mengalir ke layer awal tanpa harus melewati perkalian matriks yang kecil. Tanpa jalur ini, gradien pada jaringan 50 layer bisa mengecil sampai tidak berarti. Ini masalah yang sama dengan vanishing gradient di RNN, hanya sumbernya kedalaman, bukan waktu.</p>
+<p>Varian modern memakai <strong>pre-activation</strong>: <code>y = x + F(LN(x))</code>. Normalisasi dilakukan sebelum layer, bukan sesudah penjumlahan. Ini membuat jalur residual bersih dari operasi normalisasi.</p>
+<h2 class="sec">5. RNN, LSTM, dan Vanishing Gradient</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Recurrence</h3>
+<p>RNN sederhana:</p>
+<figure class="formula"><pre><code>h_t = tanh(W_x x_t + W_h h_{t-1} + b)
+y_t = W_y h_t + b_y
+</code></pre></figure>
+<p><code>h_t</code> adalah hidden state berukuran tetap, <code>W_h</code> berukuran <code>(h, h)</code>. Bobot yang sama dipakai di setiap langkah waktu. Jumlah parameter tidak bertambah seiring panjang urutan, tetapi informasi harus melewati <code>W_h</code> berulang kali.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Vanishing gradient dengan angka</h3>
+<p>Gradien loss terhadap <code>h_0</code> pada urutan panjang <code>T</code> mengandung perkalian turunan <code>tanh</code> dan <code>W_h</code> sebanyak <code>T</code> kali. Anggap faktor efektif per langkah 0.9:</p>
+<figure class="formula formula--data"><pre><code>0.9^50  = 0.005154
+0.5^50  = 8.88e-16
+0.1^50  = 1.00e-50
+</code></pre></figure>
+<p>Pada 50 langkah dengan faktor 0.9, sinyal gradien tinggal 0.5 persen. Bandingkan dengan jalur attention yang menghubungkan dua posisi langsung: gradien tidak melewati perkalian berulang, rasionya sekitar <code>1 / 0.005154 = 194</code> kali lebih besar. Angka ini menjelaskan mengapa LSTM dan attention menggantikan RNN polos untuk dependensi panjang.</p>
+<p>Sisi sebaliknya adalah <strong>exploding gradient</strong>. Jika faktor per langkah 1.1, <code>1.1^50 = 117.4</code>, dan loss dapat menjadi <code>nan</code>. Penanganannya gradient clipping: membatasi norma gradien pada nilai tertentu, misalnya 1.0.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> LSTM</h3>
+<p>LSTM menambahkan state sel <code>c_t</code> dan tiga gate:</p>
+<figure class="formula formula--data"><pre><code>i_t = sigmoid(W_i x_t + U_i h_{t-1} + b_i)      # input gate
+f_t = sigmoid(W_f x_t + U_f h_{t-1} + b_f)      # forget gate
+g_t = tanh(W_g x_t + U_g h_{t-1} + b_g)          # kandidat
+o_t = sigmoid(W_o x_t + U_o h_{t-1} + b_o)      # output gate
+c_t = f_t * c_{t-1} + i_t * g_t
+h_t = o_t * tanh(c_t)
+</code></pre></figure>
+<p>State sel diperbarui dengan penjumlahan, bukan perkalian berulang. Turunan <code>c_t</code> terhadap <code>c_{t-1}</code> adalah <code>f_t</code>. Jika <code>f_t</code> mendekati 1, gradien dapat mengalir jauh ke belakang. Forget gate belajar kapan harus membuang memori.</p>
+<p>Contoh hitung. Bobot: <code>W</code> untuk <code>i, f, g, o</code> = <code>[0.5, 0.3, 0.8, 0.2]</code>, <code>U = [0.1, -0.2, 0.4, 0.0]</code>, bias 0. Masukan <code>x=1.0</code>, <code>h_0=0</code>, <code>c_0=0</code>.</p>
+<figure class="formula formula--data"><pre><code>z_i = 0.5*1 + 0.1*0 = 0.5   -&gt; i = sigmoid(0.5) = 0.622459
+z_f = 0.3*1 - 0.2*0 = 0.3   -&gt; f = sigmoid(0.3) = 0.574443
+z_g = 0.8*1 + 0.4*0 = 0.8   -&gt; g = tanh(0.8)    = 0.664037
+z_o = 0.2*1 + 0.0*0 = 0.2   -&gt; o = sigmoid(0.2) = 0.549834
+
+c_1 = 0.574443*0 + 0.622459*0.664037 = 0.413336
+h_1 = 0.549834 * tanh(0.413336) = 0.215151
+</code></pre></figure>
+<p><code>nn.LSTMCell</code> dengan bobot yang sama memberi <code>c=0.413336</code>, <code>h=0.215151</code>. Cocok sampai digit terakhir.</p>
+<p>Jumlah parameter LSTM dengan masukan <code>d</code> dan hidden <code>h</code>:</p>
+<figure class="formula"><pre><code>params = 4 * (h*d + h*h + 2h)
+</code></pre></figure>
+<p>Untuk <code>d=1, h=8</code>: <code>4 * (8 + 64 + 16) = 352</code>. Ditambah layer keluaran <code>8*1+1=9</code> menjadi 361, sama dengan laporan notebook.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Batasan yang tetap ada</h3>
+<p>LSTM mengurangi vanishing gradient, bukan menghapusnya. Ia juga memproses urutan secara berurutan, sehingga tidak dapat diparalelkan sepanjang waktu. Untuk urutan 1000 token, langkah 1000 harus menunggu 999 langkah sebelumnya. Transformer menghapus ketergantungan itu dan karena itu menjadi arsitektur dominan untuk teks.</p>
+<h2 class="sec">6. Self-Attention</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Rumus</h3>
+<p>Untuk matriks <code>Q (n, d_k)</code>, <code>K (m, d_k)</code>, <code>V (m, d_v)</code>:</p>
+<figure class="formula"><pre><code>Attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V
+</code></pre></figure>
+<p>Pembagian <code>sqrt(d_k)</code> menjaga skala: dot product dari dua vektor acak berdimensi <code>d_k</code> memiliki simpangan baku sekitar <code>sqrt(d_k)</code>, sehingga logits tidak meledak saat <code>d_k</code> besar dan softmax tidak saturasi.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Contoh hitung</h3>
+<p>Tiga token, <code>d_k = 2</code>:</p>
+<figure class="formula formula--data"><pre><code>Q = [[1, 0], [0, 1], [1, 1]]
+K = [[1, 0], [0, 1], [1, 1]]
+V = [[1, 2], [3, 4], [5, 6]]
+</code></pre></figure>
+<p>Skor <code>Q K^T / sqrt(2)</code>:</p>
+<figure class="formula formula--data"><pre><code>[[0.7071, 0.0000, 0.7071],
+ [0.0000, 0.7071, 0.7071],
+ [0.7071, 0.7071, 1.4142]]
+</code></pre></figure>
+<p>Softmax per baris:</p>
+<figure class="formula formula--data"><pre><code>[[0.4011, 0.1978, 0.4011],
+ [0.1978, 0.4011, 0.4011],
+ [0.2483, 0.2483, 0.5035]]
+</code></pre></figure>
+<p>Keluaran <code>P V</code>:</p>
+<figure class="formula formula--data"><pre><code>[[3.0000, 4.0000],
+ [3.4067, 4.4067],
+ [3.5105, 4.5105]]
+</code></pre></figure>
+<p><code>scaled_dot_product_attention</code> PyTorch memberi angka yang sama (selisih <code>2e-7</code> karena float32).</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Arti ekonomi dan batas</h3>
+<p>Biaya menghitung <code>Q K^T</code> adalah <code>O(n^2 d_k)</code>, dan matriks skor berukuran <code>n x n</code>. Untuk <code>n=10.000</code>, itu 100 juta angka per head. Karena itu muncul varian efisien (sparse attention, sliding window, linear attention) dan pendekatan retrieval. Batas ini nyata, bukan detail implementasi.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Causal mask</h3>
+<p>Model generatif tidak boleh melihat token masa depan. Masker menambahkan <code>-inf</code> pada posisi <code>j &gt; i</code> sebelum softmax, sehingga bobotnya menjadi 0. Tanpa masker, pelatihan menghasilkan kebocoran target dan metrik validasi yang tidak dapat dicapai saat inferensi.</p>
+<h2 class="sec">7. Transformer</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Multi-head</h3>
+<p>Satu attention dengan <code>d_model=8</code> dan 2 head memakai <code>d_k = 4</code> per head. Tiap head punya proyeksi <code>Q, K, V</code> sendiri, lalu hasilnya digabung dan diproyeksikan kembali:</p>
+<figure class="formula"><pre><code>head_j = Attention(Q W_j^Q, K W_j^K, V W_j^V)
+MultiHead = Concat(head_1, ..., head_h) W^O
+</code></pre></figure>
+<p>Parameter proyeksi: tiap <code>W^Q, W^K, W^V</code> berukuran <code>(8, 8)</code> dengan bias 8, jadi <code>3 * (64 + 8) = 216</code>. <code>W^O</code> menambah <code>72</code>. Total 288, sama dengan <code>nn.MultiheadAttention(8, 2)</code>. Perhatikan bahwa jumlah parameter tidak bergantung pada jumlah head, hanya pada <code>d_model</code>.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Blok transformer</h3>
+<p>Satu blok encoder:</p>
+<figure class="formula"><pre><code>x = x + MultiHeadAttention(LN(x))
+x = x + FFN(LN(x))
+</code></pre></figure>
+<p>FFN biasanya <code>Linear(d, 4d) -&gt; GELU -&gt; Linear(4d, d)</code>. Untuk <code>d=8</code>: <code>8*32+32 = 288</code>, <code>32*8+8 = 264</code>, total 552 parameter FFN. Rasio 4x adalah konvensi dari paper asli, bukan hukum.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Positional encoding sinusoidal</h3>
+<p>Attention memperlakukan urutan sebagai himpunan, jadi posisi harus ditambahkan:</p>
+<figure class="formula"><pre><code>PE[pos, 2i]   = sin(pos / 10000^(2i/d))
+PE[pos, 2i+1] = cos(pos / 10000^(2i/d))
+</code></pre></figure>
+<p>Untuk <code>d=4</code>, <code>pos=0..3</code>:</p>
+<figure class="formula formula--data"><pre><code>pos 0: [0.0000, 1.0000, 0.0000, 1.0000]
+pos 1: [0.8415, 0.5403, 0.0100, 0.9999]
+pos 2: [0.9093, -0.4161, 0.0200, 0.9998]
+pos 3: [0.1411, -0.9900, 0.0300, 0.9996]
+</code></pre></figure>
+<p>Setiap baris punya norma <code>sqrt(2) = 1.4142</code> untuk <code>d=4</code>, karena <code>sin^2 + cos^2 = 1</code> per pasangan. Karena itu penambahan PE tidak menggeser skala embedding secara drastis.</p>
+<p>Panjang gelombang pada dimensi rendah sangat panjang (<code>10000^(0/4) = 1</code> untuk pasangan pertama, periode <code>2*pi</code>), sedangkan pada dimensi tinggi sangat pendek. Kombinasi ini memberi pola unik untuk tiap posisi dan memungkinkan model menghitung jarak relatif lewat rotasi. Model modern sering memakai rotary embedding (RoPE) atau posisi relatif, tetapi prinsipnya sama: urutan harus disuntikkan secara eksplisit.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Kenapa transformer menang untuk teks</h3>
+<ol>
+<li>Jalur antar posisi pendek: satu langkah attention, bukan <code>n</code> langkah recurrence.</li>
+<li>Dapat diparalelkan sepanjang urutan saat pelatihan.</li>
+<li>Receptive field penuh sejak layer pertama.</li>
+</ol>
+<p>Biayanya: memori <code>O(n^2)</code>, tidak ada induktif bias urutan (harus diberi positional encoding), dan data yang dibutuhkan lebih banyak karena kapasitasnya besar.</p>
+<h2 class="sec">8. Contoh Terapan</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> CNN dua layer untuk klasifikasi citra 8x8</h3>
+<p>Arsitektur:</p>
+<figure class="formula formula--data"><pre><code>Conv2d(1, 4, 3, padding=1) -&gt; ReLU -&gt; MaxPool2d(2)
+Conv2d(4, 8, 3, padding=1) -&gt; ReLU -&gt; MaxPool2d(2)
+Flatten -&gt; Linear(32, 2)
+</code></pre></figure>
+<p>Parameter: <code>40 + 296 + 66 = 402</code>.</p>
+<p>Pelatihan 15 epoch, Adam <code>lr=0.01</code>, batch 32, cross-entropy. Hasil:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Loss latih</th>
+<th>Akurasi uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.62713</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.00017</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Akurasi 1.00 pada data sintetis ini <strong>tidak</strong> berarti model siap untuk MNIST. Dua kelas dengan pola geometris berbeda dan noise kecil terlalu mudah. Yang diuji adalah mekanika convolution, pooling, dan aliran gradien, bukan kualitas pengenalan digit.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> LSTM untuk peramalan deret waktu</h3>
+<p>Data: <code>sin(2*pi*t/20)</code>, 200 titik. Jendela 10 langkah memprediksi titik ke-11. 150 sampel latih, 40 uji. <code>LSTM(1, 8)</code> + <code>Linear(8, 1)</code>, 361 parameter, Adam <code>lr=0.02</code>, 300 epoch penuh.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>MSE uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prediksi nilai terakhir (naive)</td>
+<td>0.048943</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>0.0000041</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prediksi pertama <code>0.00069</code> versus aktual <code>-0.00000</code>; prediksi terakhir <code>-0.30603</code> versus aktual <code>-0.30902</code>. Error kecil karena sinyal deterministik dan periodik. Pada data sensor nyata, noise dan non-stasioneritas akan membuat hasil jauh lebih buruk.</p>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<ul>
+<li>
+<p><strong>Kesalahan: lupa <code>padding</code> saat menghitung ukuran keluaran.</strong>
+  Penyebab: rumus dihafal tanpa <code>2p</code>.
+  Perbaikan: tulis rumus lengkap dan cek dengan satu contoh kecil sebelum membangun model.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: menyamakan jumlah parameter CNN dengan fully connected.</strong>
+  Penyebab: mengira setiap posisi punya bobot sendiri.
+  Perbaikan: hitung <code>C_out * (C_in*k*k + 1)</code> dan bandingkan.</div>
+</li>
+<li>
+<p><strong>Kesalahan: memakai <code>view</code> setelah permute tanpa <code>contiguous</code>.</strong>
+  Penyebab: tensor hasil <code>permute</code> tidak berurutan di memori.
+  Perbaikan: <code>x.permute(...).contiguous().view(...)</code> atau <code>reshape</code>.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: mengira LSTM menghapus vanishing gradient sepenuhnya.</strong>
+  Penyebab: membandingkan dengan RNN polos tanpa menguji urutan sangat panjang.
+  Perbaikan: uji pada panjang 200 dan 1000, lihat apakah gate forget tetap terbuka.</div>
+</li>
+<li>
+<p><strong>Kesalahan: lupa <code>sqrt(d_k)</code> pada attention.</strong>
+  Penyebab: rumus disederhanakan.
+  Perbaikan: tanpa penskalaan, softmax menjadi hampir one-hot saat <code>d_k</code> besar dan gradien hampir nol.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: memberi positional encoding tetapi tetap memakai masker yang salah.</strong>
+  Penyebab: mengira PE cukup untuk urutan.
+  Perbaikan: cek bahwa model tanpa PE memberi hasil yang sama untuk permutasi token; jika ya, PE belum bekerja.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: melaporkan akurasi uji dari data yang sama dengan data latih.</strong>
+  Penyebab: lupa split.
+  Perbaikan: split sebelum normalisasi apa pun, dan hitung metrik hanya pada data uji.</div>
+</li>
+</ul>
+<h2 class="sec">10. Ringkasan</h2>
+<ol>
+<li>Konvolusi menukar kebebasan posisi dengan efisiensi parameter lewat bobot bersama.</li>
+<li>Ukuran keluaran konvolusi: <code>floor((n + 2p - d(k-1) - 1)/s) + 1</code>; parameter: <code>C_out*(C_in*k*k + 1)</code>.</li>
+<li>Pooling memperkecil resolusi dan memperluas receptive field, dengan biaya presisi posisi.</li>
+<li>Residual connection memberi jalur gradien dengan turunan <code>1 + dF/dx</code>.</li>
+<li>RNN polos melupakan masa lalu karena gradien mengecil (<code>0.9^50 = 0.005154</code>); LSTM meredamnya lewat state sel dan gate.</li>
+<li>Satu langkah LSTM dapat dihitung dengan tangan dan cocok dengan <code>nn.LSTMCell</code> sampai 6 desimal.</li>
+<li>Scaled dot-product attention: <code>softmax(QK^T/sqrt(d_k))V</code>, biaya <code>O(n^2)</code>.</li>
+<li>Multi-head memecah <code>d_model</code> menjadi <code>h</code> head berukuran <code>d_model/h</code>; jumlah parameter tidak bergantung pada <code>h</code>.</li>
+<li>Positional encoding wajib karena attention tidak memiliki urutan bawaan.</li>
+<li>Pilih arsitektur berdasarkan struktur data: grid untuk CNN, urutan pendek untuk RNN/LSTM, relasi jarak jauh untuk transformer.</li>
+</ol>
+<h2 class="sec">11. Latihan</h2>
+<p>Lihat <code>04_PRACTICE_QUESTIONS.md</code>, lalu periksa <code>05_ANSWER_KEY.md</code> setelah selesai.</p>
+<hr>
+<h2 class="sec">§12. Normalization: BatchNorm, LayerNorm, GroupNorm</h2>
+<h3 class="subsec"><span class="h3num">12.1</span> Intuisi</h3>
+<p>Aktivasi di dalam jaringan punya skala yang bergeser dari layer ke layer. Normalisasi memusatkan dan menstandarkan aktivasi agar skala tetap terkendali, sehingga learning rate bisa lebih besar dan latihan lebih stabil.</p>
+<p>Perbedaan utama ketiganya bukan rumus, melainkan <strong>sumbu mana yang dirata-ratakan</strong>: batch, fitur, atau kelompok kanal.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> BatchNorm</h3>
+<p>Rata-rata dan varians dihitung per kanal di seluruh sumbu batch dan spasial.</p>
+<figure class="formula"><pre><code>xhat = (x - mean_batch) / sqrt(var_batch + eps)
+y = gamma * xhat + beta
+</code></pre></figure>
+<figure class="formula"><pre><code>import torch.nn as nn
+bn = nn.BatchNorm2d(num_features=64)
+</code></pre></figure>
+<p>Bentuk masukan <code>(N, C, H, W)</code>: statistik dihitung atas <code>N*H*W</code> nilai per kanal.</p>
+<p>Sifat penting:</p>
+<ul>
+<li>Saat <code>train()</code>, memakai statistik batch dan memperbarui <code>running_mean</code>/<code>running_var</code> dengan momentum.</li>
+<li>Saat <code>eval()</code>, memakai <code>running_mean</code>/<code>running_var</code>, bukan statistik batch saat itu.</li>
+<li>Batch kecil membuat statistik berisik. Contoh: batch 20 di modul Deep Learning memperburuk RMSE uji (§9.4).</li>
+<li>Tidak cocok untuk RNN dengan panjang urutan berubah, atau batch per GPU sangat kecil.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">12.3</span> LayerNorm</h3>
+<p>Statistik dihitung per sampel, di seluruh fitur. Tidak bergantung pada batch.</p>
+<figure class="formula"><pre><code>ln = nn.LayerNorm(normalized_shape=512)   # masukan (..., 512)
+</code></pre></figure>
+<p>Untuk transformer dengan bentuk <code>(B, T, d)</code>, normalisasi berjalan per token atas <code>d</code> fitur. Karena tidak butuh batch, hasilnya sama pada mode latih dan evaluasi, dan aman untuk batch 1.</p>
+<h3 class="subsec"><span class="h3num">12.4</span> GroupNorm</h3>
+<p>Statistik dihitung per sampel, per kelompok kanal. Kompromi antara BatchNorm dan LayerNorm.</p>
+<figure class="formula"><pre><code>gn = nn.GroupNorm(num_groups=32, num_channels=256)   # masukan (N, 256, H, W)
+</code></pre></figure>
+<p><code>num_channels</code> harus habis dibagi <code>num_groups</code>. <code>num_groups = 1</code> mendekati LayerNorm per sampel; <code>num_groups = num_channels</code> mendekati InstanceNorm.</p>
+<h3 class="subsec"><span class="h3num">12.5</span> Kapan memakai yang mana</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situasi</th>
+<th>Pilihan</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNN, batch besar (&gt;= 32)</td>
+<td>BatchNorm</td>
+<td>statistik stabil, konvergensi cepat</td>
+</tr>
+<tr>
+<td>CNN, batch kecil atau deteksi/segmentasi</td>
+<td>GroupNorm</td>
+<td>tidak bergantung ukuran batch</td>
+</tr>
+<tr>
+<td>Transformer, NLP, LLM</td>
+<td>LayerNorm (atau RMSNorm)</td>
+<td>urutan berubah, batch kecil, batch 1</td>
+</tr>
+<tr>
+<td>RNN</td>
+<td>LayerNorm</td>
+<td>tidak ada sumbu batch yang konsisten</td>
+</tr>
+<tr>
+<td>GAN</td>
+<td>GroupNorm / InstanceNorm</td>
+<td>BatchNorm merusak karena statistik batch bercampur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan singkat: pakai BatchNorm bila batch cukup besar dan arsitekturnya CNN; selain itu LayerNorm untuk data berurutan dan GroupNorm untuk CNN dengan batch kecil.</p>
+<h3 class="subsec"><span class="h3num">12.6</span> Contoh</h3>
+<figure class="formula formula--data"><pre><code>import torch, torch.nn as nn
+
+x = torch.randn(2, 16, 8, 8)
+
+bn = nn.BatchNorm2d(16)
+gn = nn.GroupNorm(num_groups=4, num_channels=16)
+
+for name, layer in ((&quot;bn&quot;, bn), (&quot;gn&quot;, gn)):
+    out = layer(x)
+    print(name, tuple(out.shape),
+          float(out.mean().abs()),      # mendekati 0
+          float(out.std()))             # mendekati 1
+</code></pre></figure>
+<p>Dengan <code>gamma = 1</code>, <code>beta = 0</code> (default), keluaran memiliki rata-rata mendekati 0 dan simpangan baku mendekati 1 per kelompok normalisasi. Untuk BatchNorm pada <code>train()</code>, nilai persisnya bergantung isi batch; untuk GroupNorm, perhitungannya per sampel dan per kelompok kanal. Angka yang dicetak tidak diklaim di modul ini karena proses tidak dijalankan.</p>
+<h3 class="subsec"><span class="h3num">12.7</span> Common mistakes</h3>
+<ol>
+<li><strong>BatchNorm tidak diganti saat batch kecil.</strong> Gejala: loss evaluasi jauh lebih buruk dari latihan. Perbaiki dengan GroupNorm.</li>
+<li><strong>Lupa <code>model.eval()</code>.</strong> Statistik batch dipakai saat uji; hasil berubah-ubah.</li>
+<li><strong>BatchNorm setelah aktivasi vs sebelumnya.</strong> Urutan berpengaruh; ikuti konvensi arsitektur yang dipakai, dan uji keduanya.</li>
+<li><strong>Memakai LayerNorm dengan <code>normalized_shape</code> salah.</strong> Harus cocok dengan dimensi terakhir; jika tidak, PyTorch melempar galat bentuk.</li>
+<li><strong>Menganggap normalisasi sebagai regularisasi.</strong> BatchNorm menstabilkan latihan, bukan mencegah overfitting (§9.4).</li>
+<li><strong><code>num_groups</code> tidak membagi <code>num_channels</code>.</strong> Galat runtime.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">12.8</span> Limitasi</h3>
+<ul>
+<li>Normalisasi tidak menggantikan inisialisasi yang benar atau LR yang wajar.</li>
+<li>RMSNorm (dipakai banyak LLM) menghapus suku rata-rata dan hanya memakai akar rata-rata kuadrat; perilakunya berbeda dari LayerNorm.</li>
+<li>Efek pada akurasi bergantung arsitektur dan data; modul ini tidak mengklaim perbaikan angka tanpa pengukuran.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. GPU Memory Management (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>GPU memory terbatas. OOM = batch terlalu besar. Mitigasi: batch kecil + grad accumulation.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> OOM (Out of Memory)</h3>
+<p>Model + optimizer + activations. OOM → perkecil batch, accumulation, mixed precision.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Gradient Accumulation</h3>
+<p>Accumulate K batch sebelum step. Effective batch = K × batch_size. Memori: hanya batch_size.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Mixed Precision Memory</h3>
+<p>FP16 = 2× hemat vs FP32. Aktivasi FP16, loss FP32.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Common Mistakes</h3>
+<ol>
+<li>Batch kecil + accumulation tanpa scale LR 2. OOM dari data loading (num_workers)</li>
+</ol>
+<hr>
+<h2 class="sec">§17. Mixed Precision (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>FP16 = 2× cepat + 2× hemat. Tapi range kecil (overflow/underflow). GradScaler jaga.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> GradScaler</h3>
+<p>Loss × scale, backward, step, scale adjust. torch.cuda.amp: scaler, opt. scaler.scale(loss).backward(); scaler.step(opt); scaler.update().</p>
+<h3 class="subsec"><span class="h3num">17.3</span> When to Use</h3>
+<p>GPU (NVIDIA), batch besar, model deep. CPU: tidak worth.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Common Mistakes</h3>
+<ol>
+<li>Underflow (value terlalu kecil) 2. NaN (grad terlalu besar) 3. Scale tidak di-update</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

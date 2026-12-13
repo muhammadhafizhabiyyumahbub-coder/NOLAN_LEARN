@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEEP LEARNING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>DEEP LEARNING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; DEEP LEARNING</span><span>AI-04</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>DEEP LEARNING</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Di Machine Learning I, model yang dipakai adalah model linear: <code>y = w1*x1 + w2*x2 + ... + b</code>. Model itu mudah dilatih dan mudah dibaca, tetapi ia hanya bisa menggambar satu hyperplane. Jika hubungan antar variabel berbelok, menekuk, atau saling bergantung, model linear tidak cukup.</p>
+<p>Jaringan saraf (neural network) menambahkan dua hal pada model linear:</p>
+<ol>
+<li><strong>Layer tersembunyi</strong> (hidden layer). Keluaran satu layer linear dimasukkan ke layer linear berikutnya. Tanpa fungsi non-linear, susunan dua layer linear masih setara satu layer linear, jadi tidak ada tambahan kemampuan.</li>
+<li><strong>Fungsi aktivasi non-linear</strong> (activation function). Fungsi ini diletakkan di antara layer dan membuat jaringan dapat membentuk fungsi yang tidak lurus.</li>
+</ol>
+<p>Itulah seluruh gagasan dasarnya. Sisanya adalah pekerjaan teknik: memilih arsitektur, memilih loss, mengatur learning rate, dan mencegah model menghafal data latih.</p>
+<div class="callout callout--hati"><strong>Peringatan sejak awal.</strong> Jaringan saraf bukan peningkatan otomatis dari regresi. Pada dataset Cb modul ini, hubungannya linear dan regresi linear sudah akurat. Jaringan saraf dengan 41 parameter mencapai RMSE uji 0.0100, regresi linear mencapai 0.0097. Model yang lebih rumit kalah tipis. Pelajaran yang harus dibawa: pilih model paling sederhana yang menyelesaikan masalah, lalu naikkan kapasitas hanya jika ada bukti bahwa model sederhana kurang.</div>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jaringan saraf</td>
+<td>Neural network</td>
+<td>Susunan layer yang tersusun dari neuron</td>
+</tr>
+<tr>
+<td>Neuron</td>
+<td>Neuron / unit</td>
+<td>Satu kombinasi linear ditambah aktivasi</td>
+</tr>
+<tr>
+<td>Bobot</td>
+<td>Weight</td>
+<td>Angka pengali tiap masukan, dipelajari dari data</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Bias</td>
+<td>Angka tambahan yang menggeser keluaran</td>
+</tr>
+<tr>
+<td>Layer tersembunyi</td>
+<td>Hidden layer</td>
+<td>Layer yang tidak terlihat sebagai input atau output</td>
+</tr>
+<tr>
+<td>Fungsi aktivasi</td>
+<td>Activation function</td>
+<td>Fungsi non-linear setelah kombinasi linear</td>
+</tr>
+<tr>
+<td>Forward pass</td>
+<td>Forward pass</td>
+<td>Perhitungan dari input menuju loss</td>
+</tr>
+<tr>
+<td>Backward pass</td>
+<td>Backward pass / backpropagation</td>
+<td>Perhitungan gradien dari loss menuju bobot</td>
+</tr>
+<tr>
+<td>Gradien</td>
+<td>Gradient</td>
+<td>Turunan loss terhadap satu parameter</td>
+</tr>
+<tr>
+<td>Gradient descent</td>
+<td>Gradient descent</td>
+<td>Pembaruan parameter ke arah gradien negatif</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>Learning rate</td>
+<td>Ukuran langkah pembaruan parameter</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>Epoch</td>
+<td>Satu putaran penuh atas seluruh data latih</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>Batch / mini-batch</td>
+<td>Sebagian data yang dipakai dalam satu langkah</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Loss / objective</td>
+<td>Angka yang diminimalkan selama latihan</td>
+</tr>
+<tr>
+<td>Autograd</td>
+<td>Automatic differentiation</td>
+<td>Mesin PyTorch yang menghitung gradien</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Overfitting</td>
+<td>Model hafal data latih, gagal pada data uji</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>Dropout</td>
+<td>Mematikan neuron acak saat latihan</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>Weight decay / L2</td>
+<td>Penalti bobot besar</td>
+</tr>
+<tr>
+<td>Batch normalization</td>
+<td>Batch normalization</td>
+<td>Menormalkan aktivasi per batch</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td>Tensor</td>
+<td>Array multi-dimensi di PyTorch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Neuron dan Layer</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Satu neuron</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Neural Network <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><circle cx="130" cy="100" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="130" y="70" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Input</text><circle cx="130" cy="150" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="130" cy="200" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="300" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="330" y="270" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Hidden</text><circle cx="330" cy="350" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="400" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="450" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="530" cy="500" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="530" y="470" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Output</text><circle cx="530" cy="550" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><line x1="160" y1="100" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><polyline points="560.0,82.0 584.0,151.42857142857142 608.0,200.0 632.0,225.71428571428572 656.0,240.0 680.0,248.57142857142856" fill="none" stroke="#f08a24" stroke-width="2.5"/><circle cx="560.0" cy="82.0" r="3" fill="#c2452d"/><circle cx="584.0" cy="151.42857142857142" r="3" fill="#c2452d"/><circle cx="608.0" cy="200.0" r="3" fill="#c2452d"/><circle cx="632.0" cy="225.71428571428572" r="3" fill="#c2452d"/><circle cx="656.0" cy="240.0" r="3" fill="#c2452d"/><circle cx="680.0" cy="248.57142857142856" r="3" fill="#c2452d"/><text x="620" y="310" text-anchor="middle" fill="#0b2a4a" font-size="10">Epoch</text><text x="555" y="200" fill="red" font-size="9">final ≈ 0.105</text><text x="555" y="200" text-anchor="middle" fill="#1673b8" font-size="10" transform="rotate(-90,555,200)">Loss</text>
+    <text x="300" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Jaringan Saraf &amp; Kurva Loss</text>
+    <rect x="560" y="30" width="120" height="60" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="570" y="50" fill="#f08a24" font-size="10" font-weight="bold">RUMUS</text>
+    <text x="570" y="70" fill="#0b2a4a" font-size="10" font-family="'Calibri Light','Calibri','Segoe UI',cursive">z = w·x + b</text>
+    <text x="570" y="82" fill="#1673b8" font-size="10">LR = 0.1</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p>Satu neuron menerima vektor masukan <code>x</code> berukuran <code>d</code>, mengalikannya dengan bobot <code>w</code> berukuran <code>d</code>, menambah bias <code>b</code>, lalu meneruskan hasilnya ke fungsi aktivasi:</p>
+<figure class="formula"><pre><code>z = w . x + b
+a = f(z)
+</code></pre></figure>
+<p>Simbol: <code>w . x</code> adalah dot product, <code>b</code> skalar, <code>f</code> fungsi aktivasi. Semua angka tidak bersatuan karena input sudah distandarkan. Ini penting: jaringan saraf tidak memahami satuan, ia hanya melihat angka. Standardisasi fitur adalah bagian dari model, bukan hiasan.</p>
+<p>Contoh angka. Misal <code>x = [0.5, -0.2, 1.0]</code>, <code>w = [0.4, -0.3, 0.2]</code>, <code>b = 0.1</code>.</p>
+<figure class="formula formula--data"><pre><code>z = 0.4*0.5 + (-0.3)*(-0.2) + 0.2*1.0 + 0.1
+  = 0.2 + 0.06 + 0.2 + 0.1
+  = 0.56
+</code></pre></figure>
+<p>Jika aktivasi identitas, keluaran neuron adalah 0.56. Jika aktivasi ReLU, keluarannya <code>max(0, 0.56) = 0.56</code>. Jika aktivasi sigmoid, keluarannya <code>1/(1+exp(-0.56)) = 0.6365</code>.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Satu layer</h3>
+<p>Satu layer berisi banyak neuron. Semua bobot disusun menjadi matriks <code>W</code> berukuran <code>(out_features, in_features)</code>, semua bias menjadi vektor <code>b</code> berukuran <code>out_features</code>. Untuk batch berisi <code>n</code> sampel, masukan <code>X</code> berukuran <code>(n, in_features)</code>:</p>
+<figure class="formula"><pre><code>Z = X @ W.T + b        # (n, out_features)
+A = f(Z)
+</code></pre></figure>
+<p>Jumlah parameter satu layer linear: <code>in_features * out_features + out_features</code>. Layer 3 ke 8 punya 3<em>8 + 8 = 32 parameter. Layer 8 ke 1 punya 8</em>1 + 1 = 9 parameter. Jaringan 3-8-1 punya 41 parameter, sama dengan yang dilaporkan Contoh D.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Kenapa perlu non-linear</h3>
+<p>Dua layer linear tanpa aktivasi:</p>
+<figure class="formula"><pre><code>h = W1 x + b1
+y = W2 h + b2 = W2 (W1 x + b1) + b2 = (W2 W1) x + (W2 b1 + b2)
+</code></pre></figure>
+<p>Hasilnya tetap satu layer linear dengan matriks <code>W2 W1</code>. Menumpuk layer linear tanpa aktivasi tidak menambah kapasitas. Aktivasi non-linear memutus sifat itu, sehingga jaringan dapat membentuk fungsi yang lebih kompleks.</p>
+<h2 class="sec">4. Fungsi Aktivasi</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Sigmoid</h3>
+<figure class="formula"><pre><code>sigmoid(z) = 1 / (1 + exp(-z))
+turunan     = sigmoid(z) * (1 - sigmoid(z))
+</code></pre></figure>
+<p>Keluaran 0 sampai 1. Cocok untuk probabilitas biner pada layer keluaran. Untuk layer tersembunyi, sigmoid jarang dipakai lagi karena gradiennya mengecil di kedua ujung (saturation): turunan maksimum hanya 0.25, dan untuk <code>|z|</code> besar turun mendekati 0. Gradien yang mengecil membuat layer awal sulit dilatih.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Tanh</h3>
+<figure class="formula"><pre><code>tanh(z) = (exp(z) - exp(-z)) / (exp(z) + exp(-z))
+turunan = 1 - tanh(z)^2
+</code></pre></figure>
+<p>Keluaran -1 sampai 1, berpusat di nol. Turunan maksimum 1, lebih baik dari sigmoid, tetapi tetap saturasi di ujung.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> ReLU</h3>
+<figure class="formula"><pre><code>relu(z) = max(0, z)
+turunan = 1 jika z &gt; 0, 0 jika z &lt; 0
+</code></pre></figure>
+<p>ReLU adalah pilihan default untuk layer tersembunyi karena murah dan tidak saturasi di sisi positif. Masalahnya <strong>dead ReLU</strong>: jika sebuah neuron selalu menerima <code>z &lt; 0</code>, gradiennya selalu 0 dan bobotnya tidak pernah berubah. Neuron itu mati secara permanen. Contoh: <code>z = -0.4</code> memberi aktivasi 0 dan turunan 0. Varian <code>LeakyReLU</code> memberi kemiringan kecil di sisi negatif untuk mengurangi masalah ini.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Softmax</h3>
+<p>Untuk klasifikasi banyak kelas, layer keluaran memakai softmax:</p>
+<figure class="formula"><pre><code>softmax(z)_i = exp(z_i) / sum_j exp(z_j)
+</code></pre></figure>
+<p>Semua keluaran positif dan berjumlah 1, sehingga dapat dibaca sebagai probabilitas. Softmax dipakai bersama cross-entropy. Jangan menghitung softmax lalu memasukkan hasilnya ke <code>CrossEntropyLoss</code> PyTorch, karena loss itu sudah menghitung log-softmax di dalamnya.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Tabel pemilihan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Posisi</th>
+<th>Pilihan lazim</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer tersembunyi</td>
+<td>ReLU</td>
+<td>Murah, gradien tidak saturasi di sisi positif</td>
+</tr>
+<tr>
+<td>Layer tersembunyi, butuh keluaran negatif</td>
+<td>Tanh</td>
+<td>Berpusat di nol</td>
+</tr>
+<tr>
+<td>Keluaran regresi</td>
+<td>Tidak ada aktivasi</td>
+<td>Keluaran harus bebas</td>
+</tr>
+<tr>
+<td>Keluaran probabilitas biner</td>
+<td>Sigmoid + BCE</td>
+<td>Keluaran 0 sampai 1</td>
+</tr>
+<tr>
+<td>Keluaran banyak kelas</td>
+<td>Logits + CrossEntropy</td>
+<td>Numerik lebih stabil</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">5. Loss</h2>
+<p>Loss adalah angka yang diminimalkan. Ia harus sesuai dengan jenis target. Salah memilih loss menghasilkan model yang berlatih rapi tetapi menjawab pertanyaan yang salah.</p>
+<h3 class="subsec"><span class="h3num">5.1</span> MSE (mean squared error)</h3>
+<figure class="formula"><pre><code>MSE = (1/n) * sum_i (yhat_i - y_i)^2
+</code></pre></figure>
+<p>Untuk regresi. Satu sampel: <code>L = (yhat - y)^2</code>; jika memakai definisi <code>0.5*(yhat-y)^2</code>, gradien terhadap <code>yhat</code> adalah <code>yhat - y</code>, lebih ringkas saat diturunkan. Modul ini memakai bentuk 0.5 di contoh tangan dan <code>nn.MSELoss()</code> (rata-rata tanpa 0.5) di kode. Selisih faktor 2 hanya mengubah skala learning rate, bukan arah pembaruan. Jangan mencampur keduanya saat membandingkan angka.</p>
+<p>Satuan MSE adalah satuan target kuadrat. Karena itu RMSE (<code>akar(MSE)</code>) lebih mudah dibaca: satuannya sama dengan Cb, tanpa satuan.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> BCE (binary cross-entropy)</h3>
+<figure class="formula"><pre><code>BCE = -(1/n) * sum_i [ y_i*log(p_i) + (1-y_i)*log(1-p_i) ]
+</code></pre></figure>
+<p>Untuk target biner 0/1 dengan keluaran probabilitas <code>p</code>. Jika <code>y=1</code>, suku kedua hilang dan loss menjadi <code>-log(p)</code>. Prediksi <code>p=0.9</code> memberi loss 0.105; <code>p=0.1</code> memberi 2.303. Hukuman untuk prediksi yang salah dan percaya diri memang besar; itulah tujuannya.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Cross-entropy banyak kelas</h3>
+<figure class="formula"><pre><code>CE = -(1/n) * sum_i log( p_i[y_i] )
+</code></pre></figure>
+<p><code>p_i[y_i]</code> adalah probabilitas yang diberikan model untuk kelas sebenarnya. Digunakan bersama softmax.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Kenapa bukan akurasi</h3>
+<p>Akurasi tidak memiliki gradien yang berguna: ia berubah melompat saat prediksi melewati threshold. Loss yang halus memberi sinyal arah pada setiap langkah. Akurasi tetap dilaporkan sebagai metrik akhir, bukan sebagai fungsi latihan.</p>
+<h2 class="sec">6. Backpropagation</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Aturan rantai pada satu neuron</h3>
+<p>Ambil satu sampel, aktivasi identitas, loss <code>L = 0.5*(z - y)^2</code>, <code>z = w . x + b</code>.</p>
+<figure class="formula formula--data"><pre><code>dL/dz = z - y
+dL/dw_j = dL/dz * dz/dw_j = (z - y) * x_j
+dL/db   = dL/dz * 1 = z - y
+</code></pre></figure>
+<p>Pembaruan gradient descent dengan learning rate <code>eta</code>:</p>
+<figure class="formula"><pre><code>w_j &lt;- w_j - eta * dL/dw_j
+b   &lt;- b   - eta * dL/db
+</code></pre></figure>
+<p>Contoh angka, memakai <code>x = [0.5, -0.2, 1.0]</code>, <code>w = [0.4, -0.3, 0.2]</code>, <code>b = 0.1</code>, <code>y = 0.35</code>, <code>eta = 0.5</code>.</p>
+<figure class="formula formula--data"><pre><code>z      = 0.56
+L      = 0.5*(0.56-0.35)^2 = 0.022050
+dL/dz  = 0.21
+dL/dw  = [0.105, -0.042, 0.21]
+dL/db  = 0.21
+w baru = [0.3475, -0.279, 0.095]
+b baru = -0.005
+z baru = 0.31955
+L baru = 0.0004636
+</code></pre></figure>
+<p>Satu langkah menurunkan loss dari 0.0221 menjadi 0.000464. Ini kebetulan karena masalahnya sangat kecil dan learning rate besar; jangan menyimpulkan bahwa satu langkah selalu cukup.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Efek learning rate</h3>
+<p>Learning rate terlalu kecil membuat latihan lambat. Terlalu besar membuat langkah melompati titik minimum. Dengan contoh yang sama:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Learning rate</th>
+<th>z setelah 1 langkah</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>0.51191</td>
+<td>0.013107</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.31955</td>
+<td>0.000464</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>-0.40180</td>
+<td>0.282602</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pada <code>eta = 2.0</code>, loss naik. Ini contoh overshoot. Dalam praktik, learning rate dicari dengan mencoba beberapa nilai pada skala logaritmik (0.001, 0.01, 0.1) dan dilihat kurva loss-nya.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Backprop di jaringan berlapis</h3>
+<p>Untuk dua layer, gradien mengalir mundur lewat aturan rantai:</p>
+<figure class="formula formula--data"><pre><code>z2 = W2 a1 + b2
+a1 = f(z1)
+z1 = W1 x + b1
+
+dL/dW2 = dL/dz2 @ a1.T
+dL/da1 = W2.T @ dL/dz2
+dL/dz1 = dL/da1 * f'(z1)        # elemen per elemen
+dL/dW1 = dL/dz1 @ x.T
+</code></pre></figure>
+<p>Tanda <code>@</code> adalah perkalian matriks, <code>*</code> perkalian elemen per elemen. Untuk jaringan dalam, penurunan ini menjadi panjang dan rawan salah. Di sinilah autograd dipakai. Pelajar tetap perlu tahu bentuknya supaya dapat memeriksa hasil autograd, seperti di Contoh C.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Masalah gradien</h3>
+<p>Dua gejala yang harus dikenali:</p>
+<ul>
+<li><strong>Vanishing gradient:</strong> gradien mengecil sampai layer awal hampir tidak berubah. Penyebab lazim: sigmoid/tanh berlapis banyak, atau inisialisasi terlalu kecil.</li>
+<li><strong>Exploding gradient:</strong> gradien membesar dan loss menjadi <code>nan</code>. Penanganan: learning rate lebih kecil, gradient clipping (<code>torch.nn.utils.clip_grad_norm_</code>), atau arsitektur yang lebih stabil.</li>
+</ul>
+<h2 class="sec">7. PyTorch: Tensor dan Autograd</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Tensor</h3>
+<p>Tensor adalah array multi-dimensi. Yang perlu diperiksa setiap kali: <code>shape</code>, <code>dtype</code>, dan <code>device</code>.</p>
+<figure class="formula formula--data"><pre><code>import torch
+
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+x.shape        # torch.Size([2, 2])
+x.dtype        # torch.float32
+x @ x.T        # perkalian matriks
+</code></pre></figure>
+<p>Kesalahan bentuk (shape) adalah sumber error paling sering. Baca pesan error sampai selesai; biasanya ia menyebut dua bentuk yang tidak cocok.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Autograd</h3>
+<p>PyTorch mencatat operasi pada tensor yang <code>requires_grad=True</code>, lalu menghitung gradien lewat <code>.backward()</code>.</p>
+<figure class="formula formula--data"><pre><code>w = torch.tensor([0.4, -0.3, 0.2], requires_grad=True)
+x = torch.tensor([0.5, -0.2, 1.0])
+b = torch.tensor(0.1, requires_grad=True)
+y = torch.tensor(0.35)
+
+z = (w * x).sum() + b
+loss = 0.5 * (z - y) ** 2
+loss.backward()
+
+w.grad    # tensor([ 0.1050, -0.0420,  0.2100])
+b.grad    # tensor(0.2100)
+</code></pre></figure>
+<p>Hasilnya sama dengan hitungan tangan di §6.1. Ini cara memeriksa autograd: hitung satu contoh kecil dengan tangan, bandingkan.</p>
+<p>Catatan penting:</p>
+<ul>
+<li>Gradien <strong>menumpuk</strong> setiap kali <code>.backward()</code> dipanggil. Panggil <code>optimizer.zero_grad()</code> di awal setiap langkah.</li>
+<li><code>torch.no_grad()</code> mematikan pencatatan untuk evaluasi, menghemat memori.</li>
+<li><code>.detach()</code> melepas tensor dari graph. Dipakai saat memindahkan nilai ke NumPy atau menyimpan hasil.</li>
+<li><code>loss.item()</code> mengambil skalar Python dari tensor satu elemen.</li>
+</ul>
+<h2 class="sec">8. PyTorch: Model dan Training Loop</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> nn.Module</h3>
+<p>Model ditulis sebagai class turunan <code>nn.Module</code>. Layer didefinisikan di <code>__init__</code>, alur di <code>forward</code>.</p>
+<figure class="formula formula--data"><pre><code>import torch.nn as nn
+
+class JaringanCb(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(3, 8),
+            nn.ReLU(),
+            nn.Linear(8, 1),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+</code></pre></figure>
+<p><code>nn.Sequential</code> cukup untuk alur lurus. Untuk model dengan percabangan, tulis <code>forward</code> sendiri.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Training loop</h3>
+<figure class="formula formula--data"><pre><code>model = JaringanCb()
+loss_fn = nn.MSELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.05)
+
+for epoch in range(300):
+    model.train()
+    optimizer.zero_grad()
+    pred = model(X_train)
+    loss = loss_fn(pred, y_train)
+    loss.backward()
+    optimizer.step()
+</code></pre></figure>
+<p>Urutan itu tidak boleh ditukar. <code>zero_grad</code> sebelum <code>backward</code>; <code>step</code> sesudah <code>backward</code>. Jika <code>zero_grad</code> lupa, gradien dari langkah sebelumnya ikut terpakai dan latihan menjadi tidak stabil.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Evaluasi</h3>
+<figure class="formula formula--data"><pre><code>model.eval()
+with torch.no_grad():
+    pred = model(X_test)
+</code></pre></figure>
+<p><code>model.eval()</code> mengubah perilaku dropout dan batch normalization. <code>no_grad()</code> mematikan autograd. Keduanya wajib saat evaluasi. Lupa <code>eval()</code> membuat dropout tetap aktif dan hasil uji menjadi acak; lupa <code>no_grad()</code> tidak merusak angka tetapi membuang memori.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> Reproducibility</h3>
+<figure class="formula"><pre><code>torch.manual_seed(42)
+</code></pre></figure>
+<p>Seed membuat inisialisasi bobot dan urutan batch dapat diulang. Angka pada modul ini berasal dari seed tersebut. Perbedaan versi PyTorch atau perangkat dapat menggeser desimal terakhir, bukan mengubah kesimpulan.</p>
+<h2 class="sec">9. Overfitting dan Pengendaliannya</h2>
+<h3 class="subsec"><span class="h3num">9.1</span> Membaca overfitting</h3>
+<p>Overfitting terlihat dari selisih loss latih dan loss uji. Pada Contoh E, model 13 masukan dilatih hanya pada 20 baris:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>RMSE latih</th>
+<th>RMSE uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.1492</td>
+<td>0.2078</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.001242</td>
+<td>0.1970</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.0000000424</td>
+<td>0.1966</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>0.0000000493</td>
+<td>0.1966</td>
+</tr>
+</tbody>
+</table></div>
+<p>RMSE latih turun ke nol, RMSE uji berhenti di sekitar 0.197. Model menghafal 20 baris, bukan mempelajari pola. Angka nol pada RMSE latih bukan prestasi; itu tanda bahaya.</p>
+<h3 class="subsec"><span class="h3num">9.2</span> Dropout</h3>
+<p>Dropout mematikan sebagian neuron secara acak saat latihan. Pada PyTorch, <code>nn.Dropout(p=0.5)</code> mematikan setiap neuron dengan peluang 0.5 dan menskalakan sisanya. Saat evaluasi, dropout dimatikan dan semua neuron dipakai.</p>
+<p>Efek pada eksperimen yang sama: RMSE uji 0.0327, jauh lebih baik dari 0.1966 tanpa dropout. Latihannya juga lebih lambat (RMSE latih 0.0270 setelah 1500 epoch), dan itu wajar: model dipaksa tidak bergantung pada satu neuron.</p>
+<h3 class="subsec"><span class="h3num">9.3</span> Weight decay</h3>
+<p>Weight decay menambahkan penalti pada bobot besar:</p>
+<figure class="formula"><pre><code>L_total = L_data + lambda * sum(w^2)
+</code></pre></figure>
+<p>Di PyTorch, <code>weight_decay</code> adalah argumen optimizer. Efek pada eksperimen: RMSE uji 0.0305. Sama seperti dropout, ia menukar sedikit akurasi latih dengan generalisasi yang lebih baik.</p>
+<h3 class="subsec"><span class="h3num">9.4</span> Batch normalization</h3>
+<p>Batch normalization menormalkan aktivasi per batch:</p>
+<figure class="formula"><pre><code>xhat = (x - mean_batch) / akar(var_batch + eps)
+y    = gamma * xhat + beta
+</code></pre></figure>
+<p><code>gamma</code> dan <code>beta</code> dipelajari. Untuk batch <code>[0.5, 1.5, 2.5, 3.5]</code>, mean 2.0 dan varians 1.25, sehingga hasil normalisasinya <code>[-1.3416, -0.4472, 0.4472, 1.3416]</code> (dengan <code>eps = 1e-5</code>).</p>
+<p>BatchNorm mempercepat dan menstabilkan latihan jaringan dalam. Ia <strong>bukan</strong> pengganti regularisasi. Pada eksperimen 20 baris, jaringan dengan BatchNorm mencapai RMSE uji 0.2587, lebih buruk dari tanpa BatchNorm. Penyebab yang paling mungkin: batch berisi 20 sampel dan statistik berjalan (running statistics) tidak stabil pada data sekecil itu. Pelajarannya: setiap teknik punya syarat, dan hasil harus diukur, bukan diasumsikan.</p>
+<h3 class="subsec"><span class="h3num">9.5</span> Early stopping dan data</h3>
+<p>Cara paling murah mengendalikan overfitting adalah berhenti saat RMSE validasi mulai naik, dan menambah data. Dropout, weight decay, dan BatchNorm adalah alat bantu; data yang cukup tetap solusi utama.</p>
+<h2 class="sec">10. Studi Kasus: Jaringan Saraf untuk Cb</h2>
+<p>Dataset 140 baris, split 80/20 dengan <code>random_state=42</code>. Fitur distandarkan memakai mean dan simpangan baku <strong>data latih saja</strong>.</p>
+<p>Model linear satu layer (<code>nn.Linear(3, 1)</code>) dilatih 300 epoch dengan Adam <code>lr=0.05</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bobot ternormalisasi</td>
+<td>[-0.04813, 0.004268, 0.005370]</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>0.78947</td>
+</tr>
+<tr>
+<td>R² latih</td>
+<td>0.9358</td>
+</tr>
+<tr>
+<td>RMSE latih</td>
+<td>0.01269</td>
+</tr>
+<tr>
+<td>R² uji</td>
+<td>0.9524</td>
+</tr>
+<tr>
+<td>RMSE uji</td>
+<td>0.00970</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regresi linear scikit-learn pada data yang sama memberi bobot [-0.04813, 0.004268, 0.005370], bias 0.78947, dan RMSE uji 0.00970. Keduanya praktis identik. Ini bukti bahwa jaringan satu layer tanpa aktivasi adalah regresi linear.</p>
+<p>Model 3-8-1 dengan tanh (41 parameter) memberi RMSE latih 0.01237 dan RMSE uji 0.01004, R² uji 0.9490. Model lebih besar tidak lebih baik pada data linear ini.</p>
+<p>Mengembalikan bobot ke satuan asli: <code>w_asli = w_ternormalisasi / sd_fitur</code>. Hasilnya sekitar [-0.0009088, 0.0004987, 0.002313] dengan intersep 0.9622. Koefisien LOA mendekati nilai yang ditanam (-0.0009). Koefisien B dan T tidak persis sama karena fitur saling berkorelasi dan noise; regresi linear di modul sebelumnya menunjukkan gejala yang sama.</p>
+<p><strong>Batas klaim:</strong> model ini tidak dapat memprediksi Cb kapal nyata. Cb ditentukan bentuk lambung, bukan tiga dimensi utama.</p>
+<h2 class="sec">11. Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong>Lupa <code>optimizer.zero_grad()</code>.</strong>
+   Penyebab: gradien menumpuk antar langkah.
+   Perbaikan: panggil di awal setiap iterasi. Jika loss meledak tanpa alasan, periksa ini dulu.</p>
+</li>
+<li>
+<p><strong>Lupa <code>model.eval()</code> saat evaluasi.</strong>
+   Penyebab: dropout tetap aktif dan BatchNorm memakai statistik batch.
+   Perbaikan: bungkus evaluasi dengan <code>model.eval()</code> dan <code>torch.no_grad()</code>.</p>
+</li>
+<li>
+<p><strong>Menstandarkan data sebelum split.</strong>
+   Penyebab: mean dan simpangan baku data uji bocor ke data latih (data leakage).
+   Perbaikan: hitung statistik dari data latih, terapkan ke keduanya.</p>
+</li>
+<li>
+<p><strong>Loss tidak cocok dengan target.</strong>
+   Penyebab: MSE untuk probabilitas, atau sigmoid ditambah <code>CrossEntropyLoss</code>.
+   Perbaikan: regresi memakai MSE; biner memakai sigmoid + BCE; banyak kelas memakai logits + CrossEntropy.</p>
+</li>
+<li>
+<p><strong>Learning rate terlalu besar.</strong>
+   Gejala: loss naik-turun atau menjadi <code>nan</code>.
+   Perbaikan: turunkan 10x, lalu naikkan perlahan. Contoh §6.2 menunjukkan overshoot pada <code>eta = 2.0</code>.</p>
+</li>
+<li>
+<p><strong>Mengukur keberhasilan dari loss latih.</strong>
+   Gejala: loss latih nol, hasil uji buruk.
+   Perbaikan: selalu laporkan metrik uji, dan pakai validasi untuk memilih epoch.</p>
+</li>
+<li>
+<p><strong>Menganggap BatchNorm selalu membantu.</strong>
+   Gejala: hasil uji lebih buruk setelah BatchNorm ditambahkan.
+   Perbaikan: ukur. Batch kecil membuat statistik tidak stabil, seperti pada Contoh E.</p>
+</li>
+<li>
+<p><strong>Model terlalu besar untuk data kecil.</strong>
+   Gejala: butuh waktu lama, hasil uji tidak lebih baik.
+   Perbaikan: mulai dari model terkecil, bandingkan dengan baseline linear.</p>
+</li>
+</ol>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li>Neuron adalah kombinasi linear ditambah aktivasi; layer adalah kumpulan neuron.</li>
+<li>Non-linearitas diperlukan; tanpa itu, menumpuk layer tetap setara satu layer.</li>
+<li>Loss harus sesuai jenis target. MSE untuk regresi, BCE untuk biner, cross-entropy untuk banyak kelas.</li>
+<li>Backpropagation adalah aturan rantai. Autograd menghitungnya, tetapi hasilnya harus diperiksa pada contoh kecil.</li>
+<li>Training loop punya urutan tetap: <code>zero_grad</code>, <code>backward</code>, <code>step</code>; evaluasi memakai <code>eval()</code> dan <code>no_grad()</code>.</li>
+<li>Overfitting dibaca dari selisih RMSE latih dan uji. Dropout dan weight decay membantu; BatchNorm menstabilkan latihan, bukan regularisasi.</li>
+<li>Pada data linear, jaringan saraf tidak mengalahkan regresi linear. Pilih model paling sederhana yang cukup.</li>
+<li>Dataset modul ini sintetis. Jangan memakai hasilnya untuk kapal nyata.</li>
+</ul>
+<h2 class="sec">13. Latihan</h2>
+<p>Latihan dan mini project ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>. Tiga latihan L2 menguji backprop tangan, perbandingan aktivasi, dan dropout. Mini project L4 meminta training loop lengkap dengan validasi rentang input.</p>
+<hr>
+<h2 class="sec">§14. Training Optimization</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Learning rate tetap sepanjang latihan adalah kompromi buruk. Di awal model masih jauh dari minimum, langkah besar membantu. Mendekati akhir, langkah besar membuat model melompati lembah dan never settle. Jadwal learning rate mengubah satu angka tetap menjadi kurva: besar di awal, kecil di akhir.</p>
+<p>Analogi: kapal yang mendekati dermaga mengurangi kecepatan. Kalau tidak, ia menabrak.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Step decay</h3>
+<p>Learning rate diturunkan pada epoch tertentu.</p>
+<figure class="formula formula--data"><pre><code>import torch
+
+optimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)
+scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=30, gamma=0.1)
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>LR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 sampai 29</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>30 sampai 59</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>60 sampai 89</td>
+<td>0.001</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kelebihan: mudah dijelaskan dan diprediksi. Kekurangan: titik turun adalah tebakan, dan kurva menjadi patah.</p>
+<h3 class="subsec"><span class="h3num">14.3</span> Cosine annealing</h3>
+<p>LR mengikuti kurva kosinus dari <code>lr_max</code> ke <code>eta_min</code>.</p>
+<figure class="formula"><pre><code>lr(t) = eta_min + 0.5 * (lr_max - eta_min) * (1 + cos(pi * t / T))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+    optimizer, T_max=100, eta_min=1e-5
+)
+</code></pre></figure>
+<p>Pada <code>t = T/2</code>, <code>lr = (lr_max + eta_min)/2</code>. Contoh <code>lr_max = 0.1</code>, <code>eta_min = 1e-5</code>: <code>lr(T/2) = 0.05 + 0.000005 ≈ 0.050005</code>. Garis besarnya: setengah nilai awal pada separuh waktu. Angka ini dihitung dari rumus di atas, bukan dari proses yang dijalankan di modul.</p>
+<p>Cosine lebih halus daripada step dan tidak butuh menebak titik turun. Varian <code>CosineAnnealingWarmRestarts</code> menaikkan kembali LR secara berkala untuk keluar dari minimum lokal.</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Warmup</h3>
+<p>Di beberapa langkah pertama, LR dinaikkan dari hampir nol ke nilai target. Tanpa warmup, langkah awal yang besar dengan bobot acak dapat merusak model, terutama pada transformer.</p>
+<figure class="formula formula--data"><pre><code>def warmup_then_cosine(optimizer, warmup_steps, total_steps):
+    def fn(step):
+        if step &lt; warmup_steps:
+            return (step + 1) / warmup_steps
+        progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
+        return 0.5 * (1.0 + torch.cos(torch.pi * progress))
+    return torch.optim.lr_scheduler.LambdaLR(optimizer, fn)
+</code></pre></figure>
+<p>Faktor 1.0 berarti LR awal optimizer. Warmup biasanya 1 sampai 5 persen dari total langkah.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Adam versus SGD</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>SGD (+momentum)</th>
+<th>Adam / AdamW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pembaruan</td>
+<td>arah gradien, laju global</td>
+<td>laju per parameter dari momen 1 dan 2</td>
+</tr>
+<tr>
+<td>Hyperparameter</td>
+<td>LR, momentum</td>
+<td>LR, beta1, beta2, eps</td>
+</tr>
+<tr>
+<td>Sensitif LR</td>
+<td>ya</td>
+<td>lebih toleran</td>
+</tr>
+<tr>
+<td>Generalisasi</td>
+<td>sering lebih baik pada visi</td>
+<td>baik, cepat konvergen</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td><code>weight_decay</code> benar-benar L2</td>
+<td>pakai <code>AdamW</code> agar decoupled</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>opt_sgd = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, weight_decay=1e-4)
+opt_adamw = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+</code></pre></figure>
+<p><code>Adam</code> dengan <code>weight_decay</code> mencampur penalti ke dalam gradien adaptif; <code>AdamW</code> memisahkannya. Untuk model baru, <code>AdamW</code> adalah titik awal yang aman. Untuk CNN visi yang sudah mapan, SGD momentum sering memberi hasil uji lebih baik, dengan biaya tuning lebih lama.</p>
+<h3 class="subsec"><span class="h3num">14.6</span> Contoh: jadwal penuh</h3>
+<figure class="formula formula--data"><pre><code>import torch, torch.nn as nn
+
+model = nn.Sequential(nn.Linear(3, 32), nn.ReLU(), nn.Linear(32, 1))
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=300, eta_min=1e-5)
+
+for epoch in range(300):
+    model.train()
+    for xb, yb in loader:
+        optimizer.zero_grad()
+        loss = nn.functional.mse_loss(model(xb), yb)
+        loss.backward()
+        optimizer.step()
+    scheduler.step()
+    if epoch % 50 == 0:
+        print(epoch, optimizer.param_groups[0][&quot;lr&quot;])
+</code></pre></figure>
+<p><code>scheduler.step()</code> dipanggil sekali per epoch bila <code>T_max</code> dihitung dalam epoch, dan sekali per batch bila <code>T_max</code> dalam langkah. Salah satunya membuat jadwal berjalan 1000 kali terlalu cepat.</p>
+<h3 class="subsec"><span class="h3num">14.7</span> Common mistakes</h3>
+<ol>
+<li><strong><code>scheduler.step()</code> di posisi salah.</strong> Gejala: LR anjlok pada epoch pertama. Perbaiki: panggil setelah <code>optimizer.step()</code>, dengan satuan yang cocok.</li>
+<li><strong>Warmup lebih panjang dari total langkah.</strong> Faktor tidak pernah mencapai 1.0 dan model tidak pernah belajar dengan LR penuh.</li>
+<li><strong><code>T_max</code> salah satuan.</strong> Lihat §14.6.</li>
+<li><strong>Adam dengan LR SGD.</strong> LR 0.1 pada Adam meledak. Mulai dari 1e-4 sampai 3e-3.</li>
+<li><strong>Menganggap Adam selalu lebih baik.</strong> Pada beberapa tugas visi, generalisasi SGD lebih baik; ukur.</li>
+<li><strong>Tidak mencatat LR di log.</strong> Tanpa itu, kurva loss tidak bisa ditafsirkan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">14.8</span> Limitasi</h3>
+<ul>
+<li>Angka LR adalah titik awal, bukan resep. Nilai bergantung arsitektur, batch, dan normalisasi.</li>
+<li>Jadwal yang rumit tidak menggantikan data dan arsitektur yang benar.</li>
+<li>Contoh memakai API PyTorch 2.x; nama kelas scheduler stabil, tetapi detail argumen dapat berubah antar versi.</li>
+</ul>
+<hr>
+<h2 class="sec">§15. Initialization</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Bobot awal menentukan apakah sinyal sampai ke layer terakhir. Terlalu kecil: aktivasi menyusut tiap layer dan gradien hilang. Terlalu besar: aktivasi meledak dan saturasi. Inisialisasi yang benar menjaga varians aktivasi kira-kira tetap dari layer ke layer.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> He (Kaiming) untuk ReLU</h3>
+<p>ReLU mematikan sekitar separuh neuron, sehingga varians sinyal berkurang separuh tiap layer. He mengompensasi faktor itu.</p>
+<figure class="formula"><pre><code>Var(w) = 2 / fan_in
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>import torch.nn as nn, torch
+
+nn.init.kaiming_normal_(layer.weight, nonlinearity=&quot;relu&quot;)
+nn.init.zeros_(layer.bias)
+</code></pre></figure>
+<p>Untuk <code>fan_in = 512</code>, simpangan baku yang diinginkan <code>sqrt(2/512) ≈ 0.0625</code>. Angka ini dihitung dari rumus, bukan keluaran proses.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Xavier (Glorot) untuk tanh/sigmoid</h3>
+<p>Untuk aktivasi simetris yang tidak mematikan separuh neuron:</p>
+<figure class="formula"><pre><code>Var(w) = 2 / (fan_in + fan_out)
+</code></pre></figure>
+<figure class="formula"><pre><code>nn.init.xavier_uniform_(layer.weight)     # tanh, sigmoid
+nn.init.xavier_normal_(layer.weight)
+</code></pre></figure>
+<p><code>fan_in = fan_out = 512</code> memberi varians <code>2/1024 ≈ 0.001953</code>, simpangan baku sekitar <code>0.0442</code>.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> PyTorch default</h3>
+<p><code>nn.Linear</code> memakai Kaiming uniform dengan <code>a = sqrt(5)</code>. Itu titik awal yang wajar, tetapi untuk jaringan dengan ReLU dan banyak layer, inisialisasi He eksplisit lebih tepat.</p>
+<figure class="formula formula--data"><pre><code>def init_he(module):
+    if isinstance(module, nn.Linear):
+        nn.init.kaiming_normal_(module.weight, nonlinearity=&quot;relu&quot;)
+        nn.init.zeros_(module.bias)
+
+model = nn.Sequential(nn.Linear(64, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(), nn.Linear(256, 1))
+model.apply(init_he)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">15.5</span> Dampak pada latihan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Inisialisasi</th>
+<th>Gejala yang terlihat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>semua nol</td>
+<td>tidak belajar sama sekali; gradien simetris</td>
+</tr>
+<tr>
+<td>terlalu kecil (0.001)</td>
+<td>aktivasi mendekati nol, gradien hilang, loss datar</td>
+</tr>
+<tr>
+<td>terlalu besar (1.0)</td>
+<td>aktivasi saturasi, loss meledak atau menjadi <code>NaN</code></td>
+</tr>
+<tr>
+<td>He pada ReLU</td>
+<td>aktivasi stabil, konvergensi normal</td>
+</tr>
+<tr>
+<td>Xavier pada tanh</td>
+<td>sama, untuk aktivasi simetris</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tanda praktis: lihat histogram aktivasi tiap layer pada langkah awal. Varians yang menyusut atau membengkak secara sistematis adalah tanda inisialisasi salah.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Contoh</h3>
+<figure class="formula formula--data"><pre><code>import torch, torch.nn as nn
+
+def activation_stats(model, x):
+    stats = []
+    for layer in model:
+        x = layer(x)
+        if isinstance(layer, nn.ReLU):
+            stats.append((x.shape[1], float(x.std())))
+    return stats
+
+torch.manual_seed(42)
+x = torch.randn(256, 64)
+
+small = nn.Sequential(nn.Linear(64, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU())
+for layer in small:
+    if isinstance(layer, nn.Linear):
+        nn.init.normal_(layer.weight, std=0.001)
+print(activation_stats(small, x))     # simpangan baku menyusut tajam
+
+he = nn.Sequential(nn.Linear(64, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU())
+he.apply(lambda m: nn.init.kaiming_normal_(m.weight) if isinstance(m, nn.Linear) else None)
+print(activation_stats(he, x))        # simpangan baku terjaga orde 1
+</code></pre></figure>
+<p>Nilai persisnya bergantung seed dan versi PyTorch; yang harus dibaca adalah polanya: menyusut vs terjaga.</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Lupa memeriksa <code>fan_in</code>.</strong> <code>fan_in</code> bergantung dimensi layer, bukan angka tetap.</li>
+<li><strong>He dipakai dengan tanh.</strong> Tanh tidak mematikan separuh neuron, jadi skala He terlalu besar; pakai Xavier.</li>
+<li><strong>Bias juga diinisialisasi acak.</strong> Bias boleh nol; nilai acak kecil tidak menolong.</li>
+<li><strong>Inisialisasi nol pada layer tersembunyi.</strong> Semua neuron identik dan gradien simetris; jaringan tidak bisa memecah simetri.</li>
+<li><strong>Menginisialisasi setelah memuat checkpoint.</strong> Ini menimpa bobot yang sudah dilatih.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.8</span> Limitasi</h3>
+<ul>
+<li>Inisialisasi mengatur kondisi awal, bukan jaminan konvergensi. LR dan arsitektur tetap menentukan.</li>
+<li>Untuk transformer modern, normalisasi layer dan residual membuat inisialisasi kurang kritis, tetapi tidak diabaikan.</li>
+<li>Rumus He/Xavier mengasumsikan aktivasi linear di sekitar nol; untuk arsitektur tak lazim, ukur.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. Regularization</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Regularisasi adalah cara membatasi model agar tidak menghafal data latih. Tiga alat yang paling sering dipakai: dropout, weight decay, dan early stopping. Semua menukar sedikit akurasi latih dengan generalisasi yang lebih baik.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Dropout</h3>
+<p>Setiap neuron dimatikan secara acak dengan peluang <code>p</code> saat latihan. Saat evaluasi, dropout dimatikan dan aktivasi diskalakan agar ekspektasi tetap.</p>
+<figure class="formula formula--data"><pre><code>import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(3, 64), nn.ReLU(), nn.Dropout(p=0.2),
+    nn.Linear(64, 64), nn.ReLU(), nn.Dropout(p=0.2),
+    nn.Linear(64, 1),
+)
+</code></pre></figure>
+<p>Panduan: <code>p</code> 0.1 sampai 0.5. Pada layer masukan, <code>p</code> kecil (0.1 sampai 0.2). Model kecil dengan sedikit parameter tidak butuh dropout agresif.</p>
+<p>Kesalahan yang sering: lupa <code>model.train()</code> saat latihan dan <code>model.eval()</code> saat evaluasi. Tanpa itu, dropout aktif pada saat uji dan hasilnya acak.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Weight decay (L2)</h3>
+<p>Penalti pada bobot besar:</p>
+<figure class="formula"><pre><code>L_total = L_data + (lambda / 2) * sum(w^2)
+</code></pre></figure>
+<figure class="formula"><pre><code>opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+</code></pre></figure>
+<p>Gradien tambahannya <code>lambda * w</code>, sehingga bobot terdorong menuju nol secara proporsional. Berbeda dengan dropout yang mematikan jalur, weight decay menghukum besaran.</p>
+<p>Pada modul ini, weight decay memberi RMSE uji 0.0305 pada eksperimen 20 baris (tanpa: 0.1966). Angka itu sudah ada di §9.3; jangan diubah.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Early stopping</h3>
+<p>Berhenti saat metrik validasi tidak membaik selama <code>patience</code> epoch, lalu pulihkan bobot terbaik.</p>
+<figure class="formula formula--data"><pre><code>best, patience, wait = float(&quot;inf&quot;), 20, 0
+
+for epoch in range(1000):
+    train_one_epoch(model, loader, optimizer)
+    val = validate(model, val_loader)
+
+    if val &lt; best - 1e-6:
+        best, wait = val, 0
+        torch.save(model.state_dict(), &quot;best.pt&quot;)
+    else:
+        wait += 1
+        if wait &gt;= patience:
+            break
+
+model.load_state_dict(torch.load(&quot;best.pt&quot;))
+</code></pre></figure>
+<p>Ini regularisasi paling murah: tidak menambah parameter, tidak mengubah loss, hanya menghentikan latihan pada waktu yang tepat. Syaratnya ada data validasi yang terpisah dari data uji.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Efek pada overfitting</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Teknik</th>
+<th>Menurunkan RMSE latih?</th>
+<th>Menurunkan RMSE uji?</th>
+<th>Biaya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dropout</td>
+<td>sedikit memburuk</td>
+<td>ya, bila kapasitas berlebih</td>
+<td>latihan lebih lambat</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>sedikit memburuk</td>
+<td>ya, bila bobot membesar</td>
+<td>nol</td>
+</tr>
+<tr>
+<td>Early stopping</td>
+<td>berhenti lebih awal</td>
+<td>ya, bila overfit</td>
+<td>butuh data validasi</td>
+</tr>
+<tr>
+<td>Menambah data</td>
+<td>tidak berubah banyak</td>
+<td>ya, paling efektif</td>
+<td>biaya pengumpulan</td>
+</tr>
+<tr>
+<td>Model lebih kecil</td>
+<td>memburuk</td>
+<td>ya, bila overfit</td>
+<td>kapasitas turun</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan praktis: kalau RMSE latih jauh lebih baik dari RMSE uji, regularisasi masuk akal. Kalau keduanya sama-sama tinggi, masalahnya underfitting; regularisasi hanya memperburuk.</p>
+<h3 class="subsec"><span class="h3num">16.6</span> Contoh kombinasi</h3>
+<figure class="formula formula--data"><pre><code>model = nn.Sequential(
+    nn.Linear(3, 64), nn.ReLU(), nn.Dropout(0.1),
+    nn.Linear(64, 1),
+)
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
+
+best, wait = float(&quot;inf&quot;), 0
+for epoch in range(500):
+    model.train()
+    for xb, yb in loader:
+        opt.zero_grad()
+        loss = nn.functional.mse_loss(model(xb), yb)
+        loss.backward()
+        opt.step()
+
+    model.eval()
+    with torch.no_grad():
+        val = float(nn.functional.mse_loss(model(X_val), y_val))
+    if val &lt; best - 1e-6:
+        best, wait = val, 0
+    else:
+        wait += 1
+        if wait &gt;= 15:
+            break
+</code></pre></figure>
+<p>Ketiga alat bekerja bersama: dropout mengacak jalur, weight decay menahan bobot, early stopping menghentikan latihan.</p>
+<h3 class="subsec"><span class="h3num">16.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Dropout saat evaluasi.</strong> Lupa <code>model.eval()</code>. Gejala: hasil uji berubah setiap kali dijalankan.</li>
+<li><strong>Dropout pada layer keluaran.</strong> Merusak prediksi; hanya pada layer tersembunyi.</li>
+<li><strong>Weight decay terlalu besar.</strong> Gejala: loss latih dan uji sama-sama tinggi, model terlalu ditekan.</li>
+<li><strong>Early stopping memakai data uji.</strong> Gejala: RMSE uji terlalu optimistis. Pakai data validasi.</li>
+<li><strong>Mengandalkan regularisasi untuk data yang kurang.</strong> Menambah data tetap solusi utama.</li>
+<li><strong><code>Adam</code> dengan <code>weight_decay</code> lalu mengira itu L2 murni.</strong> Pakai <code>AdamW</code>.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.8</span> Limitasi</h3>
+<ul>
+<li>Angka RMSE di modul ini berasal dari dataset sintetis 20 baris di §9; jangan dipakai untuk kapal nyata.</li>
+<li>Efek regularisasi bergantung kapasitas model dan jumlah data. Tidak ada nilai <code>p</code> atau <code>lambda</code> yang benar untuk semua kasus.</li>
+<li>Augmentasi data adalah bentuk regularisasi kuat untuk citra dan teks, tetapi tidak dibahas di sini.</li>
+</ul>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

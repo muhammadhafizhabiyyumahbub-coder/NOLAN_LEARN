@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REFERENSI & SUMBER — SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>REFERENSI & SUMBER — SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; REFERENSI & SUMBER —</span><span>NAV-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>REFERENSI &amp; SUMBER — SHIP FUNDAMENTALS &amp; INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<p>Tanggal verifikasi: 2026-12-07</p>
+<h2 class="sec">Sumber Utama (Terverifikasi)</h2>
+<h3 class="subsec">1. US Naval Academy — EN400 Principles of Ship Performance (Course Notes)</h3>
+<ul>
+<li><strong>URL:</strong> https://usna.edu/NAOE/_files/documents/Courses/EN400/EN400_Course_Notes,_Summer_2020.pdf</li>
+<li><strong>Penerbit:</strong> US Naval Academy, Department of Naval Architecture</li>
+<li><strong>Tahun:</strong> 2020 (Summer)</li>
+<li><strong>Status akses:</strong> Publik — PDF langsung bisa dibuka</li>
+<li><strong>Relevansi:</strong> Bab 2 (Hull Form &amp; Geometry) + Bab 1 (Engineering Fundamentals) — definisi LOA, LBP, B, D, T, Tm, displacement, Cb, Cp, Cvp, TPC, MCT. Ini sumber INTI untuk modul.</li>
+<li><strong>Halaman/bagian:</strong> Ch 2.1–2.10, Ch 1.1</li>
+</ul>
+<h3 class="subsec">2. USNA EN400 — Chapter 2: Hull Form and Geometry (PDF terpisah)</h3>
+<ul>
+<li><strong>URL:</strong> https://usna.edu/NAOE/_files/documents/Courses/EN400/02.02%20Chapter%202.pdf</li>
+<li><strong>Tahun:</strong> 2020+</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Detail definisi terminologi hull form, kurva bentuk, displacement</li>
+<li><strong>Catatan:</strong> PDF ini lebih lengkap dari course notes; gunakan sebagai rujukan utama untuk definisi parameter</li>
+</ul>
+<h3 class="subsec">3. MIT OCW 2.700 — Principles of Naval Architecture (Fall 2014)</h3>
+<ul>
+<li><strong>URL:</strong> https://ocw.mit.edu/courses/2-700-principles-of-naval-architecture-fall-2014/</li>
+<li><strong>Dosen:</strong> Prof. Joel Harbour, Prof. Themistoklis Sapsis</li>
+<li><strong>Tahun:</strong> 2014</li>
+<li><strong>Status akses:</strong> Publik (MIT OpenCourseWare)</li>
+<li><strong>Relevansi:</strong> Syllabus, reading list, project list — kerangka kurikulum naval architecture standar</li>
+<li><strong>Sumber primer untuk modul:</strong> [PNA] Letcher, <em>Principles of Naval Architecture: The Geometry of Ships</em>, SNAME 2010</li>
+<li><strong>Halaman/bagian:</strong> L1 (Intro), L3-L4 (Ship Geometry)</li>
+</ul>
+<h3 class="subsec">4. Wikipedia — Maritime transport</h3>
+<ul>
+<li><strong>URL:</strong> https://en.wikipedia.org/wiki/Maritime_transport</li>
+<li><strong>Tahun:</strong> (akses 2026)</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Klasifikasi jenis kapal (container, tanker, bulk, gas carrier, passenger, Ro-Ro, reefer, dll.)</li>
+<li><strong>Catatan:</strong> Sumber sekunder; untuk definisi jenis kapal gunakan sebagai orientasi, verifikasi dengan IMO</li>
+</ul>
+<h3 class="subsec">5. Wikipedia — Cargo ship</h3>
+<ul>
+<li><strong>URL:</strong> https://en.wikipedia.org/wiki/Cargo_ship</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Klasifikasi kapal kargo berdasarkan muatan &amp; DWT</li>
+<li><strong>Catatan:</strong> DWT (Deadweight Tonnage) dijelaskan di sini; perkuat dengan USNA Ch 1</li>
+</ul>
+<h3 class="subsec">6. Wikipedia — Ship</h3>
+<ul>
+<li><strong>URL:</strong> https://en.wikipedia.org/wiki/Ship</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Definisi umum, kategori kapal (merchant, naval, fishing, dll.), istilah hull/bow/stern/keel</li>
+<li><strong>Catatan:</strong> Sumber orientasi, bukan sumber teknis utama</li>
+</ul>
+<h3 class="subsec">7. IMO — Safety regulations for ship types</h3>
+<ul>
+<li><strong>URL:</strong> https://www.imo.org/en/ourwork/safety/pages/regulationsdefault.aspx</li>
+<li><strong>Penerbit:</strong> International Maritime Organization (UN specialized agency)</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Definisi resmi IMO untuk jenis kapal (bulk carrier, container ship, tanker, passenger ship) berdasarkan SOLAS</li>
+<li><strong>Catatan:</strong> Terverifikasi — halaman resmi IMO terbuka tanpa login</li>
+<li><strong>Konvensi terkait:</strong> SOLAS I/2, SOLAS IX/1.6 (definisi bulk carrier; persyaratan keselamatan di Bab XII), MARPOL (tanker, gas carrier)</li>
+</ul>
+<h3 class="subsec">8. IACS — Common Structural Rules (via Lloyds Register)</h3>
+<ul>
+<li><strong>URL:</strong> https://www.imorules.com/LRSHIP_PT1_CH2_2.html</li>
+<li><strong>Penerbit:</strong> Lloyd's Register (IACS member)</li>
+<li><strong>Status akses:</strong> Publik</li>
+<li><strong>Relevansi:</strong> Klasifikasi kapal menurut IACS (class notations, type notations untuk bulk carrier, tanker, container ship, dll.)</li>
+<li><strong>Catatan:</strong> Terverifikasi — halaman LR terbuka</li>
+</ul>
+<h2 class="sec">Sumber BELUM TERVERIFIKASI</h2>
+<h3 class="subsec">SNU OCW — Introduction to Ship Design</h3>
+<ul>
+<li><strong>URL:</strong> https://ocw.snu.ac.kr/sites/default/files/NOTE/ISOD_02.pdf</li>
+<li><strong>Penerbit:</strong> Seoul National University (Korea), OCW</li>
+<li><strong>Tahun:</strong> 2017</li>
+<li><strong>Status:</strong> Belum dapat diakses saat verifikasi 2026-12-08 — DNS gagal</li>
+<li><strong>Relevansi:</strong> Principal dimensions (LOA, B, D, T, Air Draft), displacement, Cb = Displacement/(L×B×T×ρ)</li>
+<li><strong>Aksi:</strong> Cek ulang; jika tetap gagal, ganti dengan sumber Cb lain atau tandai belum terverifikasi</li>
+</ul>
+<h3 class="subsec">Salvage Engineers Handbook — Chapter 1: Naval Architecture</h3>
+<ul>
+<li><strong>URL:</strong> http://divinglt.chat.ru/Diving/Books/English/Salvage_Engineers_Handbook/chap_1.pdf</li>
+<li><strong>Tahun:</strong> (belum jelas, perlu cek)</li>
+<li><strong>Status:</strong> Belum dapat diakses saat verifikasi 2026-12-08 — HTTP 502</li>
+<li><strong>Relevansi:</strong> Parametric model (Cb, Cwp, Cp, Cm), TPI, MT1, LCB, LCF, LCG</li>
+<li><strong>Aksi:</strong> Cek ulang; jika tetap gagal, ganti atau tandai belum terverifikasi</li>
+</ul>
+<h3 class="subsec">OpenNAOE (openseaedu)</h3>
+<ul>
+<li><strong>URL:</strong> http://www.openseaedu.org/</li>
+<li><strong>Status:</strong> Gagal dimuat saat verifikasi 2026-12-07</li>
+<li><strong>Aksi:</strong> Coba lagi saat GATE 2 (raka). Jika tetap gagal, tandai modul bahwa OpenNAOE belum bisa diakses dan pakai USNA + MIT OCW sebagai pengganti.</li>
+</ul>
+<h3 class="subsec">IMO Tonnage Convention (1982)</h3>
+<ul>
+<li><strong>URL:</strong> https://www.imo.org/en/OurWork/Safety/Pages/Tonnage.aspx (kandidat)</li>
+<li><strong>Status:</strong> Belum diverifikasi — perlu cek apakah halaman ada dan bisa diakses</li>
+<li><strong>Relevansi:</strong> Definisi GT &amp; NT (Gross Tonnage, Net Tonnage) — nilai indeks, bukan berat</li>
+<li><strong>Aksi:</strong> Verifikasi di GATE 2 sebelum masuk modul</li>
+</ul>
+<h2 class="sec">Konversi Unit (untuk tabel di modul)</h2>
+<ul>
+<li>1 nautical mile = 1852 m (IHO / IMO)</li>
+<li>1 knot = 1 nautical mile/jam = 0.5144 m/s</li>
+<li>1 foot = 0.3048 m (SI)</li>
+<li>1 inch = 0.0254 m (SI)</li>
+<li>1 long ton (LT) = 2240 lb = 1016.047 kg</li>
+<li>1 metric ton = 1000 kg</li>
+<li>1 DWT (deadweight ton) = 1 metrik ton (bukan long ton)</li>
+<li>ρ air laut = 1025 kg/m³ (standar USNA: 1.99 lb·s²/ft⁴)</li>
+<li>ρ air tawar = 1000 kg/m³</li>
+</ul>
+<h2 class="sec">Catatan Kualitas</h2>
+<ul>
+<li><strong>Kredibilitas USNA:</strong> Tinggi — kurikulum resmi akademi militer AS, terbuka</li>
+<li><strong>Kredibilitas MIT OCW:</strong> Sangat tinggi — kurikulum resmi MIT, terbuka</li>
+<li><strong>Kredibilitas IMO/IACS:</strong> Sangat tinggi — badan standar internasional</li>
+<li><strong>Kredibilitas Wikipedia:</strong> Sedang — sumber sekunder, gunakan sebagai orientasi + verifikasi dengan sumber primer</li>
+<li><strong>Kredibilitas SNU OCW:</strong> Tinggi untuk konteks Asia, tapi bukan standar Barat — gunakan sebagai contoh perhitungan</li>
+</ul>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Profile <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Profil Memanjang Lambung (Hull Side View)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal container contoh: LOA 300 m · LBP 285 m · B 40 m · D 24 m · T 15 m · F 9 m</text><path d="M 20 200 L 50 200 C 80 200, 100 140, 120 90 L 538 90 C 578 90, 608 140, 638 155 L 608 200 Z" fill="#1673b8" fill-opacity="0.12" stroke="#0b2a4a" stroke-width="1.5"/><rect x="40" y="55" width="90" height="35" fill="none" stroke="#6b7a8d" stroke-width="1"/><text x="85" y="78" text-anchor="middle" font-size="8" fill="#6b7a8d">bangunan atas</text><line x1="20" y1="140" x2="637.6470588235294" y2="140" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="637.6470588235294" y="136" text-anchor="end" font-size="9" fill="#f08a24">garis air (waterline)</text><line x1="10" y1="200" x2="647.6470588235294" y2="200" stroke="#6b7a8d" stroke-width="1"/><text x="10" y="212" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="20" y1="226" x2="637.6470588235294" y2="226" stroke="#0b2a4a" stroke-width="1.5"/><text x="328.8235294117647" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LOA = 300 m</text><line x1="27" y1="150" x2="27" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><line x1="630.6470588235294" y1="150" x2="630.6470588235294" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><text x="27" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">AP</text><text x="630.6470588235294" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">FP</text><text x="328.8235294117647" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LBP = 285 m</text><line x1="655.6470588235294" y1="200" x2="655.6470588235294" y2="140" stroke="#0b2a4a" stroke-width="1.5"/><text x="659.6470588235294" y="173.0" font-size="9" font-weight="700" fill="#0b2a4a">T = 15 m</text><line x1="689.6470588235294" y1="200" x2="689.6470588235294" y2="90" stroke="#0b2a4a" stroke-width="1.5"/><text x="693.6470588235294" y="148.0" font-size="9" font-weight="700" fill="#0b2a4a">D = 24 m</text><line x1="729.6470588235294" y1="140" x2="729.6470588235294" y2="90" stroke="#f08a24" stroke-width="1.5"/><text x="733.6470588235294" y="118.0" font-size="9" font-weight="700" fill="#f08a24">F = 9 m</text><text x="26" y="292" font-size="9" fill="#6b7a8d">buritan (stern)</text><text x="637.6470588235294" y="292" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (bow)</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Shiptypes <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Perbandingan Lima Jenis Kapal (Ship Type Comparison)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Siluet skematik, bukan skala · rentang Cb dan kecepatan tipikal</text><line x1="40" y1="105" x2="360" y2="105" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 15 105 L 35 90 L 365 90 L 385 105 L 375 115 L 25 115 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="140" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="160" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="180" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="200" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="220" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="240" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="80" font-size="12" font-weight="700" fill="#0b2a4a">kapal peti kemas</text><text x="40" y="94" font-size="9" fill="#6b7a8d">(container ship)</text><text x="40" y="122" font-size="10" fill="#f08a24">Cb 0,60-0,70 · 18-24 kn</text><line x1="40" y1="175" x2="360" y2="175" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 175 L 18 160 L 382 160 L 402 175 L 392 185 L 8 185 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="150" font-size="12" font-weight="700" fill="#0b2a4a">kapal tangki minyak</text><text x="40" y="164" font-size="9" fill="#6b7a8d">(oil tanker)</text><text x="40" y="192" font-size="10" fill="#f08a24">Cb 0,80-0,85 · 12-16 kn</text><line x1="40" y1="245" x2="360" y2="245" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 0 245 L 20 230 L 380 230 L 400 245 L 390 255 L 10 255 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="220" font-size="12" font-weight="700" fill="#0b2a4a">kapal curah</text><text x="40" y="234" font-size="9" fill="#6b7a8d">(bulk carrier)</text><text x="40" y="262" font-size="10" fill="#f08a24">Cb 0,75-0,85</text><line x1="40" y1="315" x2="360" y2="315" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 315 L 18 300 L 382 300 L 402 315 L 392 325 L 8 325 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="290" font-size="12" font-weight="700" fill="#0b2a4a">kapal pengangkut gas</text><text x="40" y="304" font-size="9" fill="#6b7a8d">(gas carrier)</text><text x="40" y="332" font-size="10" fill="#f08a24">Cb 0,80-0,85</text><line x1="40" y1="385" x2="360" y2="385" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 10 385 L 30 370 L 370 370 L 390 385 L 380 395 L 20 395 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="150" y="348" width="100" height="22" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="360" font-size="12" font-weight="700" fill="#0b2a4a">kapal penumpang</text><text x="40" y="374" font-size="9" fill="#6b7a8d">(passenger ship)</text><text x="40" y="402" font-size="10" fill="#f08a24">Cb halus · cepat</text><text x="350.0" y="410" text-anchor="middle" font-size="9" fill="#6b7a8d">Siluet skematik, bukan skala. Nilai Cb dan kecepatan adalah rentang tipikal, bukan data satu kapal.</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

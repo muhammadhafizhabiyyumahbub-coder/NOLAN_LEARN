@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUNCI JAWABAN - COMPUTER FUNDAMENTALS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>KUNCI JAWABAN - COMPUTER FUNDAMENTALS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; KUNCI JAWABAN - COMP</span><span>PRG-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>KUNCI JAWABAN - COMPUTER FUNDAMENTALS</h1>
+<p><em>Untuk pengajar dan untuk pemeriksaan mandiri setelah mencoba. Jangan dipakai sebagai bacaan pertama.</em></p>
+<p>Semua keluaran kode di bawah diambil dari eksekusi Python 3.13.7 pada 2026-12-08. Kode juga berjalan pada Python 3.10 ke atas.</p>
+<hr>
+<h2 class="sec">Level 1 - Dasar</h2>
+<h3 class="subsec">L1.1 Satuan data</h3>
+<p><strong>Jawaban</strong></p>
+<ol>
+<li>Bit adalah satuan data terkecil, hanya bernilai 0 atau 1. Satu bit menyimpan 2 nilai berbeda.</li>
+<li>Byte adalah 8 bit. Byte tanpa tanda menyimpan 256 nilai, yaitu 0 sampai 255.</li>
+<li>Nibble adalah 4 bit. Satu nibble tepat setara satu digit heksadesimal, sehingga biner mudah dikelompokkan per 4 bit saat ditulis sebagai hex.</li>
+<li>Satu word pada mesin 64-bit menampung 2^64 nilai berbeda, yaitu 18.446.744.073.709.551.616.</li>
+</ol>
+<p><strong>Penjelasan:</strong> Kapasitas selalu 2^n untuk n bit. Byte adalah satuan alamat memori terkecil yang bisa dialamati. Word mengikuti lebar register CPU, jadi definisinya bergantung arsitektur.</p>
+<h3 class="subsec">L1.2 Identifikasi nilai bertanda dan tak bertanda</h3>
+<p><strong>Jawaban</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pola bit</th>
+<th>Unsigned</th>
+<th>Signed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10011100</code></td>
+<td>156</td>
+<td>-100</td>
+</tr>
+<tr>
+<td><code>01111111</code></td>
+<td>127</td>
+<td>127</td>
+</tr>
+<tr>
+<td><code>10000000</code></td>
+<td>128</td>
+<td>-128</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Penjelasan:</strong> Pada komplemen dua, pola dengan bit paling kiri 1 dibaca negatif dengan mengurangkan 256: 156 - 256 = -100, dan 128 - 256 = -128. Pola <code>01111111</code> masih di bawah 128, jadi maknanya sama pada kedua tafsiran. Satu pola punya dua makna karena tipe data menentukan cara bit ditafsirkan.</p>
+<h3 class="subsec">L1.3 Istilah dan konsep</h3>
+<p><strong>Jawaban:</strong> 1-C, 2-E, 3-A, 4-B, 5-D, 6-F.</p>
+<p><strong>Penjelasan:</strong> Komplemen dua membentuk negatif dengan membalik bit lalu menambah 1. Floating point menyimpan tanda, eksponen, dan mantissa. UTF-8 memakai 1 sampai 4 byte per karakter. Cache adalah memori antara CPU dan RAM. O(n) tumbuh sebanding data; O(log n) bertambah satu langkah setiap data berlipat dua.</p>
+<hr>
+<h2 class="sec">Level 2 - Aplikasi</h2>
+<h3 class="subsec">L2.1 Konversi bilangan</h3>
+<p><strong>Jawaban</strong></p>
+<ol>
+<li>210 = <code>11010010</code> (biner 8 bit) = <code>0xD2</code>.</li>
+<li><code>10110110</code> = 182 = <code>0xB6</code>.</li>
+<li><code>0x7D</code> = 125 = <code>01111101</code> (biner 8 bit).</li>
+</ol>
+<p><strong>Penjelasan</strong></p>
+<ul>
+<li>210 = 128 + 64 + 16 + 2, sehingga bit posisi 7, 6, 4, dan 1 bernilai 1.</li>
+<li>182 = 128 + 32 + 16 + 4 + 2. Kelompok 4 bit: <code>1011 0110</code> = B dan 6.</li>
+<li><code>0x7D</code> = 7 × 16 + 13 = 112 + 13 = 125. Binernya <code>0111 1101</code>.</li>
+</ul>
+<p>Cek di Python:</p>
+<figure class="formula formula--data"><pre><code>print(bin(210), hex(210))          # 0b11010010 0xd2
+print(int(&quot;10110110&quot;, 2), hex(182))  # 182 0xb6
+print(int(&quot;7D&quot;, 16), bin(125))     # 125 0b1111101
+</code></pre></figure>
+<h3 class="subsec">L2.2 Menulis konversi desimal ke biner</h3>
+<p><strong>Jawaban</strong></p>
+<figure class="formula formula--data"><pre><code>def ke_biner(n):
+    if n &lt; 0:
+        raise ValueError(&quot;n harus &gt;= 0&quot;)
+    if n == 0:
+        return &quot;0&quot;
+    hasil = &quot;&quot;
+    while n &gt; 0:
+        hasil = str(n % 2) + hasil
+        n //= 2
+    return hasil
+
+
+print(ke_biner(156))
+print(ke_biner(1000))
+print(ke_biner(0))
+</code></pre></figure>
+<p><strong>Keluaran</strong></p>
+<figure class="formula formula--data"><pre><code>10011100
+1111101000
+0
+</code></pre></figure>
+<p><strong>Penjelasan:</strong> Setiap iterasi mengambil sisa bagi 2, lalu membagi bulat. Sisa yang didapat dibaca dari bawah ke atas, karena itu digit baru ditempel di depan string. Kasus nol ditangani terpisah; tanpa itu loop tidak berjalan dan hasilnya string kosong, bukan <code>"0"</code>.</p>
+<h3 class="subsec">L2.3 Hitung komplemen dua dan overflow</h3>
+<p><strong>Jawaban</strong></p>
+<ol>
+<li>-58 = <code>11000110</code>.</li>
+<li>100 + 100 = 200, melebihi batas signed 127. Bit 8 bit yang tersimpan adalah <code>11001000</code>, dibaca sebagai <strong>-56</strong>. Overflow terjadi.</li>
+<li>127 + 1 = <code>10000000</code>, dibaca sebagai <strong>-128</strong>. Overflow terjadi.</li>
+</ol>
+<p><strong>Penjelasan</strong></p>
+<ul>
+<li>-58: +58 = <code>00111010</code>; balik bit menjadi <code>11000101</code>; tambah 1 menjadi <code>11000110</code>. Cek: 198 - 256 = -58.</li>
+<li>100 + 100: <code>01100100</code> + <code>01100100</code> = <code>11001000</code> = 200 unsigned. Sebagai signed, 200 - 256 = -56. Selisih dari hasil matematis 200 tepat 256.</li>
+<li>127 + 1: <code>01111111</code> + <code>00000001</code> = <code>10000000</code> = -128. Ini nilai paling negatif, bukan +128 yang tidak bisa diwakili.</li>
+</ul>
+<h3 class="subsec">L2.4 Ukuran teks dan kapasitas penyimpanan</h3>
+<p><strong>Jawaban</strong></p>
+<figure class="formula formula--data"><pre><code>def ukuran_byte(teks):
+    data = teks.encode(&quot;utf-8&quot;)
+    return len(teks), len(data), data.hex(&quot; &quot;).upper()
+
+
+for s in [&quot;kapal&quot;, &quot;⚓&quot;, &quot;sarat 15,2 m&quot;]:
+    print(repr(s), ukuran_byte(s))
+</code></pre></figure>
+<p><strong>Keluaran</strong></p>
+<figure class="formula formula--data"><pre><code>'kapal' (5, 5, '6B 61 70 61 6C')
+'⚓' (1, 3, 'E2 9A 93')
+'sarat 15,2 m' (12, 12, '73 61 72 61 74 20 31 35 2C 32 20 6D')
+</code></pre></figure>
+<p>5.000.000.000 byte = 5.000.000.000 / 1024³ = <strong>4,657 GiB</strong> (dibulatkan 3 desimal).</p>
+<p><strong>Penjelasan:</strong> <code>len(teks)</code> menghitung code point; <code>len(teks.encode("utf-8"))</code> menghitung byte. Karakter ASCII 1 byte, sedangkan <code>⚓</code> (U+2693) berada di rentang 3 byte. Produsen disk memakai 1 GB = 10^9 byte, sedangkan sistem operasi memakai 1 GiB = 1024³ byte; selisih inilah yang membuat kapasitas terlihat lebih kecil.</p>
+<hr>
+<h2 class="sec">Level 3 - Analisis</h2>
+<h3 class="subsec">L3.1 Prediksi keluaran</h3>
+<p><strong>Jawaban</strong></p>
+<figure class="formula formula--data"><pre><code>0b10011100 0x9c
+0.30000000000000004
+False
+1 3
+11011011
+</code></pre></figure>
+<p><strong>Penjelasan</strong></p>
+<ul>
+<li><code>bin(156)</code> memberi awalan <code>0b</code>; <code>hex(156)</code> memberi <code>0x9c</code> dengan huruf kecil.</li>
+<li>0,1 dan 0,2 tidak punya representasi biner berhingga, sehingga hasilnya bukan 0,3 tepat.</li>
+<li>Perbandingan <code>==</code> membandingkan nilai float yang tersimpan, bukan nilai desimal yang dimaksud.</li>
+<li><code>len("⚓")</code> = 1 karakter; setelah diencode UTF-8 menjadi 3 byte.</li>
+<li>-37 modulo 256 = 219 = <code>11011011</code>, pola komplemen dua 8 bit untuk -37.</li>
+</ul>
+<h3 class="subsec">L3.2 Deteksi bug pada pencarian biner</h3>
+<p><strong>Jawaban</strong></p>
+<ol>
+<li>Keluaran: <code>-1</code> lalu <code>1</code>.</li>
+<li>Pencarian biner mensyaratkan data <strong>terurut naik</strong>. Pada <code>[40, 10, 30, 20]</code>, algoritma membuang separuh data berdasarkan perbandingan yang tidak bermakna, sehingga 20 bisa terlewat.</li>
+<li>Yang perlu diperbaiki adalah data atau pemanggilan, bukan fungsi: urutkan dulu, misalnya <code>cari_biner(sorted([40, 10, 30, 20]), 20)</code>. Fungsi tidak perlu diubah.</li>
+</ol>
+<p><strong>Penjelasan:</strong> Pada list tidak terurut, <code>data[mid] &lt; target</code> tidak menjamin target ada di separuh kanan. Algoritma tetap berhenti dan mengembalikan -1, jadi bug ini tidak melempar galat; hasilnya hanya salah. Itulah alasan prasyarat algoritma harus diperiksa sebelum dipakai.</p>
+<hr>
+<h2 class="sec">Level 4 - Mini Project</h2>
+<h3 class="subsec">L4.1 Alat representasi data</h3>
+<p><strong>Jawaban referensi</strong></p>
+<figure class="formula formula--data"><pre><code>import math
+
+
+def ke_biner(n):
+    if n &lt; 0:
+        raise ValueError(&quot;n harus &gt;= 0&quot;)
+    if n == 0:
+        return &quot;0&quot;
+    hasil = &quot;&quot;
+    while n &gt; 0:
+        hasil = str(n % 2) + hasil
+        n //= 2
+    return hasil
+
+
+def ke_hex(n):
+    if n &lt; 0:
+        raise ValueError(&quot;n harus &gt;= 0&quot;)
+    return format(n, &quot;X&quot;)
+
+
+def info_teks(s):
+    data = s.encode(&quot;utf-8&quot;)
+    return {&quot;karakter&quot;: len(s), &quot;byte&quot;: len(data), &quot;hex&quot;: data.hex(&quot; &quot;).upper()}
+
+
+def langkah_cari(n):
+    return n, math.ceil(math.log2(n + 1))
+
+
+def main():
+    print(f&quot;{'n':&gt;6} {'biner':&gt;12} {'hex':&gt;5}&quot;)
+    for n in [10, 156, 255, 256, 1000]:
+        print(f&quot;{n:&gt;6} {ke_biner(n):&gt;12} {ke_hex(n):&gt;5}&quot;)
+
+    for s in [&quot;kapal&quot;, &quot;⚓&quot;, &quot;sarat 15,2 m&quot;]:
+        info = info_teks(s)
+        print(s, info[&quot;karakter&quot;], info[&quot;byte&quot;], info[&quot;hex&quot;])
+
+    for n in [1_000, 1_000_000]:
+        linear, biner = langkah_cari(n)
+        print(n, linear, biner)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></figure>
+<p><strong>Keluaran</strong></p>
+<figure class="formula formula--data"><pre><code>     n        biner   hex
+    10         1010     A
+   156     10011100    9C
+   255     11111111    FF
+   256    100000000   100
+  1000   1111101000   3E8
+kapal 5 5 6B 61 70 61 6C
+⚓ 1 3 E2 9A 93
+sarat 15,2 m 12 12 73 61 72 61 74 20 31 35 2C 32 20 6D
+1000 1000 10
+1000000 1000000 20
+</code></pre></figure>
+<p><strong>Penjelasan:</strong> <code>ke_biner</code> memakai bagi dua berulang, bukan <code>bin()</code>, sehingga prosesnya terlihat. <code>ke_hex</code> boleh memakai <code>format</code> karena soal tidak melarangnya. <code>info_teks</code> menunjukkan bahwa panjang karakter dan panjang byte hanya sama untuk teks ASCII. <code>langkah_cari</code> membuktikan bahwa data 1.000 dan 1.000.000 hanya berbeda 10 langkah pada pencarian biner, tetapi berbeda 999.000 langkah pada pencarian linear.</p>
+<p><strong>Panduan rubrik</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Cara menilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kebenaran (40)</td>
+<td>Uji kelima bilangan, ketiga teks, dan dua nilai n. Nilai penuh bila ketiga tabel lengkap dan <code>ValueError</code> muncul untuk input negatif.</td>
+</tr>
+<tr>
+<td>Proses (30)</td>
+<td>Periksa <code>ke_biner</code> tidak memanggil <code>bin()</code>; fungsi terpisah dan <code>main()</code> ada; program tidak menggantung.</td>
+</tr>
+<tr>
+<td>Presentasi (20)</td>
+<td>Kolom lurus, nama variabel jelas, ada petunjuk menjalankan <code>python representasi.py</code>.</td>
+</tr>
+<tr>
+<td>Refleksi (10)</td>
+<td>Menyebut contoh nyata dari keluarannya: <code>⚓</code> 3 byte, <code>1000</code> butuh 10 bit, pencarian biner 20 langkah untuk 1.000.000 data.</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

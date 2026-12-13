@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATE 6 FINAL QA - SHIP STABILITY</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>GATE 6 FINAL QA - SHIP STABILITY</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; GATE 6 FINAL QA - SH</span><span>NAV-12</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GATE 6 FINAL QA - SHIP STABILITY</h1>
+<h2 class="sec">Batch 3 (Naval) - laporan induk GATE 6, disalin dari <code>04_HYDROSTATICS_I/10_QA_REPORT.md</code></h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewer</td>
+<td>Nadia (Final QA, Kantor 1)</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>GATE 6 FINAL QA</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Modul utama</td>
+<td>Ship Stability (NAV-12)</td>
+</tr>
+<tr>
+<td>Lingkup laporan</td>
+<td>Batch 3 (Naval): Hydrostatics I, Hydrostatics II, Ship Stability. Salinan identik, hanya judul disesuaikan</td>
+</tr>
+<tr>
+<td>File dibaca</td>
+<td>00, 01, 03, 04, 05, 07, 10 di ketiga folder (21 file). File 02, 06, 08, 09 tidak ada di ketiga folder</td>
+</tr>
+<tr>
+<td>Metode</td>
+<td>Baca manual seluruh isi, hitung ulang setiap angka yang diklaim dengan Python (skrip verifikasi terpisah), cek rumus terhadap USNA EN400, OpenNAOE, IMO IS Code 2008, cek silang identitas antar modul</td>
+</tr>
+<tr>
+<td>Perubahan file</td>
+<td>Hanya file laporan ini. Materi tidak disentuh di folder mana pun</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Ringkasan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Struktur</th>
+<th>Hitung materi (01/03)</th>
+<th>Hitung latihan (04/05)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydrostatics I</td>
+<td>7/11 file, tanpa 02, 06, 08, 09</td>
+<td>10/10 PASS</td>
+<td>1/6 PASS</td>
+<td>PERLU_REVISI</td>
+</tr>
+<tr>
+<td>Hydrostatics II</td>
+<td>7/11 file, tanpa 02, 06, 08, 09</td>
+<td>16/16 PASS</td>
+<td>1/5 PASS</td>
+<td>PERLU_REVISI</td>
+</tr>
+<tr>
+<td>Ship Stability</td>
+<td>7/11 file, tanpa 02, 06, 08, 09</td>
+<td>10/10 PASS</td>
+<td>5/5 PASS</td>
+<td>PERLU_REVISI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pola kegagalan sama di ketiga modul: lapisan materi (01 dan 03) dihitung benar, lapisan latihan (04 dan 05) ditulis dengan data dan rumus berbeda. Materi dan kunci saling bertentangan, sehingga siswa yang mengerjakan latihan akan dinilai dengan angka yang tidak sesuai modul.</p>
+<hr>
+<h2 class="sec">A. HYDROSTATICS I</h2>
+<h3 class="subsec">A-01 [BLOCKER] Awp latihan 1.968 m², materi 1.920 m². Identitas Cw rusak</h3>
+<ul>
+<li><strong>Temuan:</strong> Materi menetapkan Cw 0,80 dan Awp 1.920 m² (L 120 x B 20 x 0,80). Latihan memakai Awp 1.968 m², yang setara Cw 0,82. Akibatnya TPC, FWA, dan tabel hidrostatik latihan berbeda dari contoh yang diajarkan, padahal soal menyebut "kapal contoh".</li>
+<li><strong>Bukti:</strong></li>
+<li><code>01_STUDENT_MODULE.md</code> baris 28-29: Cw 0,80, Awp 1.920 m².</li>
+<li><code>01_STUDENT_MODULE.md</code> baris 129: TPC 19,68 t/cm.</li>
+<li><code>03_WORKED_EXAMPLES.md</code> baris 68, 80: Awp 1.920 m², TPC 19,68 t/cm; baris 93 FWA 187,9 mm.</li>
+<li><code>04_PRACTICE_QUESTIONS.md</code> baris 27, 33, 54: Awp 1.968 m².</li>
+<li><code>05_ANSWER_KEY.md</code> baris 27: TPC 20,17 t/cm; baris 34: FWA 183,3 mm.</li>
+<li><strong>Hitungan:</strong> 1.920 x 1,025 / 100 = 19,68. 1.968 x 1,025 / 100 = 20,17. Selisih 2,5 persen, bukan pembulatan.</li>
+<li><strong>Rekomendasi:</strong> Ganti seluruh Awp latihan menjadi 1.920 m², TPC menjadi 19,68 t/cm, FWA menjadi 187,9 mm (0,188 m), draft air tawar menjadi 8,188 m. Perbaiki juga Q4.1 kolom TPC.</li>
+</ul>
+<h3 class="subsec">A-02 [BLOCKER] Q2.2 salah aritmetika: pembilang dikarang, hasil 151,2 bukan 184,5</h3>
+<ul>
+<li><strong>Temuan:</strong> <code>14.792 x 149,7 = 2.214.362</code>, bukan <code>1.814.364</code>. Dengan GML 149,7 m, MCT1cm = 184,5 t·m/cm. Kunci menulis 151,2. Angka 151,2 hanya muncul bila GML 122,6 m, yang tidak ada di soal.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 31. Soal: <code>04_PRACTICE_QUESTIONS.md</code> baris 30.</li>
+<li><strong>Hitungan:</strong> 2.214.362 / 12.000 = 184,53. Dengan GML 146,8 m (nilai materi) hasilnya 181,0, yang juga bukan 151,2.</li>
+<li><strong>Rekomendasi:</strong> Tulis ulang: <code>14.792 x 149,7 = 2.214.362; /12.000 = 184,5 t·m/cm</code>, dan sebut bahwa memakai GML 146,8 m memberi 181,0 (sesuai Contoh B).</li>
+</ul>
+<h3 class="subsec">A-03 [BLOCKER] Q4.1 seluruh kolom MCT salah</h3>
+<ul>
+<li><strong>Temuan:</strong> Kolom MCT dibangun dari angka 151,2 yang salah, lalu diskalakan linear. Semua enam baris salah, galat 18 sampai 22 persen. Nilai draft 8 m juga bertentangan dengan 181,0 t·m/cm di Contoh B.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 61-70 (<code>37,8 / 75,6 / 113,4 / 151,2 / 189,0 / 226,8</code>).</li>
+<li><strong>Hitungan benar</strong> (Δ = ∇ x 1,025; MCT = Δ x 149,7 / 12.000):</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Draft</th>
+<th>∇ (m³)</th>
+<th>Δ (t)</th>
+<th>MCT benar</th>
+<th>Kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>3.608</td>
+<td>3.698,2</td>
+<td>46,1</td>
+<td>37,8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7.216</td>
+<td>7.396,4</td>
+<td>92,3</td>
+<td>75,6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10.824</td>
+<td>11.094,6</td>
+<td>138,4</td>
+<td>113,4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>14.432</td>
+<td>14.792,8</td>
+<td>184,5</td>
+<td>151,2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>18.040</td>
+<td>18.491,0</td>
+<td>230,7</td>
+<td>189,0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>21.648</td>
+<td>22.189,2</td>
+<td>276,8</td>
+<td>226,8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Rekomendasi:</strong> Ganti kolom MCT dengan tabel di atas (atau dengan GML 146,8 m: 45,1 / 90,4 / 135,6 / 181,0 / 226,2 / 271,4). Samakan dasar GML dengan Contoh B.</li>
+</ul>
+<h3 class="subsec">A-04 [BLOCKER] Catatan kunci Q2.1 menjelaskan selisih dengan alasan yang salah</h3>
+<ul>
+<li><strong>Temuan:</strong> Kunci menulis selisih 20,17 vs 19,68 "karena Awp/ρ presisi". Itu tidak benar. Selisih muncul karena Awp 1.968 dipakai alih-alih 1.920. Penjelasan ini mengajari siswa bahwa rumusnya tidak konsisten, padahal rumusnya benar dan datanya yang salah.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 28.</li>
+<li><strong>Rekomendasi:</strong> Hapus catatan itu. Setelah A-01 diperbaiki, TPC = 19,68 dan tidak ada selisih.</li>
+</ul>
+<h3 class="subsec">A-05 [MODERATE] Q1.3: jawaban MCT/TPC kacau</h3>
+<ul>
+<li><strong>Temuan:</strong> "TPC = vertikal (semua draft berubah), MCT = momen" tidak menjelaskan perbedaan besaran. TPC adalah massa per sentimeter; MCT adalah momen per sentimeter. Frasa "vertikal" tidak punya makna teknis di sini.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 17.</li>
+<li><strong>Rekomendasi:</strong> "TPC = massa (t) untuk menaikkan sarat rata-rata 1 cm. MCT1cm = momen (t·m) untuk mengubah trim 1 cm. Keduanya berbeda besaran, bukan berbeda arah."</li>
+</ul>
+<h3 class="subsec">A-06 [MODERATE] Q3.1: sebab GM tanker lebih besar salah arah</h3>
+<ul>
+<li><strong>Temuan:</strong> Kunci menyatakan container "B relatif kecil, Cb rendah, sehingga BM lebih kecil". BM = IT/∇. Cb rendah justru memperkecil ∇, dan itu menaikkan BM, bukan menurunkan. Container besar pun lebarnya 40-60 m, tidak kecil. Penyebab utama GM tanker besar adalah KG rendah (tangki penuh, dasar ganda) ditambah B besar.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 48.</li>
+<li><strong>Rekomendasi:</strong> "Tanker: B besar menaikkan BM, dan KG rendah karena muatan cair mengisi penuh dasar ganda, sehingga GM = KM − KG besar. Container: KG tinggi karena muatan di geladak, sehingga GM kecil meski B besar."</li>
+</ul>
+<h3 class="subsec">A-07 [MODERATE] Q4.1 meminta draft 12 m pada kapal dengan D 10 m</h3>
+<ul>
+<li><strong>Temuan:</strong> Tabel meminta draft 0 sampai 12 m, sedangkan tinggi lambung D = 10 m. Draft 12 m berada di atas geladak. Kolom ∇ juga diekstrapolasi linear melewati bentuk lambung, sehingga ∇ 21.648 m³ tidak mungkin.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 53; <code>01_STUDENT_MODULE.md</code> baris 23 (D 10 m).</li>
+<li><strong>Rekomendasi:</strong> Batasi tabel ke draft 0-10 m, atau nyatakan eksplisit bahwa baris di atas 10 m adalah ekstrapolasi hipotetis dan bukan kondisi kapal.</li>
+</ul>
+<h3 class="subsec">A-08 [MODERATE] Status modul kedaluwarsa</h3>
+<ul>
+<li><strong>Temuan:</strong> 00 dan 10 menyatakan 04 dan 05 belum diproduksi dan baru 5 dari 11 file ada. Kenyataannya 7 file ada, termasuk 04 dan 05 bertanda GATE 4. Header 00 masih "GATE 2 CONTENT". 01 §13 juga menyebut latihan belum diproduksi.</li>
+<li><strong>Bukti:</strong> <code>00_MODULE_OVERVIEW.md</code> baris 3, 17, 40, 61; <code>01_STUDENT_MODULE.md</code> baris 297; <code>10_MODULE_STATUS.md</code> baris 26, 38-39, 73.</li>
+<li><strong>Rekomendasi:</strong> Perbarui header gate, tabel file (tambahkan 04 dan 05), dan hitungan file menjadi 7 dari 11.</li>
+</ul>
+<h3 class="subsec">A-09 [MODERATE] Empat file wajib tidak ada</h3>
+<ul>
+<li><strong>Temuan:</strong> <code>02_VISUAL_GUIDE.md</code>, <code>06_PRACTICAL_EXERCISE.ipynb</code>, <code>08_REFERENCES_AND_SOURCES.md</code>, <code>09_REVIEW_REPORT.md</code> tidak ada. Tanpa 08 tidak ada sitasi terverifikasi (syarat GATE 6). Tanpa 09, GATE 5 belum ditutup, sehingga GATE 6 tidak punya dasar masuk.</li>
+<li><strong>Bukti:</strong> isi folder <code>04_HYDROSTATICS_I/</code>; rujukan file di <code>01_STUDENT_MODULE.md</code> baris 3, <code>03_WORKED_EXAMPLES.md</code> baris 7.</li>
+<li><strong>Rekomendasi:</strong> Produksi 08 dan 09 sebelum GATE 6 ditutup. 02 wajib karena modul bergantung pada diagram kurva hidrostatik. 06 boleh ditunda dengan catatan eksplisit.</li>
+</ul>
+<h3 class="subsec">A-10 [MINOR] Q2.4 tidak memberi posisi LCF</h3>
+<ul>
+<li><strong>Temuan:</strong> Soal meminta perubahan draft haluan dan buritan dari trim 0,5 m tanpa memberi LCF. Kunci diam-diam memakai midship. Rumus di kunci juga salah label: "trim x (AP/LBP)" dan "trim x (FP/LBP)" bukan cara membagi trim.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 35-36; <code>05_ANSWER_KEY.md</code> baris 38-41.</li>
+<li><strong>Rekomendasi:</strong> Tambahkan "LCF di midship" di soal, dan tulis "perubahan draft ujung = trim x (jarak ujung ke LCF)/L = 0,5 x 0,5 = 0,25 m".</li>
+</ul>
+<h3 class="subsec">A-11 [MINOR] Gaya angka campur di 04 dan 05</h3>
+<ul>
+<li><strong>Temuan:</strong> Materi menetapkan koma desimal (01 baris 36), tetapi latihan menulis <code>1.025</code>, <code>8,0</code>, <code>0.5</code>, <code>19,68</code>. Dua gaya dalam satu file.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 27, 33, 36; <code>05_ANSWER_KEY.md</code> baris 27-41.</li>
+<li><strong>Rekomendasi:</strong> Samakan ke koma desimal: <code>1,025</code>, <code>0,5</code>, <code>14.792</code>.</li>
+</ul>
+<h3 class="subsec">A-12 [MINOR] Glosarium tidak memuat KG</h3>
+<ul>
+<li><strong>Temuan:</strong> KG dipakai di 01 (baris 33, 161, dan seterusnya) dan di seluruh contoh, tetapi tidak ada entri KG. Jumlah entri 31 sudah benar.</li>
+<li><strong>Bukti:</strong> <code>07_GLOSSARY.md</code> baris 5-37, <code>Total: 31 istilah</code> baris 39.</li>
+<li><strong>Rekomendasi:</strong> Tambah entri KG, perbarui jumlah menjadi 32.</li>
+</ul>
+<h3 class="subsec">A-13 [MINOR] Tanda pisah panjang di file GATE 4</h3>
+<ul>
+<li><strong>Temuan:</strong> 04 dan 05 memakai em dash (17 dan 8 kemunculan), sedangkan status modul mengklaim gaya "tanpa em dash".</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 1-2 dan judul soal; <code>05_ANSWER_KEY.md</code> baris 1-2.</li>
+<li><strong>Rekomendasi:</strong> Ganti dengan tanda hubung biasa agar konsisten dengan 00, 01, 03, 07, 10.</li>
+</ul>
+<hr>
+<h2 class="sec">B. HYDROSTATICS II</h2>
+<h3 class="subsec">B-01 [BLOCKER] Q2.1 dan Q4.1 memakai KB = I/∇. Rumus ini tidak ada</h3>
+<ul>
+<li><strong>Temuan:</strong> KB bukan I/∇. KB dihitung dari integrasi bentuk lambung atau pendekatan Morrish <code>(T/3)(2,5 - Cb/Cw)</code>. Selain itu I yang dipakai adalah <code>B x L³/12</code>, yaitu momen inersia memanjang (IL), bukan melintang. Hasilnya KB 199,6 m, sekitar 48 kali tinggi kapal.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 27, 54-56; <code>05_ANSWER_KEY.md</code> baris 31-32, 67-69.</li>
+<li><strong>Hitungan:</strong> 20 x 120³ / 12 = 2.880.000 m⁴; / 14.432 = 199,6 m. KB benar = 4,16 m (Morrish, sama dengan 01 baris 94).</li>
+<li><strong>Rekomendasi:</strong> Hapus butir "KB = I/∇" dari soal dan kunci. Ganti dengan: "Hitung BM = IT/∇ dengan IT = 60.000 m⁴", lalu "KB dari Morrish = 4,16 m".</li>
+</ul>
+<h3 class="subsec">B-02 [BLOCKER] Q4.1 menghasilkan GM 392,5 m dan tetap diberi rubrik</h3>
+<ul>
+<li><strong>Temuan:</strong> Rangkaian soal itu berakhir pada GM 392,5 m. Kunci menyebutnya "artifact" dan menilai "proses benar". Ini menilai siswa benar untuk jawaban yang mustahil, dan rubriknya tidak bisa dipakai membedakan siswa yang sadar dari yang tidak.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 70-72; <code>04_PRACTICE_QUESTIONS.md</code> baris 57.</li>
+<li><strong>Rekomendasi:</strong> Perbaiki butir 1-4 memakai IT 60.000 m⁴ dan KB Morrish. Hasil wajar: BM 4,16; KM 8,32; GM 8,32 - 6,64 - 0,10 = 1,58 m.</li>
+</ul>
+<h3 class="subsec">B-03 [BLOCKER] Q2.3 mengajarkan FSC = i·ρ/∇</h3>
+<ul>
+<li><strong>Temuan:</strong> Koreksi permukaan bebas dibagi displacement massa (t), bukan volume (m³). Dimensi <code>i·ρ/∇</code> adalah m, bukan t·m/t. Angkanya kebetulan dekat (0,014 vs 0,014), sehingga kesalahan lolos.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 33; <code>05_ANSWER_KEY.md</code> baris 41. Bandingkan rumus benar di <code>01_STUDENT_MODULE.md</code> baris 202-203 (<code>FSC = FSM/Δ</code>).</li>
+<li><strong>Hitungan:</strong> 200 x 1,025 / 14.792,8 = 0,0139 m. Kunci 0,0142 m.</li>
+<li><strong>Rekomendasi:</strong> Ganti soal menjadi <code>FSC = i·ρ/Δ</code>, dan tambahkan cek dimensi di kunci.</li>
+</ul>
+<h3 class="subsec">B-04 [BLOCKER] Periode oleng dibalik di Q1.2 dan Q3.1</h3>
+<ul>
+<li><strong>Temuan:</strong> Kunci menyatakan GM besar memberi "roll period panjang". Kebalikannya benar: <code>T = 2π√(k²/(g·GM))</code>, GM besar memberi periode pendek dan oleng kasar. Kalimat "T ≈ 2π√(GM/T)" juga bukan rumus, dan satuannya tidak mungkin.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 16, 53-55.</li>
+<li><strong>Hitungan:</strong> k = 0,35B = 7 m. GM 0,5 m memberi T 19,9 s; GM 3,0 m memberi T 8,1 s. Jadi kapal B berperiode pendek, bukan panjang.</li>
+<li><strong>Rekomendasi:</strong> "Kapal A (GM 0,5 m) stabilitas awal lemah, periode oleng panjang (lambat, nyaman, rentan sudut besar). Kapal B (GM 3,0 m) stabilitas awal kuat, periode pendek (oleng cepat dan kasar)."</li>
+</ul>
+<h3 class="subsec">B-05 [BLOCKER] 01 §7.1: arah perubahan GM terbalik</h3>
+<ul>
+<li><strong>Temuan:</strong> Teks menyatakan GM "biasanya naik bila berat ditaruh tinggi, turun bila ditaruh rendah". Berat di atas menaikkan KG sehingga GM turun. Contoh B modul sendiri membuktikan sebaliknya (GM 1,32 menjadi 1,14).</li>
+<li><strong>Bukti:</strong> <code>01_STUDENT_MODULE.md</code> baris 182; bukti internal <code>03_WORKED_EXAMPLES.md</code> baris 163-168.</li>
+<li><strong>Rekomendasi:</strong> "KG naik bila berat ditaruh di atas KG, sehingga GM turun; berat di bawah KG menurunkan KG dan menaikkan GM."</li>
+</ul>
+<h3 class="subsec">B-06 [MODERATE] Q2.2 memakai KG 6,64 m, materi 7,00 m</h3>
+<ul>
+<li><strong>Temuan:</strong> Soal dan kunci memakai KG 6,64 m sehingga GM 1,68 m, sedangkan modul dan Contoh A memakai 7,00 m dan GM 1,32 m. Kunci menulis "brief soal memberi GM awal 1,32, selisih karena data asumsi" alih-alih memperbaiki soal.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 30; <code>05_ANSWER_KEY.md</code> baris 37-38.</li>
+<li><strong>Rekomendasi:</strong> Ganti KG menjadi 7,00 m, GM menjadi 1,32 m, hapus catatan selisih.</li>
+</ul>
+<h3 class="subsec">B-07 [MODERATE] Q2.1 tidak memberi L dan tidak menyebut IT atau IL</h3>
+<ul>
+<li><strong>Temuan:</strong> Soal hanya memberi B, ∇, Awp. Kunci memakai L 120 m yang tidak ada di soal, dan menyebut "I (moment inersia waterplane)" tanpa arah. IT dan IL berbeda 36 kali; tanpa arah, soal tidak terdefinisi.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 27; <code>05_ANSWER_KEY.md</code> baris 30-31.</li>
+<li><strong>Rekomendasi:</strong> Beri L = 120 m dan IT = 60.000 m⁴ secara eksplisit, atau minta siswa memilih IT dan menjelaskan alasannya.</li>
+</ul>
+<h3 class="subsec">B-08 [MODERATE] Q4.1 butir 5 meminta "faktor keamanan" yang tidak didefinisikan</h3>
+<ul>
+<li><strong>Temuan:</strong> "Berapa faktor keamanannya?" tidak punya definisi di modul dan tidak dijawab di kunci. Istilah ini juga tidak ada di glosarium.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 58; <code>05_ANSWER_KEY.md</code> baris 64-74 (tidak menjawab).</li>
+<li><strong>Rekomendasi:</strong> Ganti dengan "Bandingkan GM hasil hitung dengan ambang IMO 0,15 m; berapa marginnya?"</li>
+</ul>
+<h3 class="subsec">B-09 [MODERATE] Status dan struktur kedaluwarsa</h3>
+<ul>
+<li><strong>Temuan:</strong> Sama seperti A-08 dan A-09. 00 dan 10 menyatakan 04/05 belum ada dan 5 dari 11 file; kenyataannya 7 file. 02, 06, 08, 09 tidak ada.</li>
+<li><strong>Bukti:</strong> <code>00_MODULE_OVERVIEW.md</code> baris 3, 17, 60; <code>10_MODULE_STATUS.md</code> baris 26, 38-39, 73.</li>
+<li><strong>Rekomendasi:</strong> Perbarui status dan tabel file; produksi 08 dan 09 sebelum gate ditutup.</li>
+</ul>
+<h3 class="subsec">B-10 [MINOR] Glosarium tidak memuat TPC</h3>
+<ul>
+<li><strong>Temuan:</strong> 01 §7.1 memakai TPC (baris 182), tetapi glosarium tidak punya entri TPC maupun Awp. Jumlah 28 entri sudah benar.</li>
+<li><strong>Bukti:</strong> <code>07_GLOSSARY.md</code>.</li>
+<li><strong>Rekomendasi:</strong> Tambah TPC dan Awp; perbarui jumlah menjadi 30.</li>
+</ul>
+<hr>
+<h2 class="sec">C. SHIP STABILITY</h2>
+<h3 class="subsec">C-01 [BLOCKER] Tabel KN bertentangan dengan GM 1,32 m yang diklaim</h3>
+<ul>
+<li><strong>Temuan:</strong> Modul menyatakan kemiringan kurva GZ di titik asal sama dengan GM (01 baris 96). Dari tabel KN yang dipakai, GZ(10°) = 0,9845 m, sehingga GM yang tersirat = 0,9845 / sin 10° = 5,67 m. Hampir 4,3 kali GM 1,32 m. Contoh A lalu menyebut kurva itu "wajar untuk kapal kargo dengan GM 1,32 m". Siswa yang menghitung GM dari kurva akan mendapat 5,7 m, bukan 1,32 m.</li>
+<li><strong>Bukti:</strong> <code>01_STUDENT_MODULE.md</code> baris 30 (tabel KN), baris 96-98 (klaim kemiringan = GM); <code>03_WORKED_EXAMPLES.md</code> baris 63 (GZ 10° = 0,984), baris 75 (klaim GM 1,32).</li>
+<li><strong>Hitungan:</strong> 0,9845/0,17365 = 5,67. Dari 20°: 1,9059/0,342 = 5,57. Konsisten sekitar 5,6 m.</li>
+<li><strong>Rekomendasi:</strong> Pilih satu: (a) turunkan KN agar GZ(10°) sekitar 0,23 m (GM 1,32), atau (b) nyatakan kurva ini milik kondisi pemuatan dengan GM sekitar 5,6 m dan jangan sebut 1,32 m. Opsi (a) lebih konsisten dengan Hydrostatics II, tetapi mengubah seluruh GZ, area, dan RM.</li>
+</ul>
+<h3 class="subsec">C-02 [BLOCKER] GZ maksimum 2,9 m dan area 1,225 m·rad tidak wajar, tetapi dipakai sebagai bukti lulus IMO</h3>
+<ul>
+<li><strong>Temuan:</strong> Untuk kapal 14.792 t, GZ maks 2,9 m memberi RM 42.899 t·m dan area 0-40° 1,225 m·rad, sekitar 13 kali ambang IMO. Nilai GZ kapal kargo normal 0,4-1,0 m. Modul memberi label "diasumsikan wajar", padahal angkanya tidak wajar, lalu menyimpulkan "6/6 LULUS dengan selisih besar". Kesimpulan itu tidak mengajarkan apa pun karena semua kriteria terlampaui jauh.</li>
+<li><strong>Bukti:</strong> <code>03_WORKED_EXAMPLES.md</code> baris 107, 137, 194-199; <code>00_MODULE_OVERVIEW.md</code> baris 65 (klaim "wajar").</li>
+<li><strong>Rekomendasi:</strong> Turunkan skala KN agar GZ maks sekitar 0,6-0,8 m dan area 0-40° sekitar 0,15-0,25 m·rad. Dengan begitu pemeriksaan IMO jadi latihan yang bermakna (ada kriteria yang nyaris gagal).</li>
+</ul>
+<h3 class="subsec">C-03 [MODERATE] Q2.3 memberi jawabannya sendiri dan memakai data yang dikarang</h3>
+<ul>
+<li><strong>Temuan:</strong> Soal sudah menyebut "asumsikan GZ 105° = 0.02, 110° = 0.0", sehingga jawaban 110° sudah tertulis di soal. Data di atas 90° juga tidak berasal dari tabel KN, jadi bukan hasil perhitungan siswa.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 34; <code>05_ANSWER_KEY.md</code> baris 43-44.</li>
+<li><strong>Rekomendasi:</strong> Minta siswa menginterpolasi antara dua titik yang diberikan tanpa menyebut titik nolnya, misalnya "GZ 90° = 0,06 dan GZ 105° = -0,04; cari sudut nol dengan interpolasi".</li>
+</ul>
+<h3 class="subsec">C-04 [MODERATE] Q3.1: periode oleng dikaitkan dengan kemiringan kurva</h3>
+<ul>
+<li><strong>Temuan:</strong> Kunci menyatakan "GZ datar di 20-60 → roll period sedang" dan "GZ terlalu datar bisa berarti GM kecil". Periode oleng ditentukan GM, bukan kemiringan GZ di sudut menengah. GZ datar di 20-60 justru berarti RM hampir konstan, yang bukan indikator GM.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 57.</li>
+<li><strong>Rekomendasi:</strong> "GZ datar di 20-60 berarti momen penegak hampir konstan pada rentang itu, sehingga kapal menahan kemiringan besar dengan cadangan seragam. GM hanya bisa dibaca dari kemiringan di dekat 0°, bukan dari bagian datar."</li>
+</ul>
+<h3 class="subsec">C-05 [MINOR] Notasi array desimal ambigu</h3>
+<ul>
+<li><strong>Temuan:</strong> Data ditulis <code>[0,0.15,0.30,...]</code> dan <code>[0,15,30,45,...]</code>. Dengan aturan koma desimal modul, <code>0,15</code> bisa dibaca 0,15 atau dua nilai 0 dan 15. Siswa tidak bisa memastikan.</li>
+<li><strong>Bukti:</strong> <code>04_PRACTICE_QUESTIONS.md</code> baris 30-31, 54; <code>05_ANSWER_KEY.md</code> baris 35, 70.</li>
+<li><strong>Rekomendasi:</strong> Tulis satu nilai per baris di tabel, atau pakai titik desimal konsisten dan nyatakan pengecualiannya.</li>
+</ul>
+<h3 class="subsec">C-06 [MINOR] Dua jawaban Level 1 tidak presisi</h3>
+<ul>
+<li><strong>Temuan:</strong> Q1.1 menulis "GZ maks = titik paling stabil" (GZ maks adalah lengan terbesar, bukan "titik") dan "GZ = 0 di sudut hilang stabilitas" tanpa menyebut GZ juga nol saat tegak. Q1.4 menulis "abrasi" untuk kandas atau grounding.</li>
+<li><strong>Bukti:</strong> <code>05_ANSWER_KEY.md</code> baris 11, 24.</li>
+<li><strong>Rekomendasi:</strong> "GZ = 0 saat tegak dan saat sudut hilang stabilitas." Ganti "abrasi" dengan "kandas atau tubrukan".</li>
+</ul>
+<h3 class="subsec">C-07 [MODERATE] 02_VISUAL_GUIDE wajib tetapi tidak ada</h3>
+<ul>
+<li><strong>Temuan:</strong> 00 menyatakan modul ini "sangat bergantung gambar" dan 02 "harus diproduksi di GATE 3 sebelum dipakai di kelas". File 02 tidak ada. 08 dan 09 juga tidak ada.</li>
+<li><strong>Bukti:</strong> <code>00_MODULE_OVERVIEW.md</code> baris 61; <code>10_MODULE_STATUS.md</code> baris 20, 26, 36.</li>
+<li><strong>Rekomendasi:</strong> 02 wajib untuk modul ini, bukan opsional. Produksi bersama 08 dan 09.</li>
+</ul>
+<h3 class="subsec">C-08 [MINOR] Jumlah istilah glosarium salah</h3>
+<ul>
+<li><strong>Temuan:</strong> Tabel berisi 28 entri, tetapi ditulis "Total: 27 istilah".</li>
+<li><strong>Bukti:</strong> <code>07_GLOSSARY.md</code> baris 7-34 (28 baris), baris 36.</li>
+<li><strong>Rekomendasi:</strong> Ganti menjadi 28. Tambah entri KG yang dipakai terus tetapi tidak ada.</li>
+</ul>
+<hr>
+<h2 class="sec">D. LINTAS MODUL</h2>
+<h3 class="subsec">D-01 [BLOCKER] Lapisan latihan memakai himpunan data berbeda dari lapisan materi</h3>
+<ul>
+<li><strong>Temuan:</strong> 01 dan 03 ketiga modul memakai Awp 1.920 m², TPC 19,68 t/cm, GML 146,8 m. 04 dan 05 ketiga modul memakai Awp 1.968 m², TPC 20,17 t/cm, GML 149,7 m. Latihan Hydrostatics II juga mewarisi Awp 1.968 (baris 27, 53). Jadi divergensi tidak berhenti di satu modul, melainkan menyebar lewat salin tempel.</li>
+<li><strong>Bukti:</strong> A-01, B-09, <code>04_PRACTICE_QUESTIONS.md</code> II baris 27/53.</li>
+<li><strong>Rekomendasi:</strong> Tetapkan satu lembar data kapal contoh (L 120, B 20, T 8, ∇ 14.432, Awp 1.920, IT 60.000, IL 2.160.000, KG 7,00, GM 1,32) dan minta Tara menulis ulang seluruh 04/05 dari lembar itu, bukan dari brief.</li>
+</ul>
+<h3 class="subsec">D-02 [MODERATE] GM 1,32 m dipakai sebagai jembatan, tetapi kurva GZ menolaknya</h3>
+<ul>
+<li><strong>Temuan:</strong> Hydrostatics II menurunkan GM 1,32 m dengan benar. Ship Stability memakai angka itu untuk kriteria IMO, tetapi tabel KN-nya menyiratkan GM 5,6 m. Rantai identitas antar modul putus di titik ini.</li>
+<li><strong>Bukti:</strong> B-01, C-01.</li>
+<li><strong>Rekomendasi:</strong> Setelah C-01 diperbaiki, cek ulang GZ(10°)/sin 10° = 1,32 ± 0,05 m sebagai syarat lolos gate.</li>
+</ul>
+<h3 class="subsec">D-03 [MODERATE] Kode modul NAV-11 dipakai dua folder tanpa keputusan</h3>
+<ul>
+<li><strong>Temuan:</strong> Hydrostatics I dan II sama-sama NAV-11 (bagian I/II), sementara 10 mencatat ini sebagai temuan terbuka yang menunggu konfirmasi. Kode ganda menyulitkan pelacakan dan sitasi.</li>
+<li><strong>Bukti:</strong> <code>10_MODULE_STATUS.md</code> I baris 71; II baris 71.</li>
+<li><strong>Rekomendasi:</strong> Tetapkan NAV-11A dan NAV-11B (sudah dipakai di header 04/05) dan perbarui 00, 01, 10.</li>
+</ul>
+<hr>
+<h2 class="sec">Verifikasi Hitung</h2>
+<p>Skrip Python menghitung ulang setiap angka yang diklaim. Hasil per blok:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Blok</th>
+<th>Butir</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydro I</td>
+<td>Materi (03)</td>
+<td>∇, Δ, Awp, TPC, FWA, BML, GML, MCT, trim, draft ujung, list, F</td>
+<td>12/12 PASS</td>
+</tr>
+<tr>
+<td>Hydro I</td>
+<td>Q2.1</td>
+<td>TPC 20,17</td>
+<td>FAIL (data Awp salah)</td>
+</tr>
+<tr>
+<td>Hydro I</td>
+<td>Q2.2</td>
+<td>MCT 151,2</td>
+<td>FAIL (pembilang salah; benar 184,5)</td>
+</tr>
+<tr>
+<td>Hydro I</td>
+<td>Q2.3</td>
+<td>FWA 183,3</td>
+<td>FAIL (turunan A-01; benar 187,9)</td>
+</tr>
+<tr>
+<td>Hydro I</td>
+<td>Q2.4</td>
+<td>0,25 m per ujung</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Hydro I</td>
+<td>Q4.1</td>
+<td>TPC dan 6 nilai MCT</td>
+<td>FAIL (6/6 MCT salah)</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Materi (03)</td>
+<td>KB, BM, KM, GM, KG baru, ΔT, ∇ baru, BM baru, KM baru, GM baru, i, FSM, FSC, GM eff, i sekat, FSC sekat</td>
+<td>16/16 PASS</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Q2.1</td>
+<td>KB 199,6 m</td>
+<td>FAIL (rumus tidak ada)</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Q2.2</td>
+<td>1,68 m</td>
+<td>PASS aritmetika, data KG bertentangan</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Q2.3</td>
+<td>0,014 m</td>
+<td>FAIL (penyebut ∇, harus Δ)</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Q2.4</td>
+<td>0,051 rad / 2,94°</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Hydro II</td>
+<td>Q4.1</td>
+<td>GM 392,5 m</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Materi (03)</td>
+<td>9 GZ, RM 30, RM maks, θ hilang, A 0-40, A 0-30, A 30-40, dinamis, b/a</td>
+<td>10/10 PASS</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Q2.1</td>
+<td>RM 3.698 t·m</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Q2.2</td>
+<td>A 0,318 m·rad</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Q2.3</td>
+<td>110°</td>
+<td>PASS aritmetika, data dikarang</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Q2.4</td>
+<td>3 kriteria</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Stability</td>
+<td>Q4.1</td>
+<td>0,079 / 0,318 / 0,35 @45°</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total: 38 PASS, 9 FAIL.</strong> Tidak ada mojibake (<code>Ã</code>, <code>â€</code>, <code>Â</code>, U+FFFD) di 21 file. Tidak ada karakter rusak. Semua file Markdown valid dan tabel terbaca.</p>
+<hr>
+<h2 class="sec">Status akhir: PERLU_REVISI</h2>
+<p>Sepuluh BLOCKER menahan gate:</p>
+<ol>
+<li>A-01 Awp 1.968 vs 1.920 (identitas Cw rusak, merembes ke TPC, FWA, tabel).</li>
+<li>A-02 MCT Q2.2: 151,2 vs 184,5, pembilang dikarang.</li>
+<li>A-03 Kolom MCT Q4.1 salah semua.</li>
+<li>A-04 Penjelasan selisih TPC yang menyesatkan.</li>
+<li>B-01 KB = I/∇ (199,6 m).</li>
+<li>B-02 Q4.1 GM 392,5 m dinilai dengan rubrik.</li>
+<li>B-03 FSC = i·ρ/∇.</li>
+<li>B-04 Periode oleng dibalik (dua tempat).</li>
+<li>B-05 01 §7.1 arah GM terbalik.</li>
+<li>C-01/C-02 Tabel KN menyiratkan GM 5,6 m, bukan 1,32 m; GZ maks 2,9 m tidak wajar.</li>
+</ol>
+<p><strong>Yang sudah lulus dan tidak perlu diulang setelah revisi:</strong> seluruh hitungan materi 01 dan 03 di ketiga modul (38 butir), struktur 4 level di ketiga 04, format rubrik 40+30+20+10 yang konsisten, rentang kriteria IMO (0,055 / 0,090 / 0,030 / 0,20 / 0,20 / 0,15) yang sesuai IS Code 2008, definisi weather criterion, dan dasar damage stability (margin line 76 mm, permeabilitas, indeks A ≥ R).</p>
+<p><strong>Syarat lolos GATE 6 (setelah revisi):</strong>
+1. Perbaiki 10 BLOCKER di atas. Hitung ulang hanya file 04/05 yang berubah plus tabel GZ.
+2. Seragamkan satu lembar data kapal contoh dan pakai di ketiga modul.
+3. Produksi <code>08_REFERENCES_AND_SOURCES.md</code> dan <code>09_REVIEW_REPORT.md</code> di ketiga folder. Tanpa 08 tidak ada sitasi; tanpa 09 GATE 5 belum tertutup.
+4. Produksi <code>02_VISUAL_GUIDE.md</code>, wajib untuk Ship Stability.
+5. Perbarui 00 dan 10 di ketiga folder agar tidak lagi menyatakan 04/05 belum ada.
+6. Jalankan ulang GATE 6 hanya pada butir yang berubah. Hitungan materi yang sudah PASS tidak perlu diulang.</p>
+<div class="callout callout--catatan"><strong>Catatan konflik sumber:</strong> tidak ada konflik eksternal. Semua temuan adalah inkonsistensi internal antara 01/03 dan 04/05, bukan perbedaan terhadap USNA EN400, OpenNAOE, atau IS Code 2008. Rumus di 01 dan 03 seluruhnya cocok dengan sumber acuan; yang salah adalah rumus dan data di lapisan latihan.</div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva GZ & Stabilitas <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="340" fill="#f8f6f0"/>
+    <line x1="80.0" y1="300.0" x2="328.8888888888889" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="242.22222222222223" x2="328.8888888888889" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="184.44444444444446" x2="328.8888888888889" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="126.66666666666666" x2="328.8888888888889" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="68.88888888888889" x2="328.8888888888889" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="300.0" x2="391.1111111111111" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="242.22222222222223" x2="391.1111111111111" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="184.44444444444446" x2="391.1111111111111" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="126.66666666666666" x2="391.1111111111111" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="68.88888888888889" x2="391.1111111111111" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="300.0" x2="453.33333333333337" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="242.22222222222223" x2="453.33333333333337" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="184.44444444444446" x2="453.33333333333337" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="126.66666666666666" x2="453.33333333333337" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="68.88888888888889" x2="453.33333333333337" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="300.0" x2="515.5555555555555" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="242.22222222222223" x2="515.5555555555555" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="184.44444444444446" x2="515.5555555555555" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="126.66666666666666" x2="515.5555555555555" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="68.88888888888889" x2="515.5555555555555" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="300.0" x2="577.7777777777778" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="242.22222222222223" x2="577.7777777777778" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="184.44444444444446" x2="577.7777777777778" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="126.66666666666666" x2="577.7777777777778" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="68.88888888888889" x2="577.7777777777778" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="300.0" x2="640.0" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="242.22222222222223" x2="640.0" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="184.44444444444446" x2="640.0" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="126.66666666666666" x2="640.0" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="68.88888888888889" x2="640.0" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="300.0" x2="702.2222222222222" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="242.22222222222223" x2="702.2222222222222" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="184.44444444444446" x2="702.2222222222222" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="126.66666666666666" x2="702.2222222222222" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="68.88888888888889" x2="702.2222222222222" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="300.0" x2="795.5555555555557" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="242.22222222222223" x2="795.5555555555557" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="184.44444444444446" x2="795.5555555555557" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="126.66666666666666" x2="795.5555555555557" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="68.88888888888889" x2="795.5555555555557" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="300.0" x2="888.8888888888889" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="242.22222222222223" x2="888.8888888888889" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="184.44444444444446" x2="888.8888888888889" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="126.66666666666666" x2="888.8888888888889" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="68.88888888888889" x2="888.8888888888889" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <polyline points="80.0,300.0 142.22222222222223,236.44444444444443 204.44444444444446,175.77777777777777 266.66666666666663,123.77777777777777 328.8888888888889,86.2222222222222 391.11111111111114,66.0 453.3333333333333,60.2222222222222 546.6666666666667,71.77777777777777 640.0,300.0" fill="none" stroke="#f08a24" stroke-width="3"/>
+    <circle cx="453.3333333333333" cy="60.2222222222222" r="4" fill="#c2452d"/><text x="461.3333333333333" y="55.2222222222222" fill="#c2452d" font-size="11">maks 8.3 m</text>
+    <text x="80.0" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">0°</text><text x="142.22222222222223" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">10°</text><text x="204.44444444444446" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">20°</text><text x="266.66666666666663" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">30°</text><text x="328.8888888888889" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">40°</text><text x="391.11111111111114" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">50°</text><text x="453.3333333333333" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">60°</text><text x="546.6666666666667" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">75°</text><text x="640.0" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">90°</text><text x="70" y="304.0" text-anchor="end" fill="#1673b8" font-size="10">0</text><text x="70" y="246.22222222222223" text-anchor="end" fill="#1673b8" font-size="10">2</text><text x="70" y="188.44444444444446" text-anchor="end" fill="#1673b8" font-size="10">4</text><text x="70" y="130.66666666666666" text-anchor="end" fill="#1673b8" font-size="10">6</text><text x="70" y="72.88888888888889" text-anchor="end" fill="#1673b8" font-size="10">8</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva Lengan Penegak GZ vs Sudut Miring</text>
+    <text x="30" y="170" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,170)">GZ / KN (m)</text>
+    <text x="360" y="325" text-anchor="middle" fill="#0b2a4a" font-size="12">Sudut miring θ (derajat)</text>
+    <rect x="490" y="180" width="190" height="120" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="200" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="222" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">GZ = KM − KG</text>
+    <text x="500" y="245" fill="#1673b8" font-size="12">KGM = KB + BM − KG</text>
+    <text x="500" y="268" fill="#1673b8" font-size="12">Area GZ ≥ 0.020 m·rad</text>
+    <text x="500" y="291" fill="#1673b8" font-size="12">(HMK 2008)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

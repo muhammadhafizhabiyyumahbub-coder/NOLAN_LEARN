@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09_REVIEW_REPORT</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>09_REVIEW_REPORT</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; 09_REVIEW_REPORT</span><span>NAV-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h2 class="sec">Damar Technical Review</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewer</td>
+<td>Damar (Technical Reviewer, Kantor 2)</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>GATE 5 TECHNICAL REVIEW</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Modul</td>
+<td>NAV-01 Ship Fundamentals, D:/NOLAN_LEARNING_CENTER/01_NAVAL_ARCHITECTURE/01_SHIP_FUNDAMENTALS/</td>
+</tr>
+<tr>
+<td>File dibaca</td>
+<td>00, 01, 02, 03, 04, 05, 07, 08 (semua file di folder; 02 dan 08 ikut diperiksa karena dirujuk 01)</td>
+</tr>
+<tr>
+<td>Metode</td>
+<td>Baca manual, verifikasi ulang 39 butir hitung dengan skrip PowerShell, cek rumus terhadap USNA EN400, Tupper, OpenNAOE, IMO SOLAS, MAN</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code>, <code>antislop-copywriting</code> untuk prosa laporan. Tidak ada skill UI atau code-review yang dipakai karena deliverable berupa dokumen Markdown</td>
+</tr>
+<tr>
+<td>Perubahan file</td>
+<td>Hanya file ini. File materi tidak disentuh. Tidak ada git push</td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan alat: folder ini tidak punya test suite, linter, atau typecheck (bukan proyek kode). Verifikasi angka dilakukan dengan skrip hitung ulang. Node dan Python tidak tersedia di mesin ini; skrip dijalankan lewat PowerShell.</p>
+<h3 class="subsec">Temuan (per item: file, bagian, masalah, rekomendasi)</h3>
+<h4>F1. Cp: arah interpretasi terbalik (BLOCKER)</h4>
+<ul>
+<li><strong>File:</strong> <code>01_STUDENT_MODULE.md</code> §5.3, baris 249.</li>
+<li><strong>Masalah:</strong> Kalimat "Kapal dengan Cp tinggi berarti volume terkonsentrasi di tengah" salah arah. <code>Cp = ∇ / (Am × L)</code>; Cp tinggi berarti luas penampang rata-rata sepanjang L mendekati <code>Am</code>, jadi ujung haluan dan buritan relatif penuh. Volume yang terkonsentrasi di tengah dan ujung ramping justru memberi Cp rendah.</li>
+<li><strong>Rekomendasi:</strong> Ganti dengan "Cp rendah berarti volume terkonsentrasi di tengah dan ujung ramping; Cp tinggi berarti distribusi volume merata sampai ujung, umum pada kapal lambat bervolume besar." Sekalian lebarkan rentang: Cp kapal penuh sekitar 0,80-0,85 (bukan 0,55-0,80), Cvp kapal penuh dapat mencapai sekitar 0,9.</li>
+</ul>
+<h4>F2. Regulasi bulk carrier: bab SOLAS salah (BLOCKER)</h4>
+<ul>
+<li><strong>File dan bagian:</strong></li>
+<li><code>01_STUDENT_MODULE.md</code> §3.3, baris 84: "SOLAS Bab IX (bab khusus bulk carrier...)".</li>
+<li><code>04_PRACTICE_QUESTIONS.md</code> Q1.4 opsi C, baris 81: "diatur SOLAS Bab IX".</li>
+<li><code>05_ANSWER_KEY.md</code> Q1.4 baris 54 dan rekap baris 499: "SOLAS Bab IX".</li>
+<li><code>08_REFERENCES_AND_SOURCES.md</code> butir 7, baris 55: "SOLAS IX/1.6 (definisi bulk carrier)".</li>
+<li><strong>Masalah:</strong> SOLAS Bab IX adalah <em>Management for the Safe Operation of Ships</em> (ISM Code). Ketentuan tambahan untuk bulk carrier ada di SOLAS Bab XII (<em>Additional safety measures for bulk carriers</em>), dan definisinya di SOLAS XII/1.1. Sumber IMO yang dirujuk 08 sendiri memuat Bab XII, bukan Bab IX. Kesalahan ini muncul di empat file, jadi lolos karena saling menyalin.</li>
+<li><strong>Rekomendasi:</strong> Ganti semua rujukan bulk carrier ke "SOLAS Bab XII". Perbaiki 08 menjadi "SOLAS XII/1.1". Bab IX hanya dipakai jika membahas ISM.</li>
+</ul>
+<h4>F3. Urutan LWL dan LBP salah (MAYOR)</h4>
+<ul>
+<li><strong>File dan bagian:</strong></li>
+<li><code>01_STUDENT_MODULE.md</code> §4.1, baris 129: "LBP umumnya lebih besar dari atau sama dengan LWL".</li>
+<li><code>02_VISUAL_GUIDE.md</code> Diagram 1, baris 24: "LWL ... digambar lebih pendek dari LBP".</li>
+<li><code>05_ANSWER_KEY.md</code> Q1.3, baris 44: "umumnya LOA ≥ LBP ≥ LWL".</li>
+<li><strong>Masalah:</strong> LBP diukur pada <em>summer load waterline</em> dari FP ke AP, dan AP umumnya di poros kemudi. LWL mengikuti ujung garis air, sehingga overhang buritan membuat LWL umumnya sedikit lebih panjang dari LBP. MAN mencantumkan <code>LPP = 0,96-0,98 × LWL</code>; Tupper memakai definisi yang sama. Konsekuensinya, Cb berbasis LBP sedikit lebih besar daripada Cb berbasis LWL, dan modul belum menyebut konvensi ini.</li>
+<li><strong>Rekomendasi:</strong> Ubah menjadi "LOA &gt; LWL &gt; LBP (umumnya; LWL sekitar 1,02-1,04 LBP)" atau hapus klaim urutan. Di 02, gambar LWL sedikit lebih panjang dari LBP. Di 05 Q1.3, ganti nilai tambahan itu. Tambahkan satu kalimat: referensi yang memakai LWL (mis. MAN) memberi Cb sedikit lebih kecil daripada Cb berbasis LBP.</li>
+</ul>
+<h4>F4. Asumsi wall-sided ditempel ke Cb, lalu dipakai di rubrik (MAYOR)</h4>
+<ul>
+<li><strong>File dan bagian:</strong></li>
+<li><code>01_STUDENT_MODULE.md</code> §5.1, baris 226-228: asumsi "lambung wall-sided" dicantumkan sebagai asumsi perhitungan Cb.</li>
+<li><code>05_ANSWER_KEY.md</code> Q4.1, baris 484 dan 488: rubrik dan contoh refleksi memberi poin penuh untuk "Cb bergantung asumsi wall-sided".</li>
+<li><strong>Masalah:</strong> <code>Cb = ∇ / (L × B × T)</code> adalah definisi eksak bila ∇ dan T diambil pada garis air yang sama. Wall-sided tidak dibutuhkan untuk menghitung Cb dari data yang diberikan. Asumsi itu baru relevan saat mengestimasi ∇ dari <code>Awp × T</code>, saat menghitung KB, TPC, atau FWA. Rubrik sekarang menilai benar alasan yang secara teknis keliru, dan dapat memotong siswa yang menyebut ketidakpastian yang sebenarnya (Δ hasil estimasi, ρ, kesesuaian T dengan garis air, definisi moulded).</li>
+<li><strong>Rekomendasi:</strong> Pindahkan asumsi wall-sided ke §5.7 (TPC) dan §7 (FWA). Di §5.1, ganti dengan "Cb dihitung dari ∇ dan T pada garis air yang sama; jika ∇ diestimasi dari Awp, dipakai asumsi wall-sided". Di rubrik, ganti contoh refleksi dengan alasan yang benar.</li>
+</ul>
+<h4>F5. Klaim kenyamanan kapal penumpang mencampur stabilitas dan kenyamanan (MAYOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>01_STUDENT_MODULE.md</code> §3.5, baris 97.</li>
+<li><strong>Masalah:</strong> "Perbandingan lebar-terhadap-panjang lebih besar agar stabil dan tidak mudah mabuk" mencampur dua hal. B/L besar menaikkan BM dan memperpendek periode oleng; kapal bisa menjadi <em>stiff</em>, yang justru kurang nyaman. Kenyamanan ditentukan GM moderat, damping, dan stabilizer, bukan lebar saja.</li>
+<li><strong>Rekomendasi:</strong> Pisahkan: "B/L lebih besar memberi stabilitas awal dan geladak luas; kenyamanan dicapai dengan menjaga GM moderat dan memakai stabilizer, bukan semata lebar."</li>
+</ul>
+<h4>F6. <code>00_MODULE_OVERVIEW.md</code> sudah kedaluwarsa (MAYOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>00_MODULE_OVERVIEW.md</code> baris 3, 52-61.</li>
+<li><strong>Masalah:</strong> Overview menyatakan <code>04_PRACTICE_QUESTIONS.md</code> dan <code>05_ANSWER_KEY.md</code> "belum ada di folder ini" dan tidak memasukkannya ke tabel file. Keduanya sudah ada dan berlabel GATE 4. Header overview juga masih "Gate 3", padahal modul sudah di Gate 5.</li>
+<li><strong>Rekomendasi:</strong> Perbarui status gate, tambahkan baris 04 dan 05 di tabel file, dan ganti kalimat "belum ada" dengan status aktual.</li>
+</ul>
+<h4>F7. "Buku tonase" dapat mengajarkan GT sebagai massa (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>03_WORKED_EXAMPLES.md</code> Contoh C, baris 172.</li>
+<li><strong>Masalah:</strong> "buku tonase kapal" berisi GT dan NT, yaitu indeks volume. Displacement dan lightweight tidak diambil dari sana, sehingga kalimat ini berisiko mengulang kekeliruan yang justru diperingatkan modul.</li>
+<li><strong>Rekomendasi:</strong> Ganti dengan "tabel hidrostatik" atau "buku trim &amp; stability".</li>
+</ul>
+<h4>F8. Waktu tempuh Contoh B tidak cocok dengan narasinya (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>03_WORKED_EXAMPLES.md</code> Contoh B, baris 162.</li>
+<li><strong>Masalah:</strong> 350 nm pada 22 knot = 15,9 jam. Kalimat "pelayaran satu hari lebih" bertentangan dengan hasil sendiri; 15,9 jam kurang dari satu hari.</li>
+<li><strong>Rekomendasi:</strong> Ganti dengan "kurang dari satu hari" atau "sekitar 16 jam".</li>
+</ul>
+<h4>F9. Glosarium kurang beberapa istilah yang sudah dipakai (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>07_GLOSSARY.md</code>; rujukan pemakaian di <code>01_STUDENT_MODULE.md</code> §5.1, §5.7, §5.8 dan <code>02_VISUAL_GUIDE.md</code> baris 63-64.</li>
+<li><strong>Masalah:</strong> <code>BML</code>, <code>IL</code>, dan <code>wall-sided</code> dipakai di 01 tetapi tidak ada di glosarium. <code>bilge</code> dan <code>double bottom</code> dipakai di 02 tetapi juga tidak ada. Checklist 02 ("label sama persis dengan glosarium") jadi tidak terpenuhi.</li>
+<li><strong>Rekomendasi:</strong> Tambah entri BML (jari-jari metasentrik memanjang), IL (momen inersia bidang garis air terhadap sumbu melintang), wall-sided, bilge, dan double bottom. Perbarui "Total: 70 istilah" bila entri bertambah.</li>
+</ul>
+<h4>F10. Definisi lightweight tidak seragam (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>01_STUDENT_MODULE.md</code> §2 tabel, §4.2; <code>07_GLOSSARY.md</code> entri "Berat kosong".</li>
+<li><strong>Masalah:</strong> Tiga daftar pengecualian berbeda. §2: "tanpa muatan, bahan bakar, dan air". §4.2: "tanpa muatan, bahan bakar, air tawar, air ballast, perlengkapan operasional, awak, dan barang bawaan". Glosarium: "tanpa muatan, bahan bakar, air, dan awak". §4.2 juga memasukkan "perlengkapan" ke DWT, sehingga istilah "perlengkapan operasional" di lightweight dan "perlengkapan" di DWT saling bertabrakan.</li>
+<li><strong>Rekomendasi:</strong> Pakai satu daftar standar: lightweight = kapal lengkap dengan outfit, mesin, dan cadangan, tanpa muatan, bahan bakar, minyak pelumas, air tawar, ballast, stores, awak, dan barang bawaan. Ganti "perlengkapan operasional" dengan "stores/perbekalan".</li>
+</ul>
+<h4>F11. Petunjuk 04 melarang hal yang diminta Q3.1 (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>04_PRACTICE_QUESTIONS.md</code> petunjuk 5 baris 18 dan Q3.1 baris 208.</li>
+<li><strong>Masalah:</strong> Petunjuk 5 melarang mencampur data antarsoal, tetapi Q3.1 memakai data Q2.1 (Δ, TPC) dan Q2.3 (Awp).</li>
+<li><strong>Rekomendasi:</strong> Tambah pengecualian eksplisit: "kecuali Q3.1, yang memang merujuk data Q2.1 dan Q2.3".</li>
+</ul>
+<h4>F12. Kunci Q2.2c terlalu absolut soal satuan GT (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>05_ANSWER_KEY.md</code> Q2.2c baris 146; bandingkan <code>01_STUDENT_MODULE.md</code> §4.2 baris 165.</li>
+<li><strong>Masalah:</strong> Modul menyatakan GT "dalam praktik disebut ton", tetapi kunci menjawab "Tidak" tanpa mengakui kebiasaan itu. Siswa yang menjawab "bukan satuan massa, hanya kebiasaan industri" bisa kehilangan poin meski paham konsepnya.</li>
+<li><strong>Rekomendasi:</strong> Kunci: "GT bukan satuan massa. Istilah 'ton' pada GT hanya kebiasaan industri dan tidak boleh dipakai dalam perhitungan massa." Sesuaikan rubriknya.</li>
+</ul>
+<h4>F13. Siluet penumpang di 02 bertentangan dengan 01 (MINOR)</h4>
+<ul>
+<li><strong>File:</strong> <code>02_VISUAL_GUIDE.md</code> alt text Diagram 5, baris 104; bandingkan <code>01_STUDENT_MODULE.md</code> §3.5.</li>
+<li><strong>Masalah:</strong> 02 menyebut kapal penumpang "lebih ramping", sedangkan 01 menyebut B/L penumpang lebih besar. Jika "ramping" dibaca sebagai B/L kecil, dua pernyataan ini bertentangan.</li>
+<li><strong>Rekomendasi:</strong> Samakan istilah: "haluan lebih ramping dan Cb relatif rendah, tetapi B/L besar karena banyak geladak". Ganti kata "ramping" dengan "bentuk bawah air lebih halus" bila yang dimaksud bukan B/L.</li>
+</ul>
+<h4>Verifikasi rumus (lulus, dengan catatan)</h4>
+<ul>
+<li><code>Cb</code>, <code>Cm</code>, <code>Cp</code>, <code>Cw</code>, <code>Cvp</code>: definisi dan relasi resiprokal benar. <code>Cp = Cb/Cm</code> dan <code>Cvp = Cb/Cw</code> konsisten secara aljabar.</li>
+<li><code>GT = K1 × V</code>, <code>K1 = 0,2 + 0,02 × log10(V)</code>: sesuai ITC69. Pembulatan ke bawah benar.</li>
+<li><code>NT = K2 × Vc × (4T/3D)² + K3 × (N1 + N2/10)</code>: sesuai ITC69. Batas <code>NT ≤ GT</code> dan lantai 0,3 GT sudah disebut.</li>
+<li><code>TPC = Awp × ρ / 100</code> dan <code>TPC ≈ Awp/97,56</code>: benar.</li>
+<li><code>MCT1cm = Δ × GML / (100 × L)</code>: benar; <code>GML ≈ BML = IL/∇</code> adalah aproksimasi yang wajar. Sebutkan bahwa <code>GML = KB + BML − KG</code>, jadi BML bukan GML eksak.</li>
+<li><code>FWA (mm) = Δ / (4 × TPC)</code>: benar bila TPC dalam t/cm pada sarat kerja; faktor 10 sudah terserap di konstanta 4.</li>
+<li><code>KB ≈ (T/3)(2,5 − Cb/Cw)</code>: sesuai Morrish, setara <code>T(5/6 − Cvp/3)</code> (OpenNAOE). Hasil Q4.1 2,08 m benar.</li>
+<li><code>Δ = ρ × ∇</code>: benar untuk kesetimbangan apung.</li>
+<li><code>F = D − T</code>: benar hanya bila freeboard deck adalah geladak yang dipakai untuk D, diukur di sisi tengah kapal. Asumsi ini sudah disebut samar ("untuk geladak yang sama"); sebaiknya diperjelas.</li>
+</ul>
+<h4>Verifikasi hitung (lulus, 39/39)</h4>
+<p>Skrip PowerShell menghitung ulang seluruh angka yang diklaim di 03 dan 05. Hasil: 39 PASS, 0 FAIL.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Blok</th>
+<th>Butir</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contoh A</td>
+<td>∇, Cb(LBP), Cb(LOA)</td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td>Contoh B</td>
+<td>knot ke m/s, knot ke km/jam, nm ke km, nm ke m, waktu</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>Contoh C</td>
+<td>DWT, jumlah komponen</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>Q2.1</td>
+<td>Cp (a dan b identik dengan Contoh A)</td>
+<td>1/1 PASS</td>
+</tr>
+<tr>
+<td>Q2.2</td>
+<td>K1, GT</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>Q2.3</td>
+<td>Awp, TPC, massa 5 cm</td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td>Q2.4</td>
+<td>m/s, km/jam, km, jam</td>
+<td>4/4 PASS</td>
+</tr>
+<tr>
+<td>Q3.1</td>
+<td>selisih ∇, kenaikan sarat, FWA</td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td>Q3.2</td>
+<td>∇P, ΔP, ∇Q, ΔQ, persentase</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>Q3.3</td>
+<td>Cb siswa (0,650)</td>
+<td>1/1 PASS</td>
+</tr>
+<tr>
+<td>Q4.1</td>
+<td>a sampai i (freeboard, ∇, Cb, Cp, Awp, TPC, Cvp, KB, DWT, GT)</td>
+<td>10/10 PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Q2.5 tidak dihitung ulang terpisah: DWT 20.000 t sudah diuji di Contoh C, dan Δ = 28.000 + 20.000 = 48.000 konsisten dengan data soal. Tidak ada kesalahan aritmetika, pembulatan, atau satuan di 03 dan 05.</p>
+<p>Konsistensi bobot: L1 10 (5 × 2), L2 30 (5 × 6), L3 30 (3 × 10), L4 30, total 100. Rubrik L4 berjumlah 10 + 8 + 6 + 3 + 3 = 30. Semua cocok.</p>
+<h3 class="subsec">Status: PERLU_REVISI</h3>
+<div class="callout callout--catatan"><div class="callout callout--catatan"><strong>Catatan:</strong> klaim "LULUS, seluruh K-1 s/d K-13 terverifikasi masuk file" (re-review Nolan, 2026-12-07) tidak sesuai isi file saat diperiksa 2026-12-08. K-2 masih salah di <code>02</code> baris 24 dan <code>05</code> baris 44, dan jumlah istilah di <code>01</code> baris 37 masih 77. Bukti lengkap di bagian RE-REVIEW (siklus 2) di bawah.</div></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Temuan</th>
+<th>Status</th>
+<th>Bukti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-1 (BLOCKER) Cp terbalik</td>
+<td>✅ FIXED</td>
+<td>01 §5.3: "Cp tinggi = volume merata sampai ujung; Cp rendah = terkonsentrasi di tengah"</td>
+</tr>
+<tr>
+<td>K-2 LWL/LBP konvensi</td>
+<td>❌ BELUM</td>
+<td><code>01</code> baris 131 sudah benar, tetapi <code>02</code> baris 24 dan <code>05</code> baris 44 masih menyatakan LBP lebih panjang dari LWL</td>
+</tr>
+<tr>
+<td>K-3 Cb wall-sided</td>
+<td>✅ FIXED</td>
+<td>01 §5.1: "Rumus Cb valid umum, tanpa asumsi bentuk lambung" (wall-sided dihapus dari Cb)</td>
+</tr>
+<tr>
+<td>K-4 stabilitas vs kenyamanan</td>
+<td>✅ FIXED</td>
+<td>01 §3.5: GM (stabilitas) dan roll rate/stabilizer (kenyamanan) dipisah</td>
+</tr>
+<tr>
+<td>K-5 09 status</td>
+<td>✅ FIXED</td>
+<td>Laporan ini</td>
+</tr>
+<tr>
+<td>K-6 SOLAS XII konteks</td>
+<td>✅ FIXED</td>
+<td>08: definisi IX/1.6 + persyaratan Bab XII</td>
+</tr>
+<tr>
+<td>K-7 sumber akses</td>
+<td>✅ FIXED</td>
+<td>08: SNU &amp; Salvage dipindah ke BELUM TERVERIFIKASI</td>
+</tr>
+<tr>
+<td>K-8 glosarium bilge/double bottom/BML/IL</td>
+<td>✅ FIXED</td>
+<td>07: 81 istilah</td>
+</tr>
+<tr>
+<td>K-9 minor 03</td>
+<td>✅ FIXED</td>
+<td>03: "sekitar 16 jam", "tabel hidrostatik"</td>
+</tr>
+<tr>
+<td>K-10 lightweight seragam</td>
+<td>✅ FIXED</td>
+<td>01, 07, 05 versi sama</td>
+</tr>
+<tr>
+<td>K-11 petunjuk 04</td>
+<td>✅ FIXED</td>
+<td>04: pengecualian Level 3</td>
+</tr>
+<tr>
+<td>K-12 GT jawaban</td>
+<td>✅ FIXED</td>
+<td>05 Q2.2c: "GT bukan satuan massa"</td>
+</tr>
+<tr>
+<td>K-13 alt text 02</td>
+<td>✅ FIXED</td>
+<td>02: "bentuk bawah air lebih halus"</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout--catatan"><strong>Catatan sisa (tidak memblokir):</strong>
+- F10: lightweight vs DWT overlap "perlengkapan" — diterima sebagai penyederhanaan modul pemula; akan dirapikan saat modul Hydrostatics.
+- T-06, T-07, T-09, T-10 (temuan rendah Damar siklus 1) — ditunda, tidak memblokir.
+- 06_PRACTICAL_EXERCISE.ipynb tidak dibuat (opsional, ditunda ke batch produksi).
+- Konversi PDF belum dijalankan (hanya Markdown di folder).</div>
+<p><strong>Hitung: 39/39 PASS (terverifikasi siklus 1, tidak perlu ulang).</strong></p>
+<p>Alasan: tidak ada error hitung, tetapi ada dua temuan yang mengajarkan konsep salah dan tidak boleh lolos gate: F1 (Cp terbalik) dan F2 (bab SOLAS salah). F3, F4, F5, dan F6 juga harus diperbaiki karena memengaruhi pemahaman atau menilai jawaban siswa dengan standar yang keliru. F7 sampai F13 tidak memblokir, tetapi sebaiknya masuk revisi yang sama karena semuanya perbaikan teks satu-dua baris.</p>
+<p>Yang sudah lulus: seluruh 39 butir hitung, seluruh jawaban Level 2, konsistensi bobot 100 poin, dan struktur tiga contoh di 03. Setelah revisi, Gate 5 cukup dijalankan ulang pada file yang berubah; hitung tidak perlu diulang.</p>
+<h3 class="subsec">Catatan konflik antar sumber (jika ada)</h3>
+<ol>
+<li><strong>SOLAS Bab IX versus Bab XII.</strong> Empat file (01, 04, 05, 08) kompak menulis Bab IX, tetapi SOLAS Bab IX adalah ISM Code dan ketentuan bulk carrier ada di Bab XII. Ini bukan konflik internal, melainkan kesalahan bersama terhadap sumber IMO. Memperbaiki satu file saja meninggalkan tiga file lain tetap salah.</li>
+<li><strong>LWL dan LBP.</strong> 01 §4.1, 02 Diagram 1, dan 05 Q1.3 menyatakan LBP ≥ LWL. MAN (Basic Principles of Ship Propulsion) menyatakan <code>LPP = 0,96-0,98 × LWL</code>, dan Tupper mendefinisikan LWL dari ujung garis air. Untuk lambung dengan overhang buritan, LWL lebih panjang. Modul perlu memilih satu konvensi dan menyebutnya.</li>
+<li><strong>Status file 04 dan 05.</strong> 00 menyatakan keduanya belum ada, padahal sudah ada dan berlabel GATE 4. Overview juga masih memakai label Gate 3.</li>
+<li><strong>Satuan GT.</strong> 01 §4.2 mengakui "dalam praktik disebut ton", sedangkan 05 Q2.2c menjawab "Tidak" secara absolut. Dua pernyataan ini perlu diselaraskan tanpa mengubah pesan bahwa GT bukan massa.</li>
+<li><strong>Definisi lightweight.</strong> 01 §2, 01 §4.2, dan 07 memakai tiga daftar pengecualian berbeda, dan §4.2 memasukkan "perlengkapan" ke kedua sisi (lightweight dan DWT).</li>
+<li><strong>Bentuk lambung penumpang.</strong> 01 §3.5 menyebut B/L penumpang lebih besar, 02 alt text menyebut penumpang "lebih ramping". Pilih satu deskripsi.</li>
+<li><strong>Petunjuk pengerjaan 04.</strong> Petunjuk 5 melarang mencampur data antarsoal, Q3.1 secara eksplisit memakai data Q2.1 dan Q2.3.</li>
+<li><strong>Rentang Cb container.</strong> 01 §3.1 menulis 0,6-0,7, 01 §5.1 menulis 0,55-0,70. Bukan error, tetapi angka yang sama sebaiknya ditulis dengan rentang identik agar siswa tidak bingung.</li>
+</ol>
+<p>Sumber pembanding yang dipakai: IMO SOLAS Bab IX dan Bab XII (imorules.com/solas), MAN <em>Basic Principles of Ship Propulsion</em> (definisi LPP dan Cb_WL/Cb_PP), Tupper <em>Introduction to Naval Architecture</em> (definisi LBP dan LWL), OpenNAOE Bab 4 (formula Morrish), serta ITC69 untuk GT dan NT.</p>
+<hr>
+<h2 class="sec">RE-REVIEW (siklus 2)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewer</td>
+<td>Damar (Technical Reviewer, Kantor 2)</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Lingkup</td>
+<td>Verifikasi teks temuan K-1 sampai K-13 setelah revisi siklus 1 dan 2. Angka tidak dihitung ulang: 39/39 PASS dari siklus 1 tetap berlaku</td>
+</tr>
+<tr>
+<td>File dibaca</td>
+<td><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>07</code>, <code>08</code>, <code>10</code></td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code> dan <code>antislop-copywriting</code> untuk prosa laporan. Tidak ada skill UI atau code-review: deliverable berupa Markdown</td>
+</tr>
+<tr>
+<td>Perubahan file</td>
+<td>Hanya file ini. Materi tidak disentuh. Tidak ada git push</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">File yang berubah dibanding review awal</h3>
+<p><code>01</code>, <code>02</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>07</code>, <code>08</code> semuanya berubah (timestamp 2026-12-08 01:05). Verifikasi dilakukan pada isi di disk, bukan pada klaim revisi.</p>
+<h3 class="subsec">Hasil per temuan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tingkat</th>
+<th>Klaim revisi</th>
+<th>Bukti di file</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K-1</td>
+<td>Blocker</td>
+<td>Cp sudah dibalik</td>
+<td><code>01</code> baris 252-255: "Cp tinggi: volume merata sampai ujung haluan dan buritan, khas tanker/bulk; Cp rendah: volume terkonsentrasi di tengah, ujung ramping, khas container/passenger"</td>
+<td><strong>LULUS</strong> (lihat catatan N-3)</td>
+</tr>
+<tr>
+<td>K-2</td>
+<td>Mayor</td>
+<td>Konvensi LWL/LBP disamakan</td>
+<td><code>01</code> baris 131 sudah benar: "LWL bisa sedikit lebih panjang dari LBP (LBP sekitar 0,96-0,98 x LWL)". Tetapi <code>02</code> baris 24 masih "LWL digambar lebih pendek dari LBP" dan <code>05</code> baris 44 masih "umumnya LOA &gt;= LBP &gt;= LWL"</td>
+<td><strong>PERLU_REVISI</strong></td>
+</tr>
+<tr>
+<td>K-3</td>
+<td>Mayor</td>
+<td>Wall-sided dipindah dari Cb</td>
+<td><code>01</code> baris 228-230: asumsi Cb "tanpa asumsi bentuk lambung"; wall-sided hanya di <code>01</code> baris 310 (TPC), <code>01</code> baris 393 (FWA), <code>05</code> baris 184 dan 310 (Q2.3). Rubrik <code>05</code> baris 484 dan contoh refleksi baris 488 tidak lagi memakai wall-sided</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-4</td>
+<td>Mayor</td>
+<td>Stabilitas dan kenyamanan dipisah</td>
+<td><code>01</code> baris 98 (stabilitas: B/L, GM moderat) dan baris 99 (kenyamanan: roll rate, stabilizer) berdiri sendiri</td>
+<td><strong>LULUS</strong> (lihat N-2)</td>
+</tr>
+<tr>
+<td>K-5</td>
+<td>Mayor</td>
+<td>Status gate 5 diperbarui</td>
+<td>Bagian ini memperbarui 09 dengan bukti baru; status tidak lagi diklaim lulus tanpa dasar</td>
+<td><strong>LULUS</strong> (prosedural)</td>
+</tr>
+<tr>
+<td>K-6</td>
+<td>Minor</td>
+<td>Konteks Bab XII jelas</td>
+<td><code>01</code> baris 84, <code>04</code> baris 81, <code>05</code> baris 54 memakai "SOLAS Bab XII"; <code>08</code> baris 55 kini "SOLAS IX/1.6 (definisi bulk carrier; persyaratan keselamatan di Bab XII)". Konteks XII eksplisit di 01 dan 08</td>
+<td><strong>LULUS</strong> (lihat N-5)</td>
+</tr>
+<tr>
+<td>K-7</td>
+<td>Minor</td>
+<td>Dua sumber dipindah</td>
+<td><code>08</code> baris 64-79: SNU OCW dan Salvage Engineers Handbook ada di bagian "Sumber BELUM TERVERIFIKASI"</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-8</td>
+<td>Minor</td>
+<td>Entri glosarium dilengkapi</td>
+<td><code>07</code> baris 14 (bilge), 30 (double bottom), 61 (BML), 62 (IL); <code>07</code> baris 89 "Total: 81 istilah"</td>
+<td><strong>LULUS</strong> (lihat N-1)</td>
+</tr>
+<tr>
+<td>K-9</td>
+<td>Minor</td>
+<td>Dua kalimat 03 diperbaiki</td>
+<td><code>03</code> baris 161-162 "hampir 16 jam" dan "sekitar 16 jam"; baris 172 "tabel hidrostatik"</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-10</td>
+<td>Minor</td>
+<td>Definisi lightweight diseragamkan</td>
+<td><code>01</code> baris 49, <code>01</code> baris 155, <code>07</code> baris 53 memakai daftar yang sama: tanpa muatan, bahan bakar, air, perlengkapan, dan awak</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-11</td>
+<td>Minor</td>
+<td>Pengecualian Q3.1 ditulis</td>
+<td><code>04</code> baris 18: "kecuali soal Level 3 yang secara eksplisit mengacu data Level 2"</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-12</td>
+<td>Minor</td>
+<td>Kunci GT diselaraskan</td>
+<td><code>05</code> baris 146: GT bukan satuan massa, "ton" hanya kebiasaan industri, bukan ton berat</td>
+<td><strong>LULUS</strong></td>
+</tr>
+<tr>
+<td>K-13</td>
+<td>Minor</td>
+<td>Istilah penumpang disamakan</td>
+<td><code>02</code> baris 104: "bentuk bawah air lebih halus", tidak lagi "ramping"; cocok dengan <code>01</code> baris 98 (B/L besar)</td>
+<td><strong>LULUS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Temuan sisa dan temuan baru</h3>
+<p><strong>N-1 (harus diperbaiki, regresi kecil).</strong> <code>01</code> baris 37 masih menulis "Daftar lengkap 77 istilah", sedangkan <code>07</code> baris 89 menulis "Total: 81 istilah" setelah 4 entri (bilge, double bottom, BML, IL) ditambahkan. Satu angka yang salah membuat rujukan silang tidak dapat dipercaya. Perbaiki angka di <code>01</code> baris 37 menjadi 81. <code>10_MODULE_STATUS.md</code> baris 53 dan 19 juga masih menyebut 77.</p>
+<p><strong>N-2 (minor).</strong> <code>01</code> baris 17 masih "kapal penumpang dibuat ramping agar cepat dan nyaman", sedangkan <code>01</code> baris 98 menyatakan kapal penumpang memakai B/L besar dan kenyamanan datang dari GM moderat serta stabilizer. Kalimat baris 17 mengulang campuran stabilitas-kenyamanan yang baru dipisah di K-4. Ganti "ramping agar cepat dan nyaman" dengan "bentuk bawah air lebih halus agar cepat, dengan B/L besar untuk geladak dan stabilitas".</p>
+<p><strong>N-3 (minor).</strong> <code>01</code> baris 250 masih "Nilai tipikal 0,55-0,80" untuk Cp dan baris 275 "0,5-0,8" untuk Cvp. Rentang ini tidak cocok dengan <code>01</code> baris 74 (Cb tanker 0,80-0,85): dengan Cm 0,99, Cp tanker menjadi sekitar 0,81-0,86, di atas batas 0,80 yang ditulis. Rekomendasi F1 untuk melebarkan rentang (Cp kapal penuh 0,80-0,85, Cvp sampai sekitar 0,9) belum diterapkan. Tidak mengubah arah interpretasi, jadi bukan blocker, tetapi angka contoh dan rentang saling bertentangan.</p>
+<p><strong>N-4 (minor).</strong> <code>02</code> baris 98 masih memakai titik desimal ("0.6-0.7", "0.80-0.85", "0.75-0.85"), sedangkan <code>01</code> baris 27 menetapkan koma desimal dan seluruh file lain sudah koma. Sisa T-03 yang belum tuntas.</p>
+<p><strong>N-5 (catatan, bukan temuan).</strong> Definisi bulk carrier masih dirujuk ke "SOLAS IX/1.6" di <code>01</code> baris 84 dan <code>08</code> baris 55. Rekomendasi F2 meminta "XII/1.1"; revisi memilih opsi kedua K-6, yaitu menjelaskan konteks IX/1.6 dan menempatkan persyaratan keselamatan di Bab XII. Opsi itu diterima, tetapi jika modul ingin presisi regulasi, ganti rujukan definisi ke "SOLAS XII/1.1" sekaligus.</p>
+<h3 class="subsec">Yang tidak dilakukan</h3>
+<p>Angka tidak dihitung ulang (39/39 PASS dari siklus 1 dipakai apa adanya). Struktur latihan, bobot rubrik, dan tiga contoh di <code>03</code> tidak diperiksa ulang di luar butir yang disebut di atas. <code>10_MODULE_STATUS.md</code> hanya dibaca, tidak diubah.</p>
+<h3 class="subsec">Status akhir: PERLU_REVISI</h3>
+<p>Alasan: 11 dari 13 temuan lulus, termasuk dua blocker (Cp dan konteks SOLAS XII) dan seluruh temuan minor selain K-2. Dua hal menahan gate:</p>
+<ol>
+<li>K-2 belum tuntas: <code>01</code> sudah benar, tetapi <code>02</code> baris 24 dan <code>05</code> baris 44 masih menyatakan LBP lebih panjang dari LWL. Siswa akan dinilai dengan kunci yang bertentangan dengan modul, dan ilustrator akan menggambar garis air yang salah.</li>
+<li>N-1: jumlah istilah 77 di <code>01</code> bertentangan dengan 81 di <code>07</code>, akibat penambahan entri glosarium.</li>
+</ol>
+<p>Perbaikan yang diminta untuk siklus 3 (kecil, teks saja):</p>
+<ul>
+<li><code>02</code> baris 24: "LWL diukur pada garis air, digambar sedikit lebih panjang dari LBP (khas LBP sekitar 0,96-0,98 x LWL)".</li>
+<li><code>05</code> baris 44: "umumnya LOA &gt; LWL &gt; LBP; LWL sekitar 1,02-1,04 x LBP" (atau hapus klaim urutan).</li>
+<li><code>01</code> baris 37: "Daftar lengkap 81 istilah".</li>
+<li>Opsional minor: N-2 (<code>01</code> baris 17), N-3 (<code>01</code> baris 250 dan 275), N-4 (<code>02</code> baris 98).</li>
+</ul>
+<p>Setelah tiga butir wajib itu masuk, Gate 5 dapat ditutup tanpa menghitung ulang angka dan tanpa membaca ulang seluruh modul.</p>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Profile <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Profil Memanjang Lambung (Hull Side View)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal container contoh: LOA 300 m · LBP 285 m · B 40 m · D 24 m · T 15 m · F 9 m</text><path d="M 20 200 L 50 200 C 80 200, 100 140, 120 90 L 538 90 C 578 90, 608 140, 638 155 L 608 200 Z" fill="#1673b8" fill-opacity="0.12" stroke="#0b2a4a" stroke-width="1.5"/><rect x="40" y="55" width="90" height="35" fill="none" stroke="#6b7a8d" stroke-width="1"/><text x="85" y="78" text-anchor="middle" font-size="8" fill="#6b7a8d">bangunan atas</text><line x1="20" y1="140" x2="637.6470588235294" y2="140" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="637.6470588235294" y="136" text-anchor="end" font-size="9" fill="#f08a24">garis air (waterline)</text><line x1="10" y1="200" x2="647.6470588235294" y2="200" stroke="#6b7a8d" stroke-width="1"/><text x="10" y="212" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="20" y1="226" x2="637.6470588235294" y2="226" stroke="#0b2a4a" stroke-width="1.5"/><text x="328.8235294117647" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LOA = 300 m</text><line x1="27" y1="150" x2="27" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><line x1="630.6470588235294" y1="150" x2="630.6470588235294" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><text x="27" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">AP</text><text x="630.6470588235294" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">FP</text><text x="328.8235294117647" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LBP = 285 m</text><line x1="655.6470588235294" y1="200" x2="655.6470588235294" y2="140" stroke="#0b2a4a" stroke-width="1.5"/><text x="659.6470588235294" y="173.0" font-size="9" font-weight="700" fill="#0b2a4a">T = 15 m</text><line x1="689.6470588235294" y1="200" x2="689.6470588235294" y2="90" stroke="#0b2a4a" stroke-width="1.5"/><text x="693.6470588235294" y="148.0" font-size="9" font-weight="700" fill="#0b2a4a">D = 24 m</text><line x1="729.6470588235294" y1="140" x2="729.6470588235294" y2="90" stroke="#f08a24" stroke-width="1.5"/><text x="733.6470588235294" y="118.0" font-size="9" font-weight="700" fill="#f08a24">F = 9 m</text><text x="26" y="292" font-size="9" fill="#6b7a8d">buritan (stern)</text><text x="637.6470588235294" y="292" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (bow)</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Shiptypes <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Perbandingan Lima Jenis Kapal (Ship Type Comparison)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Siluet skematik, bukan skala · rentang Cb dan kecepatan tipikal</text><line x1="40" y1="105" x2="360" y2="105" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 15 105 L 35 90 L 365 90 L 385 105 L 375 115 L 25 115 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="140" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="160" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="180" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="200" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="220" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="240" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="80" font-size="12" font-weight="700" fill="#0b2a4a">kapal peti kemas</text><text x="40" y="94" font-size="9" fill="#6b7a8d">(container ship)</text><text x="40" y="122" font-size="10" fill="#f08a24">Cb 0,60-0,70 · 18-24 kn</text><line x1="40" y1="175" x2="360" y2="175" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 175 L 18 160 L 382 160 L 402 175 L 392 185 L 8 185 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="150" font-size="12" font-weight="700" fill="#0b2a4a">kapal tangki minyak</text><text x="40" y="164" font-size="9" fill="#6b7a8d">(oil tanker)</text><text x="40" y="192" font-size="10" fill="#f08a24">Cb 0,80-0,85 · 12-16 kn</text><line x1="40" y1="245" x2="360" y2="245" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 0 245 L 20 230 L 380 230 L 400 245 L 390 255 L 10 255 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="220" font-size="12" font-weight="700" fill="#0b2a4a">kapal curah</text><text x="40" y="234" font-size="9" fill="#6b7a8d">(bulk carrier)</text><text x="40" y="262" font-size="10" fill="#f08a24">Cb 0,75-0,85</text><line x1="40" y1="315" x2="360" y2="315" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 315 L 18 300 L 382 300 L 402 315 L 392 325 L 8 325 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="290" font-size="12" font-weight="700" fill="#0b2a4a">kapal pengangkut gas</text><text x="40" y="304" font-size="9" fill="#6b7a8d">(gas carrier)</text><text x="40" y="332" font-size="10" fill="#f08a24">Cb 0,80-0,85</text><line x1="40" y1="385" x2="360" y2="385" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 10 385 L 30 370 L 370 370 L 390 385 L 380 395 L 20 395 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="150" y="348" width="100" height="22" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="360" font-size="12" font-weight="700" fill="#0b2a4a">kapal penumpang</text><text x="40" y="374" font-size="9" fill="#6b7a8d">(passenger ship)</text><text x="40" y="402" font-size="10" fill="#f08a24">Cb halus · cepat</text><text x="350.0" y="410" text-anchor="middle" font-size="9" fill="#6b7a8d">Siluet skematik, bukan skala. Nilai Cb dan kecepatan adalah rentang tipikal, bukan data satu kapal.</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

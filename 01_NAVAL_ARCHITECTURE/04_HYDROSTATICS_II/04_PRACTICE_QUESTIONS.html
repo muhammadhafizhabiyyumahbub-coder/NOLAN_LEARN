@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LATIHAN — HYDROSTATICS II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>LATIHAN — HYDROSTATICS II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; LATIHAN — HYDROSTATI</span><span>NAV-11</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>LATIHAN — HYDROSTATICS II</h1>
+<h2 class="sec">GATE 4, Batch 3 (Naval) — Modul NAV-11B</h2>
+<blockquote class="quote"><p><strong>Jangan buka <code>05_ANSWER_KEY.md</code> sebelum semua soal selesai.</strong></p></blockquote>
+<hr>
+<h2 class="sec">LEVEL 1 — BASIC UNDERSTANDING</h2>
+<h3 class="subsec">Q1.1 — KG &amp; KB</h3>
+<p>Definisikan KG (center of gravity) dan KB (center of buoyancy). Di mana posisinya relatif terhadap baseline?</p>
+<h3 class="subsec">Q1.2 — GM</h3>
+<p>Apa itu GM (metacentric height)? Rumus dasar? GM besar = stabil?</p>
+<h3 class="subsec">Q1.3 — Free surface</h3>
+<p>Apa efek free surface (liquid di tank) terhadap GM?</p>
+<h3 class="subsec">Q1.4 — Transverse vs longitudinal</h3>
+<p>Perbedaan stabilitas transverse dan longitudinal?</p>
+<hr>
+<h2 class="sec">LEVEL 2 — APPLICATION</h2>
+<h3 class="subsec">Q2.1 — KB</h3>
+<p>Kapal: B = 20 m, ∇ = 14.432 m³, Awp = 1.968 m². Hitung I (moment of inersia waterplane) dan KB = I/∇.</p>
+<h3 class="subsec">Q2.2 — GM</h3>
+<p>KM = KB + BM. Dengan KB = 4,16 m, BM = 4,16 m, KG = 6,64 m. Hitung GM.</p>
+<h3 class="subsec">Q2.3 — Free surface effect</h3>
+<p>FSC = i × ρ / ∇, dengan i (moment inersia tank) = 200 m⁴, ρ = 1,025, ∇ = 14.432. Hitung FSC dan GM sejatinya (GM awal 1,32 m).</p>
+<h3 class="subsec">Q2.4 — Momen</h3>
+<p>Muatan 100 t dipindahkan 10 m melintang. Δ = 14.792 t. Hitung momen heeling dan list sudut (dalam radian, kecil: list ≈ M/(Δ×GM)).</p>
+<hr>
+<h2 class="sec">LEVEL 3 — ANALYSIS</h2>
+<h3 class="subsec">Q3.1 — GM besar kecil</h3>
+<p>Kapal A: GM = 0,5 m. Kapal B: GM = 3,0 m. Mana yang lebih stabil awal? Mana yang roll period lebih panjang? Jelaskan.</p>
+<h3 class="subsec">Q3.2 — Deteksi</h3>
+<p>Pernyataan: "Free surface selalu mengurangi GM". Apakah selalu benar? Kapan FSC nol?</p>
+<hr>
+<h2 class="sec">LEVEL 4 — MINI PROJECT</h2>
+<h3 class="subsec">Q4.1 — Stabilitas kapal</h3>
+<p>Diberikan data: ∇ = 14.432 m³, B = 20 m, T = 8 m, Awp = 1.968 m², KG = 6,64 m, FSC = 0,10 m.
+1. Hitung I (waterplane)
+2. Hitung KB = I/∇
+3. Hitung BM = I/∇
+4. Hitung GM = KB + BM − KG − FSC
+5. Interpretasi: GM positif? Stabil? Berapa faktor keamanannya?
+Rubrik: 40 + 30 + 20 + 10</p>
+<hr>
+<h2 class="sec">Peta Soal</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Soal</th>
+<th>Topik</th>
+<th>Keterampilan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>KG, KB, GM, FSC</td>
+<td>recall</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>hitung KB, GM, FSC, momen</td>
+<td>aplikasi</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>analisis GM, free surface</td>
+<td>analisis</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>proyek stabilitas</td>
+<td>sintesis</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Sumber: USNA EN400 Ch 3-4, OpenNAOE Ch 2-3.</em></p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva GZ & TPC <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<line x1="136.66666666666669" y1="280" x2="136.66666666666669" y2="225.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="203.33333333333334" y1="280" x2="203.33333333333334" y2="172.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="270.0" y1="280" x2="270.0" y2="127.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="336.6666666666667" y1="280" x2="336.6666666666667" y2="95.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="403.33333333333337" y1="280" x2="403.33333333333337" y2="77.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="470.0" y1="280" x2="470.0" y2="72.49999999999997" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="570.0" y1="280" x2="570.0" y2="82.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/>
+    <rect x="430" y="20" width="250" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="440" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="440" y="62" fill="#0b2a4a" font-size="16" font-family="'Calibri Light','Calibri','Segoe UI',cursive">TPC = A_wp × ρ / 100</text>
+    <text x="440" y="85" fill="#1673b8" font-size="13">= 1,968 × 1,025 / 100</text>
+    <text x="440" y="95" fill="#1673b8" font-size="13">≈ 1,920 t/cm</text>
+    
+    <polyline points="70.0,280.0 136.66666666666669,225.0 203.33333333333334,172.5 270.0,127.5 336.6666666666667,95.0 403.33333333333337,77.5 470.0,72.49999999999997 570.0,82.5 670.0,280.0" fill="none" stroke="#f08a24" stroke-width="3"/>
+    <text x="70.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">0°</text><text x="136.66666666666669" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">10°</text><text x="203.33333333333334" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">20°</text><text x="270.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">30°</text><text x="336.6666666666667" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">40°</text><text x="403.33333333333337" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">50°</text><text x="470.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">60°</text><text x="570.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">75°</text><text x="670.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">90°</text><text x="62" y="284.0" text-anchor="end" fill="#1673b8" font-size="10">0.0</text><text x="62" y="234.0" text-anchor="end" fill="#1673b8" font-size="10">2.0</text><text x="62" y="184.0" text-anchor="end" fill="#1673b8" font-size="10">4.0</text><text x="62" y="134.0" text-anchor="end" fill="#1673b8" font-size="10">6.0</text><text x="62" y="84.0" text-anchor="end" fill="#1673b8" font-size="10">8.0</text>
+    <text x="ox + 300" y="30" text-anchor="middle" fill="#0b2a4a" font-size="13" font-weight="bold">Kurva GZ vs Sudut Miring (θ)</text>
+    <text x="35" y="150" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,35,150)">KN (m)</text>
+    <text x="520" y="310" text-anchor="middle" fill="#0b2a4a" font-size="12">Sudut miring θ</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2314 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARSITEKTUR PERANGKAT LUNAK ENGINEERING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>ARSITEKTUR PERANGKAT LUNAK ENGINEERING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; ARSITEKTUR PERANGKAT</span><span>IP-06</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>ARSITEKTUR PERANGKAT LUNAK ENGINEERING</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Arsitektur adalah kumpulan keputusan yang mahal diubah. Memilih monolith atau microservice, memilih versi API, dan memilih isi image bukan pertanyaan gaya. Ketiganya menentukan biaya operasi, kecepatan rilis, dan jumlah kegagalan yang harus dihadapi.</p>
+<p>Modul ini memakai satu layanan yang sudah dikenal: asisten naval berbasis RAG dari modul sebelumnya. Pertanyaannya:</p>
+<ul>
+<li>Perlukah retrieval, generasi, dan API dipisah menjadi tiga layanan?</li>
+<li>Bagaimana endpoint berubah dari v1 ke v2 tanpa mematahkan klien?</li>
+<li>Berapa besar image, dan layer mana yang membuatnya besar?</li>
+<li>Tahap mana yang harus lebih dulu berjalan di CI?</li>
+</ul>
+<p>Setiap jawaban disertai angka yang dapat dihitung ulang.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolith</td>
+<td>Monolith</td>
+<td>Satu aplikasi dengan satu proses deploy.</td>
+</tr>
+<tr>
+<td>Microservice</td>
+<td>Microservice</td>
+<td>Layanan kecil yang dideploy terpisah.</td>
+</tr>
+<tr>
+<td>Ketersediaan</td>
+<td>Availability</td>
+<td>Porsi waktu layanan dapat dipakai.</td>
+</tr>
+<tr>
+<td>Downtime</td>
+<td>Downtime</td>
+<td>Waktu layanan tidak tersedia.</td>
+</tr>
+<tr>
+<td>Seri</td>
+<td>Serial dependency</td>
+<td>Ketergantungan berurutan; semua harus hidup.</td>
+</tr>
+<tr>
+<td>Paralel</td>
+<td>Redundancy</td>
+<td>Salinan berjalan bersamaan; satu cukup hidup.</td>
+</tr>
+<tr>
+<td>Hop jaringan</td>
+<td>Network hop</td>
+<td>Satu perpindahan antar proses atau mesin.</td>
+</tr>
+<tr>
+<td>Anggaran latensi</td>
+<td>Latency budget</td>
+<td>Pembagian batas waktu per komponen.</td>
+</tr>
+<tr>
+<td>Hukum Little</td>
+<td>Little's law</td>
+<td><code>L = lambda x W</code> untuk sistem antrean stabil.</td>
+</tr>
+<tr>
+<td>Tail latency</td>
+<td>Tail latency</td>
+<td>Persentil atas waktu respons, misalnya p95.</td>
+</tr>
+<tr>
+<td>Retry storm</td>
+<td>Retry storm</td>
+<td>Percobaan ulang berlipat yang memperparah beban.</td>
+</tr>
+<tr>
+<td>Idempotensi</td>
+<td>Idempotency</td>
+<td>Operasi aman diulang tanpa efek ganda.</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>Endpoint</td>
+<td>Pasangan method dan path.</td>
+</tr>
+<tr>
+<td>Paginasi</td>
+<td>Pagination</td>
+<td>Pemecahan hasil besar menjadi halaman.</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Cursor</td>
+<td>Penanda posisi untuk halaman berikut.</td>
+</tr>
+<tr>
+<td>Versi API</td>
+<td>API version</td>
+<td>Penanda kontrak, di modul ini lewat path.</td>
+</tr>
+<tr>
+<td>Versioning semantik</td>
+<td>Semantic versioning</td>
+<td><code>MAJOR.MINOR.PATCH</code>.</td>
+</tr>
+<tr>
+<td>Deprecation</td>
+<td>Deprecation</td>
+<td>Masa transisi sebelum fitur dihapus.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>Image</td>
+<td>Paket aplikasi beserta dependensi.</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>Layer</td>
+<td>Lapisan perubahan pada image.</td>
+</tr>
+<tr>
+<td>Cache layer</td>
+<td>Layer cache</td>
+<td>Pemakaian ulang layer yang tidak berubah.</td>
+</tr>
+<tr>
+<td>Multi-stage build</td>
+<td>Multi-stage build</td>
+<td>Build dan runtime dipisah.</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>Continuous integration</td>
+<td>Uji otomatis setiap perubahan.</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>Continuous delivery</td>
+<td>Rilis otomatis setelah gerbang lulus.</td>
+</tr>
+<tr>
+<td>Gerbang</td>
+<td>Quality gate</td>
+<td>Syarat wajib sebelum tahap berikut.</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Rollback</td>
+<td>Kembali ke versi sebelumnya.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Monolith atau Microservice</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Perbandingan jujur</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Monolith</th>
+<th>Microservice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deploy</td>
+<td>Satu unit</td>
+<td>Banyak unit, perlu orkestrasi</td>
+</tr>
+<tr>
+<td>Batas modul</td>
+<td>Di kode</td>
+<td>Di jaringan dan kontrak</td>
+</tr>
+<tr>
+<td>Kegagalan</td>
+<td>Satu proses gagal, semua berhenti</td>
+<td>Satu layanan gagal, sisanya hidup</td>
+</tr>
+<tr>
+<td>Latensi</td>
+<td>Panggilan fungsi</td>
+<td>Tambah hop jaringan</td>
+</tr>
+<tr>
+<td>Konsistensi data</td>
+<td>Transaksi lokal</td>
+<td>Transaksi terdistribusi atau eventual</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Satu log</td>
+<td>Log tersebar, perlu korelasi ID</td>
+</tr>
+<tr>
+<td>Skala</td>
+<td>Seluruh aplikasi</td>
+<td>Per layanan</td>
+</tr>
+<tr>
+<td>Biaya awal</td>
+<td>Rendah</td>
+<td>Tinggi</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">3.2</span> Ketersediaan turun saat layanan dirantai</h3>
+<p>Bila satu permintaan melewati tiga layanan yang masing-masing tersedia 0,999, semua harus hidup:</p>
+<figure class="formula"><pre><code>A_total = 0,999 x 0,999 x 0,999 = 0,997003
+</code></pre></figure>
+<p>Downtime per bulan 30 hari:</p>
+<figure class="formula"><pre><code>(1 - 0,997003) x 30 x 24 x 60 = 129,47 menit
+</code></pre></figure>
+<p>Target "three nines" (99,9 persen) hanya mengizinkan 43,2 menit per bulan. Rantai tiga layanan sudah melewati anggaran itu sebelum satu baris kode aplikasi ditulis.</p>
+<p>Lima layanan:</p>
+<figure class="formula"><pre><code>A_total = 0,999^5 = 0,995010
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">3.3</span> Redundansi menaikkan ketersediaan</h3>
+<p>Dua salinan paralel, satu cukup hidup:</p>
+<figure class="formula"><pre><code>A_par = 1 - (1 - 0,999)^2 = 0,999999
+</code></pre></figure>
+<p>Tiga layanan seri, masing-masing dua salinan:</p>
+<figure class="formula"><pre><code>A = 0,999999^3 = 0,999997
+</code></pre></figure>
+<p>Angka ini terdengar luar biasa dan menyesatkan. Model mengabaikan <strong>kegagalan bersama</strong>: bila ketiga layanan memakai satu basis data, basis data itu titik tunggal kegagalan yang tidak terlihat di rumus. Redundansi proses tidak menyelamatkan dependensi bersama.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Kesimpulan praktis</h3>
+<p>Mulai dari monolith modular: satu proses, batas modul jelas di kode, satu deploy. Pisahkan layanan hanya bila ada alasan yang dapat diukur:</p>
+<ul>
+<li>satu komponen butuh skala berbeda jauh,</li>
+<li>satu komponen butuh rilis lebih sering,</li>
+<li>satu komponen butuh isolasi keamanan,</li>
+<li>satu tim terpisah dan tidak dapat menunggu tim lain.</li>
+</ul>
+<p>"Terlihat modern" bukan alasan.</p>
+<h2 class="sec">4. Latensi dan Antrean</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Anggaran latensi asisten naval</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Monolith (ms)</th>
+<th>Microservice (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gateway</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Embed query</td>
+<td>0 (satu proses)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Retrieve</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Generate</td>
+<td>850</td>
+<td>850</td>
+</tr>
+<tr>
+<td>Serialize</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Jumlah komponen</td>
+<td>915</td>
+<td>935</td>
+</tr>
+<tr>
+<td>Hop jaringan (4 x 2 ms)</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>915</strong></td>
+<td><strong>943</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Selisih 28 ms, sekitar <strong>3,1 persen</strong>. Untuk satu permintaan, microservice hampir tidak terasa. Yang berubah adalah jumlah titik gagal dan biaya operasi, bukan latensi.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Hukum Little</h3>
+<figure class="formula"><pre><code>L = lambda x W
+</code></pre></figure>
+<p><code>L</code> = jumlah permintaan bersamaan, <code>lambda</code> = laju kedatangan (permintaan/detik), <code>W</code> = waktu tinggal rata-rata (detik).</p>
+<p>Dengan 20 permintaan/detik dan waktu 0,95 detik:</p>
+<figure class="formula"><pre><code>L = 20 x 0,95 = 19 permintaan bersamaan
+</code></pre></figure>
+<p>Pada 40 permintaan/detik:</p>
+<figure class="formula"><pre><code>L = 40 x 0,95 = 38
+</code></pre></figure>
+<p>Bila kapasitas proses hanya 20 bersamaan, laju 40 per detik membuat antrean tumbuh tanpa batas sampai ada penolakan.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Ekor distribusi</h3>
+<p>Rata-rata 915 ms tidak berarti setiap permintaan 915 ms. Bila 1 persen permintaan memicu retry dan retry menambah 3 detik, p99 naik ribuan milidetik sementara rata-rata hampir tidak bergerak. Karena itu anggaran latensi ditulis pada p95 atau p99, bukan rata-rata.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Retry storm</h3>
+<p>Klien mencoba ulang 3 kali, dan gateway juga mencoba ulang 3 kali:</p>
+<figure class="formula"><pre><code>percobaan = 3 x 3 = 9
+</code></pre></figure>
+<p>Sembilan permintaan untuk satu permintaan pengguna. Bila layanan sedang kelebihan beban, retry membuatnya lebih lambat, lalu memicu retry lebih banyak. Pengaman:</p>
+<ul>
+<li>batas total percobaan di satu lapisan saja,</li>
+<li>backoff eksponensial dengan jitter,</li>
+<li>circuit breaker,</li>
+<li>operasi idempotent agar pengulangan aman.</li>
+</ul>
+<h2 class="sec">5. Desain API</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Bentuk resource</h3>
+<figure class="formula formula--data"><pre><code>GET    /v1/chunks/{id}        ambil satu chunk
+GET    /v1/chunks?limit=20    daftar chunk
+POST   /v1/ask                ajukan pertanyaan
+GET    /health                status layanan
+</code></pre></figure>
+<p>Aturan:</p>
+<ul>
+<li>kata benda untuk resource, kata kerja hanya untuk aksi yang bukan CRUD (<code>/ask</code>),</li>
+<li><code>GET</code> tidak mengubah state,</li>
+<li><code>POST</code> untuk pembuatan atau komputasi,</li>
+<li>kode status menyatakan hasil, bukan pesan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.2</span> Kode status</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Arti</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Berhasil</td>
+<td>Jawaban tersedia</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Dibuat</td>
+<td>Resource baru</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Permintaan cacat</td>
+<td>JSON tidak valid</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Tidak ada</td>
+<td>Chunk tidak ditemukan</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Konflik</td>
+<td>Versi dokumen bentrok</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Gagal validasi</td>
+<td><code>top_k</code> di luar batas</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Terlalu banyak permintaan</td>
+<td>Pembatasan laju</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Galat server</td>
+<td>Bug, bukan salah klien</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Belum siap</td>
+<td>Indeks belum dimuat</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">5.3</span> Validasi</h3>
+<figure class="formula formula--data"><pre><code>class AskRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    top_k: int = Field(default=3, ge=1, le=8)
+</code></pre></figure>
+<p>Tanpa batas <code>top_k</code>, satu permintaan dapat memaksa retrieval seluruh indeks. Tanpa batas panjang pertanyaan, satu permintaan dapat menghabiskan context window dan biaya.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Paginasi</h3>
+<p>Korpus 10.000 chunk, ukuran halaman 100:</p>
+<figure class="formula"><pre><code>jumlah halaman = 10.000 / 100 = 100
+</code></pre></figure>
+<p>Paginasi offset <code>?page=100</code> memaksa basis data memindai 10.000 baris untuk membuang 9.900. Pada halaman akhir, biaya per halaman paling mahal. Cursor <code>?after=chunk_9900</code> memakai indeks dan tidak memindai.</p>
+<p>Aturan: offset untuk data kecil dan statis; cursor untuk data besar dan berubah.</p>
+<h3 class="subsec"><span class="h3num">5.5</span> Format galat</h3>
+<figure class="formula"><pre><code>{&quot;error&quot;: {&quot;code&quot;: &quot;INVALID_TOP_K&quot;, &quot;message&quot;: &quot;top_k harus 1..8&quot;}}
+</code></pre></figure>
+<p>Satu bentuk untuk semua galat. Klien dapat memeriksa <code>code</code> tanpa membaca pesan. Jangan pernah mengirim stack trace atau path internal ke klien.</p>
+<h3 class="subsec"><span class="h3num">5.6</span> Pembatasan laju</h3>
+<p>60 permintaan per menit setara 1 per detik. Untuk pengguna dengan pola burst, token bucket lebih wajar: kapasitas 10 token, isi ulang 1 token per detik, setiap permintaan mengambil 1 token.</p>
+<h2 class="sec">6. Versioning</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Semver</h3>
+<figure class="formula formula--data"><pre><code>MAJOR.MINOR.PATCH
+1.4.2 -&gt; 1.5.0   (fitur baru, kompatibel)
+1.5.0 -&gt; 1.5.1   (perbaikan, kompatibel)
+1.5.1 -&gt; 2.0.0   (perubahan yang mematahkan klien)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">6.2</span> Path versus header</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Contoh</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path</td>
+<td><code>/v2/ask</code></td>
+<td>Terlihat, mudah di-cache, mudah di-route</td>
+<td>URL berubah</td>
+</tr>
+<tr>
+<td>Header</td>
+<td><code>Accept: application/vnd.naval.v2+json</code></td>
+<td>URL stabil</td>
+<td>Sulit dilihat, mudah salah konfigurasi</td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>?version=2</code></td>
+<td>Cepat dicoba</td>
+<td>Mengotori cache dan log</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modul memakai path karena paling mudah diajarkan dan diperiksa.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Perubahan yang mematahkan klien</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Perubahan</th>
+<th>Mematahkan?</th>
+<th>Tindakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menambah field opsional di response</td>
+<td>Tidak</td>
+<td>Rilis minor</td>
+</tr>
+<tr>
+<td>Menambah parameter opsional</td>
+<td>Tidak</td>
+<td>Rilis minor</td>
+</tr>
+<tr>
+<td>Menghapus field</td>
+<td>Ya</td>
+<td>Versi baru</td>
+</tr>
+<tr>
+<td>Mengubah tipe field</td>
+<td>Ya</td>
+<td>Versi baru</td>
+</tr>
+<tr>
+<td>Mengubah arti nilai</td>
+<td>Ya</td>
+<td>Versi baru</td>
+</tr>
+<tr>
+<td>Mengubah kode status untuk kasus sama</td>
+<td>Ya</td>
+<td>Versi baru</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">6.4</span> Deprecation</h3>
+<p>Aturan minimum:</p>
+<ol>
+<li>Versi lama tetap dilayani minimal satu siklus rilis.</li>
+<li>Response versi lama memuat header <code>Deprecation</code> dan <code>Sunset</code>.</li>
+<li>Ada tanggal mati yang diumumkan, bukan "secepatnya".</li>
+<li>Log mencatat klien yang masih memakai versi lama.</li>
+<li>Setelah mati, permintaan lama mendapat 410, bukan 404 tanpa penjelasan.</li>
+</ol>
+<h2 class="sec">7. Docker</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Konsep</h3>
+<p>Image adalah tumpukan layer read-only. Setiap instruksi <code>RUN</code>, <code>COPY</code>, <code>ADD</code> membuat layer. Layer di-cache: bila isinya tidak berubah, build memakai cache. Urutan instruksi menentukan berapa banyak cache yang selamat.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Layer nyata</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Ukuran (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base Python</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>380</td>
+</tr>
+<tr>
+<td>Aplikasi</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>900</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>1.415</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dengan base slim dan dependensi lebih ramping:</p>
+<figure class="formula"><pre><code>45 + 210 + 15 + 900 = 1.170 MB
+</code></pre></figure>
+<p>Selisihnya 245 MB, sekitar <strong>17,3 persen</strong>. Model 900 MB tetap dominan; mengganti base bukan solusi utama bila model tidak dikompresi atau diunduh saat runtime.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Dockerfile yang menjaga cache</h3>
+<figure class="formula formula--data"><pre><code>FROM python:3.13-slim
+
+WORKDIR /app
+
+# dependensi lebih dulu, jarang berubah
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# kode terakhir, sering berubah
+COPY app ./app
+
+RUN useradd -m appuser
+USER appuser
+
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre></figure>
+<p>Alasan urutan: menyalin kode sebelum <code>pip install</code> membatalkan cache dependensi setiap kali satu baris kode berubah. Build melambat dari detik menjadi menit.</p>
+<p>Catatan status: Dockerfile belum dibangun di mesin penyusunan.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Pengaman image</h3>
+<ul>
+<li>Jalankan sebagai pengguna non-root.</li>
+<li>Pin versi base dan dependensi; jangan <code>latest</code>.</li>
+<li>Jangan menyalin <code>.env</code> atau kredensial ke image.</li>
+<li>Pindai image untuk kerentanan sebelum deploy.</li>
+<li>Kecilkan permukaan: satu proses per container.</li>
+</ul>
+<h2 class="sec">8. CI/CD</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Tahap</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Durasi (detik)</th>
+<th>Gerbang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lint</td>
+<td>40</td>
+<td>wajib</td>
+</tr>
+<tr>
+<td>Type check</td>
+<td>60</td>
+<td>wajib</td>
+</tr>
+<tr>
+<td>Unit test</td>
+<td>90</td>
+<td>wajib</td>
+</tr>
+<tr>
+<td>Build image</td>
+<td>120</td>
+<td>wajib</td>
+</tr>
+<tr>
+<td>End-to-end test</td>
+<td>240</td>
+<td>wajib</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>-</td>
+<td>manual atau otomatis</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">8.2</span> Serial versus paralel</h3>
+<p>Serial:</p>
+<figure class="formula"><pre><code>40 + 60 + 90 + 120 + 240 = 550 detik = 9,17 menit
+</code></pre></figure>
+<p>Lint dan type check tidak saling bergantung, jadi dapat paralel:</p>
+<figure class="formula"><pre><code>max(40, 60) + 90 + 120 + 240 = 510 detik = 8,5 menit
+</code></pre></figure>
+<p>Percepatan 1,078 kali. Kecil. Yang lebih penting: kegagalan murah (lint 40 detik) terjadi lebih dulu, sehingga kesalahan sepele tidak membuang 4 menit e2e.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Urutan gerbang</h3>
+<figure class="formula"><pre><code>lint -&gt; type -&gt; unit -&gt; build -&gt; e2e -&gt; deploy
+</code></pre></figure>
+<p>Aturan: tahap termurah dan paling sering gagal berjalan lebih dulu. Deploy adalah tahap terakhir dan tidak pernah otomatis tanpa gerbang.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> GitHub Actions</h3>
+<figure class="formula formula--data"><pre><code>name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.13&quot;
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: mypy app
+      - run: pytest -q
+</code></pre></figure>
+<p>Catatan status: workflow belum dijalankan. Paket <code>ruff</code>, <code>mypy</code>, dan <code>pytest</code> tidak terpasang di mesin penyusunan.</p>
+<h3 class="subsec"><span class="h3num">8.5</span> Migrasi dan rollback</h3>
+<p>Aturan yang mencegah insiden:</p>
+<ol>
+<li>Migrasi basis data kompatibel mundur selama satu rilis (tambah kolom dulu, hapus belakangan).</li>
+<li>Deploy aplikasi sebelum menghapus kolom lama.</li>
+<li>Rollback harus tidak membutuhkan migrasi mundur.</li>
+<li>Setiap deploy punya penanda versi yang tercatat di log.</li>
+</ol>
+<h2 class="sec">9. Studi Kasus: Arsitektur Asisten Naval</h2>
+<p><strong>Kebutuhan:</strong> jawaban retrieval 45 ms, generasi 850 ms, 20 permintaan/detik pada jam sibuk, target ketersediaan 99,9 persen.</p>
+<p><strong>Pilihan A, monolith.</strong> Satu proses, satu deploy, ketersediaan 0,999 bila satu instans. Untuk mencapai 99,9 persen, satu instans sudah cukup di atas kertas, tetapi tanpa redundansi satu kegagalan proses mematikan layanan. Dua instans di belakang load balancer memberi 0,999999.</p>
+<p><strong>Pilihan B, tiga microservice.</strong> Rantai tiga layanan 0,999 memberi 0,997003, di bawah target. Perlu dua salinan per layanan: 0,999997. Biaya: tiga pipeline, tiga image, tiga set log, dan latensi 943 ms.</p>
+<p><strong>Angka konkret untuk keputusan:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Monolith</th>
+<th>3 microservice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latensi</td>
+<td>915 ms</td>
+<td>943 ms</td>
+</tr>
+<tr>
+<td>Ketersediaan 1 instans</td>
+<td>0,999</td>
+<td>0,997003</td>
+</tr>
+<tr>
+<td>Ketersediaan 2 salinan</td>
+<td>0,999999</td>
+<td>0,999997</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Log</td>
+<td>1 aliran</td>
+<td>3 aliran + korelasi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keputusan modul:</strong> monolith modular dengan dua instans. Alasannya:
+1. Beban 20 permintaan/detik masih jauh di bawah kapasitas satu proses Python yang menunggu model 850 ms secara asinkron.
+2. Model dan retrieval berbagi data yang sama; memisahkannya menambah satu hop tanpa manfaat skala.
+3. Tim kecil, satu deploy lebih murah.
+4. Ketersediaan target tercapai dengan redundansi instans, bukan dengan memecah layanan.</p>
+<p>Microservice baru dipertimbangkan bila generasi butuh GPU terpisah atau tim bertambah.</p>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong>Memecah layanan sebelum ada masalah.</strong>
+   Penyebab: microservice dianggap standar industri.
+   Perbaikan: hitung ketersediaan, latensi, dan jumlah deploy; bandingkan biaya.</p>
+</li>
+<li>
+<p><strong>Menganggap redundansi menghapus titik gagal.</strong>
+   Penyebab: rumus seri dan paralel dianggap cukup.
+   Perbaikan: petakan dependensi bersama (basis data, cache, DNS).</p>
+</li>
+<li>
+<p><strong>Anggaran latensi pada rata-rata.</strong>
+   Penyebab: rata-rata lebih mudah dihitung.
+   Perbaikan: pakai p95 atau p99 dan uji beban.</p>
+</li>
+<li>
+<p><strong>Retry di semua lapisan.</strong>
+   Penyebab: setiap lapisan ingin "tahan gagal".
+   Perbaikan: satu lapisan pemilik retry, backoff, circuit breaker.</p>
+</li>
+<li>
+<p><strong>Paginasi offset pada data besar.</strong>
+   Penyebab: offset mudah ditulis.
+   Perbaikan: cursor.</p>
+</li>
+<li>
+<p><strong>Versi baru tanpa aturan deprecation.</strong>
+   Penyebab: versi dianggap cukup.
+   Perbaikan: header <code>Sunset</code>, tanggal mati, log pemakaian lama.</p>
+</li>
+<li>
+<p><strong><code>COPY . .</code> sebelum install dependensi.</strong>
+   Penyebab: Dockerfile ditulis cepat.
+   Perbaikan: salin manifest dulu, kode belakangan.</p>
+</li>
+<li>
+<p><strong>Image berisi kredensial.</strong>
+   Penyebab: <code>.env</code> ikut tersalin.
+   Perbaikan: <code>.dockerignore</code>, secret manager.</p>
+</li>
+<li>
+<p><strong>Deploy otomatis tanpa gerbang.</strong>
+   Penyebab: kecepatan dianggap tujuan tunggal.
+   Perbaikan: gerbang uji, deploy manual atau bertahap.</p>
+</li>
+<li>
+<p><strong>Migrasi yang tidak kompatibel mundur.</strong>
+    Penyebab: rollback dilupakan.
+    Perbaikan: dua fase untuk setiap perubahan skema.</p>
+</li>
+</ol>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li>Monolith modular adalah titik awal yang wajar. Pisahkan layanan hanya bila ada alasan terukur.</li>
+<li>Ketersediaan turun saat layanan dirantai: <code>0,999^3 = 0,997003</code>, setara 129 menit downtime per bulan.</li>
+<li>Redundansi menaikkan angka di kertas, tetapi dependensi bersama tetap titik tunggal kegagalan.</li>
+<li>Latensi microservice pada contoh ini naik 28 ms (3,1 persen). Biaya sebenarnya ada di operasi dan jumlah titik gagal.</li>
+<li>Hukum Little: <code>L = lambda x W</code>. Pada 40 permintaan/detik dan 0,95 detik, 38 permintaan bersamaan.</li>
+<li>API yang baik punya validasi, kode status benar, paginasi sesuai ukuran data, dan format galat seragam.</li>
+<li>Versi di path mudah diperiksa; deprecation butuh tanggal dan log, bukan niat.</li>
+<li>Docker: urutan layer menentukan cache. 1.415 MB menjadi 1.170 MB dengan base dan dependensi lebih ramping.</li>
+<li>CI: jalankan yang murah lebih dulu. Serial 550 detik, paralel 510 detik, dan kegagalan cepat lebih berharga daripada percepatan kecil.</li>
+</ul>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan praktik ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>.</p>
+<ul>
+<li><strong>L2.1:</strong> menghitung ketersediaan empat layanan seri dan downtime per bulan.</li>
+<li><strong>L2.2:</strong> menambah cache 30 ms dan memotong generasi menjadi 400 ms, lalu menghitung ulang anggaran latensi.</li>
+<li><strong>L2.3:</strong> menulis fungsi pembangkit versi semver untuk perubahan major, minor, dan patch.</li>
+<li><strong>L4:</strong> mini project: menilai satu spesifikasi layanan terhadap sepuluh aturan arsitektur dan menulis keputusan satu halaman.</li>
+</ul>
+<hr>
+<h2 class="sec">§14. Authentication &amp; Authorization (JWT/OAuth)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Web app engineering perlu tahu <strong>siapa</strong> user (auth) dan <strong>boleh apa</strong> dia (authorization). Tanpa ini, API bisa dipanggil siapa saja.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> JWT (JSON Web Token)</h3>
+<figure class="formula formula--data"><pre><code>JWT = Header.Payload.Signature
+
+Header:  {&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}
+Payload: {&quot;user_id&quot;:42,&quot;name&quot;:&quot;muham&quot;,&quot;exp&quot;:1700000000}
+Signature: HMAC-SHA256(header + &quot;.&quot; + payload, secret_key)
+</code></pre></figure>
+<p><strong>Alur:</strong>
+1. Client: <code>POST /login</code> (username + password)
+2. Server: verifikasi → buat JWT (sign) → return
+3. Client: simpan JWT (localStorage/cookie)
+4. Client: <code>POST /api/ship-data</code> + <code>Authorization: Bearer &lt;JWT&gt;</code>
+5. Server: verify signature + exp → akses data</p>
+<p><strong>Code (FastAPI):</strong></p>
+<figure class="formula formula--data"><pre><code>import jwt
+SECRET = &quot;server-key-jangan-dikebobrak&quot;
+
+def create_token(user_id: int) -&gt; str:
+    return jwt.encode({&quot;user_id&quot;: user_id}, SECRET, algorithm=&quot;HS256&quot;)
+
+# Di endpoint
+@app.get(&quot;/api/ship-data&quot;)
+def get_ship_data(authorization: str):
+    token = authorization.split(&quot; &quot;)[1]
+    payload = jwt.decode(token, SECRET, algorithms=[&quot;HS256&quot;])
+    return {&quot;user_id&quot;: payload[&quot;user_id&quot;], &quot;data&quot;: &quot;...&quot;}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">14.3</span> OAuth2 (Flow)</h3>
+<figure class="formula"><pre><code>User → App → Auth Server → User login → Auth Server → App (token)
+</code></pre></figure>
+<ul>
+<li><strong>Authorization Code</strong>: web app (user login di auth server, redirect kembali)</li>
+<li><strong>Client Credentials</strong>: mesin ke mesin (app ke API, tanpa user)</li>
+<li><strong>PKCE</strong>: mobile / SPA</li>
+</ul>
+<h3 class="subsec"><span class="h3num">14.4</span> API Key (Sederhana)</h3>
+<figure class="formula formula--data"><pre><code>@app.get(&quot;/api/ship-data&quot;)
+def get_data(x_api_key: str):
+    if x_api_key not in VALID_KEYS:
+        raise HTTPException(401, &quot;Invalid API key&quot;)
+    return {&quot;data&quot;: &quot;...&quot;}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">14.5</span> Authorization (RBAC)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Boleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>viewer</td>
+<td>GET /api/*</td>
+</tr>
+<tr>
+<td>editor</td>
+<td>GET + POST /api/*</td>
+</tr>
+<tr>
+<td>admin</td>
+<td>GET + POST + DELETE /api/*</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">14.6</span> Common Mistakes</h3>
+<ol>
+<li><strong>Secret di client-side</strong> → JWT bisa di-decode (bukan encrypted, hanya signed)</li>
+<li><strong>Tanpa exp</strong> → token berlaku selamanya</li>
+<li><strong>HTTP (bukan HTTPS)</strong> → token diintercept</li>
+<li><strong>API key di URL</strong> → bocor di log server</li>
+<li><strong>RBAC tidak di-enforce di server</strong> → client-side hide saja tidak cukup</li>
+</ol>
+<hr>
+<h2 class="sec">§15. Docker (Compose, Network) (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Docker = run app di container (OS-level VM). Compose = multi-container app di 1 file config.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Dockerfile (Multi-Stage)</h3>
+<figure class="formula formula--data"><pre><code># Stage 1: build
+FROM python:3.14 AS builder
+COPY . .
+RUN pip install --target=/deps -r requirements.txt
+
+# Stage 2: runtime (kecil)
+FROM python:3.14-slim
+COPY --from=builder /deps /app/deps
+COPY app.py /app/
+ENV PYTHONPATH=/app/deps
+CMD [&quot;python&quot;, &quot;/app/app.py&quot;]
+</code></pre></figure>
+<p>Multi-stage = image kecil (build deps tidak masuk image final).</p>
+<h3 class="subsec"><span class="h3num">15.3</span> docker-compose.yml</h3>
+<figure class="formula formula--data"><pre><code>version: '3.8'
+services:
+  app:
+    build: .
+    ports: [&quot;8000:8000&quot;]
+    environment:
+      DATABASE_URL: &quot;postgresql://user:pass@db:5432/ships&quot;
+    depends_on: [db, redis]
+    networks: [backend]
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: ships
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [backend]
+  redis:
+    image: redis:7
+    networks: [backend]
+networks:
+  backend:
+volumes:
+  pgdata:
+</code></pre></figure>
+<p>Jalankan: <code>docker compose up</code> (3 container: app + db + redis).</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Container Networking</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Penjelasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bridge</code> (default)</td>
+<td>Container bisa saling akses via hostname (db, redis)</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td>Container pakai network host (tidak ada isolasi)</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Tanpa network</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dalam compose: <code>db:5432</code> diakses app via hostname <code>db</code> (bukan <code>localhost</code>).</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Volumes</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Persist?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Named volume (pgdata)</td>
+<td>Ya, Docker manage</td>
+</tr>
+<tr>
+<td>Bind mount (./data)</td>
+<td>Ya, path host</td>
+</tr>
+<tr>
+<td>tmpfs</td>
+<td>Tidak, hapus saat container stop</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">15.6</span> Common Mistakes</h3>
+<ol>
+<li><strong>localhost di compose</strong> → harus hostname service (db, redis)</li>
+<li><strong>Image besar</strong> → multi-stage, slim base</li>
+<li><strong>Secret di env</strong> → pakai Docker secrets atau Vault</li>
+<li><strong>Tidak ada healthcheck</strong> → <code>depends_on</code> tidak tunggu db ready</li>
+</ol>
+<hr>
+<h2 class="sec">§16. REST Design</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>REST = cara menyebut data lewat URL dan cara menyebut aksi lewat metode HTTP. Resource adalah kata benda (<code>ships</code>), metode adalah kata kerja (<code>GET</code>, <code>POST</code>). Kalau URL memuat kata kerja (<code>/getShip</code>, <code>/deleteShip</code>), desainnya sudah menyimpang.</p>
+<p>Analogi: URL adalah alamat gudang, metode adalah perintah petugas. <code>GET /ships/12</code> berarti "ambilkan barang nomor 12", bukan "jalankan fungsi ambil barang nomor 12".</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Resource: kata benda</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Buruk</th>
+<th>Baik</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /getShips</code></td>
+<td><code>GET /ships</code></td>
+<td>metode sudah menyebut aksi</td>
+</tr>
+<tr>
+<td><code>POST /createShip</code></td>
+<td><code>POST /ships</code></td>
+<td>pembuatan = POST ke koleksi</td>
+</tr>
+<tr>
+<td><code>GET /ship/12</code></td>
+<td><code>GET /ships/12</code></td>
+<td>koleksi jamak, konsisten</td>
+</tr>
+<tr>
+<td><code>POST /ships/12/delete</code></td>
+<td><code>DELETE /ships/12</code></td>
+<td>hapus = DELETE</td>
+</tr>
+<tr>
+<td><code>GET /ships/12/engine</code></td>
+<td><code>GET /ships/12/engines</code></td>
+<td>sub-koleksi jamak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aksi yang bukan CRUD boleh memakai kata kerja, karena ia memang bukan resource: <code>POST /ships/12/calculate-resistance</code>. Batasi jumlahnya.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Metode dan sifatnya</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Aksi</th>
+<th>Idempoten</th>
+<th>Aman</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>baca</td>
+<td>ya</td>
+<td>ya</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>buat / komputasi</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>ya</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td>ganti seluruh resource</td>
+<td>ya</td>
+<td>tidak</td>
+<td>ya</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td>ubah sebagian</td>
+<td>tidak selalu</td>
+<td>tidak</td>
+<td>ya</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>hapus</td>
+<td>ya</td>
+<td>tidak</td>
+<td>tidak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Idempoten = hasil akhir sama bila dipanggil berulang. <code>PUT</code> idempoten karena menggantinya dua kali menghasilkan keadaan sama; <code>POST</code> tidak, karena dua panggilan membuat dua resource.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Kode status</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Kapan dipakai</th>
+<th>Isi body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>GET/PUT/PATCH berhasil</td>
+<td>resource</td>
+</tr>
+<tr>
+<td>201</td>
+<td>POST membuat resource</td>
+<td>resource + header <code>Location</code></td>
+</tr>
+<tr>
+<td>204</td>
+<td>DELETE/PUT tanpa isi</td>
+<td>kosong</td>
+</tr>
+<tr>
+<td>304</td>
+<td>cache masih valid</td>
+<td>kosong</td>
+</tr>
+<tr>
+<td>400</td>
+<td>JSON rusak, parameter salah bentuk</td>
+<td>galat</td>
+</tr>
+<tr>
+<td>401</td>
+<td>belum terautentikasi</td>
+<td>galat</td>
+</tr>
+<tr>
+<td>403</td>
+<td>terautentikasi, tidak berhak</td>
+<td>galat</td>
+</tr>
+<tr>
+<td>404</td>
+<td>resource tidak ada</td>
+<td>galat</td>
+</tr>
+<tr>
+<td>405</td>
+<td>metode tidak didukung</td>
+<td>galat + header <code>Allow</code></td>
+</tr>
+<tr>
+<td>409</td>
+<td>konflik versi / duplikat</td>
+<td>galat</td>
+</tr>
+<tr>
+<td>422</td>
+<td>validasi field gagal</td>
+<td>galat per field</td>
+</tr>
+<tr>
+<td>429</td>
+<td>laju melebihi batas</td>
+<td>galat + <code>Retry-After</code></td>
+</tr>
+<tr>
+<td>500</td>
+<td>bug server</td>
+<td>galat tanpa detail internal</td>
+</tr>
+<tr>
+<td>503</td>
+<td>dependensi belum siap</td>
+<td>galat + <code>Retry-After</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Jangan mengembalikan 200 untuk galat. Klien dan monitoring membaca status, bukan teks.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Desain URL</h3>
+<p>Aturan ringkas:</p>
+<ul>
+<li>versi di depan: <code>/api/v1</code></li>
+<li>sumber daya jamak: <code>/ships</code></li>
+<li>id di path: <code>/ships/{id}</code></li>
+<li>filter dan paginasi di query: <code>?type=tanker&amp;limit=20&amp;cursor=abc</code></li>
+<li>urutan bersarang seperlunya: <code>/ships/{id}/voyages</code></li>
+<li>tanpa ekstensi berkas (<code>.json</code>) dan tanpa garis bawah pada segmen</li>
+</ul>
+<h3 class="subsec"><span class="h3num">16.6</span> Contoh: <code>/api/v1/ships/{id}</code></h3>
+<figure class="formula formula--data"><pre><code>from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class Ship(BaseModel):
+    id: int
+    name: str
+    loa: float = Field(gt=0)
+    dwt: float = Field(gt=0)
+
+SHIPS: dict[int, Ship] = {
+    12: Ship(id=12, name=&quot;MT Nusantara&quot;, loa=192.5, dwt=50000),
+}
+
+@app.get(&quot;/api/v1/ships/{ship_id}&quot;, response_model=Ship)
+def get_ship(ship_id: int) -&gt; Ship:
+    ship = SHIPS.get(ship_id)
+    if ship is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, &quot;Kapal tidak ditemukan&quot;)
+    return ship
+
+@app.post(&quot;/api/v1/ships&quot;, response_model=Ship, status_code=status.HTTP_201_CREATED)
+def create_ship(payload: Ship) -&gt; Ship:
+    if payload.id in SHIPS:
+        raise HTTPException(status.HTTP_409_CONFLICT, &quot;ID sudah dipakai&quot;)
+    SHIPS[payload.id] = payload
+    return payload
+
+@app.delete(&quot;/api/v1/ships/{ship_id}&quot;, status_code=status.HTTP_204_NO_CONTENT)
+def delete_ship(ship_id: int) -&gt; None:
+    if SHIPS.pop(ship_id, None) is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, &quot;Kapal tidak ditemukan&quot;)
+</code></pre></figure>
+<p><code>GET /api/v1/ships/12</code> mengembalikan <code>200</code> berisi <code>{"id":12,"name":"MT Nusantara","loa":192.5,"dwt":50000}</code>. <code>GET /api/v1/ships/99</code> mengembalikan <code>404</code>. Angka contoh adalah nilai tetap di kode, bukan keluaran proses yang dijalankan di modul ini.</p>
+<h3 class="subsec"><span class="h3num">16.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Kata kerja di URL.</strong> <code>/api/getShips</code> → <code>GET /api/ships</code>.</li>
+<li><strong>200 untuk galat.</strong> Monitoring jadi buta; perbaiki dengan status yang benar.</li>
+<li><strong><code>PUT</code> untuk ubah sebagian.</strong> Field yang tidak dikirim terhapus. Perbaikan: <code>PATCH</code> untuk sebagian, <code>PUT</code> untuk ganti penuh.</li>
+<li><strong><code>DELETE</code> yang tidak idempoten.</strong> Panggilan kedua mengembalikan 500 padahal keadaan sudah tercapai. Perbaikan: panggilan kedua 204 atau 404 yang konsisten dan didokumentasikan.</li>
+<li><strong>Mengembalikan array langsung untuk koleksi.</strong> Menambah paginasi nanti mematahkan klien. Perbaikan: <code>{"items": [...], "next": "..."}</code> sejak awal.</li>
+<li><strong>Id sekuensial yang membocorkan jumlah data.</strong> Pengguna bisa menebak jumlah kapal dari id tertinggi. Pertimbangkan UUID bila itu sensitif.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.8</span> Limitasi</h3>
+<ul>
+<li>REST tidak menjamin efisiensi. Endpoint agregasi sering perlu ditambahkan di samping CRUD murni.</li>
+<li>Nama resource yang tepat bergantung domain; <code>ships</code> benar untuk armada, tetapi bisa salah untuk istilah hukum.</li>
+<li>GraphQL atau gRPC memecahkan masalah yang REST tidak selesaikan (over-fetching, kontrak biner). Pilih berdasarkan kebutuhan, bukan mode.</li>
+</ul>
+<hr>
+<h2 class="sec">§17. API Versioning</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Klien yang sudah dipasang di kapal tidak bisa diperbarui bersamaan dengan server. Versi adalah janji: selama <code>/v1</code> hidup, bentuk responsnya tidak berubah mematahkan.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> URL version</h3>
+<figure class="formula"><pre><code>/api/v1/ships/12
+/api/v2/ships/12
+</code></pre></figure>
+<p>Kelebihan: terlihat di log, mudah di-route, mudah di-cache, mudah dimatikan per versi. Kekurangan: URL berbeda untuk resource yang sama, dan dokumentasi harus memelihara dua jalur.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Header version</h3>
+<figure class="formula"><pre><code>GET /api/ships/12
+Accept: application/vnd.naval.v2+json
+</code></pre></figure>
+<p>atau header khusus:</p>
+<figure class="formula"><pre><code>X-API-Version: 2
+</code></pre></figure>
+<p>Kelebihan: URL stabil. Kekurangan: sulit dilihat di log dan di peramban, mudah lupa dikirim, cache peramban tidak membedakan versi kecuali <code>Vary</code> disetel. Modul ini memakai path karena paling mudah diajarkan.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Kebijakan deprecation</h3>
+<ol>
+<li>Versi lama dilayani minimal satu siklus rilis, dan tidak kurang dari 180 hari.</li>
+<li>Respons versi lama memuat <code>Deprecation</code> dan <code>Sunset</code> (RFC 8594).</li>
+<li>Tanggal mati diumumkan, bukan "secepatnya".</li>
+<li>Log mencatat klien per versi agar pemakaian nyata terukur.</li>
+<li>Setelah mati, permintaan lama mendapat <code>410 Gone</code>, bukan <code>404</code>.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">17.5</span> Contoh</h3>
+<figure class="formula formula--data"><pre><code>from datetime import date
+from fastapi import APIRouter, Depends, Response
+
+router = APIRouter()
+
+SUNSET_V1 = date(2027, 6, 30)
+
+def v1_headers(response: Response) -&gt; None:
+    response.headers[&quot;Deprecation&quot;] = &quot;true&quot;
+    response.headers[&quot;Sunset&quot;] = &quot;Wed, 30 Jun 2027 00:00:00 GMT&quot;
+    response.headers[&quot;Link&quot;] = '&lt;/api/v2/ships&gt;; rel=&quot;successor-version&quot;'
+
+@router.get(&quot;/api/v1/ships/{ship_id}&quot;)
+def get_ship_v1(ship_id: int, _: None = Depends(v1_headers)):
+    return {&quot;id&quot;: ship_id, &quot;name&quot;: &quot;MT Nusantara&quot;, &quot;loa&quot;: 192.5}
+
+@router.get(&quot;/api/v2/ships/{ship_id}&quot;)
+def get_ship_v2(ship_id: int):
+    return {
+        &quot;id&quot;: ship_id,
+        &quot;name&quot;: &quot;MT Nusantara&quot;,
+        &quot;dimensions&quot;: {&quot;loa_m&quot;: 192.5},
+    }
+</code></pre></figure>
+<p>Perubahan <code>loa</code> menjadi <code>dimensions.loa_m</code> adalah perubahan yang mematahkan klien: nama dan letak field berubah. Karena itu ia naik ke <code>v2</code>, bukan dirilis di <code>v1</code>.</p>
+<p>Versi mati dilayani satu handler terpisah:</p>
+<figure class="formula formula--data"><pre><code>@router.get(&quot;/api/v1/{rest:path}&quot;)
+def gone_v1(rest: str):
+    return Response(
+        content='{&quot;error&quot;:{&quot;code&quot;:&quot;VERSION_RETIRED&quot;,&quot;message&quot;:&quot;v1 dihentikan 2027-06-30&quot;}}',
+        status_code=410,
+        media_type=&quot;application/json&quot;,
+    )
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">17.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Versi untuk setiap perubahan.</strong> Menambah field opsional bukan alasan naik versi; itu minor.</li>
+<li><strong>Dua versi dengan logika disalin.</strong> Gejala: perbaikan keamanan hanya masuk satu versi. Perbaikan: satu inti, dua lapisan pemetaan bentuk.</li>
+<li><strong>Versi lama dimatikan tanpa log pemakaian.</strong> Tidak ada bukti siapa yang masih memakainya; matikan setelah terukur.</li>
+<li><strong><code>Sunset</code> tanpa implementasi.</strong> Header yang tidak pernah menjadi 410 adalah janji kosong.</li>
+<li><strong>Versi di query <code>?version=2</code>.</strong> Mengotori cache dan log; hindari.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">17.7</span> Limitasi</h3>
+<ul>
+<li>Versioning tidak memperbaiki kontrak yang buruk; desain bentuk respons tetap yang utama.</li>
+<li>Perubahan arti nilai (misalnya satuan <code>loa</code> dari m ke ft) wajib naik versi meski tipe field sama.</li>
+<li>Kompatibilitas semantik di luar kontrol server (klien memakai field baru tanpa cek) tetap bisa pecah.</li>
+</ul>
+<hr>
+<h2 class="sec">§18. JWT Security</h2>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>JWT adalah tanda tangan digital pada sekeping data. Server tidak menyimpan sesi; ia memeriksa tanda tangan. Karena itu JWT cepat dan tanpa state, tetapi juga sulit dicabut: token yang sudah ditandatangani tetap valid sampai kedaluwarsa, kecuali ada daftar pencabutan.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> Bentuk dan isi</h3>
+<figure class="formula formula--data"><pre><code>Header.Payload.Signature
+
+Header:  {&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}
+Payload: {&quot;sub&quot;:&quot;42&quot;,&quot;role&quot;:&quot;viewer&quot;,&quot;exp&quot;:1780000000,&quot;jti&quot;:&quot;a1b2&quot;}
+Signature: HMAC-SHA256(base64url(header) + &quot;.&quot; + base64url(payload), secret)
+</code></pre></figure>
+<p>Payload hanya dikodekan, bukan dienkripsi. Siapa pun bisa membacanya. Jangan menaruh data sensitif di sana.</p>
+<p>Klaim yang wajib dipertimbangkan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Klaim</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub</code></td>
+<td>identitas subjek</td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>waktu kedaluwarsa</td>
+</tr>
+<tr>
+<td><code>iat</code></td>
+<td>waktu terbit</td>
+</tr>
+<tr>
+<td><code>nbf</code></td>
+<td>belum berlaku sebelum waktu ini</td>
+</tr>
+<tr>
+<td><code>jti</code></td>
+<td>id unik token, dipakai untuk pencabutan</td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td>penerima yang dituju</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">18.3</span> Siklus token</h3>
+<figure class="formula formula--data"><pre><code>login  ──&gt; access token (15 menit) + refresh token (7 hari, disimpan HttpOnly)
+           │
+           ├─ expiry ──&gt; POST /auth/refresh ──&gt; access baru
+           │
+           └─ logout / insiden ──&gt; refresh dicabut, jti access masuk daftar cekal
+</code></pre></figure>
+<p>Access token pendek: kerusakan dibatasi 15 menit. Refresh token panjang tetapi tersimpan di cookie <code>HttpOnly; Secure; SameSite=Lax</code>, tidak pernah dibaca JavaScript.</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Secret management</h3>
+<ul>
+<li>Secret JWT minimal 256 bit acak dari generator kriptografis, bukan kalimat buatan manusia.</li>
+<li>Simpan di secret manager atau variabel lingkungan, tidak di repositori.</li>
+<li>Pisahkan secret per lingkungan; token uji tidak boleh berlaku di produksi.</li>
+<li>Rotasi terjadwal: terbitkan token baru dengan secret baru, verifikasi dengan kedua secret selama masa transisi.</li>
+<li><code>alg: none</code> ditolak eksplisit. Algoritma diizinkan harus disebut di kode verifikasi.</li>
+</ul>
+<figure class="formula formula--data"><pre><code>import os, secrets, uuid
+from datetime import datetime, timedelta, timezone
+import jwt
+
+SECRET = os.environ[&quot;JWT_SECRET&quot;].encode()
+ALGORITHM = &quot;HS256&quot;
+ACCESS_TTL = timedelta(minutes=15)
+REFRESH_TTL = timedelta(days=7)
+
+assert len(SECRET) &gt;= 32, &quot;secret minimal 32 byte&quot;
+
+def issue_access_token(user_id: str, role: str) -&gt; str:
+    now = datetime.now(timezone.utc)
+    payload = {
+        &quot;sub&quot;: user_id,
+        &quot;role&quot;: role,
+        &quot;iat&quot;: now,
+        &quot;exp&quot;: now + ACCESS_TTL,
+        &quot;jti&quot;: uuid.uuid4().hex,
+    }
+    return jwt.encode(payload, SECRET, algorithm=ALGORITHM)
+
+def decode_access_token(token: str) -&gt; dict:
+    return jwt.decode(
+        token,
+        SECRET,
+        algorithms=[ALGORITHM],       # daftar tertutup, bukan dari header
+        options={&quot;require&quot;: [&quot;exp&quot;, &quot;sub&quot;, &quot;jti&quot;]},
+    )
+</code></pre></figure>
+<p>Token acak untuk secret dibuat di luar kode:</p>
+<figure class="formula"><pre><code>print(secrets.token_urlsafe(48))   # 48 byte acak, 64 karakter base64url
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">18.5</span> Pencabutan</h3>
+<p>Tiga cara, urut dari termurah:</p>
+<ol>
+<li><strong>Umur pendek saja.</strong> Access 15 menit; kerugian maksimum 15 menit. Cukup untuk banyak kasus.</li>
+<li><strong>Daftar cekal <code>jti</code>.</strong> Simpan <code>jti</code> yang dicabut di Redis dengan TTL sama dengan sisa umur token. Biaya satu lookup per permintaan.</li>
+<li><strong>Versi token per pengguna.</strong> Simpan <code>token_version</code> di tabel pengguna; naikkan saat logout total. Token dengan versi lama ditolak. Murah, tetapi mencabut semua sesi sekaligus.</li>
+</ol>
+<figure class="formula formula--data"><pre><code>REVOKED: dict[str, datetime] = {}   # contoh; produksi: Redis
+
+def revoke(token: str) -&gt; None:
+    claims = decode_access_token(token)
+    REVOKED[claims[&quot;jti&quot;]] = datetime.fromtimestamp(claims[&quot;exp&quot;], timezone.utc)
+
+def is_revoked(jti: str) -&gt; bool:
+    exp = REVOKED.get(jti)
+    if exp is None:
+        return False
+    if exp &lt;= datetime.now(timezone.utc):
+        REVOKED.pop(jti, None)
+        return False
+    return True
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">18.6</span> Contoh alur lengkap</h3>
+<figure class="formula formula--data"><pre><code>1. POST /auth/login          {username, password}
+   -&gt; 200  {access: &quot;&lt;jwt 15 mnt&gt;&quot;}   + Set-Cookie: refresh=...; HttpOnly; Secure; SameSite=Lax
+2. GET /api/v1/ships/12      Authorization: Bearer &lt;access&gt;
+   -&gt; 200  data
+3. access kedaluwarsa        -&gt; 401 {&quot;error&quot;:{&quot;code&quot;:&quot;TOKEN_EXPIRED&quot;}}
+4. POST /auth/refresh        cookie refresh dikirim otomatis
+   -&gt; 200  {access: &quot;&lt;jwt baru&gt;&quot;}
+5. POST /auth/logout         -&gt; refresh dicabut, jti access masuk cekal
+</code></pre></figure>
+<p>Beda <code>401</code> dan <code>403</code>: <code>401</code> berarti belum terautentikasi (token tidak ada, rusak, atau kedaluwarsa); <code>403</code> berarti identitas jelas tetapi tidak berhak.</p>
+<h3 class="subsec"><span class="h3num">18.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Secret di kode atau di frontend.</strong> Kode browser bisa dibaca; kode server bocor lewat repositori. Perbaikan: secret manager.</li>
+<li><strong><code>algorithms</code> diambil dari header token.</strong> Serangan <code>alg: none</code> dan penggantian algoritma. Perbaikan: daftar tertutup di kode.</li>
+<li><strong>Tanpa <code>exp</code>.</strong> Token berlaku selamanya; satu kebocoran menjadi permanen.</li>
+<li><strong>Access token panjang (7 hari) tanpa pencabutan.</strong> Perbaikan: access 15 menit + refresh terpisah.</li>
+<li><strong>Refresh token di <code>localStorage</code>.</strong> XSS mencurinya. Perbaikan: cookie <code>HttpOnly; Secure; SameSite</code>.</li>
+<li><strong>Data sensitif di payload.</strong> Payload terbaca siapa pun. Perbaikan: simpan id saja, ambil data dari server.</li>
+<li><strong>Menganggap JWT terenkripsi.</strong> Ia ditandatangani, bukan disegel. Pakai JWE bila isi harus rahasia.</li>
+<li><strong>Validasi <code>aud</code>/<code>iss</code> dilewati.</strong> Token dari layanan lain bisa diterima. Perbaikan: periksa keduanya.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">18.8</span> Limitasi</h3>
+<ul>
+<li>JWT tidak menggantikan otorisasi. Setiap endpoint tetap memeriksa peran.</li>
+<li>Pencabutan menambah state; JWT murni tanpa cekal tidak bisa mencabut sebelum <code>exp</code>.</li>
+<li>Rotasi kunci butuh masa tumpang tindih; tanpa itu semua pengguna terlempar keluar serentak.</li>
+<li>Contoh di atas memakai penyimpanan dalam memori. Produksi butuh Redis atau basis data dengan TTL.</li>
+</ul>
+<hr>
+<h2 class="sec">§19. OAuth2</h2>
+<h3 class="subsec"><span class="h3num">19.1</span> Intuisi</h3>
+<p>OAuth2 adalah cara memberi aplikasi izin terbatas ke data pengguna tanpa menyerahkan kata sandi. Pengguna login di server otorisasi, aplikasi menerima token, dan token itu hanya berlaku untuk cakupan yang disetujui.</p>
+<p>OAuth2 bukan protokol autentikasi. Untuk "siapa pengguna ini", lapisan di atasnya (OpenID Connect) yang menjawab, lewat <code>id_token</code>.</p>
+<h3 class="subsec"><span class="h3num">19.2</span> Empat grant type</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Grant</th>
+<th>Pemakai</th>
+<th>Token</th>
+<th>Refresh</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization Code (+ PKCE)</td>
+<td>web app dengan backend, SPA, aplikasi seluler</td>
+<td>lewat backend atau PKCE</td>
+<td>ya</td>
+<td>dianjurkan</td>
+</tr>
+<tr>
+<td>Client Credentials</td>
+<td>mesin ke mesin, tanpa pengguna</td>
+<td>langsung</td>
+<td>tidak perlu</td>
+<td>dianjurkan</td>
+</tr>
+<tr>
+<td>Implicit</td>
+<td>SPA lama</td>
+<td>langsung di fragmen URL</td>
+<td>tidak</td>
+<td>usang, hindari</td>
+</tr>
+<tr>
+<td>Password (Resource Owner)</td>
+<td>aplikasi milik sendiri, warisan</td>
+<td>langsung</td>
+<td>ya</td>
+<td>usang, hindari</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">19.3</span> Authorization Code</h3>
+<figure class="formula formula--data"><pre><code>Pengguna      Aplikasi            Server Otorisasi        API
+   │             │                      │                 │
+   │ klik login  │                      │                 │
+   ├────────────&gt;│                      │                 │
+   │             ├── /authorize?response_type=code&amp;client_id=...&amp;redirect_uri=...&amp;scope=...&amp;state=...&amp;code_challenge=...
+   │             │                      │                 │
+   │&lt;────────────┼──── halaman login ───┤                 │
+   ├────────────&gt;│  (kredensial di sini, aplikasi tidak lihat)
+   │             │                      │                 │
+   │&lt;────────────┼── redirect_uri?code=ABC&amp;state=... ──────┤
+   │             │                      │                 │
+   │             ├── POST /token  code=ABC + code_verifier │
+   │             │&lt;─────────────────────┤ access + refresh│
+   │             ├─────────────────────────────────────────&gt;│ Bearer access
+   │&lt;────────────┼────────────────────────────────────────── data
+</code></pre></figure>
+<p><code>state</code> mencegah CSRF: nilai acak yang harus cocok saat kembali. <code>code_verifier</code> dan <code>code_challenge</code> (PKCE) mencegah penyadapan kode pada klien publik.</p>
+<figure class="formula formula--data"><pre><code>import hashlib, base64, secrets
+
+verifier = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(
+    hashlib.sha256(verifier.encode()).digest()
+).decode().rstrip(&quot;=&quot;)
+</code></pre></figure>
+<p>Kode otorisasi berumur sangat pendek (umumnya 60 detik) dan sekali pakai.</p>
+<h3 class="subsec"><span class="h3num">19.4</span> Client Credentials</h3>
+<figure class="formula formula--data"><pre><code>Aplikasi ── POST /token (grant_type=client_credentials, client_id, client_secret) ──&gt; Server
+         &lt;── access_token ──
+         ── GET /api/v1/ships  Authorization: Bearer &lt;token&gt; ──&gt; API
+</code></pre></figure>
+<p>Tidak ada pengguna, tidak ada refresh token; minta token baru saat kedaluwarsa. Simpan <code>client_secret</code> di secret manager, bukan di repositori.</p>
+<h3 class="subsec"><span class="h3num">19.5</span> Implicit dan Password</h3>
+<ul>
+<li><strong>Implicit:</strong> token dikirim di fragmen URL sehingga masuk riwayat peramban dan log. Tidak ada PKCE. Untuk SPA modern, pakai Authorization Code + PKCE.</li>
+<li><strong>Password:</strong> aplikasi menerima kata sandi pengguna, sehingga ia bisa menyimpan atau menyalahgunakannya. Hanya untuk aplikasi milik sendiri yang tidak bisa memakai grant lain, dan tetap kurang aman.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">19.6</span> Memilih grant</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situasi</th>
+<th>Grant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web app dengan backend (server-side session)</td>
+<td>Authorization Code</td>
+</tr>
+<tr>
+<td>SPA / aplikasi seluler (klien publik)</td>
+<td>Authorization Code + PKCE</td>
+</tr>
+<tr>
+<td>Layanan ke layanan, tanpa pengguna</td>
+<td>Client Credentials</td>
+</tr>
+<tr>
+<td>Integrasi perangkat keras terbatas (TV, printer)</td>
+<td>Device Code</td>
+</tr>
+<tr>
+<td>Butuh identitas pengguna, bukan hanya akses</td>
+<td>OIDC di atas Authorization Code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">19.7</span> Common mistakes</h3>
+<ol>
+<li><strong><code>state</code> tidak diperiksa.</strong> Gejala: login CSRF. Perbaikan: bandingkan <code>state</code> saat callback.</li>
+<li><strong>PKCE dilewati pada klien publik.</strong> Kode bisa disadap dari peramban atau aplikasi lain.</li>
+<li><strong><code>redirect_uri</code> menerima nilai sembarang.</strong> Gejala: kode dikirim ke domain penyerang. Perbaikan: daftar putih persis, bukan pencocokan awalan.</li>
+<li><strong>Token disimpan di <code>localStorage</code>.</strong> XSS mencurinya. Perbaikan: cookie <code>HttpOnly</code> lewat backend, atau PKCE dengan penyimpanan di memori.</li>
+<li><strong><code>client_secret</code> di aplikasi seluler.</strong> Biner bisa dibongkar. Perbaikan: PKCE tanpa secret.</li>
+<li><strong>Scope terlalu luas.</strong> <code>read:ships</code> cukup; <code>admin</code> tidak.</li>
+<li><strong>Memakai OAuth2 sebagai autentikasi tanpa OIDC.</strong> Access token tidak menjawab "siapa pengguna".</li>
+</ol>
+<h3 class="subsec"><span class="h3num">19.8</span> Limitasi</h3>
+<ul>
+<li>Contoh <code>code_challenge</code> di atas hanya perhitungan PKCE S256; alur penuh butuh server otorisasi nyata dan tidak dijalankan di modul ini.</li>
+<li>Detail endpoint (<code>/authorize</code>, <code>/token</code>, nama parameter) mengikuti RFC 6749 dan bisa berbeda pada penyedia tertentu.</li>
+<li>Token introspection dan revocation endpoint tidak dibahas di sini; keduanya dibutuhkan untuk pencabutan segera.</li>
+</ul>
+<hr>
+<h2 class="sec">§20. Request Validation</h2>
+<h3 class="subsec"><span class="h3num">20.1</span> Intuisi</h3>
+<p>Setiap permintaan dari luar adalah input yang tidak dipercaya. Validasi adalah gerbang: bentuk salah, nilai di luar rentang, atau field wajib hilang ditolak sebelum menyentuh logika bisnis dan basis data.</p>
+<h3 class="subsec"><span class="h3num">20.2</span> Model Pydantic</h3>
+<figure class="formula formula--data"><pre><code>from pydantic import BaseModel, Field, field_validator
+
+class ShipCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    loa: float = Field(gt=0, le=400)          # m
+    dwt: float = Field(gt=0)
+    imo: str = Field(pattern=r&quot;^\d{7}$&quot;)
+    ice_class: int | None = Field(default=None, ge=1, le=3)
+
+    @field_validator(&quot;name&quot;)
+    @classmethod
+    def name_not_blank(cls, value: str) -&gt; str:
+        value = value.strip()
+        if not value:
+            raise ValueError(&quot;Nama kapal tidak boleh kosong&quot;)
+        return value
+</code></pre></figure>
+<p><code>Field</code> menangani tipe, rentang, dan pola. <code>field_validator</code> untuk aturan yang tidak bisa dinyatakan sebagai batas sederhana.</p>
+<h3 class="subsec"><span class="h3num">20.3</span> Tiga jenis pemeriksaan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Alat</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tipe</td>
+<td>anotasi <code>float</code>, <code>int</code>, <code>str</code></td>
+<td><code>loa: float</code> menolak <code>"abc"</code></td>
+</tr>
+<tr>
+<td>rentang</td>
+<td><code>gt</code>, <code>ge</code>, <code>lt</code>, <code>le</code></td>
+<td><code>loa</code> 1 sampai 400 m</td>
+</tr>
+<tr>
+<td>pola</td>
+<td><code>pattern</code></td>
+<td>IMO 7 digit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Validasi lintas field memakai <code>model_validator</code>:</p>
+<figure class="formula formula--data"><pre><code>from pydantic import model_validator
+
+class ShipCreate(BaseModel):
+    loa: float = Field(gt=0, le=400)
+    dwt: float = Field(gt=0)
+
+    @model_validator(mode=&quot;after&quot;)
+    def dwt_plausible(self):
+        if self.dwt &gt; self.loa * 500:
+            raise ValueError(&quot;DWT tidak wajar untuk LOA ini&quot;)
+        return self
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">20.4</span> Penanganan galat</h3>
+<p>FastAPI mengubah galat validasi menjadi <code>422</code> dengan daftar lokasi dan pesan. Jangan biarkan bentuk default bocor ke klien produksi tanpa diseragamkan.</p>
+<figure class="formula formula--data"><pre><code>from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+@app.exception_handler(RequestValidationError)
+async def validation_handler(request: Request, exc: RequestValidationError):
+    return JSONResponse(
+        status_code=422,
+        content={
+            &quot;error&quot;: {
+                &quot;code&quot;: &quot;VALIDATION_FAILED&quot;,
+                &quot;fields&quot;: [
+                    {&quot;path&quot;: &quot;.&quot;.join(str(p) for p in e[&quot;loc&quot;][1:]), &quot;message&quot;: e[&quot;msg&quot;]}
+                    for e in exc.errors()
+                ],
+            }
+        },
+    )
+
+@app.post(&quot;/api/v1/ships&quot;, status_code=201)
+def create_ship(payload: ShipCreate):
+    return {&quot;id&quot;: 1, **payload.model_dump()}
+</code></pre></figure>
+<p>Tolak juga field tak dikenal agar klien tidak mengira field itu tersimpan:</p>
+<figure class="formula formula--data"><pre><code>from pydantic import BaseModel, ConfigDict
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra=&quot;forbid&quot;)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">20.5</span> Contoh hasil</h3>
+<p>Permintaan <code>POST /api/v1/ships</code> dengan body:</p>
+<figure class="formula"><pre><code>{&quot;name&quot;: &quot;  &quot;, &quot;loa&quot;: 0, &quot;dwt&quot;: -5, &quot;imo&quot;: &quot;90747&quot;}
+</code></pre></figure>
+<p>menghasilkan <code>422</code>:</p>
+<figure class="formula formula--data"><pre><code>{&quot;error&quot;: {&quot;code&quot;: &quot;VALIDATION_FAILED&quot;, &quot;fields&quot;: [
+  {&quot;path&quot;: &quot;name&quot;, &quot;message&quot;: &quot;Value error, Nama kapal tidak boleh kosong&quot;},
+  {&quot;path&quot;: &quot;loa&quot;,   &quot;message&quot;: &quot;Input should be greater than 0&quot;},
+  {&quot;path&quot;: &quot;dwt&quot;,   &quot;message&quot;: &quot;Input should be greater than 0&quot;},
+  {&quot;path&quot;: &quot;imo&quot;,   &quot;message&quot;: &quot;String should match pattern '^\\d{7}$'&quot;}
+]}}
+</code></pre></figure>
+<p>Aturan pada model di atas menentukan daftar ini; teks persisnya berasal dari Pydantic dan bisa berbeda antar versi.</p>
+<h3 class="subsec"><span class="h3num">20.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Validasi hanya di klien.</strong> <code>curl</code> melewati semuanya. Server wajib memvalidasi ulang.</li>
+<li><strong>Rentang tanpa batas atas.</strong> <code>loa: float = Field(gt=0)</code> menerima <code>1e9</code>; tambahkan <code>le</code>.</li>
+<li><strong><code>float</code> untuk uang.</strong> Galat pembulatan. Pakai <code>Decimal</code> atau integer sen.</li>
+<li><strong>Pesan galat memuat nilai internal.</strong> Jangan kirim query SQL atau path berkas.</li>
+<li><strong><code>extra="ignore"</code> (default) pada input.</strong> Field salah ketik dibuang diam-diam. Pakai <code>forbid</code> untuk endpoint tulis.</li>
+<li><strong>Validasi setelah menyentuh basis data.</strong> Periksa dulu, baru tulis; jangan buat baris lalu menghapusnya.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">20.7</span> Limitasi</h3>
+<ul>
+<li>Pydantic memeriksa bentuk dan rentang, bukan kebenaran domain (apakah kapal itu benar-benar ada).</li>
+<li>Batas yang tepat berasal dari aturan teknik dan kode yang berlaku, bukan dari contoh modul.</li>
+<li>Validasi tetap bisa dilewati jika ada jalur tulis lain (skrip migrasi, admin langsung di basis data).</li>
+</ul>
+<hr>
+<h2 class="sec">§21. CI/CD</h2>
+<h3 class="subsec"><span class="h3num">21.1</span> Intuisi</h3>
+<p>CI (continuous integration) membuktikan setiap perubahan lolos uji sebelum digabung. CD (continuous delivery/deployment) mengirim hasil yang lolos ke server. Tanpa pipeline, "sudah dites di laptop" adalah satu-satunya jaminan.</p>
+<h3 class="subsec"><span class="h3num">21.2</span> Tahap pipeline</h3>
+<figure class="formula"><pre><code>lint ──&gt; typecheck ──&gt; test ──&gt; build image ──&gt; scan ──&gt; deploy staging ──&gt; deploy production
+murah  ───────────────────────────────  mahal  ────────────────────────────&gt;
+</code></pre></figure>
+<p>Urutkan dari yang termurah dan tercepat. Kegagalan pada lint seharusnya menghentikan pipeline sebelum 300 detik uji dijalankan.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Alat contoh</th>
+<th>Gagal berarti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lint</td>
+<td><code>ruff</code>, <code>eslint</code></td>
+<td>gaya dan bug dangkal</td>
+</tr>
+<tr>
+<td>typecheck</td>
+<td><code>mypy</code>, <code>tsc --noEmit</code></td>
+<td>kontrak tipe rusak</td>
+</tr>
+<tr>
+<td>test</td>
+<td><code>pytest</code>, <code>vitest</code></td>
+<td>perilaku berubah</td>
+</tr>
+<tr>
+<td>build</td>
+<td><code>docker build</code></td>
+<td>image tidak terbentuk</td>
+</tr>
+<tr>
+<td>scan</td>
+<td><code>trivy</code></td>
+<td>kerentanan dependensi</td>
+</tr>
+<tr>
+<td>deploy</td>
+<td><code>docker compose</code> / orchestrator</td>
+<td>rilis gagal</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">21.3</span> GitHub Actions</h3>
+<figure class="formula formula--data"><pre><code># .github/workflows/ci.yml
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: mypy app
+      - run: pytest -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t naval-api:${{ github.sha }} .
+      - run: docker save naval-api:${{ github.sha }} | gzip &gt; image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image
+          path: image.tar.gz
+</code></pre></figure>
+<p><code>needs: test</code> membuat job <code>build</code> hanya berjalan bila uji lolos. Image ditandai <code>github.sha</code> agar rilis dapat ditelusuri ke commit.</p>
+<h3 class="subsec"><span class="h3num">21.4</span> Docker build di pipeline</h3>
+<figure class="formula formula--data"><pre><code>FROM python:3.12-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+FROM base AS builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+FROM base AS runtime
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY app ./app
+RUN useradd --create-home --uid 10001 appuser
+USER appuser
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre></figure>
+<p>Dependensi dipasang sebelum salinan kode agar layer cache tidak gugur setiap kali satu berkas berubah.</p>
+<h3 class="subsec"><span class="h3num">21.5</span> Contoh Deploy</h3>
+<figure class="formula formula--data"><pre><code>  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: image
+      - run: gunzip -c image.tar.gz | docker load
+      - run: docker compose -f compose.prod.yml up -d --no-deps api
+</code></pre></figure>
+<p>Langkah <code>if</code> memastikan deploy hanya dari <code>main</code>; pull request hanya diuji.</p>
+<h3 class="subsec"><span class="h3num">21.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Uji dijalankan setelah build.</strong> Image dibangun untuk kode yang belum terbukti. Perbaiki urutan.</li>
+<li><strong><code>latest</code> sebagai tag.</strong> Rollback jadi menebak. Pakai <code>sha</code> atau tag versi.</li>
+<li><strong>Secret ditulis di YAML.</strong> Riwayat Git menyimpannya selamanya. Pakai <code>secrets</code> milik CI.</li>
+<li><strong>Pipeline tanpa cache.</strong> Setiap commit memasang ulang semuanya. Pakai cache <code>pip</code>/<code>npm</code> dan layer Docker.</li>
+<li><strong>Deploy otomatis dari semua branch.</strong> Satu push salah langsung sampai produksi.</li>
+<li><strong>Tidak ada langkah rollback.</strong> Deploy gagal meninggalkan keadaan setengah jadi.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">21.7</span> Limitasi</h3>
+<ul>
+<li>Contoh YAML memakai nama action dan versi yang lazim; versi persis dapat berubah. Periksa dokumentasi resmi sebelum dipakai.</li>
+<li>Pipeline di modul ini tidak menjalankan uji integrasi dengan basis data nyata; itu tahap tambahan.</li>
+<li>Waktu pipeline nyata bergantung mesin dan cache; angka durasi tidak diklaim di sini.</li>
+</ul>
+<hr>
+<h2 class="sec">§22. Deployment</h2>
+<h3 class="subsec"><span class="h3num">22.1</span> Intuisi</h3>
+<p>Menjalankan kode di laptop adalah satu hal; menjalankannya sebagai layanan yang hidup 24 jam adalah hal lain. Deployment menyelesaikan empat masalah: proses yang tidak mati sendiri, akses aman dari luar, pembatasan sumber daya, dan cara tahu layanan sehat.</p>
+<h3 class="subsec"><span class="h3num">22.2</span> Docker produksi</h3>
+<p>Empat syarat minimum: proses bukan root, healthcheck, batas memori/CPU, dan basis image ringan.</p>
+<figure class="formula formula--data"><pre><code>FROM python:3.12-slim AS runtime
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    &amp;&amp; useradd --create-home --uid 10001 appuser
+
+COPY app ./app
+
+# image read-only untuk proses
+RUN chown -R appuser:appuser /app
+USER appuser
+
+ENV PYTHONUNBUFFERED=1 PORT=8000
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+  CMD [&quot;python&quot;, &quot;-c&quot;, &quot;import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)&quot;]
+
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code># compose.prod.yml
+services:
+  api:
+    image: naval-api:${TAG}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [&quot;no-new-privileges:true&quot;]
+    deploy:
+      resources:
+        limits:
+          cpus: &quot;1.0&quot;
+          memory: 512M
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+    networks: [edge]
+    expose: [&quot;8000&quot;]
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: [&quot;443:443&quot;, &quot;80:80&quot;]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api]
+    networks: [edge]
+
+networks:
+  edge:
+volumes:
+  caddy_data:
+</code></pre></figure>
+<p><code>expose</code> tidak membuka port ke host; hanya <code>proxy</code> yang mendengarkan <code>443</code>. <code>read_only: true</code> mencegah penulisan tak terduga ke sistem berkas container.</p>
+<h3 class="subsec"><span class="h3num">22.3</span> Reverse proxy dan TLS</h3>
+<figure class="formula formula--data"><pre><code>api.example.com {
+    encode gzip
+    reverse_proxy api:8000
+    header {
+        Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;
+        X-Content-Type-Options &quot;nosniff&quot;
+        Referrer-Policy &quot;no-referrer&quot;
+    }
+}
+</code></pre></figure>
+<p>Caddy mengambil sertifikat Let's Encrypt otomatis. Keuntungan proxy di depan aplikasi: terminasi TLS, header keamanan, batas ukuran body, dan pembatasan laju di satu tempat.</p>
+<p>Aturan TLS yang tidak boleh dilanggar:</p>
+<ul>
+<li>HTTPS saja; HTTP dialihkan (301).</li>
+<li>HSTS setelah HTTPS terbukti stabil di semua subdomain.</li>
+<li>Protokol lama (TLS 1.0/1.1) dimatikan.</li>
+<li>Sertifikat dipantau kedaluwarsanya; kedaluwarsa = layanan mati bagi klien.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">22.4</span> Contoh urutan rilis</h3>
+<figure class="formula formula--data"><pre><code>docker build -t naval-api:1.4.2 .
+docker compose -f compose.prod.yml pull proxy
+TAG=1.4.2 docker compose -f compose.prod.yml up -d --no-deps api
+docker compose -f compose.prod.yml ps          # cek status dan health
+curl -fsS https://api.example.com/health       # cek dari luar
+</code></pre></figure>
+<p>Bila health gagal, tag sebelumnya dikembalikan:</p>
+<figure class="formula"><pre><code>TAG=1.4.1 docker compose -f compose.prod.yml up -d --no-deps api
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">22.5</span> Common mistakes</h3>
+<ol>
+<li><strong>Jalan sebagai root.</strong> Satu celah menjadi akses penuh ke container. Perbaiki dengan <code>USER</code>.</li>
+<li><strong>Tanpa healthcheck.</strong> Orchestrator mengira container hidup padahal proses menggantung.</li>
+<li><strong>Tanpa batas memori.</strong> Satu kebocoran memori menghabiskan host. Perbaiki dengan <code>deploy.resources.limits</code>.</li>
+<li><strong>Port aplikasi dibuka langsung ke host.</strong> Proxy terlewati, header keamanan hilang. Perbaiki dengan <code>expose</code> + jaringan internal.</li>
+<li><strong>TLS dipasang di aplikasi, bukan proxy.</strong> Sertifikat tersebar di banyak tempat. Pusatkan di proxy.</li>
+<li><strong><code>.env</code> ikut ke image.</strong> Rahasia tertanam di layer. Pakai secret atau env saat runtime.</li>
+<li><strong>Deploy tanpa cara rollback.</strong> Tag sebelumnya harus selalu tersedia.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">22.6</span> Limitasi</h3>
+<ul>
+<li>Contoh Caddy dan Docker Compose adalah konfigurasi dasar; produksi nyata butuh orkestrasi, backup, dan pemantauan terpisah.</li>
+<li>Batas 512 MB dan 1 CPU adalah contoh; nilai sebenarnya berasal dari pengukuran beban.</li>
+<li><code>read_only: true</code> bisa mematahkan aplikasi yang menulis ke direktori kerja; siapkan <code>tmpfs</code> atau volume yang tepat.</li>
+</ul>
+<hr>
+<h2 class="sec">§23. Logging dan Monitoring</h2>
+<h3 class="subsec"><span class="h3num">23.1</span> Intuisi</h3>
+<p>Sistem yang tidak bisa diamati tidak bisa diperbaiki. Tiga pilar: log (apa yang terjadi), metrik (seberapa banyak), jejak (di mana waktu habis). Modul ini membahas log dan metrik; jejak (tracing) dibahas di tempat lain.</p>
+<h3 class="subsec"><span class="h3num">23.2</span> Structured logging</h3>
+<p>Log terstruktur adalah JSON satu baris per kejadian, bukan kalimat bebas. Kalimat sulit di-query; field mudah.</p>
+<figure class="formula formula--data"><pre><code>import json, logging, sys, time
+
+class JsonFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -&gt; str:
+        payload = {
+            &quot;ts&quot;: time.strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;, time.gmtime(record.created)),
+            &quot;level&quot;: record.levelname,
+            &quot;logger&quot;: record.name,
+            &quot;msg&quot;: record.getMessage(),
+        }
+        for key in (&quot;request_id&quot;, &quot;method&quot;, &quot;path&quot;, &quot;status&quot;, &quot;duration_ms&quot;, &quot;user_id&quot;):
+            value = getattr(record, key, None)
+            if value is not None:
+                payload[key] = value
+        if record.exc_info:
+            payload[&quot;exc&quot;] = self.formatException(record.exc_info)
+        return json.dumps(payload, ensure_ascii=False)
+
+handler = logging.StreamHandler(sys.stdout)
+handler.setFormatter(JsonFormatter())
+logging.basicConfig(level=logging.INFO, handlers=[handler])
+log = logging.getLogger(&quot;naval.api&quot;)
+
+log.info(&quot;ship fetched&quot;, extra={&quot;request_id&quot;: &quot;a1b2&quot;, &quot;path&quot;: &quot;/api/v1/ships/12&quot;, &quot;status&quot;: 200, &quot;duration_ms&quot;: 12})
+</code></pre></figure>
+<p>Hasil satu baris:</p>
+<figure class="formula"><pre><code>{&quot;ts&quot;:&quot;2026-12-09T04:15:02Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;logger&quot;:&quot;naval.api&quot;,&quot;msg&quot;:&quot;ship fetched&quot;,&quot;request_id&quot;:&quot;a1b2&quot;,&quot;path&quot;:&quot;/api/v1/ships/12&quot;,&quot;status&quot;:200,&quot;duration_ms&quot;:12}
+</code></pre></figure>
+<p>Aturan isi log: jangan catat kata sandi, token, nomor kartu, atau isi berkas pengguna. Catat id, bukan data.</p>
+<h3 class="subsec"><span class="h3num">23.3</span> Log level</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Dipakai untuk</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEBUG</td>
+<td>detail pengembangan</td>
+<td>nilai query, payload</td>
+</tr>
+<tr>
+<td>INFO</td>
+<td>kejadian normal</td>
+<td>permintaan selesai, tugas berjalan</td>
+</tr>
+<tr>
+<td>WARNING</td>
+<td>tidak normal tetapi tertangani</td>
+<td>retry, validasi ditolak, kuota hampir habis</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>operasi gagal</td>
+<td>basis data tidak terjangkau</td>
+</tr>
+<tr>
+<td>CRITICAL</td>
+<td>layanan tidak bisa jalan</td>
+<td>konfigurasi wajib hilang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Produksi umumnya <code>INFO</code>. <code>DEBUG</code> dinyalakan sementara lewat flag, bukan permanen, karena biaya dan risiko kebocoran data.</p>
+<h3 class="subsec"><span class="h3num">23.4</span> Metrik</h3>
+<p>Empat jenis metrik Prometheus:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Sifat</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counter</td>
+<td>hanya naik</td>
+<td><code>http_requests_total</code></td>
+</tr>
+<tr>
+<td>Gauge</td>
+<td>naik turun</td>
+<td><code>db_connections_open</code></td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td>distribusi dalam bucket</td>
+<td><code>http_request_duration_seconds</code></td>
+</tr>
+<tr>
+<td>Summary</td>
+<td>kuantil di klien</td>
+<td>jarang dipakai untuk layanan bersama</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST
+from fastapi import FastAPI, Response
+import time
+
+REQUESTS = Counter(&quot;http_requests_total&quot;, &quot;Jumlah permintaan&quot;, [&quot;method&quot;, &quot;path&quot;, &quot;status&quot;])
+LATENCY = Histogram(&quot;http_request_duration_seconds&quot;, &quot;Durasi permintaan&quot;, [&quot;path&quot;])
+INFLIGHT = Gauge(&quot;http_inflight_requests&quot;, &quot;Permintaan berjalan&quot;)
+
+app = FastAPI()
+
+@app.middleware(&quot;http&quot;)
+async def observe(request, call_next):
+    INFLIGHT.inc()
+    start = time.perf_counter()
+    try:
+        response = await call_next(request)
+    finally:
+        INFLIGHT.dec()
+    path = request.url.path
+    REQUESTS.labels(request.method, path, str(response.status_code)).inc()
+    LATENCY.labels(path).observe(time.perf_counter() - start)
+    return response
+
+@app.get(&quot;/metrics&quot;)
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+</code></pre></figure>
+<p>Label harus berbatas nilai. <code>user_id</code> sebagai label akan meledakkan jumlah deret waktu; pakai <code>path</code> yang sudah dinormalisasi (<code>/ships/{id}</code>), bukan path mentah.</p>
+<h3 class="subsec"><span class="h3num">23.5</span> Health endpoint</h3>
+<p>Tiga endpoint berbeda, jangan digabung:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Pertanyaan</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health/live</code></td>
+<td>proses masih hidup?</td>
+<td><code>200</code> tanpa cek dependensi</td>
+</tr>
+<tr>
+<td><code>/health/ready</code></td>
+<td>siap menerima trafik?</td>
+<td><code>200</code> hanya jika basis data dan cache terjangkau</td>
+</tr>
+<tr>
+<td><code>/health/startup</code></td>
+<td>inisialisasi selesai?</td>
+<td><code>200</code> setelah model/indeks dimuat</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>@app.get(&quot;/health/live&quot;)
+def live():
+    return {&quot;status&quot;: &quot;ok&quot;}
+
+@app.get(&quot;/health/ready&quot;)
+def ready():
+    checks = {&quot;db&quot;: ping_db(), &quot;cache&quot;: ping_cache()}
+    ok = all(checks.values())
+    return Response(
+        content=json.dumps({&quot;status&quot;: &quot;ok&quot; if ok else &quot;degraded&quot;, &quot;checks&quot;: checks}),
+        status_code=200 if ok else 503,
+        media_type=&quot;application/json&quot;,
+    )
+</code></pre></figure>
+<p><code>live</code> yang ikut memeriksa basis data menyebabkan container di-restart berulang saat basis data sedang pulih. Itu memperburuk gangguan.</p>
+<h3 class="subsec"><span class="h3num">23.6</span> Contoh: dari log ke keputusan</h3>
+<figure class="formula formula--data"><pre><code>INFO  ship fetched   duration_ms=12   status=200
+INFO  ship fetched   duration_ms=18   status=200
+WARN  slow request   duration_ms=2400 path=/api/v1/ships
+ERROR db timeout     request_id=a1b2  duration_ms=5000
+</code></pre></figure>
+<p>Kesimpulan yang sah: satu permintaan lambat dan satu kegagalan basis data, keduanya dapat ditelusuri lewat <code>request_id</code>. Kesimpulan yang tidak sah: "server lambat" secara umum, karena hanya dua kejadian.</p>
+<h3 class="subsec"><span class="h3num">23.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Log kalimat bebas.</strong> Tidak bisa di-query. Perbaiki dengan JSON dan field tetap.</li>
+<li><strong>Data sensitif di log.</strong> Token dan kata sandi tersimpan lama. Perbaiki dengan filter dan allow-list field.</li>
+<li><strong><code>print</code> alih-alih logger.</strong> Tidak ada level, tidak ada waktu, tidak ada konteks.</li>
+<li><strong>Label metrik tak berbatas.</strong> Ribuan deret waktu menghabiskan memori Prometheus. Batasi nilai label.</li>
+<li><strong>Health check yang memeriksa semua dependensi.</strong> Restart loop saat dependensi sedang pulih.</li>
+<li><strong><code>/metrics</code> terbuka ke internet.</strong> Bisa membocorkan struktur internal. Batasi ke jaringan internal.</li>
+<li><strong>Tanpa <code>request_id</code>.</strong> Log dari satu permintaan tidak bisa disatukan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">23.8</span> Limitasi</h3>
+<ul>
+<li>Prometheus, Grafana, dan Caddy adalah contoh; modul ini tidak menjalankan stack pemantauan.</li>
+<li>Ambang latensi dan memori harus berasal dari SLO, bukan dari angka contoh.</li>
+<li>Metrik tidak menggantikan log atau tracing; ketiganya menjawab pertanyaan berbeda.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. Background Tasks (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Hitungan berat (Psh, FEA) jangan block API response. Background = async, hasil via callback/polling.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Celery / RQ Concept</h3>
+<p>Queue (Redis) → worker proses → callback/DB update. @shared_task def calc_psh(L,B,T,Cb): return Rtot*V/0.85. calc_psh.delay(120,20,8,0.7) → task_id, poll /status/{task_id}.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Common Mistakes</h3>
+<ol>
+<li>Task idempotent (retry aman) 2. Deadline task (jangan selamanya) 3. Monitor queue depth</li>
+</ol>
+<hr>
+<h2 class="sec">§17. Caching (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Hitung sekali, simpan, reuse. Ship parameter jarang berubah → cache efektif.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Cache Layers</h3>
+<p>L1 in-mem (fast, per-process), L2 Redis (shared, persistent), L3 DB. Invalidation: TTL atau event.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Contoh</h3>
+<p>Cache key: psh:L{L}:B{B}:T{T}:Cb{Cb}, TTL 1 jam, miss hitung, store, return.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Common Mistakes</h3>
+<ol>
+<li>Cache stampede (banyak miss samaan) → lock/semaphore 2. Invalidation terlambat</li>
+</ol>
+<hr>
+<h2 class="sec">§18. API Testing (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>Test API = endpoint + status code + response body. FastAPI TestClient.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> Unit (respx/httpx)</h3>
+<p>Test handler tanpa server. TestClient(app) POST /api/ships {L:120,B:20,T:8,Cb:0.7} expect 200.</p>
+<h3 class="subsec"><span class="h3num">18.3</span> Integration</h3>
+<p>Test全流程 (API → DB → calc). Hapus data setelah test.</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Common Mistakes</h3>
+<ol>
+<li>Test depend order 2. Data tidak di-cleanup 3. Assert response, bukan implementation</li>
+</ol>
+<hr>
+<h2 class="sec">§19. Error Tracking (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">19.1</span> Intuisi</h3>
+<p>Error produksi tidak muncul di log dev. Butuh error tracking (Sentry, AppSignal).</p>
+<h3 class="subsec"><span class="h3num">19.2</span> Strategi</h3>
+<p>Central handler (exception → log + alert), error boundary (React), retry (transient). FastAPI @app.exception_handler.</p>
+<h3 class="subsec"><span class="h3num">19.3</span> Common Mistakes</h3>
+<ol>
+<li>Log semua (noise) 2. Tidak alert kritis 3. Error message bocor sensitive data</li>
+</ol>
+<hr>
+<h2 class="sec">§20. Backup + Recovery (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">20.1</span> Intuisi</h3>
+<p>Backup = salinan data. Recovery = bisa balik. 3-2-1: 3 kopi, 2 media, 1 offsite.</p>
+<h3 class="subsec"><span class="h3num">20.2</span> PostgreSQL</h3>
+<p>pg_dump -Fc db &gt; backup.pg (full, daily, 7 hari), pg_restore -d db backup.pg (restore test, quarterly).</p>
+<h3 class="subsec"><span class="h3num">20.3</span> Common Mistakes</h3>
+<ol>
+<li>Backup tanpa test restore 2. Backup sama lokasi (disk mati → hilang semua) 3. Tidak ada RPO/RTO</li>
+</ol>
+<hr>
+<h2 class="sec">§21. Performance Optimization (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">21.1</span> Intuisi</h3>
+<p>Optimize setelah profil (bukan tebakan). 80% bottleneck sering di DB/API, bukan compute.</p>
+<h3 class="subsec"><span class="h3num">21.2</span> Profiling</h3>
+<p>cProfile (Python): profile api.calc_psh(), top 10 func. Lihat: cumtime, ncalls.</p>
+<h3 class="subsec"><span class="h3num">21.3</span> Strategi</h3>
+<p>Caching, DB index, batch, async. Ukur sebelum/sesudah.</p>
+<h3 class="subsec"><span class="h3num">21.4</span> Common Mistakes</h3>
+<ol>
+<li>Optimize yang salah (prematua) 2. Tanpa baseline 3. Over-engineering</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

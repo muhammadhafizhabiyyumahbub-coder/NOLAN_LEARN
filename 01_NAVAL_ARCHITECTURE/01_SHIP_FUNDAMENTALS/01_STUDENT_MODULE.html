@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL 01 - SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>MODUL 01 - SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; MODUL 01 - SHIP FUND</span><span>NAV-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL 01 - SHIP FUNDAMENTALS &amp; INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance (Ch 1-2), MIT OCW 2.700 Principles of Naval Architecture (L1, L3-L4), IMO SOLAS/MARPOL. Daftar lengkap di <code>08_REFERENCES_AND_SOURCES.md</code>.</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Apa itu naval architecture</h3>
+<p><strong>Naval architecture (arsitektur kapal)</strong> adalah cabang teknik yang merancang kapal dan bangunan apung: menentukan bentuk lambung (hull form, yaitu badan kapal yang mengapung dan menyentuh air), memastikan kapal mengapung dan stabil, menghitung kekuatannya, dan memperkirakan tenaga penggeraknya.</p>
+<p>Kapal adalah salah satu struktur teknik tersulit yang dibuat manusia, karena tiga alasan:</p>
+<ol>
+<li><strong>Ia harus mengapung sekaligus memuat berat.</strong> Lambung baja seberat ribuan ton justru dirancang untuk mengangkut puluhan ribu ton muatan di atasnya. Ini bukan kontradiksi: gaya angkat air (buoyancy) bekerja pada volume lambung yang tercelup.</li>
+<li><strong>Ia bergerak di dua medium.</strong> Beban terbesar saat berlayar datang dari laut (gelombang, tekanan hidrostatik) dan dari mesin penggeraknya sendiri.</li>
+<li><strong>Tidak ada prototipe yang bisa disalin.</strong> Setiap kapal dirancang untuk satu misi, dan bentuk lambungnya adalah kompromi antara tuntutan yang saling bertentangan: volume muat besar, kecepatan, stabilitas, dan biaya. Kapal tanker dibuat "kotak" agar muat banyak; kapal penumpang dibuat ramping agar cepat dan nyaman. Kompromi ini diukur lewat parameter di §4 dan koefisien di §5.</li>
+</ol>
+<div class="callout callout--analogi"><strong>Analogi yang membantu (bukan pengganti definisi):</strong> pikirkan kapal sebagai "balon baja yang ditanam sebagian di air". Balon (lambung) berisi udara dan muatan; bagian yang tercelup menerima dorongan ke atas dari air. Ukuran bagian yang tercelup itulah yang kita ukur dengan parameter seperti <em>draft</em> dan <em>displacement</em> di bagian berikutnya. Analogi ini menerangkan <em>mengapa</em> kapal mengapung, tetapi angka sesungguhnya dihitung dengan hukum Archimedes (§7), bukan dari perasaan.</div>
+<h3 class="subsec"><span class="h3num">1.2</span> Mengapa pelajar pemula harus mulai dari sini</h3>
+<p>Semua topik naval architecture berikutnya berbicara dengan bahasa yang sama: LOA, LBP, B, T, Cb, displacement. Bab ship geometry, hydrostatics, dan stability semuanya memakai istilah ini. Modul ini menetapkan kosakatanya.</p>
+<h3 class="subsec"><span class="h3num">1.3</span> Notasi angka dan istilah</h3>
+<p>Angka dalam modul ini memakai koma untuk desimal dan titik untuk ribuan: 1,025 (massa jenis air laut) dan 20.000 (bobot mati dalam ton). Jangan mencampur kedua gaya dalam satu angka, dan jangan membaca titik sebagai desimal pada angka ribuan.</p>
+<p>Istilah asing ditulis miring pada kemunculan pertama, lalu diringkas di glosarium. Jika sebuah istilah muncul sebelum dijelaskan, ada rujukan ke bagian yang menjelaskannya.</p>
+<p><strong>Bahan pendamping:</strong> spesifikasi lima diagram (profil memanjang, pandangan atas, potongan melintang, pelabelan parameter, perbandingan jenis kapal) ada di <code>02_VISUAL_GUIDE.md</code>. Rujuk diagram itu saat membaca §3, §4, dan §8.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<p>Daftar lengkap 77 istilah ada di <code>07_GLOSSARY.md</code>. Berikut istilah inti yang dipakai di bab ini:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang keseluruhan</td>
+<td>Length overall (LOA)</td>
+<td>Jarak ujung haluan ke ujung buritan</td>
+</tr>
+<tr>
+<td>Panjang antara tegak</td>
+<td>Length between perpendiculars (LBP)</td>
+<td>Jarak antara garis tegak buritan (AP) dan garis tegak haluan (FP); garis tegak adalah garis vertikal acuan pada gambar rencana</td>
+</tr>
+<tr>
+<td>Lebar</td>
+<td>Beam / Breadth (B)</td>
+<td>Lebar terbesar lambung, diukur pada garis air</td>
+</tr>
+<tr>
+<td>Tinggi</td>
+<td>Depth (D)</td>
+<td>Tinggi lambung dari dasar (keel) ke geladak utama</td>
+</tr>
+<tr>
+<td>Sarat</td>
+<td>Draft / Draught (T)</td>
+<td>Jarak dasar lambung ke permukaan air</td>
+</tr>
+<tr>
+<td>Bobot mati</td>
+<td>Deadweight tonnage (DWT)</td>
+<td>Massa total yang boleh diangkut: muatan + bahan bakar + air + perlengkapan + awak</td>
+</tr>
+<tr>
+<td>Tonase kotor</td>
+<td>Gross tonnage (GT)</td>
+<td>Indeks volume ruang tertutup kapal</td>
+</tr>
+<tr>
+<td>Tonase bersih</td>
+<td>Net tonnage (NT)</td>
+<td>Indeks volume ruang yang bisa menghasilkan pendapatan</td>
+</tr>
+<tr>
+<td>Berat kosong</td>
+<td>Lightweight / Lightship</td>
+<td>Massa kapal siap berlayar tanpa muatan, bahan bakar, air, perlengkapan, dan awak</td>
+</tr>
+<tr>
+<td>Pemindahan</td>
+<td>Displacement (Δ)</td>
+<td>Massa air yang dipindahkan (= massa total kapal)</td>
+</tr>
+<tr>
+<td>Satuan setara 20 kaki</td>
+<td>Twenty-foot Equivalent Unit (TEU)</td>
+<td>Satuan kapasitas peti kemas; 1 TEU = satu peti kemas 20 kaki</td>
+</tr>
+<tr>
+<td>Simpul</td>
+<td>Knot (kn)</td>
+<td>Satuan kecepatan; 1 knot = 1 mil laut per jam</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Haluan</strong> adalah bagian depan kapal, <strong>buritan</strong> bagian belakang. Istilah arah kapal lainnya (port, starboard, forward, aft) dijelaskan di §8.</p>
+<hr>
+<h2 class="sec">3. Jenis Kapal (Ship Types)</h2>
+<p>Kapal kargo dirancang mengikuti muatannya; bentuk lambung, cara pemuatan, dan regulasinya berbeda per jenis. Kelima jenis di bawah mewakili sebagian besar armada niaga dunia dan dipilih karena paling sering dijumpai. Saat membaca cirinya, perhatikan satu pola: bentuk lambung selalu mengikuti muatan dan kecepatan yang dituntut.</p>
+<h3 class="subsec"><span class="h3num">3.1</span> Container ship (kapal peti kemas)</h3>
+<p>Kapal yang mengangkut peti kemas standar ISO; kapasitasnya diukur dalam TEU (lihat §2). Peti kemas ditumpuk di atas geladak dan di dalam palka (box-shaped holds).</p>
+<ul>
+<li><strong>Ciri:</strong> lambung relatif "kotak" (Cb, block coefficient, dijelaskan di §5.1; nilainya sekitar 0,6-0,7), tapi tetap cukup ramping agar cepat (kapal besar berlayar 18-24 knot). Deck terbuka lebar dengan <em>lashing bridge</em> untuk mengikat tumpukan peti.</li>
+<li><strong>Alasan bentuk:</strong> peti kemas berbentuk balok, jadi palka harus persegi. Karena itu container ship modern cenderung "blok" dibanding kapal kargo lain.</li>
+<li><strong>Ukuran khas:</strong> feeder 1.000-3.000 TEU, Panamax 4.000-5.000 TEU, Ultra Large Container Vessel (ULCV) 18.000-24.000 TEU (LOA bisa 399 m, B 61 m, T 16 m).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.2</span> Oil tanker (kapal tangki minyak)</h3>
+<p>Mengangkut minyak mentah atau produk kilang dalam tangki besar.</p>
+<ul>
+<li><strong>Ciri:</strong> Cb (block coefficient) sangat tinggi (0,80-0,85) karena muatan cair bisa mengisi seluruh ruang. Lambung hampir kotak. Kecepatan rendah (12-16 knot) karena muatan tidak butuh cepat.</li>
+<li><strong>Kelas ukuran:</strong> Aframax (80.000-120.000 DWT), Suezmax (~200.000 DWT), VLCC (Very Large Crude Carrier, 200.000-320.000 DWT), ULCC (&gt;320.000 DWT).</li>
+<li><strong>Regulasi:</strong> MARPOL Annex I (pencegahan pencemaran minyak). Tangki diatur lambung ganda (double hull) wajib sejak 1990-an.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.3</span> Bulk carrier (kapal curah)</h3>
+<p>Mengangkut muatan padat tanpa kemasan: bijih besi, batu bara, gandum, semen.</p>
+<ul>
+<li><strong>Ciri:</strong> Cb tinggi (0,75-0,85). Palka berbentuk corong (hopper) agar muatan mengalir keluar dengan gravitasi. Tutup palka besar dan kuat.</li>
+<li><strong>Kelas ukuran:</strong> Handysize (&lt;40.000 DWT), Panamax, Capesize (&gt;150.000 DWT, terlalu besar lewat Terusan Panama/Suez).</li>
+<li><strong>Regulasi:</strong> SOLAS Bab XII (persyaratan keselamatan tambahan untuk bulk carrier, lahir karena banyak kasus kapal jenis ini tenggelam). Definisi bulk carrier ada di SOLAS IX/1.6; persyaratan keselamatannya di Bab XII.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.4</span> Gas carrier (kapal pengangkut gas)</h3>
+<p>Mengangkut gas alam cair (LNG) atau gas minyak bumi cair (LPG) pada suhu sangat rendah (sekitar -163 derajat Celsius untuk LNG) atau tekanan tinggi.</p>
+<ul>
+<li><strong>Ciri:</strong> bagian paling mencolok adalah tangki kargo (cargo tanks) berbentuk bola atau membran yang menonjol di geladak. Insulasi tebal. Lambung relatif ramping.</li>
+<li><strong>Regulasi:</strong> IGC Code (International Gas Carrier Code) di bawah IMO.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.5</span> Passenger ship (kapal penumpang)</h3>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Shiptypes <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Perbandingan Lima Jenis Kapal (Ship Type Comparison)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Siluet skematik, bukan skala · rentang Cb dan kecepatan tipikal</text><line x1="40" y1="105" x2="360" y2="105" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 15 105 L 35 90 L 365 90 L 385 105 L 375 115 L 25 115 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="140" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="160" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="180" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="200" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="220" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="240" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="80" font-size="12" font-weight="700" fill="#0b2a4a">kapal peti kemas</text><text x="40" y="94" font-size="9" fill="#6b7a8d">(container ship)</text><text x="40" y="122" font-size="10" fill="#f08a24">Cb 0,60-0,70 · 18-24 kn</text><line x1="40" y1="175" x2="360" y2="175" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 175 L 18 160 L 382 160 L 402 175 L 392 185 L 8 185 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="150" font-size="12" font-weight="700" fill="#0b2a4a">kapal tangki minyak</text><text x="40" y="164" font-size="9" fill="#6b7a8d">(oil tanker)</text><text x="40" y="192" font-size="10" fill="#f08a24">Cb 0,80-0,85 · 12-16 kn</text><line x1="40" y1="245" x2="360" y2="245" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 0 245 L 20 230 L 380 230 L 400 245 L 390 255 L 10 255 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="220" font-size="12" font-weight="700" fill="#0b2a4a">kapal curah</text><text x="40" y="234" font-size="9" fill="#6b7a8d">(bulk carrier)</text><text x="40" y="262" font-size="10" fill="#f08a24">Cb 0,75-0,85</text><line x1="40" y1="315" x2="360" y2="315" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 315 L 18 300 L 382 300 L 402 315 L 392 325 L 8 325 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="290" font-size="12" font-weight="700" fill="#0b2a4a">kapal pengangkut gas</text><text x="40" y="304" font-size="9" fill="#6b7a8d">(gas carrier)</text><text x="40" y="332" font-size="10" fill="#f08a24">Cb 0,80-0,85</text><line x1="40" y1="385" x2="360" y2="385" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 10 385 L 30 370 L 370 370 L 390 385 L 380 395 L 20 395 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="150" y="348" width="100" height="22" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="360" font-size="12" font-weight="700" fill="#0b2a4a">kapal penumpang</text><text x="40" y="374" font-size="9" fill="#6b7a8d">(passenger ship)</text><text x="40" y="402" font-size="10" fill="#f08a24">Cb halus · cepat</text><text x="350.0" y="410" text-anchor="middle" font-size="9" fill="#6b7a8d">Siluet skematik, bukan skala. Nilai Cb dan kecepatan adalah rentang tipikal, bukan data satu kapal.</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+
+
+<p>Mengangkut manusia: feri, kapal pesiar (cruise), kapal cepat (fast ferry).</p>
+<ul>
+<li><strong>Ciri:</strong> prioritas pada keselamatan dan kenyamanan penumpang, bukan volume muatan. Banyak geladak, bangunan atas (superstructure) besar, dan lambung tinggi di atas air.</li>
+<li><strong>Stabilitas (GM):</strong> dicapai dengan lebar lambung (B/L besar) dan distribusi berat rendah. GM moderat (tidak terlalu kecil agar stabil, tidak terlalu besar agar guncangan tidak kasar).</li>
+<li><strong>Kenyamanan (separate dari stabilitas):</strong> laju guncangan (roll rate) ditentukan oleh GM dan moment inersia; stabilizer (fin/trimaran ballast) dipasang agar penumpang tidak mabuk meski GM sudah wajar. "Tidak mudah mabuk" adalah masalah <em>laju</em> guncangan, bukan nilai GM semata.</li>
+<li><strong>Regulasi:</strong> SOLAS (Safety of Life at Sea), paling ketat karena melibatkan nyawa banyak orang. Ro-Ro passenger ferry (kapal penumpang yang juga memuat kendaraan) punya pintu rampa di buritan.</li>
+</ul>
+<div class="callout callout--catatan"><div class="callout callout--catatan"><strong>Catatan IMO:</strong> Definisi resmi jenis kapal berdasarkan SOLAS dan MARPOL hanya berlaku untuk keperluan regulasi. Contohnya, SOLAS mendefinisikan <em>bulk carrier</em> sebagai kapal dengan struktur palka tunggal dan muatan curah kering. Untuk klasifikasi teknis, klasifikasi society seperti Lloyd's Register (IACS) memakai <em>type notation</em> yang lebih rinci.</div></div>
+<hr>
+<h2 class="sec">4. Parameter Utama Kapal (Principal Dimensions &amp; Parameters)</h2>
+<p>Lima jenis kapal tadi menunjukkan bahwa bentuk lambung berbeda-beda. Untuk membandingkannya secara angka, semua kapal harus diukur dengan parameter yang sama. Itulah isi bagian ini.</p>
+<p>Parameter utama dibagi tiga kelompok: <strong>dimensi geometri</strong>, <strong>parameter massa/volume</strong>, dan <strong>koefisien bentuk</strong>.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Dimensi geometri utama</h3>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Profile <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Profil Memanjang Lambung (Hull Side View)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal container contoh: LOA 300 m · LBP 285 m · B 40 m · D 24 m · T 15 m · F 9 m</text><path d="M 20 200 L 50 200 C 80 200, 100 140, 120 90 L 538 90 C 578 90, 608 140, 638 155 L 608 200 Z" fill="#1673b8" fill-opacity="0.12" stroke="#0b2a4a" stroke-width="1.5"/><rect x="40" y="55" width="90" height="35" fill="none" stroke="#6b7a8d" stroke-width="1"/><text x="85" y="78" text-anchor="middle" font-size="8" fill="#6b7a8d">bangunan atas</text><line x1="20" y1="140" x2="637.6470588235294" y2="140" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="637.6470588235294" y="136" text-anchor="end" font-size="9" fill="#f08a24">garis air (waterline)</text><line x1="10" y1="200" x2="647.6470588235294" y2="200" stroke="#6b7a8d" stroke-width="1"/><text x="10" y="212" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="20" y1="226" x2="637.6470588235294" y2="226" stroke="#0b2a4a" stroke-width="1.5"/><text x="328.8235294117647" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LOA = 300 m</text><line x1="27" y1="150" x2="27" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><line x1="630.6470588235294" y1="150" x2="630.6470588235294" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><text x="27" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">AP</text><text x="630.6470588235294" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">FP</text><text x="328.8235294117647" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LBP = 285 m</text><line x1="655.6470588235294" y1="200" x2="655.6470588235294" y2="140" stroke="#0b2a4a" stroke-width="1.5"/><text x="659.6470588235294" y="173.0" font-size="9" font-weight="700" fill="#0b2a4a">T = 15 m</text><line x1="689.6470588235294" y1="200" x2="689.6470588235294" y2="90" stroke="#0b2a4a" stroke-width="1.5"/><text x="693.6470588235294" y="148.0" font-size="9" font-weight="700" fill="#0b2a4a">D = 24 m</text><line x1="729.6470588235294" y1="140" x2="729.6470588235294" y2="90" stroke="#f08a24" stroke-width="1.5"/><text x="733.6470588235294" y="118.0" font-size="9" font-weight="700" fill="#f08a24">F = 9 m</text><text x="26" y="292" font-size="9" fill="#6b7a8d">buritan (stern)</text><text x="637.6470588235294" y="292" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (bow)</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+
+
+<p>Setiap dimensi punya <strong>definisi pengukuran</strong> yang tepat, karena salah memilih acuan merusak seluruh perhitungan berikutnya. Bentuk dan posisi setiap dimensi digambar di Diagram 1 sampai 3 <code>02_VISUAL_GUIDE.md</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Simbol</th>
+<th>Nama</th>
+<th>Definisi</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LOA</strong></td>
+<td>Length overall</td>
+<td>Jarak horizontal ujung terdepan (haluan) ke ujung terbelakang (buritan), termasuk tonjolan</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>LBP</strong></td>
+<td>Length between perpendiculars</td>
+<td>Jarak antara garis tegak buritan (AP, After Perpendicular) dan garis tegak haluan (FP, Fore Perpendicular). AP biasanya di poros kemudi; FP di perpotongan linggi haluan dengan garis air musim panas</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>LWL</strong></td>
+<td>Length on waterline</td>
+<td>Panjang lambung pada garis air tertentu</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Beam / Breadth</td>
+<td>Lebar terbesar lambung. <strong>Breadth moulded</strong> diukur antara sisi luar rangka (bukan pelat), pada garis air</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Depth</td>
+<td>Tinggi dari garis dasar (baseline, biasanya top of keel) ke sisi atas geladak utama di tengah kapal</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Draft / Draught</td>
+<td>Jarak vertikal dari dasar lambung ke garis air. Kadang ditulis <em>d</em></td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Freeboard</td>
+<td>Jarak vertikal dari garis air ke geladak lambung timbul (freeboard deck)</td>
+<td>m</td>
+</tr>
+<tr>
+<td><strong>Air draft</strong></td>
+<td>-</td>
+<td>Jarak dari permukaan air ke titik tertinggi kapal (untuk lewat jembatan)</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead-in"><strong>Asumsi pengukuran:</strong>
+- <strong>Moulded</strong> berarti diukur ke sisi luar rangka, bukan ke permukaan pelat luar. Istilah ini muncul terus di brosur dan buku; salah tafsir menggeser semua dimensi.
+- Nilai L, B, D, T dihitung pada kondisi <em>moulded</em> (ke rangka, tanpa pelat) kecuali dinyatakan lain. Di industri, perbedaan moulded vs ekstrem bisa puluhan milimeter ke atas, signifikan untuk kapal besar.
+- LBP dipilih sebagai panjang acuan untuk hampir semua perhitungan hidrostatik karena posisinya tetap terhadap bentuk lambung.
+- LOA selalu lebih besar dari atau sama dengan LBP. Hubungan LBP dengan LWL bergantung bentuk ujung: untuk kapal dengan overhang buritan dan haluan raked, LWL bisa sedikit lebih panjang dari LBP (khas <code>LBP ≈ 0,96-0,98 × LWL</code>). Gunakan LBP sebagai acuan hidrostatik karena posisinya tetap terhadap bentuk lambung. Jika LOA dipakai untuk perhitungan volume, hasilnya bias (lihat §5.1).</p>
+<p><strong>Hubungan:</strong> Freeboard = D − T (untuk geladak yang sama).</p>
+<div class="callout callout--contoh"><strong>Contoh kapal container acuan (dipakai di seluruh modul):</strong></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOA</td>
+<td>300 m</td>
+</tr>
+<tr>
+<td>LBP</td>
+<td>285 m</td>
+</tr>
+<tr>
+<td>B</td>
+<td>40 m</td>
+</tr>
+<tr>
+<td>D</td>
+<td>24 m</td>
+</tr>
+<tr>
+<td>T</td>
+<td>15 m</td>
+</tr>
+<tr>
+<td>Freeboard (D − T)</td>
+<td>9 m</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">4.2</span> Parameter massa dan volume</h3>
+<p><strong>Displacement (Δ, dibaca "delta")</strong></p>
+<ul>
+<li><strong>Definisi:</strong> massa total kapal, sama dengan massa air yang dipindahkan oleh bagian lambung yang tercelup. Satuan: ton (metrik), t.</li>
+<li><strong>Asumsi:</strong> berlaku hukum Archimedes (§7). Nilai Δ sama untuk semua titik acuan; yang berpindah hanyalah pusatnya (LCG, VCG).</li>
+</ul>
+<p><strong>Lightweight / Lightship (berat kosong)</strong></p>
+<ul>
+<li><strong>Definisi:</strong> massa kapal siap berlayar tanpa muatan, bahan bakar, air, perlengkapan, dan awak.</li>
+<li>Satuan: t.</li>
+</ul>
+<p><strong>DWT (Deadweight Tonnage)</strong></p>
+<ul>
+<li><strong>Definisi:</strong> massa total yang boleh diangkut kapal pada sarat tertentu. Yaitu muatan + bahan bakar + minyak pelumas + air tawar &amp; ballast + perlengkapan + awak &amp; perlengkapannya.</li>
+<li><strong>Rumus:</strong> <code>DWT = Δ − lightweight</code> (pada sarat yang sama).</li>
+<li>Satuan: t. <strong>1 DWT = 1 metrik ton (bukan long ton)</strong>.</li>
+<li><strong>Analogi:</strong> lightweight = berat mobil kosong; DWT = daya angkut maksimal (penumpang + bagasi + bahan bakar).</li>
+</ul>
+<p><strong>GT (Gross Tonnage)</strong></p>
+<ul>
+<li><strong>Definisi:</strong> indeks <strong>volume</strong> semua ruang tertutup kapal, dihitung dengan rumus konvensi. <strong>GT BUKAN berat.</strong> Satuan: tidak berdimensi (dimensionless), meski dalam praktik disebut "ton" (bukan ton massa).</li>
+<li><strong>Rumus (International Convention on Tonnage Measurement of Ships, 1969):</strong>
+  <code>GT = K1 × V
+  K1 = 0,2 + 0,02 × log10(V)</code></li>
+<li><strong>Simbol:</strong> <code>V</code> = total volume seluruh ruang tertutup kapal, satuan m³. <code>K1</code> = faktor pengali (dimensionless). GT dimensionless. <code>log10</code> adalah logaritma basis 10, tersedia di kalkulator biasa.</li>
+<li><strong>Asumsi:</strong> V dihitung mengikuti aturan ruang tertutup ITC69 (tidak semua volume fisik dihitung; ada pengecualian). Nilai dibulatkan ke bawah ke bilangan bulat.</li>
+<li>GT dipakai untuk: biaya pelabuhan, registrasi, sertifikasi, gaji awak minimum.</li>
+</ul>
+<p><strong>NT (Net Tonnage)</strong></p>
+<ul>
+<li><strong>Definisi:</strong> indeks volume ruang yang secara ekonomi "produktif" (ruang muat, ruang penumpang). Juga dimensionless. Selalu NT ≤ GT.</li>
+<li><strong>Rumus (ITC69, disederhanakan untuk orientasi):</strong>
+  <code>NT = K2 × Vc × (4T/3D)² + K3 × (N1 + N2/10)</code>
+  dengan <code>Vc</code> = volume ruang kargo (m³), <code>T</code> = sarat (m), <code>D</code> = tinggi (m), <code>N1</code> = jumlah penumpang di kabin maksimum 8 tempat, <code>N2</code> = jumlah penumpang lain. <code>K2</code>, <code>K3</code> faktor tak berdimensi dengan batas tertentu.</li>
+<li><strong>Asumsi:</strong> rumus resmi punya batasan (NT tidak boleh lebih kecil dari 0,3 × GT). Rumus ini tidak perlu dihafal. Cukup pahami NT ≤ GT dan bahwa keduanya indeks volume, bukan berat.</li>
+</ul>
+<div class="callout callout--hati"><div class="callout callout--hati"><strong>Peringatan unit:</strong> DWT dan displacement memakai <strong>ton massa</strong>; GT dan NT memakai <strong>indeks volume</strong>. Menyamakan GT dengan berat ton adalah kesalahan paling umum pemula.</div></div>
+<h3 class="subsec"><span class="h3num">4.3</span> Tabel ringkas parameter kapal contoh</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOA</td>
+<td>300</td>
+<td>m</td>
+</tr>
+<tr>
+<td>LBP</td>
+<td>285</td>
+<td>m</td>
+</tr>
+<tr>
+<td>B</td>
+<td>40</td>
+<td>m</td>
+</tr>
+<tr>
+<td>D</td>
+<td>24</td>
+<td>m</td>
+</tr>
+<tr>
+<td>T</td>
+<td>15</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Freeboard</td>
+<td>9</td>
+<td>m</td>
+</tr>
+<tr>
+<td>DWT (contoh latihan brief)</td>
+<td>20.000</td>
+<td>t</td>
+</tr>
+<tr>
+<td>GT (orde besaran untuk kapal 300 m)</td>
+<td>sekitar 100.000</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">5. Koefisien Bentuk dan Besaran Hidrostatik Dasar</h2>
+<p>Dimensi di §4 hanya memberi ukuran kotak pembungkus. Dua kapal bisa punya L, B, dan T sama tetapi volume bagian yang tercelup berbeda. Koefisien bentuk mengukur selisih itu: <strong>seberapa penuh (full)</strong> lambung mengisi balok imajiner L × B × T. Semuanya dimensionless (tanpa satuan) dan bernilai antara 0 dan 1.</p>
+<p>Bagian ini mencampur dua kelompok besaran yang sering tertukar. §5.1 sampai §5.5 adalah koefisien bentuk murni tanpa satuan. §5.6 sampai §5.8 adalah besaran hidrostatik (KB, TPC, MCT) yang punya satuan dan dipakai untuk menghitung perubahan sarat serta trim.</p>
+<div class="callout callout--analogi"><strong>Analogi umum:</strong> ambil balok kaca sebesar L × B × T yang mengelilingi bagian lambung yang tercelup. Isi balok itu dengan air sampai penuh (volume = L·B·T). Lalu kembalikan lambung yang asli. Bandingkan volume air yang benar-benar "dimakan" lambung terhadap volume balok. Rasio itulah koefisien bentuk.</div>
+<h3 class="subsec"><span class="h3num">5.1</span> Cb - Block coefficient (koefisien blok)</h3>
+<p class="lead-in"><strong>Definisi:</strong> rasio volume displacement terhadap volume balok L·B·T.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>Cb = ∇ / (L × B × T)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>∇</code> (nabla) = volume displacement = volume bagian lambung yang tercelup (m³). Dibaca "del". <code>∇ = Δ / ρ</code>.
+- <code>L</code> = panjang acuan (m). <strong>Gunakan LBP secara konsisten</strong>; memakai LOA menurunkan Cb karena LOA lebih besar.
+- <code>B</code> = lebar moulded (m).
+- <code>T</code> = sarat moulded (m).
+- <code>Cb</code> = dimensionless.</p>
+<p class="lead-in"><strong>Asumsi:</strong>
+- L, B, T memakai acuan yang sama (moulded, LBP). Rumus <code>Cb = ∇/(L×B×T)</code> valid umum, tanpa asumsi bentuk lambung.
+- Nilai tipikal: kapal cepat (container, passenger) 0,55-0,70; kapal lambat bervolume besar (tanker, bulk) 0,75-0,85.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Cm - Midship section coefficient (koefisien penampang tengah)</h3>
+<p>Diperlukan sebagai jembatan ke Cp.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>Cm = Am / (B × T)
+</code></pre></figure>
+<ul>
+<li><code>Am</code> = luas penampang tengah kapal di bawah garis air (m²). <code>Cm</code> dimensionless. Nilai tipikal 0,85-0,99.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.3</span> Cp - Prismatic coefficient (koefisien prismatik)</h3>
+<p><strong>Definisi:</strong> rasio volume displacement terhadap volume prisma dengan penampang <code>Am</code> dan panjang <code>L</code>. Mengukur kemerataan distribusi volume sepanjang kapal.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>Cp = ∇ / (Am × L)   dan   Cp = Cb / Cm
+</code></pre></figure>
+<ul>
+<li><code>Cp</code> dimensionless. Nilai tipikal 0,55-0,80.</li>
+<li><strong>Asumsi:</strong> kedua rumus ekivalen hanya jika <code>Am</code> dan <code>L</code> memakai acuan yang sama seperti pada Cb.</li>
+<li><strong>Interpretasi Cp:</strong> Cp mengukur kemerataan distribusi volume <strong>sepanjang</strong> kapal.</li>
+<li><strong>Cp tinggi</strong> (mendekati 1): volume merata sampai ujung haluan dan buritan — lambung "penuh" di ujung (khas kapal lambat: tanker, bulk).</li>
+<li><strong>Cp rendah</strong>: volume terkonsentrasi di tengah, ujung haluan/buritan ramping (khas kapal cepat: container, passenger).</li>
+<li>Hubungan: <code>Cp = Cb/Cm</code>, jadi untuk Cb sama, lambung ujung ramping (Cm tinggi) memberi Cp rendah.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.4</span> CL / Cw / Cwp - Waterplane area coefficient (koefisien luas garis air)</h3>
+<p><strong>Definisi:</strong> rasio luas bidang garis air terhadap luas persegi L·B.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>CL = Cw = Cwp = Awp / (L × B)
+</code></pre></figure>
+<ul>
+<li><code>CL</code> dimensionless, tipikal 0,6-0,9. Kapal dengan CL tinggi berarti garis airnya "penuh" sampai ke haluan dan buritan (biasanya kapal lambat bertipe tanker/bulk).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.5</span> Cvp - Vertical prismatic coefficient (koefisien prismatik vertikal)</h3>
+<p><strong>Definisi:</strong> rasio volume displacement terhadap volume prisma dengan penampang bidang garis air <code>Awp</code> dan tinggi <code>T</code>. Mengukur kemerataan volume <strong>arah vertikal</strong>.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><div class="callout callout--catatan"><code>Cvp = ∇ / (Awp × T)   dan   Cvp = Cb / Cw
+</code></pre></figure>
+<ul>
+<li><code>Awp</code> = luas bidang garis air (waterplane area, m²). <code>Cw</code> = koefisien luas bidang garis air (§5.4). <code>Cvp</code> dimensionless, tipikal 0,5-0,8.</li>
+</ul>
+<div class="callout callout--catatan"><p><strong>Catatan notasi:</strong> <code>CL</code>, <code>Cw</code>, dan <code>Cwp</code> adalah nama berbeda untuk besaran yang sama (waterplane coefficient). Di referensi USNA EN400 sering ditulis <code>Cw</code>. <code>Cvp</code> (§5.5) berbeda: ia melibatkan tinggi <code>T</code>, sedangkan <code>Cw</code> melibatkan persegi <code>L×B</code>.</div></div>
+<p>Tiga besaran berikut bukan koefisien bentuk. Namanya sering muncul di lembar hidrostatik dan akan dipakai di modul Hydrostatics serta Stability, jadi diperkenalkan di sini sebagai pengenalan.</p>
+<h3 class="subsec"><span class="h3num">5.6</span> VCB (KB) - Vertical Center of Buoyancy</h3>
+<p class="lead-in"><strong>Definisi:</strong> posisi vertikal titik pusat gaya apung (center of buoyancy, titik B), diukur dari garis dasar (keel). Satuan: m. <strong>Bukan koefisien</strong>, melainkan posisi.</p>
+<p class="lead-in"><strong>Rumus dasar (definisi eksak, lewat integral):</strong></p>
+<figure class="formula"><p class="lead-in"><code>KB = (1/∇) ∫ z d∇
+</code></pre></figure>
+<ul>
+<li><code>z</code> = ketinggian elemen volume dari keel (m). Perhitungan eksak butuh integrasi bentuk lambung.</li>
+</ul>
+<p><strong>Rumus pendekatan empiris (Morrish):</strong></p>
+<figure class="formula"><p class="lead-in"><code>KB ≈ (T / 3) × (2,5 − Cb / Cw)
+</code></pre></figure>
+<ul>
+<li><strong>Asumsi:</strong> hanya perkiraan. Akurasi bergantung pada bentuk lambung; untuk desain profesional gunakan integrasi tabel hidrostatik, bukan rumus empiris ini.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.7</span> TPC - Tonnes Per Centimetre immersion</h3>
+<p><strong>Definisi:</strong> massa (ton) yang diperlukan untuk menambah sarat rata-rata sebesar 1 cm.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>TPC = (Awp × ρ) / 100
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>Awp</code> = luas bidang garis air pada sarat tersebut (m²).
+- <code>ρ</code> = massa jenis air (t/m³). Air laut 1,025; air tawar 1,000.
+- <code>TPC</code> = ton per cm (t/cm).</p>
+<p class="lead-in"><strong>Asumsi:</strong> untuk perubahan sarat kecil (1 cm), penampang bidang garis air dianggap tidak berubah (bangunan <em>wall-sided</em>). Untuk perpindahan besar (docking, pemuatan penuh), gunakan kurva hidrostatik.
+- Bentuk praktis untuk air laut: <code>TPC ≈ Awp / 97,56</code>.</p>
+<h3 class="subsec"><span class="h3num">5.8</span> MCT - Moment to Change Trim</h3>
+<p class="lead-in"><strong>Definisi:</strong> momen yang diperlukan untuk mengubah <em>trim</em> (perbedaan sarat haluan dan buritan) sebesar 1 cm.</p>
+<p class="lead-in"><strong>Rumus:</strong></p>
+<figure class="formula"><p class="lead-in"><code>MCT1cm = (Δ × GML) / (100 × L)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>Δ</code> = massa displacement (t).
+- <code>GML</code> = tinggi metasentrik memanjang, yaitu jarak dari titik berat G ke metasentra memanjang ML (longitudinal metacentric height, m). Untuk kapal biasa <code>GML ≈ BML</code>. Jari-jari metasentrik memanjang adalah <code>BML = IL / ∇</code>, dengan <code>IL</code> = momen inersia bidang garis air terhadap sumbu melintang (m⁴). (Catatan: referensi sering menulis MCT dan MCTC untuk hal sama.)
+- <code>L</code> = panjang acuan (m), gunakan LBP.
+- <code>MCT1cm</code> = t·m/cm.</p>
+<p class="lead-in"><strong>Asumsi:</strong> sudut trim kecil (mendekati linear), distribusi berat diketahui, dan <code>GML</code> dianggap konstan pada selang 1 cm.</p>
+<hr>
+<h2 class="sec">6. Satuan dan Konversi</h2>
+<p>Sejauh ini semua ukuran ditulis dalam meter dan ton metrik. Di lapangan, naval architecture memakai campuran satuan SI dan kebiasaan maritim: knot, mil laut, long ton, dan kaki. Kesalahan konversi adalah sumber error paling umum, jadi bagian ini diperlakukan sebagai alat wajib, bukan lampiran.</p>
+<h3 class="subsec"><span class="h3num">6.1</span> Tabel konversi</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Dari</th>
+<th>Ke</th>
+<th>Faktor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang</td>
+<td>1 nautical mile (nm)</td>
+<td>meter</td>
+<td>1852 m (eksak, IHO/IMO)</td>
+</tr>
+<tr>
+<td>Panjang</td>
+<td>1 nm</td>
+<td>kilometer</td>
+<td>1,852 km</td>
+</tr>
+<tr>
+<td>Panjang</td>
+<td>1 foot (ft)</td>
+<td>meter</td>
+<td>0,3048 m</td>
+</tr>
+<tr>
+<td>Panjang</td>
+<td>1 inch (in)</td>
+<td>meter</td>
+<td>0,0254 m</td>
+</tr>
+<tr>
+<td>Kecepatan</td>
+<td>1 knot (kn)</td>
+<td>meter/detik</td>
+<td>0,5144 m/s</td>
+</tr>
+<tr>
+<td>Kecepatan</td>
+<td>1 knot</td>
+<td>km/jam</td>
+<td>1,852 km/jam</td>
+</tr>
+<tr>
+<td>Massa</td>
+<td>1 metrik ton (t)</td>
+<td>kilogram</td>
+<td>1000 kg</td>
+</tr>
+<tr>
+<td>Massa</td>
+<td>1 long ton (LT)</td>
+<td>kilogram</td>
+<td>1.016,047 kg</td>
+</tr>
+<tr>
+<td>Massa</td>
+<td>1 long ton</td>
+<td>metrik ton</td>
+<td>1,016047 t</td>
+</tr>
+<tr>
+<td>Massa</td>
+<td>1 DWT</td>
+<td>metrik ton</td>
+<td>1 t (bukan long ton)</td>
+</tr>
+<tr>
+<td>Densitas</td>
+<td>ρ air laut</td>
+<td>kg/m³</td>
+<td>1025 (t/m³ = 1,025)</td>
+</tr>
+<tr>
+<td>Densitas</td>
+<td>ρ air tawar</td>
+<td>kg/m³</td>
+<td>1000 (t/m³ = 1,000)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">6.2</span> Asal angka konversi knot</h3>
+<p>1 knot didefinisikan sebagai 1 nautical mile per jam:</p>
+<figure class="formula"><p class="lead-in"><code>1 knot = 1852 m / 3600 s = 0,51444 m/s
+</code></pre></figure>
+<p><strong>Asumsi:</strong> definisi eksak memakai nm = 1852 m. Tidak ada pembulatan di sini; 0,5144 adalah hasil benar sampai 4 angka penting.</p>
+<hr>
+<h2 class="sec">7. Displacement dan Buoyancy (Dasar)</h2>
+<p>§5 memberi koefisien bentuk, §6 memberi satuan. Sekarang keduanya dipakai untuk menjawab pertanyaan paling dasar: mengapa baja seberat puluhan ribu ton bisa mengapung?</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Hukum Archimedes</h3>
+<p class="lead-in"><strong>Pernyataan:</strong> benda yang dicelupkan ke dalam fluida menerima gaya apung sebesar berat fluida yang dipindahkannya. Untuk kapal yang mengapung setimbang:</p>
+<figure class="formula"><p class="lead-in"><code>Δ = ρ × ∇
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>Δ</code> = massa displacement (t, atau kg bila memakai SI konsisten).
+- <code>ρ</code> = massa jenis air (t/m³ untuk sistem ton, atau kg/m³ untuk SI).
+- <code>∇</code> = volume bagian lambung yang tercelup (m³).</p>
+<p class="lead-in"><strong>Asumsi:</strong>
+- Kapal mengapung pada kesetimbangan: gaya apung = berat kapal.
+- Air dianggap tenang dan homogen (tidak ada arus atau lapisan densitas).</p>
+<div class="callout callout--analogi"><strong>Analogi:</strong> saat kapal memuat peti kemas, kapal turun (sarat naik) sampai berat tambahan terimbangi oleh tambahan volume air yang dipindahkan. Itulah sebabnya sarat dan displacement selalu bergerak bersama.</div>
+<h3 class="subsec"><span class="h3num">7.2</span> Perubahan densitas: dari air laut ke air tawar</h3>
+<p>Jika kapal berpindah dari air laut (ρ = 1,025) ke air tawar (ρ = 1,0), massa kapal tetap, tetapi karena air tawar "lebih ringan", lambung harus tercelup lebih dalam untuk memindahkan massa yang sama. Sarat naik. Inilah dasar <strong>FWA (Fresh Water Allowance)</strong>.</p>
+<figure class="formula"><p class="lead-in"><code>FWA (mm) = Δ / (4 × TPC)
+</code></pre></figure>
+<ul>
+<li><code>Δ</code> dalam ton, <code>TPC</code> dalam t/cm, hasil dalam mm. <strong>Asumsi:</strong> mendekati sarat kerja, TPC dianggap konstan (bangunan <em>wall-sided</em>, penampang bidang garis air tidak berubah pada selang kecil).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">7.3</span> Reserve buoyancy (cadangan daya apung)</h3>
+<p><strong>Definisi:</strong> volume lambung di atas garis air sampai geladak lambung timbul (freeboard deck, lihat §4.1), yang kedap air. Cadangan ini mencegah kapal tenggelam bila air tambahan masuk.</p>
+<div class="callout callout--analogi"><strong>Analogi:</strong> reserve buoyancy = tinggi dinding perahu karet di atas permukaan air. Makin tinggi, makin besar "cadangan" sebelum air masuk. Freeboard adalah ukuran fisiknya; load line (Plimsoll mark) menandai batas sarat maksimum legal yang menjaga reserve buoyancy tetap aman.</div>
+<hr>
+<h2 class="sec">8. Istilah Lambung (Hull, Bow, Stern, Keel, Port, Starboard)</h2>
+<p>§7 menjelaskan mengapa kapal bisa mengapung. Sekarang kita beri nama bagian-bagian lambung tempat semua besaran itu diukur. Istilah di bagian ini sudah dipakai sejak §2; kita bahas sekarang karena baru di sini ada gambar lambung untuk menempelkannya.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lambung</td>
+<td>Hull</td>
+<td>Badan kapal, struktur kedap air yang mengapung</td>
+</tr>
+<tr>
+<td>Haluan</td>
+<td>Bow</td>
+<td>Bagian depan kapal, yang memecah air</td>
+</tr>
+<tr>
+<td>Buritan</td>
+<td>Stern</td>
+<td>Bagian belakang kapal</td>
+</tr>
+<tr>
+<td>Lunas</td>
+<td>Keel</td>
+<td>Balok memanjang di dasar kapal, tulang punggung struktur</td>
+</tr>
+<tr>
+<td>Kiri</td>
+<td>Port</td>
+<td>Sisi kapal di kiri saat menghadap haluan</td>
+</tr>
+<tr>
+<td>Kanan</td>
+<td>Starboard</td>
+<td>Sisi kapal di kanan saat menghadap haluan</td>
+</tr>
+<tr>
+<td>Depan / muka</td>
+<td>Forward (fore)</td>
+<td>Arah menuju haluan</td>
+</tr>
+<tr>
+<td>Belakang</td>
+<td>Aft</td>
+<td>Arah menuju buritan</td>
+</tr>
+<tr>
+<td>Tengah kapal</td>
+<td>Midship / Amidships</td>
+<td>Titik tengah panjang LBP</td>
+</tr>
+<tr>
+<td>Geladak</td>
+<td>Deck</td>
+<td>Lantai/permukaan horizontal kapal</td>
+</tr>
+<tr>
+<td>Bangunan atas</td>
+<td>Superstructure</td>
+<td>Struktur di atas geladak utama (jembatan, akomodasi)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aturan menghafal port/starboard:</strong> "<strong>port</strong>" lebih pendek dan berisi huruf lebih sedikit, seperti sisi kiri; cara lain, kata "<strong>port</strong>" dan "<strong>left</strong>" sama-sama 4 huruf. Starboard selalu sisi kanan dari sudut pandang orang yang menghadap haluan.</p>
+<div class="callout callout--hati"><div class="callout callout--hati"><strong>Penting:</strong> port/starboard adalah istilah <strong>relatif</strong> terhadap orientasi kapal, bukan arah tetap di dunia. Ini sama seperti istilah kiri/kanan mobil yang berubah bila mobil berbalik.</div></div>
+<hr>
+<h2 class="sec">9. Contoh Pengerjaan</h2>
+<p>Tiga contoh perhitungan langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>. Kerjakan setelah §5 sampai §7; setiap contoh menyebut bagian modul yang dilatih:</p>
+<ol>
+<li>Menghitung <strong>Cb</strong> dari panjang, lebar, sarat, dan displacement.</li>
+<li><strong>Konversi satuan</strong>: knot ke m/s, nautical mile ke km.</li>
+<li>Menghitung <strong>DWT</strong> dari displacement dan lightweight.</li>
+</ol>
+<hr>
+<h2 class="sec">10. Studi Kasus: Membaca Spesifikasi Kapal Container</h2>
+<p>Bayangkan Anda menerima spesifikasi singkat sebuah kapal container:</p>
+<figure class="formula formula--data"><pre><code>LOA = 300 m, LBP = 285 m, B = 40 m, D = 24 m, T = 15 m
+DWT (latihan) = 20.000 t
+Air laut, ρ = 1,025 t/m³
+</code></pre></figure>
+<p>Pertanyaan: seberapa "penuh" bentuk lambungnya? Kita butuh Cb, yang menuntut volume displacement ∇. Jika kita diberi displacement massa, kita bisa menghitung ∇ = Δ/ρ, lalu Cb.</p>
+<p>Urutan berpikirnya: massa → volume → rasio. Hitungan lengkapnya ada di Contoh A <code>03_WORKED_EXAMPLES.md</code>, jadi di sini cukup pahami alurnya.</p>
+<p>Perhatikan juga bahwa Cb sangat sensitif pada pilihan L dan T. Dengan LBP dan T = 15 m (sarat penuh), Cb berbeda dari bila memakai LOA. Menyadari ini penting: angka Cb di brosur kapal selalu disertai kondisi (sarat berapa, acuan panjang apa).</p>
+<div class="callout callout--catatan"><strong>Batasan:</strong> angka DWT 20.000 t pada contoh ini tidak konsisten untuk kapal 300 m (lihat Catatan Kejujuran Angka di <code>00_MODULE_OVERVIEW.md</code>). Karena itu, contoh perhitungan di <code>03_WORKED_EXAMPLES.md</code> memakai data yang konsisten di dalam masing-masing soal, dan pembaca tidak boleh menyimpulkan angka tersebut sebagai karakteristik kapal nyata.</div>
+<p>Bandingkan hasil hitungmu dengan Contoh A. Jika berbeda, periksa dulu acuan panjang (LBP atau LOA) dan nilai sarat yang dipakai.</p>
+<hr>
+<h2 class="sec">11. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Menyamakan GT dengan berat.</strong>
+- Penyebab: satuan GT disebut "ton", sehingga dianggap massa.
+- Perbaikan: GT adalah <strong>indeks volume</strong> (dimensionless). Hanya DWT dan displacement yang berupa ton massa.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Mencampur LOA dan LBP di satu perhitungan.</strong>
+- Penyebab: keduanya sama-sama disebut "panjang".
+- Perbaikan: pilih satu acuan (biasanya LBP) dan pakai konsisten dari awal sampai akhir. Jika harus pindah, hitung ulang semua besaran yang bergantung L.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Lupa faktor densitas pada perhitungan displacement.</strong>
+- Penyebab: rumus dihafal sebagai Δ = volume, tanpa ρ.
+- Perbaikan: selalu tulis <code>Δ = ρ × ∇</code>. Untuk air laut ρ = 1,025 t/m³, bukan 1.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Salah konversi knot.</strong>
+- Penyebab: menganggap 1 knot = 1 km/jam.
+- Perbaikan: 1 knot = 1,852 km/jam = 0,5144 m/s. Selalu sebut satuan di setiap langkah.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Menganggap GT/NT/DWT bisa saling dijumlahkan.</strong>
+- Penyebab: tidak membedakan volume dan massa.
+- Perbaikan: GT, NT (volume) tidak boleh dijumlahkan dengan DWT, displacement (massa).</div>
+<hr>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li>Naval architecture merancang bentuk lambung agar kapal mengapung, stabil, kuat, dan efisien.</li>
+<li>Lima jenis kapal kargo/penumpang utama: container, tanker, bulk, gas carrier, passenger. Bentuk lambung mengikuti muatan.</li>
+<li>Dimensi utama: LOA, LBP, B, D, T (semua dalam meter). Freeboard = D − T.</li>
+<li>Parameter massa: displacement Δ, lightweight, DWT (Δ = lightweight + DWT). Satuan ton massa.</li>
+<li>Parameter volume (dimensionless): GT, NT. GT = K1·V. <strong>Bukan berat.</strong></li>
+<li>Koefisien bentuk: Cb = ∇/(L·B·T); Cp = Cb/Cm; Cvp = Cb/Cw; Cw = Awp/(L·B). Semuanya 0-1.</li>
+<li>Hidrostatik khusus: TPC = Awp·ρ/100; MCT1cm = Δ·GML/(100·L); KB ≈ (T/3)(2,5 − Cb/Cw).</li>
+<li>Displacement: Δ = ρ·∇ (Archimedes). Sarat dan displacement bergerak bersama.</li>
+<li>Port = kiri, starboard = kanan, diukur menghadap haluan (relatif terhadap kapal).</li>
+</ul>
+<hr>
+<h2 class="sec">13. Latihan</h2>
+<p>Latihan 4 level (basic, application, analysis, mini project) ada di <code>04_PRACTICE_QUESTIONS.md</code>. Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<!-- Catatan review (lihat 09_REVIEW_REPORT.md), belum diselesaikan: T-06 (rentang Cb container ganda, 0,6-0,7 di §3.1 vs 0,55-0,70 di §5.1), T-09 (batas faktor 4T/3D maksimum 1 pada rumus NT §4.2 belum ditulis). -->
+
+<p><em>Sumber: USNA EN400 (Ch 1-2), MIT OCW 2.700 (L1, L3-L4), IMO (SOLAS/MARPOL), ITC69. Detail dan tanggal verifikasi di <code>08_REFERENCES_AND_SOURCES.md</code>.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

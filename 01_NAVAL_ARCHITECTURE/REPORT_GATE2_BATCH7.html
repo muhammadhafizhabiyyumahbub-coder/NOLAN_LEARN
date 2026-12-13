@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAPORAN GATE 2 CONTENT - BATCH 7 (STRUCTURAL ENGINEERING DAN FEA)</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>LAPORAN GATE 2 CONTENT - BATCH 7 (STRUCTURAL ENGINEERING DAN FEA)</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; LAPORAN GATE 2 CONTE</span><span>GEN</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>LAPORAN GATE 2 CONTENT - BATCH 7 (STRUCTURAL ENGINEERING DAN FEA)</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pekerjaan</td>
+<td>GATE 2 CONTENT, 3 modul</td>
+</tr>
+<tr>
+<td>Kantor</td>
+<td>Kantor 1 (OpenCode)</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Raka (Penulis Kode &amp; Skrip Hitung)</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>SELESAI (GATE 2), modul berstatus DRAFT</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code>, <code>antislop-copywriting</code>, <code>ponytail</code> full. Tanpa skill UI (deliverable Markdown).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Modul yang Dihasilkan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Kode</th>
+<th>Isi</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10_SHIP_STRUCTURES_I/</code></td>
+<td>NAV-15 (I)</td>
+<td>Tegangan dan regangan, hogging/sagging, momen gelombang IACS UR S11, gaya lintang dan momen lentur, penampang midship, section modulus, tegangan geser</td>
+<td>00, 01, 03, 07, 10</td>
+</tr>
+<tr>
+<td><code>10_SHIP_STRUCTURES_II/</code></td>
+<td>NAV-15 (II)</td>
+<td>Pelat dan penegar, frame, tekuk (buckling) pelat, scantling, tebal minimum</td>
+<td>00, 01, 03, 07, 10</td>
+</tr>
+<tr>
+<td><code>11_FEA_INTRO/</code></td>
+<td>NAV-16</td>
+<td>Konsep FEA (mesh, node, elemen), syarat batas, tegangan von Mises, konvergensi mesh, pembacaan hasil, FreeCAD/Code_Aster</td>
+<td>00, 01, 03, 07, 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setiap modul: 5 file (<code>00_MODULE_OVERVIEW.md</code>, <code>01_STUDENT_MODULE.md</code>, <code>03_WORKED_EXAMPLES.md</code>, <code>07_GLOSSARY.md</code>, <code>10_MODULE_STATUS.md</code>). Total 15 file.</p>
+<h2 class="sec">Pekerjaan</h2>
+<ul>
+<li><code>01_STUDENT_MODULE.md</code>: prosa Bahasa Indonesia + istilah Inggris, konsep, contoh, studi kasus, kesalahan umum, latihan.</li>
+<li><code>03_WORKED_EXAMPLES.md</code>: format Diketahui / Rumus / Substitusi / Hasil + Cek, 3 contoh per modul.</li>
+<li><code>00_MODULE_OVERVIEW.md</code>, <code>07_GLOSSARY.md</code>: draf GATE 2/3.</li>
+<li><code>10_MODULE_STATUS.md</code>: checklist gate + tabel verifikasi angka + temuan terbuka.</li>
+</ul>
+<h2 class="sec">Alur Angka (satu kapal contoh, konsisten lintas modul)</h2>
+<p>Kapal contoh batch 1 (NAV-02): L 120 m, B 20 m, T 8 m, Cb 0,752, ∇ 14.432 m³, Δ 14.792,8 t.</p>
+<figure class="formula"><pre><code>Beban global (Structures I)
+  L, B, T, Cb  ──▶  C_W = 8,335  ──▶  M_WH = +342.982 kN·m ; M_WS = −383.407 kN·m
+                                        │
+Balok ekivalen                           ▼
+  q₀ = 603,3 kN/m  ──▶  Q_maks = 11.522 kN ; M_maks = 440.126 kN·m
+                                        │
+Penampang midship                       ▼
+  ΣA = 1,600 m² ; ȳ = 4,331 m ; I_NA = 24.936 m⁴
+  Z_deck = 5,341 ; Z_keel = 5,757  ──▶  σ_sag geladak = 71,8 MPa (tekan)  ←  nominal dipakai FEA
+                                        │
+Detail (Structures II)                  ▼
+  p = 50,3 kPa ; w = 120,7 kN/m  ──▶  M_frame = 362,0 kN·m  ──▶  Z 2.722 cm³ ; σ 133,0 MPa
+  tekuk geladak σ_cr = 167,6 MPa, util 0,43  ;  pelat dasar t_min 13,6 → 16 mm
+                                        │
+Verifikasi (FEA Intro)                  ▼
+  mesh 50→800 : 100,0 → 93,3 MPa (gap 0,21%) ; tangan 71,8 × 1,3 = 93,3 MPa
+  σ₁ = 144,0 ; σ₂ = 16,0 ; σ_vm = 136,7 &lt; 156,7 MPa (util 0,87)  ;  Σ reaksi = 3.000 kN (0)
+</code></pre></figure>
+<p>Angka dari tiap modul dipakai di modul berikutnya (nominal 71,8 MPa dan tebal pelat geladak 12 mm), sehingga rantai dari beban gelombang sampai verifikasi FEA dapat ditelusuri utuh.</p>
+<h2 class="sec">Verifikasi Angka</h2>
+<p>Seluruh angka dicek ulang lewat runtime hitung; cocok dengan file.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Butir hitung</th>
+<th>Kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 Structures I</td>
+<td>21</td>
+<td>C_W 8,335; M_WH +342.982 kN·m; M_WS −383.407 kN·m; q₀ 603,3 kN/m; Q 11.522 kN; M 440.126 kN·m; ΣA 1,600 m²; ȳ 4,331 m; I_NA 24.936 m⁴; Z_deck 5,341; Z_keel 5,757; σ hog 64,2/59,6; σ sag 71,8/66,6 MPa; ε 3,485×10⁻⁴; Z_req 2.191 m³; τ 58,3 MPa</td>
+</tr>
+<tr>
+<td>10 Structures II</td>
+<td>16</td>
+<td>p 50,3 kPa; w 120,7 kN/m; M 362,0 kN·m; Z_req 2.400 cm³; Z T 2.722 cm³; σ 133,0 MPa; Q 362,0 kN; τ_web 30,2 MPa; σ_cr 167,6 MPa; util 0,43; pelat dasar 100,6 kPa; t_min 13,6 mm; t 16 mm</td>
+</tr>
+<tr>
+<td>11 FEA Intro</td>
+<td>16</td>
+<td>σ_hot spot 93,3 MPa; gap 0,53%/0,21%; σ₁ 144,0; σ₂ 16,0; σ_vm 136,7 MPa; σ_izin 156,7 MPa; util 0,87; Σ reaksi 3.000 kN; momen jepitan 900 kN·m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kontaminasi em dash (U+2014): <strong>nihil</strong> di ketiga folder (diverifikasi grep). Desimal koma, ribuan titik.</p>
+<h2 class="sec">Temuan Terbuka (ringkas)</h2>
+<ul>
+<li><strong>Kode NAV.</strong> Dipakai <code>NAV-15</code> (Structures I/II) dan <code>NAV-16</code> (FEA). <code>NAV-15</code> juga disebut sebagai "CAD &amp; Hull Modelling" di modul lain, dan <code>NAV-16/17/18</code> sudah terpakai di berkas GATE 4 Batch 6. Konfirmasi penomoran ke Nolan sebelum PUBLISHED.</li>
+<li><strong>Sumber FEA.</strong> FEA tidak diajarkan detail di USNA EN400; modul memakai sumber FEA tambahan (FreeCAD FEM, Code_Aster, OpenNAOE). Pemasangan dan versi perangkat lunak belum diverifikasi (GATE 1).</li>
+<li><strong>Catatan EN400.</strong> Direktif menyebut "Ch 7"; materi struktur di EN400 AY2021 ada di Bab 6 (Bab 7 = Resistance). Sudah dicatat di modul.</li>
+<li><strong>Asumsi (diberi label di tiap file):</strong> tinggi gelombang 6 m (L/20), model balok kotak, penampang midship disederhanakan, σ_allow 175/150 MPa, head 5 m/10 m, jarak frame 2,4 m, bentang 6,0 m, SIF 1,3, faktor keamanan 1,5, ambang konvergensi 5%. Rincian per modul: <code>10_MODULE_STATUS.md</code> masing-masing.</li>
+<li><strong>Angka FEA sintetis.</strong> Semua angka FEA adalah model sintetis untuk latihan membaca hasil, bukan keluaran perangkat lunak yang dijalankan. Contoh nyata disarankan lewat <code>06_PRACTICAL_EXERCISE.ipynb</code> (opsional).</li>
+<li><strong>Perbedaan model momen.</strong> Contoh A Structures I menyajikan momen balok (440,1 MN·m, &gt; IACS sagging) sedangkan Contoh B memakai momen IACS sebagai momen desain. Sudah dijelaskan di interpretasi; untuk desain, momen mengikat adalah IACS UR S11.</li>
+<li><strong>Folder lama kosong.</strong> <code>10_SHIP_STRUCTURES/</code> dan <code>11_CAD_FEA_OPTIMIZATION/</code> sudah ada kosong sebelum pekerjaan ini dan dibiarkan; modul ditempatkan di folder baru sesuai direktif.</li>
+</ul>
+<h2 class="sec">Belum Dikerjakan (di luar GATE 2)</h2>
+<ul>
+<li>GATE 1 (bima): <code>08_REFERENCES_AND_SOURCES.md</code>.</li>
+<li>GATE 3 (laras): verifikasi desain pembelajaran, <code>02_VISUAL_GUIDE.md</code> (diagram hogging/sagging, Q dan M, penampang midship, mesh kasar vs halus, peta von Mises).</li>
+<li>GATE 4 (tara): <code>04_PRACTICE_QUESTIONS.md</code>, <code>05_ANSWER_KEY.md</code>.</li>
+<li>GATE 5 (damar): <code>09_REVIEW_REPORT.md</code>.</li>
+<li>GATE 6 (nadia) dan GATE 7 (Nolan): QA akhir dan persetujuan.</li>
+</ul>
+<h2 class="sec">Batasan</h2>
+<ul>
+<li>Sakti, Damar, Nadia belum dijalankan; angka terverifikasi mandiri oleh Raka, belum diverifikasi independen.</li>
+<li>Perintah git commit/push tidak dijalankan. 15 file baru, belum masuk commit.</li>
+</ul>
+<hr>
+<p><em>Disusun oleh Raka (GATE 2), Kantor 1.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

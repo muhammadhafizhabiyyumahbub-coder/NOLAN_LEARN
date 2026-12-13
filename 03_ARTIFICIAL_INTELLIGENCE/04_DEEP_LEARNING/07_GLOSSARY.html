@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOSSARY: DEEP LEARNING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>GLOSSARY: DEEP LEARNING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; GLOSSARY: DEEP LEARN</span><span>AI-04</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GLOSSARY: DEEP LEARNING</h1>
+<p>Istilah disusun per kelompok, lalu alfabetis di dalam kelompok. Kolom "Istilah ID" memakai bahasa Indonesia; kolom "Istilah EN" adalah istilah yang dipakai di dokumentasi PyTorch dan literatur.</p>
+<h2 class="sec">A. Jaringan dan Arsitektur</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jaringan saraf</td>
+<td>Neural network</td>
+<td>Susunan layer yang tersusun dari neuron.</td>
+</tr>
+<tr>
+<td>Jaringan saraf dalam</td>
+<td>Deep neural network</td>
+<td>Jaringan dengan lebih dari satu layer tersembunyi.</td>
+</tr>
+<tr>
+<td>Neuron</td>
+<td>Neuron / unit</td>
+<td>Satu kombinasi linear ditambah fungsi aktivasi.</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>Layer</td>
+<td>Kumpulan neuron yang memproses tensor dengan bentuk sama.</td>
+</tr>
+<tr>
+<td>Layer masukan</td>
+<td>Input layer</td>
+<td>Layer yang menerima fitur; bukan layer dengan parameter.</td>
+</tr>
+<tr>
+<td>Layer tersembunyi</td>
+<td>Hidden layer</td>
+<td>Layer di antara masukan dan keluaran.</td>
+</tr>
+<tr>
+<td>Layer keluaran</td>
+<td>Output layer</td>
+<td>Layer terakhir yang menghasilkan prediksi.</td>
+</tr>
+<tr>
+<td>Bobot</td>
+<td>Weight</td>
+<td>Parameter pengali masukan, dipelajari dari data.</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Bias</td>
+<td>Parameter tambahan yang menggeser keluaran.</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>Parameter</td>
+<td>Bobot dan bias yang diperbarui oleh optimizer.</td>
+</tr>
+<tr>
+<td>Hyperparameter</td>
+<td>Hyperparameter</td>
+<td>Nilai yang ditetapkan sebelum latihan, misalnya learning rate.</td>
+</tr>
+<tr>
+<td>Arsitektur</td>
+<td>Architecture</td>
+<td>Susunan layer, ukuran, dan koneksinya.</td>
+</tr>
+<tr>
+<td>Fully connected</td>
+<td>Fully connected / dense</td>
+<td>Layer yang setiap masukannya terhubung ke setiap neuron.</td>
+</tr>
+<tr>
+<td>Multilayer perceptron</td>
+<td>Multilayer perceptron (MLP)</td>
+<td>Jaringan fully connected dengan minimal satu layer tersembunyi.</td>
+</tr>
+<tr>
+<td>Fungsi aktivasi</td>
+<td>Activation function</td>
+<td>Fungsi non-linear setelah kombinasi linear.</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>Rectified linear unit</td>
+<td><code>max(0, z)</code>; default untuk layer tersembunyi.</td>
+</tr>
+<tr>
+<td>Sigmoid</td>
+<td>Sigmoid</td>
+<td>Fungsi 1/(1+exp(-z)); keluaran 0 sampai 1.</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>Hyperbolic tangent</td>
+<td>Fungsi dengan keluaran -1 sampai 1.</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>Softmax</td>
+<td>Mengubah logits menjadi probabilitas yang berjumlah 1.</td>
+</tr>
+<tr>
+<td>Logits</td>
+<td>Logits</td>
+<td>Keluaran mentah sebelum softmax atau sigmoid.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">B. Perhitungan dan Gradien</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward pass</td>
+<td>Forward pass</td>
+<td>Perhitungan input menuju prediksi dan loss.</td>
+</tr>
+<tr>
+<td>Backward pass</td>
+<td>Backward pass</td>
+<td>Perhitungan gradien dari loss menuju parameter.</td>
+</tr>
+<tr>
+<td>Backpropagation</td>
+<td>Backpropagation</td>
+<td>Penerapan aturan rantai secara berurutan dari keluaran ke masukan.</td>
+</tr>
+<tr>
+<td>Aturan rantai</td>
+<td>Chain rule</td>
+<td>Aturan turunan fungsi komposisi.</td>
+</tr>
+<tr>
+<td>Gradien</td>
+<td>Gradient</td>
+<td>Turunan loss terhadap satu parameter.</td>
+</tr>
+<tr>
+<td>Gradient descent</td>
+<td>Gradient descent</td>
+<td>Pembaruan parameter ke arah gradien negatif.</td>
+</tr>
+<tr>
+<td>Stochastic gradient descent</td>
+<td>SGD</td>
+<td>Gradient descent memakai mini-batch.</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>Learning rate</td>
+<td>Ukuran langkah pembaruan parameter.</td>
+</tr>
+<tr>
+<td>Overshoot</td>
+<td>Overshoot</td>
+<td>Learning rate terlalu besar sehingga langkah melewati minimum.</td>
+</tr>
+<tr>
+<td>Autograd</td>
+<td>Automatic differentiation</td>
+<td>Mesin PyTorch yang mencatat operasi dan menghitung gradien.</td>
+</tr>
+<tr>
+<td>Graph komputasi</td>
+<td>Computation graph</td>
+<td>Struktur operasi yang menghubungkan tensor masukan ke loss.</td>
+</tr>
+<tr>
+<td>Vanishing gradient</td>
+<td>Vanishing gradient</td>
+<td>Gradien mengecil sampai layer awal hampir tidak terlatih.</td>
+</tr>
+<tr>
+<td>Exploding gradient</td>
+<td>Exploding gradient</td>
+<td>Gradien membesar sampai loss menjadi <code>nan</code>.</td>
+</tr>
+<tr>
+<td>Gradient clipping</td>
+<td>Gradient clipping</td>
+<td>Membatasi norma gradien agar tidak meledak.</td>
+</tr>
+<tr>
+<td>Propagasi maju</td>
+<td>Forward propagation</td>
+<td>Istilah lain untuk forward pass.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">C. PyTorch</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor</td>
+<td>Tensor</td>
+<td>Array multi-dimensi di PyTorch.</td>
+</tr>
+<tr>
+<td>Shape</td>
+<td>Shape</td>
+<td>Ukuran setiap dimensi tensor.</td>
+</tr>
+<tr>
+<td>Dtype</td>
+<td>Data type</td>
+<td>Jenis angka tensor, misalnya <code>float32</code>.</td>
+</tr>
+<tr>
+<td>Device</td>
+<td>Device</td>
+<td>Lokasi tensor, CPU atau GPU.</td>
+</tr>
+<tr>
+<td><code>requires_grad</code></td>
+<td>Requires grad</td>
+<td>Penanda bahwa tensor perlu dicatat untuk autograd.</td>
+</tr>
+<tr>
+<td><code>.grad</code></td>
+<td>Gradient attribute</td>
+<td>Tempat gradien disimpan setelah <code>backward()</code>.</td>
+</tr>
+<tr>
+<td><code>.backward()</code></td>
+<td>Backward call</td>
+<td>Memicu perhitungan gradien.</td>
+</tr>
+<tr>
+<td><code>torch.no_grad()</code></td>
+<td>No grad context</td>
+<td>Mematikan pencatatan gradien saat evaluasi.</td>
+</tr>
+<tr>
+<td><code>.detach()</code></td>
+<td>Detach</td>
+<td>Melepas tensor dari graph komputasi.</td>
+</tr>
+<tr>
+<td><code>nn.Module</code></td>
+<td>Module</td>
+<td>Class dasar untuk model PyTorch.</td>
+</tr>
+<tr>
+<td><code>nn.Sequential</code></td>
+<td>Sequential container</td>
+<td>Wadah layer yang dijalankan berurutan.</td>
+</tr>
+<tr>
+<td><code>forward</code></td>
+<td>Forward method</td>
+<td>Metode yang mendefinisikan alur model.</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>Optimizer</td>
+<td>Algoritma pembaruan parameter, misalnya Adam.</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td>Adam optimizer</td>
+<td>Optimizer adaptif yang lazim dipakai.</td>
+</tr>
+<tr>
+<td><code>zero_grad()</code></td>
+<td>Zero gradients</td>
+<td>Menghapus gradien lama sebelum langkah baru.</td>
+</tr>
+<tr>
+<td><code>step()</code></td>
+<td>Optimizer step</td>
+<td>Menerapkan pembaruan parameter.</td>
+</tr>
+<tr>
+<td><code>model.train()</code></td>
+<td>Train mode</td>
+<td>Mode latihan; dropout dan BatchNorm aktif.</td>
+</tr>
+<tr>
+<td><code>model.eval()</code></td>
+<td>Eval mode</td>
+<td>Mode evaluasi; dropout mati, BatchNorm memakai statistik berjalan.</td>
+</tr>
+<tr>
+<td><code>state_dict</code></td>
+<td>State dictionary</td>
+<td>Kamus bobot model yang dapat disimpan.</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>Batch / mini-batch</td>
+<td>Sebagian data yang dipakai dalam satu langkah.</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>Epoch</td>
+<td>Satu putaran penuh atas data latih.</td>
+</tr>
+<tr>
+<td>Iteration</td>
+<td>Iteration</td>
+<td>Satu langkah optimizer atas satu batch.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">D. Loss dan Metrik</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss</td>
+<td>Loss / objective</td>
+<td>Angka yang diminimalkan selama latihan.</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>Mean squared error</td>
+<td>Rata-rata kuadrat selisih prediksi dan target.</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>Root mean squared error</td>
+<td>Akar MSE; satuannya sama dengan target.</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td>Mean absolute error</td>
+<td>Rata-rata nilai absolut selisih.</td>
+</tr>
+<tr>
+<td>BCE</td>
+<td>Binary cross-entropy</td>
+<td>Loss untuk target biner dengan probabilitas.</td>
+</tr>
+<tr>
+<td>Cross-entropy</td>
+<td>Cross-entropy</td>
+<td>Loss untuk klasifikasi banyak kelas.</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Coefficient of determination</td>
+<td>Proporsi varians target yang dijelaskan model.</td>
+</tr>
+<tr>
+<td>Akurasi</td>
+<td>Accuracy</td>
+<td>Proporsi prediksi yang benar.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">E. Overfitting dan Regularisasi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overfitting</td>
+<td>Overfitting</td>
+<td>Model hafal data latih, gagal pada data uji.</td>
+</tr>
+<tr>
+<td>Underfitting</td>
+<td>Underfitting</td>
+<td>Model terlalu sederhana, buruk di latih maupun uji.</td>
+</tr>
+<tr>
+<td>Generalisasi</td>
+<td>Generalization</td>
+<td>Kemampuan bekerja pada data yang tidak dipakai melatih.</td>
+</tr>
+<tr>
+<td>Regularisasi</td>
+<td>Regularization</td>
+<td>Teknik yang membatasi kapasitas efektif model.</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>Dropout</td>
+<td>Mematikan neuron acak saat latihan.</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>Weight decay / L2</td>
+<td>Penalti bobot besar pada loss atau optimizer.</td>
+</tr>
+<tr>
+<td>Batch normalization</td>
+<td>Batch normalization</td>
+<td>Menormalkan aktivasi memakai statistik batch.</td>
+</tr>
+<tr>
+<td>Early stopping</td>
+<td>Early stopping</td>
+<td>Berhenti saat metrik validasi mulai memburuk.</td>
+</tr>
+<tr>
+<td>Data augmentation</td>
+<td>Data augmentation</td>
+<td>Menambah variasi data latih secara sintetis.</td>
+</tr>
+<tr>
+<td>Himpunan validasi</td>
+<td>Validation set</td>
+<td>Data untuk memilih epoch atau hyperparameter.</td>
+</tr>
+<tr>
+<td>Data leakage</td>
+<td>Data leakage</td>
+<td>Informasi uji masuk ke latihan, misalnya scaling sebelum split.</td>
+</tr>
+<tr>
+<td>Bias-variance tradeoff</td>
+<td>Bias-variance tradeoff</td>
+<td>Kompromi antara model terlalu sederhana dan terlalu lentur.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">F. Istilah Pendukung</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standardisasi</td>
+<td>Standardization</td>
+<td>Mengubah fitur agar mean 0 dan simpangan baku 1.</td>
+</tr>
+<tr>
+<td>Normalisasi</td>
+<td>Normalization</td>
+<td>Mengubah skala fitur ke rentang tertentu.</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>Random seed</td>
+<td>Angka pengatur acak agar hasil dapat diulang.</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Baseline</td>
+<td>Model pembanding sederhana.</td>
+</tr>
+<tr>
+<td>Inferensi</td>
+<td>Inference</td>
+<td>Pemakaian model terlatih untuk prediksi.</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>Checkpoint</td>
+<td>Salinan bobot model pada satu titik latihan.</td>
+</tr>
+<tr>
+<td>Dead ReLU</td>
+<td>Dead ReLU</td>
+<td>Neuron ReLU yang selalu menerima input negatif sehingga gradiennya 0.</td>
+</tr>
+<tr>
+<td>Saturation</td>
+<td>Saturation</td>
+<td>Daerah fungsi aktivasi yang turunannya mendekati nol.</td>
+</tr>
+<tr>
+<td>Fungsi non-linear</td>
+<td>Non-linear function</td>
+<td>Fungsi yang tidak memenuhi <code>f(ax+by) = a f(x) + b f(y)</code>.</td>
+</tr>
+<tr>
+<td>Kapasitas model</td>
+<td>Model capacity</td>
+<td>Ukuran kerumitan fungsi yang dapat diwakili model.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Neural Network <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><circle cx="130" cy="100" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="130" y="70" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Input</text><circle cx="130" cy="150" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="130" cy="200" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="300" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="330" y="270" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Hidden</text><circle cx="330" cy="350" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="400" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="450" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="530" cy="500" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="530" y="470" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Output</text><circle cx="530" cy="550" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><line x1="160" y1="100" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><polyline points="560.0,82.0 584.0,151.42857142857142 608.0,200.0 632.0,225.71428571428572 656.0,240.0 680.0,248.57142857142856" fill="none" stroke="#f08a24" stroke-width="2.5"/><circle cx="560.0" cy="82.0" r="3" fill="#c2452d"/><circle cx="584.0" cy="151.42857142857142" r="3" fill="#c2452d"/><circle cx="608.0" cy="200.0" r="3" fill="#c2452d"/><circle cx="632.0" cy="225.71428571428572" r="3" fill="#c2452d"/><circle cx="656.0" cy="240.0" r="3" fill="#c2452d"/><circle cx="680.0" cy="248.57142857142856" r="3" fill="#c2452d"/><text x="620" y="310" text-anchor="middle" fill="#0b2a4a" font-size="10">Epoch</text><text x="555" y="200" text-anchor="middle" fill="#1673b8" font-size="10" transform="rotate(-90,555,200)">Loss</text>
+    <text x="300" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Jaringan Saraf &amp; Kurva Loss</text>
+    <rect x="560" y="30" width="120" height="60" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="570" y="50" fill="#f08a24" font-size="10" font-weight="bold">RUMUS</text>
+    <text x="570" y="70" fill="#0b2a4a" font-size="10" font-family="'Calibri Light','Calibri','Segoe UI',cursive">z = w·x + b</text>
+    <text x="570" y="82" fill="#1673b8" font-size="10">LR = 0.1</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

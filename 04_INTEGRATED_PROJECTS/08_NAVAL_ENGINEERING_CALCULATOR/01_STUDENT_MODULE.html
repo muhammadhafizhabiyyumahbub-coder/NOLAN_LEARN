@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAVAL ENGINEERING CALCULATOR</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 08</p>
+<h1>NAVAL ENGINEERING CALCULATOR</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 08 &middot; NAVAL ENGINEERING CA</span><span>IP-09</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>NAVAL ENGINEERING CALCULATOR</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Satu kapal, empat pertanyaan:</p>
+<ol>
+<li>Berapa tahanan pada kecepatan dinas?</li>
+<li>Berapa daya yang harus dipasang?</li>
+<li>Berapa stabilitas awalnya, dan apakah kurva <code>GZ</code> memenuhi ambang?</li>
+<li>Berapa tegangan geladak dan apakah pelat geladak sanggup menahan tekuk?</li>
+</ol>
+<p>Keempat pertanyaan memakai kapal yang sama, tetapi model yang berbeda. Modul ini menyatukannya dalam satu paket: <strong>satu inti, satu CLI, satu dasbor</strong>. Setiap model tetap punya batas. Menyatukan bukan berarti menyamakan akurasi.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tahanan total</td>
+<td>Total resistance</td>
+<td>Jumlah tahanan gesek, bentuk, gelombang, dan udara, <code>RT</code>.</td>
+</tr>
+<tr>
+<td>Tahanan gesek</td>
+<td>Frictional resistance</td>
+<td>Tahanan akibat gesekan kulit, <code>Rf</code>.</td>
+</tr>
+<tr>
+<td>Tahanan bentuk</td>
+<td>Form resistance</td>
+<td>Tahanan akibat bentuk tiga dimensi, <code>Rform</code>.</td>
+</tr>
+<tr>
+<td>Tahanan gelombang</td>
+<td>Wave resistance</td>
+<td>Tahanan akibat energi gelombang yang dibuat kapal, <code>Rw</code>.</td>
+</tr>
+<tr>
+<td>Garis ITTC 1958</td>
+<td>ITTC 1958 line</td>
+<td>Korelasi <code>Cf</code> terhadap <code>Re</code> untuk pelat halus.</td>
+</tr>
+<tr>
+<td>Luas basah</td>
+<td>Wetted surface</td>
+<td>Luas kulit di bawah air, <code>S</code>.</td>
+</tr>
+<tr>
+<td>Faktor bentuk</td>
+<td>Form factor</td>
+<td>Pengali tahanan gesek untuk bentuk lambung, <code>1+k</code>.</td>
+</tr>
+<tr>
+<td>Daya efektif</td>
+<td>Effective power</td>
+<td><code>PE = RT·V</code>.</td>
+</tr>
+<tr>
+<td>Efisiensi propulsif</td>
+<td>Propulsive efficiency</td>
+<td>Rasio <code>PE/Psh</code>, <code>ηD</code>.</td>
+</tr>
+<tr>
+<td>Daya poros</td>
+<td>Shaft power</td>
+<td>Daya pada poros, <code>Psh = PE/ηD</code>.</td>
+</tr>
+<tr>
+<td>Daya terpasang</td>
+<td>Installed power</td>
+<td>Daya mesin dengan margin, <code>MCR</code>.</td>
+</tr>
+<tr>
+<td>Kurva GZ</td>
+<td>GZ curve</td>
+<td>Lengan penegak terhadap sudut kemiringan.</td>
+</tr>
+<tr>
+<td>Luas kurva GZ</td>
+<td>Area under GZ curve</td>
+<td>Ukuran energi penegak, m·rad.</td>
+</tr>
+<tr>
+<td>Momen gelombang</td>
+<td>Wave bending moment</td>
+<td>Momen lentur memanjang akibat gelombang.</td>
+</tr>
+<tr>
+<td>Modulus penampang</td>
+<td>Section modulus</td>
+<td><code>SM = I/y</code>; ukuran tahanan penampang terhadap lentur.</td>
+</tr>
+<tr>
+<td>Tegangan geladak</td>
+<td>Deck stress</td>
+<td>Tegangan normal pada geladak akibat momen lentur.</td>
+</tr>
+<tr>
+<td>Tekuk pelat</td>
+<td>Plate buckling</td>
+<td>Kegagalan pelat akibat tekan sebelum leleh.</td>
+</tr>
+<tr>
+<td>Lendutan lambung</td>
+<td>Hull deflection</td>
+<td>Perpindahan vertikal lambung akibat lentur.</td>
+</tr>
+<tr>
+<td>UR S7</td>
+<td>IACS Unified Requirement S7</td>
+<td>Aturan beban gelombang memanjang.</td>
+</tr>
+<tr>
+<td>Subperintah</td>
+<td>Subcommand</td>
+<td>Perintah CLI kedua, misalnya <code>calc resistance</code>.</td>
+</tr>
+<tr>
+<td>Dasbor</td>
+<td>Dashboard</td>
+<td>Tampilan beberapa grafik dalam satu gambar.</td>
+</tr>
+<tr>
+<td>Validasi</td>
+<td>Validation</td>
+<td>Pemeriksaan masukan sebelum dihitung.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Arsitektur</h2>
+<figure class="formula formula--data"><pre><code>naval_calculator/
+├── core.py          # hidrostatika, resistance, power, stability, structure
+├── cli.py           # argparse, JSON output
+└── dashboard.py     # Matplotlib 2x2, konsep GUI
+</code></pre></figure>
+<p>Kontrak inti:</p>
+<figure class="formula formula--data"><pre><code>hydro(L, B, T, Cb, KG=None) -&gt; dict
+resistance(L, B, T, Cb, V_kn, ...) -&gt; dict
+power(res, eta_D=0.65, sea=0.15, engine=0.10) -&gt; dict
+stability(hydro, gz_table) -&gt; dict
+structure(L, B, Cb, D, A_deck, t, b) -&gt; dict
+</code></pre></figure>
+<p>Aturan:</p>
+<ul>
+<li><strong>Inti tidak mencetak dan tidak membaca file.</strong> Semua keluaran berupa <code>dict</code>.</li>
+<li><strong>CLI hanya memformat.</strong> Ia memanggil inti, menangani <code>argparse</code>, dan mencetak JSON.</li>
+<li><strong>Dasbor hanya membaca.</strong> Ia tidak menghitung ulang; ia memakai <code>dict</code> yang sama.</li>
+<li><strong>Setiap fungsi memeriksa rentang masukan</strong> dan melempar <code>ValueError</code>.</li>
+</ul>
+<p>Pemisahan ini memungkinkan tiga hal: uji unit tanpa terminal, CLI tanpa Matplotlib, dan dasbor tanpa argparse.</p>
+<h2 class="sec">4. Hidrostatika Singkat</h2>
+<p>Rumus yang dipakai ulang dari modul 05:</p>
+<figure class="formula"><pre><code>∇ = Cb·L·B·T
+Δ = ρ·∇
+Cw = Cb^(2/3)
+Awp = Cw·L·B
+TPC = Awp·ρ/100
+KB = (T/3)(2,5 − Cb/Cw)
+BM = IT/∇,  IT = Cw·L·B³/12
+GM = KB + BM − KG
+</code></pre></figure>
+<p>Untuk kapal acuan: <code>∇ = 49.392 m³</code>, <code>Δ = 50.626,8 t</code>, <code>TPC = 40,727 t/cm</code>, <code>GM = 2,379 m</code> dengan <code>KG = 10,40 m</code>.</p>
+<h2 class="sec">5. Tahanan</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Kecepatan SI</h3>
+<figure class="formula"><pre><code>V = V_kn · 0,514444
+V = 14 · 0,514444 = 7,2022 m/s
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">5.2</span> Bilangan Reynolds dan Froude</h3>
+<figure class="formula"><pre><code>Re = V·L/ν = 7,2022 · 180 / 1,19e-6 = 1,0894e9
+Fn = V/√(gL) = 7,2022 / √(9,81 · 180) = 0,1714
+</code></pre></figure>
+<p><code>Re</code> orde 10⁹ berarti aliran turbulen. <code>Fn = 0,171</code> adalah kecepatan relatif rendah untuk kapal 180 m.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Koefisien gesek ITTC 1958</h3>
+<figure class="formula"><pre><code>Cf = 0,075 / (log10(Re) − 2)²
+log10(1,0894e9) = 9,0372
+Cf = 0,075 / (9,0372 − 2)² = 0,075 / 49,522 = 0,0015145
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">5.4</span> Luas basah Denny-Mumford</h3>
+<figure class="formula"><pre><code>S = 1,7·L·T + ∇/T
+S = 1,7 · 180 · 14 + 49.392/14 = 4.284 + 3.528 = 7.812 m²
+</code></pre></figure>
+<p>Pendekatan ini cocok untuk kapal monohull sederhana. Untuk bentuk lambung ekstrem, gunakan integrasi garis.</p>
+<h3 class="subsec"><span class="h3num">5.5</span> Tahanan gesek, bentuk, dan gelombang</h3>
+<figure class="formula"><pre><code>q = ½·ρ·S·V²
+q = 0,5 · 1.025 · 7.812 · 7,2022² = 207,68 MN
+
+Rf = q·Cf = 207,68e6 · 0,0015145 = 314,5 kN
+Rform = k·Rf = 0,20 · 314,5 = 62,9 kN
+</code></pre></figure>
+<p>Koefisien gelombang sederhana:</p>
+<figure class="formula"><pre><code>Cw = 0,0006 + 0,035·max(0, Fn − 0,19)²
+</code></pre></figure>
+<p>Untuk <code>Fn = 0,1714 &lt; 0,19</code>, <code>Cw = 0,0006</code>.</p>
+<figure class="formula"><pre><code>Rw = q·Cw = 207,68e6 · 0,0006 = 124,6 kN
+RT = 314,5 + 62,9 + 124,6 = 502,0 kN
+</code></pre></figure>
+<p><strong>Batas model:</strong> <code>Cw</code> konstan 0,0006 tidak menangkap hump gelombang. Pada <code>Fn</code> 0,25-0,35, model ini akan meremehkan tahanan gelombang secara serius.</p>
+<h2 class="sec">6. Daya</h2>
+<figure class="formula"><pre><code>PE = RT·V / 1000 = 502,0 · 7,2022 / 1000 = 3.615,7 kW
+</code></pre></figure>
+<p>Dengan efisiensi propulsif <code>ηD = 0,65</code>:</p>
+<figure class="formula formula--data"><pre><code>Psh = PE/ηD = 3.615,7 / 0,65 = 5.562,7 kW
+P_MCR = Psh · (1 + sea margin) · (1 + engine margin)
+P_MCR = 5.562,7 · 1,15 · 1,10 = 7.036,8 kW
+</code></pre></figure>
+<p>Bandingkan dengan Admiralty di modul 05: <code>Psh = 6.137,7 kW</code>. Selisih sekitar 10 persen. Dua metode preliminer tidak harus sama; yang penting selisihnya dijelaskan, bukan disembunyikan.</p>
+<p>Tiga nama daya:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Simbol</th>
+<th>Nama</th>
+<th>Nilai kapal acuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PE</code></td>
+<td>Daya efektif</td>
+<td>3.615,7 kW</td>
+</tr>
+<tr>
+<td><code>Psh</code></td>
+<td>Daya poros servis</td>
+<td>5.562,7 kW</td>
+</tr>
+<tr>
+<td><code>P_MCR</code></td>
+<td>Daya mesin terpasang</td>
+<td>7.036,8 kW</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">7. Stabilitas</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> <code>GM</code> dan kurva <code>GZ</code></h3>
+<p><code>GM = 2,379 m</code> dari modul 05. Untuk sudut besar, <code>GM</code> saja tidak cukup. Modul memakai tabel <code>GZ</code> contoh:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (derajat)</th>
+<th><code>GZ</code> (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0,00</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0,42</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0,83</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1,10</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1,20</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1,12</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0,90</td>
+</tr>
+<tr>
+<td>70</td>
+<td>0,58</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0,20</td>
+</tr>
+<tr>
+<td>85</td>
+<td>0,00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tabel ini <strong>bukan hasil rancangan nyata</strong>; ia dipakai untuk melatih perhitungan luas dan kriteria. Nilai pada 10° konsisten dengan <code>GM ≈ 2,38 m</code> (<code>GZ/sin θ ≈ 0,42/0,1736 = 2,42</code>).</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Luas dengan trapesium</h3>
+<figure class="formula formula--data"><pre><code>A(0→30) = Σ (θ_{i+1} − θ_i)(GZ_{i+1} + GZ_i)/2, θ dalam radian
+A(0→30) = 0,3142 m·rad
+A(0→40) = 0,5149 m·rad
+A(30→40) = 0,5149 − 0,3142 = 0,2007 m·rad
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.3</span> Kriteria IMO 2008 yang diperiksa</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Ambang</th>
+<th>Nilai</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GM</code> awal</td>
+<td>≥ 0,15 m</td>
+<td>2,379</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td><code>GZ</code> pada 30°</td>
+<td>≥ 0,20 m</td>
+<td>1,10</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td><code>GZ</code> maksimum</td>
+<td>≥ 0,20 m</td>
+<td>1,20</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>Sudut <code>GZ</code> maksimum</td>
+<td>≥ 30°</td>
+<td>40°</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>Luas 0-30°</td>
+<td>≥ 0,055 m·rad</td>
+<td>0,3142</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>Luas 0-40°</td>
+<td>≥ 0,090 m·rad</td>
+<td>0,5149</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>Luas 30-40°</td>
+<td>≥ 0,030 m·rad</td>
+<td>0,2007</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>Sudut hilang stabilitas</td>
+<td>≥ 60°</td>
+<td>85°</td>
+<td>lulus</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Batas model:</strong> tabel <code>GZ</code> adalah masukan, bukan hasil menghitung bentuk lambung. Kriteria IMO juga bergantung pada tipe kapal, kondisi muatan, dan freeboard. <code>GM</code> besar tidak otomatis berarti aman.</p>
+<h2 class="sec">8. Struktur</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Momen gelombang UR S7</h3>
+<figure class="formula"><pre><code>C = 10,75 − ((300 − L)/100)^1,5
+C = 10,75 − (1,20)^1,5 = 10,75 − 1,3145 = 9,4355
+Mw = 0,19·C·L²·B·Cb
+Mw = 0,19 · 9,4355 · 180² · 28 · 0,70 = 1.138.460,7 kN·m
+</code></pre></figure>
+<p><code>Mw = 1.138,46 MN·m</code>. Rumus ini estimasi kelas untuk kapal 90-300 m; ia bukan hasil analisis hidrodinamika.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Modulus penampang</h3>
+<p>Tegangan izin <code>σ_allow = 175 MPa</code> (baja mild steel, asumsi konservatif untuk preliminer):</p>
+<figure class="formula"><pre><code>SM_req = Mw/σ_allow = 1,13846e9 / 175e6 = 6,5055 m³
+</code></pre></figure>
+<p>Penampang kotak sederhana dengan dua flensa:</p>
+<figure class="formula"><pre><code>I_box = A_deck·D²/2
+I_box = 0,80 · 15,5² / 2 = 96,1 m⁴
+SM_act = I_box/(D/2) = 96,1/7,75 = 12,4 m³
+</code></pre></figure>
+<p><code>SM_act &gt; SM_req</code>: penampang lolos terhadap lentur dengan faktor 1,91.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Tegangan geladak</h3>
+<figure class="formula"><pre><code>σ_deck = Mw/SM_act = 1,13846e9 / 12,4 = 91,81 MPa
+</code></pre></figure>
+<p>Terhadap tegangan izin: <code>91,81/175 = 0,525</code>. Terhadap tekuk: lihat 8.4.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> Tekuk pelat geladak</h3>
+<figure class="formula"><pre><code>σ_cr = π²E / [12(1 − ν²)] · (t/b)²
+σ_cr = π²·206e9 / [12(1 − 0,3²)] · (0,018/0,75)² = 107,24 MPa
+</code></pre></figure>
+<p><code>σ_deck = 91,81 MPa &lt; σ_cr = 107,24 MPa</code>, utilisasi <code>0,856</code>. Pelat lolos tekuk, tetapi margin hanya 14 persen. Pada desain nyata, tekuk diperiksa dengan penegar, bukan pelat tunggal.</p>
+<h3 class="subsec"><span class="h3num">8.5</span> Lendutan</h3>
+<p>Beban ekuivalen seragam dari momen gelombang:</p>
+<figure class="formula"><pre><code>w = 8·Mw/L² = 8 · 1,13846e9 / 180² = 281,1 kN/m
+δ = 5·w·L⁴/(384·E·I)
+δ = 5 · 281,1e3 · 180⁴ / (384 · 206e9 · 96,1) = 0,1941 m
+</code></pre></figure>
+<p><code>δ = 194 mm</code>, atau <code>L/927</code>. Ambang praktis sering <code>L/500</code> sampai <code>L/700</code>; nilai ini lolos. Lendutan bukan satu-satunya kriteria; getaran dan fatigue harus diperiksa terpisah.</p>
+<h2 class="sec">9. CLI</h2>
+<p>Bentuk perintah:</p>
+<figure class="formula formula--data"><pre><code>python -m navalcalc hydro    --L 180 --B 28 --T 14 --Cb 0.70
+python -m navalcalc resistance --L 180 --B 28 --T 14 --Cb 0.70 --speed 14
+python -m navalcalc stability  --L 180 --B 28 --T 14 --Cb 0.70 --kg 10.4
+python -m navalcalc structure  --L 180 --B 28 --Cb 0.70 --depth 15.5
+python -m navalcalc all        --L 180 --B 28 --T 14 --Cb 0.70
+</code></pre></figure>
+<p>Aturan CLI:</p>
+<ol>
+<li><strong>Subperintah wajib.</strong> Tidak ada mode default yang diam-diam menghitung semuanya.</li>
+<li><strong>Keluaran JSON</strong> agar dapat dipipe ke alat lain.</li>
+<li><strong>Kesalahan masukan -&gt; exit code 2</strong>, bukan traceback.</li>
+<li><strong>Tidak ada kredensial, path absolut, atau nama mesin</strong> di kode.</li>
+</ol>
+<p>Kerangka:</p>
+<figure class="formula formula--data"><pre><code>import argparse, json
+
+def build_parser():
+    p = argparse.ArgumentParser(prog=&quot;navalcalc&quot;)
+    sub = p.add_subparsers(dest=&quot;command&quot;, required=True)
+    for name in (&quot;hydro&quot;, &quot;resistance&quot;, &quot;stability&quot;, &quot;structure&quot;, &quot;all&quot;):
+        q = sub.add_parser(name)
+        q.add_argument(&quot;--L&quot;, type=float, default=180)
+        q.add_argument(&quot;--B&quot;, type=float, default=28)
+        q.add_argument(&quot;--T&quot;, type=float, default=14)
+        q.add_argument(&quot;--Cb&quot;, type=float, default=0.70)
+        q.add_argument(&quot;--speed&quot;, type=float, default=14)
+    return p
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    out = dispatch(args)
+    print(json.dumps(out, indent=2))
+    return out
+</code></pre></figure>
+<h2 class="sec">10. Dasbor Matplotlib (Konsep GUI)</h2>
+<p>Dasbor 2x2:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Isi</th>
+<th>Pertanyaan yang dijawab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiri atas</td>
+<td>Bar <code>Rf</code>, <code>Rform</code>, <code>Rw</code></td>
+<td>Komponen tahanan mana yang dominan?</td>
+</tr>
+<tr>
+<td>Kanan atas</td>
+<td>Kurva <code>GZ</code> + garis ambang 0,20 m</td>
+<td>Apakah stabilitas besar cukup?</td>
+</tr>
+<tr>
+<td>Kiri bawah</td>
+<td><code>Cb</code> vs <code>Psh</code></td>
+<td>Berapa harga daya dari kepenuhan?</td>
+</tr>
+<tr>
+<td>Kanan bawah</td>
+<td>Bar utilisasi tegangan dan tekuk</td>
+<td>Margin struktur berapa?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kerangka:</p>
+<figure class="formula formula--data"><pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+def dashboard(h, res, stab, struct, sweep):
+    fig, ax = plt.subplots(2, 2, figsize=(11, 7))
+    ax[0, 0].bar([&quot;Rf&quot;, &quot;Rform&quot;, &quot;Rw&quot;],
+                 [res[&quot;Rf&quot;]/1e3, res[&quot;Rform&quot;]/1e3, res[&quot;Rw&quot;]/1e3])
+    ax[0, 0].set_ylabel(&quot;kN&quot;); ax[0, 0].set_title(&quot;Komponen tahanan&quot;)
+
+    ax[0, 1].plot(stab[&quot;angle&quot;], stab[&quot;gz&quot;], marker=&quot;o&quot;)
+    ax[0, 1].axhline(0.20, color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;ambang 30 derajat&quot;)
+    ax[0, 1].set_xlabel(&quot;sudut (deg)&quot;); ax[0, 1].set_ylabel(&quot;GZ (m)&quot;)
+    ax[0, 1].legend(); ax[0, 1].set_title(&quot;Kurva GZ&quot;)
+
+    ax[1, 0].plot(sweep[&quot;cb&quot;], sweep[&quot;psh&quot;], marker=&quot;s&quot;)
+    ax[1, 0].set_xlabel(&quot;Cb&quot;); ax[1, 0].set_ylabel(&quot;Psh (kW)&quot;)
+    ax[1, 0].set_title(&quot;Cb vs daya poros&quot;)
+
+    ax[1, 1].bar([&quot;tegangan&quot;, &quot;tekuk&quot;],
+                 [struct[&quot;util_strength&quot;], struct[&quot;util_buckling&quot;]])
+    ax[1, 1].axhline(1.0, color=&quot;red&quot;, ls=&quot;--&quot;)
+    ax[1, 1].set_ylim(0, 1.2); ax[1, 1].set_title(&quot;Utilisasi struktur&quot;)
+
+    fig.suptitle(f&quot;L={h['L']:.0f} m  B={h['B']:.0f} m  T={h['T']:.1f} m  &quot;
+                 f&quot;Cb={h['Cb']:.2f}&quot;)
+    fig.tight_layout()
+    return fig
+</code></pre></figure>
+<p>Untuk GUI interaktif, tambahkan <code>matplotlib.widgets.Slider</code> untuk <code>L</code>, <code>B</code>, <code>T</code>, dan <code>Cb</code>, lalu panggil ulang fungsi inti pada setiap perubahan. Itu konsep; versi produksi memerlukan validasi masukan, threading, dan penanganan galat yang lebih matang.</p>
+<h2 class="sec">11. Validasi dan Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong><code>q</code> dianggap tahanan.</strong>
+   Penyebab: <code>q = ½ρSV²</code> punya satuan gaya, jadi terlihat seperti tahanan.
+   Perbaikan: <code>R = q·C</code>; <code>C</code> tanpa satuan.</p>
+</li>
+<li>
+<p><strong><code>Cf</code> memakai <code>Re</code> dalam knot.</strong>
+   Penyebab: satuan kecepatan tidak dikonversi.
+   Perbaikan: konversi ke m/s sebelum <code>Re</code>.</p>
+</li>
+<li>
+<p><strong><code>PE</code> dianggap <code>Psh</code>.</strong>
+   Penyebab: efisiensi propulsif dilupakan.
+   Perbaikan: <code>Psh = PE/ηD</code>; sebut <code>ηD</code> dan sumbernya.</p>
+</li>
+<li>
+<p><strong><code>Mw</code> memakai <code>L</code> dalam milimeter.</strong>
+   Penyebab: satuan berubah di tengah perhitungan.
+   Perbaikan: tetapkan satu sistem satuan di awal fungsi.</p>
+</li>
+<li>
+<p><strong><code>SM</code> memakai <code>I/y</code> dengan <code>y</code> yang salah.</strong>
+   Penyebab: <code>y</code> diambil setengah lebar, bukan setengah tinggi.
+   Perbaikan: untuk lentur vertikal, <code>y = D/2</code>.</p>
+</li>
+<li>
+<p><strong>Tekuk pelat dianggap sama dengan tegangan izin.</strong>
+   Penyebab: keduanya dalam MPa.
+   Perbaikan: bandingkan <code>σ_deck</code> dengan <code>σ_cr</code>, bukan dengan <code>σ_allow</code>.</p>
+</li>
+<li>
+<p><strong>Kurva <code>GZ</code> dari tabel dianggap hasil desain.</strong>
+   Penyebab: grafik terlihat meyakinkan.
+   Perbaikan: sebut tabel sebagai masukan contoh; kurva nyata dari kurva silang.</p>
+</li>
+<li>
+<p><strong>CLI mencetak traceback untuk masukan salah.</strong>
+   Penyebab: <code>ValueError</code> tidak ditangkap.
+   Perbaikan: tangkap, cetak pesan, keluar dengan kode 2.</p>
+</li>
+</ol>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li><code>RT = 502,0 kN</code>, <code>PE = 3.615,7 kW</code>, <code>Psh = 5.562,7 kW</code>, <code>P_MCR = 7.036,8 kW</code>.</li>
+<li><code>GM = 2,379 m</code>; <code>GZ(30°) = 1,10 m</code>; semua delapan kriteria IMO yang diperiksa lulus.</li>
+<li><code>Mw = 1.138,46 MN·m</code>; <code>SM_req = 6,51 m³</code>; <code>SM_act = 12,4 m³</code>; <code>σ_deck = 91,81 MPa</code>.</li>
+<li>Tekuk pelat: <code>σ_cr = 107,24 MPa</code>, utilisasi 0,856; lendutan <code>L/927</code>.</li>
+<li>CLI dan dasbor memakai inti yang sama; keduanya tidak menghitung ulang.</li>
+<li>Semua angka adalah preliminer; batas model disebut, bukan disembunyikan.</li>
+</ul>
+<h2 class="sec">13. Latihan</h2>
+<p>Latihan ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>:</p>
+<ul>
+<li><strong>L2.1:</strong> menghitung tahanan dan memeriksa empat angka.</li>
+<li><strong>L2.2:</strong> menghitung daya dan membandingkan dengan Admiralty.</li>
+<li><strong>L2.3:</strong> menghitung luas <code>GZ</code> dan mengevaluasi kriteria.</li>
+<li><strong>L2.4:</strong> menghitung momen, modulus, tegangan, tekuk, dan lendutan.</li>
+<li><strong>L2.5:</strong> menjalankan CLI dan memeriksa JSON.</li>
+<li><strong>L4:</strong> mini project: dasbor 2x2 + laporan verifikasi.</li>
+</ul>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: ARSITEKTUR PERANGKAT LUNAK ENGINEERING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>CONTOH PENGERJAAN: ARSITEKTUR PERANGKAT LUNAK ENGINEERING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; CONTOH PENGERJAAN: A</span><span>IP-06</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: ARSITEKTUR PERANGKAT LUNAK ENGINEERING</h1>
+<p>Lima contoh berikut memakai layanan asisten naval dari modul sebelumnya. Angka dihitung dengan skrip Python 3.13 pustaka standar dan dapat diulang.</p>
+<hr>
+<h2 class="sec">Contoh A: Ketersediaan dan Downtime</h2>
+<p><strong>Tujuan:</strong> membandingkan ketersediaan seri, paralel, dan target downtime.</p>
+<p><strong>Data:</strong> satu layanan tersedia 0,999. Bulan 30 hari = 43.200 menit.</p>
+<p><strong>Langkah 1. Tiga layanan seri.</strong></p>
+<figure class="formula formula--data"><pre><code>A = 0,999^3 = 0,997003
+downtime = (1 - 0,997003) x 43.200
+         = 0,002997 x 43.200
+         = 129,47 menit
+</code></pre></figure>
+<p><strong>Langkah 2. Lima layanan seri.</strong></p>
+<figure class="formula"><pre><code>A = 0,999^5 = 0,995010
+downtime = 0,00499 x 43.200 = 215,57 menit
+</code></pre></figure>
+<p><strong>Langkah 3. Dua salinan paralel.</strong></p>
+<figure class="formula formula--data"><pre><code>A = 1 - (1 - 0,999)^2
+  = 1 - 0,000001
+  = 0,999999
+</code></pre></figure>
+<p><strong>Langkah 4. Bandingkan dengan target.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Downtime per bulan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99 persen</td>
+<td>432 menit (7,2 jam)</td>
+</tr>
+<tr>
+<td>99,9 persen</td>
+<td>43,2 menit</td>
+</tr>
+<tr>
+<td>99,99 persen</td>
+<td>4,32 menit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tiga layanan seri tanpa redundansi (129,47 menit) gagal memenuhi target 99,9 persen (43,2 menit).</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>avail 3 chain 0.997003
+avail 5 chain 0.99501
+avail 2 parallel 0.999999
+avail chain x2 replicas 0.999997
+downtime 3 chain per month min 129.47
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Setiap layanan tambahan yang wajib hidup memperkecil ketersediaan, bukan memperbesarnya. Microservice menambah layanan wajib; karena itu ia harus dibayar dengan redundansi dan isolasi kegagalan, bukan dianggap otomatis lebih tahan gagal.</p>
+<p><strong>Batas.</strong> Model mengabaikan kegagalan bersama. Bila satu basis data melayani tiga layanan, ketersediaan gabungan mengikuti basis data itu, bukan hasil perkalian di atas.</p>
+<hr>
+<h2 class="sec">Contoh B: Anggaran Latensi, Little, dan Retry</h2>
+<p><strong>Tujuan:</strong> menghitung selisih monolith dan microservice, lalu memperkirakan beban bersamaan.</p>
+<p><strong>Anggaran:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Monolith (ms)</th>
+<th>Microservice (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gateway</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Embed</td>
+<td>0</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Retrieve</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Generate</td>
+<td>850</td>
+<td>850</td>
+</tr>
+<tr>
+<td>Serialize</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Total komponen</td>
+<td>915</td>
+<td>935</td>
+</tr>
+<tr>
+<td>4 hop x 2 ms</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>915</strong></td>
+<td><strong>943</strong></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>selisih = 943 - 915 = 28 ms
+rasio   = 943 / 915 = 1,031
+</code></pre></figure>
+<p><strong>Hukum Little.</strong></p>
+<figure class="formula formula--data"><pre><code>lambda = 20 permintaan/detik, W = 0,95 detik
+L = 20 x 0,95 = 19
+
+lambda = 40 permintaan/detik
+L = 40 x 0,95 = 38
+</code></pre></figure>
+<p><strong>Retry storm.</strong></p>
+<figure class="formula"><pre><code>klien 3 percobaan x gateway 3 percobaan = 9 permintaan
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>mono sum 915
+micro sum 935
+micro + hops 943 overhead 28
+ratio 1.031
+littles law L 19.0 at 40 rps 38.0
+retry amplification 3x2 9 attempts
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Selisih latensi 3,1 persen hampir tidak terasa bagi pengguna. Yang mahal adalah sembilan permintaan akibat retry berlapis dan antrean yang tumbuh saat laju melewati kapasitas. Perbaikan latensi harus menyasar komponen 850 ms, bukan gateway 6 ms.</p>
+<p><strong>Batas.</strong> Hukum Little berlaku pada kondisi stabil. Saat kedatangan melebihi kapasitas, antrean tumbuh tanpa batas dan angka <code>L</code> tidak lagi menggambarkan pengalaman pengguna.</p>
+<hr>
+<h2 class="sec">Contoh C: Kontrak API, Versi, dan Paginasi</h2>
+<p><strong>Tujuan:</strong> menguji validasi request, negosiasi versi, dan menghitung biaya paginasi.</p>
+<p><strong>Aturan validasi:</strong></p>
+<figure class="formula formula--data"><pre><code>def validate_ask(p: dict):
+    q = p.get(&quot;question&quot;, &quot;&quot;)
+    if not isinstance(q, str) or not (3 &lt;= len(q) &lt;= 500):
+        return {&quot;code&quot;: &quot;INVALID_QUESTION&quot;, &quot;status&quot;: 422}
+    k = p.get(&quot;top_k&quot;, 3)
+    if not isinstance(k, int) or not (1 &lt;= k &lt;= 8):
+        return {&quot;code&quot;: &quot;INVALID_TOP_K&quot;, &quot;status&quot;: 422}
+    return None
+</code></pre></figure>
+<p><strong>Kasus uji:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Payload</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"question": "Apa itu GM?"}</code></td>
+<td>valid</td>
+</tr>
+<tr>
+<td><code>{"question": "ab"}</code></td>
+<td>422 INVALID_QUESTION</td>
+</tr>
+<tr>
+<td><code>{"question": "Apa itu GM?", "top_k": 0}</code></td>
+<td>422 INVALID_TOP_K</td>
+</tr>
+<tr>
+<td><code>{"question": "Apa itu GM?", "top_k": 9}</code></td>
+<td>422 INVALID_TOP_K</td>
+</tr>
+<tr>
+<td><code>{"question": "Apa itu GM?", "top_k": 3}</code></td>
+<td>valid</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Negosiasi versi.</strong> Header <code>Accept: application/vnd.naval.v2+json</code> memilih v2. Tanpa header atau dengan versi tak dikenal, layanan memakai v1 dan menambahkan field <code>deprecated: false</code>. Versi tak dikenal yang eksplisit ditolak dengan 406.</p>
+<figure class="formula formula--data"><pre><code>Accept v2 -&gt; 2
+Accept v1 -&gt; 1
+Accept v9 -&gt; 406
+tanpa Accept -&gt; 1
+</code></pre></figure>
+<p><strong>Paginasi.</strong> 10.000 chunk, 100 per halaman:</p>
+<figure class="formula formula--data"><pre><code>halaman = 10.000 / 100 = 100
+halaman terakhir mulai offset = 9.900
+baris dipindai untuk halaman 100 (offset) = 10.000
+baris dipindai dengan cursor = sekitar 100 (satu halaman)
+</code></pre></figure>
+<p><strong>Keluaran nyata (ringkas):</strong></p>
+<figure class="formula formula--data"><pre><code>valid top_k 3
+422 INVALID_TOP_K untuk top_k 0
+422 INVALID_TOP_K untuk top_k 9
+versi 2 / 1 / 406 / 1
+100 halaman, offset terakhir 9900
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Validasi mengubah kesalahan klien menjadi 422, bukan 500. Versi eksplisit yang tidak dikenal ditolak, bukan diam-diam dilayani dengan versi lain. Cursor menghemat pemindaian 100 kali pada halaman terakhir.</p>
+<p><strong>Batas.</strong> Contoh memakai <code>dict</code>, bukan Pydantic. Perilaku Pydantic pada kasus tepi (misalnya <code>top_k = true</code>) berbeda dan harus diuji terpisah.</p>
+<hr>
+<h2 class="sec">Contoh D: Layer Image dan Durasi Pipeline</h2>
+<p><strong>Tujuan:</strong> menghitung penghematan image dan percepatan pipeline.</p>
+<p><strong>Image:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Penuh (MB)</th>
+<th>Ramping (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>120</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>380</td>
+<td>210</td>
+</tr>
+<tr>
+<td>Aplikasi</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>900</td>
+<td>900</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>1.415</td>
+<td>1.170</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>selisih = 1.415 - 1.170 = 245 MB
+porsi   = 245 / 1.415 = 0,1731 = 17,3 persen
+</code></pre></figure>
+<p>Model 900 MB adalah 76,9 persen dari image ramping. Mengganti base lagi tidak akan banyak menolong.</p>
+<p><strong>Pipeline:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Detik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lint</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Type check</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>120</td>
+</tr>
+<tr>
+<td>E2E</td>
+<td>240</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>serial   = 40 + 60 + 90 + 120 + 240 = 550 detik = 9,17 menit
+paralel  = max(40, 60) + 90 + 120 + 240 = 510 detik = 8,5 menit
+percepatan = 550 / 510 = 1,078
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>image mb 1415
+slim base 45 + deps 210 + app 15 + model 900 1170
+serial ci sec 550 min 9.17
+parallel ci sec 510 min 8.5
+speedup 1.078
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Paralelisasi lint dan type check hanya menghemat 40 detik. Nilai sebenarnya ada di urutan: lint gagal dalam 40 detik, bukan setelah 550 detik. Untuk build yang sering, penghematan terbesar ada di cache layer dependensi, bukan di paralelisasi.</p>
+<p><strong>Batas.</strong> Durasi ini rencana, bukan pengukuran. Runner CI nyata punya waktu setup, unduhan cache, dan variasi mesin.</p>
+<hr>
+<h2 class="sec">Contoh E: Menilai Spesifikasi Layanan</h2>
+<p><strong>Tujuan:</strong> memberi skor pada satu spesifikasi dengan aturan yang dapat diperiksa.</p>
+<p><strong>Spesifikasi contoh:</strong></p>
+<figure class="formula formula--data"><pre><code>SPEC = {
+    &quot;services&quot;: 1,
+    &quot;replicas&quot;: 2,
+    &quot;endpoints_versioned&quot;: True,
+    &quot;validation&quot;: True,
+    &quot;pagination&quot;: &quot;cursor&quot;,
+    &quot;p95_latency_ms&quot;: 950,
+    &quot;image_mb&quot;: 1170,
+    &quot;ci_serial_sec&quot;: 550,
+    &quot;retry_layers&quot;: 1,
+    &quot;has_migration_plan&quot;: False,
+}
+</code></pre></figure>
+<p><strong>Aturan dan bobot:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aturan</th>
+<th>Syarat</th>
+<th>Bobot</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replikasi</td>
+<td><code>replicas &gt;= 2</code></td>
+<td>15</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Versi endpoint</td>
+<td><code>endpoints_versioned</code></td>
+<td>15</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Validasi input</td>
+<td><code>validation</code></td>
+<td>15</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Paginasi cursor</td>
+<td><code>pagination == "cursor"</code></td>
+<td>10</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>p95 di bawah 1.000 ms</td>
+<td><code>p95_latency_ms &lt; 1000</code></td>
+<td>10</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Image di bawah 1.500 MB</td>
+<td><code>image_mb &lt; 1500</code></td>
+<td>10</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Retry satu lapis</td>
+<td><code>retry_layers == 1</code></td>
+<td>10</td>
+<td>lolos</td>
+</tr>
+<tr>
+<td>Rencana migrasi</td>
+<td><code>has_migration_plan</code></td>
+<td>15</td>
+<td>gagal</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>skor = 15 + 15 + 15 + 10 + 10 + 10 + 10 = 85
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Spesifikasi ini lulus delapan dari sembilan aturan. Yang gagal adalah rencana migrasi, dan itu justru aturan berbobot tertinggi bersama replikasi dan versi. Skor 85 terlihat baik, tetapi deploy pertama yang mengubah skema tanpa rencana rollback dapat memaksa pemulihan manual.</p>
+<p><strong>Batas.</strong> Bobot aturan adalah pilihan penyusun, bukan standar industri. Rubrik capstone memakai bobot berbeda; yang penting bobot diumumkan sebelum penilaian.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Angka</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ketersediaan 3 seri</td>
+<td>0,997003</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Downtime 3 seri</td>
+<td>129,47 menit/bulan</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Ketersediaan 2 paralel</td>
+<td>0,999999</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Latensi monolith / micro</td>
+<td>915 / 943 ms</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>28 ms (3,1 persen)</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Permintaan bersamaan</td>
+<td>19 pada 20 rps, 38 pada 40 rps</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Retry</td>
+<td>9 percobaan</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Halaman</td>
+<td>100 untuk 10.000 baris</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Image penuh / ramping</td>
+<td>1.415 / 1.170 MB</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Penghematan image</td>
+<td>245 MB (17,3 persen)</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Pipeline serial / paralel</td>
+<td>550 / 510 detik</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Skor spesifikasi</td>
+<td>85 dari 100</td>
+<td>Contoh E</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

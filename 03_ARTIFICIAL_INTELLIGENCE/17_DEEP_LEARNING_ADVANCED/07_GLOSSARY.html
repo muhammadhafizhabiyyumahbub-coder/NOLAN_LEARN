@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOSSARY: DEEP LEARNING ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 17</p>
+<h1>GLOSSARY: DEEP LEARNING ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 17 &middot; GLOSSARY: DEEP LEARN</span><span>AI-17</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GLOSSARY: DEEP LEARNING ADVANCED</h1>
+<p>Istilah disusun per kelompok, alfabetis di dalam kelompok. Kolom "Istilah ID" memakai bahasa Indonesia; kolom "Istilah EN" adalah istilah yang dipakai PyTorch dan literatur.</p>
+<h2 class="sec">A. Konvolusi dan Citra</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konvolusi</td>
+<td>Convolution</td>
+<td>Operasi menjumlahkan hasil kali kernel dengan potongan masukan, lalu menggeser kernel</td>
+</tr>
+<tr>
+<td>Cross-correlation</td>
+<td>Cross-correlation</td>
+<td>Operasi yang dipakai PyTorch sebagai "convolution": tanpa pembalikan kernel</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>Kernel / filter</td>
+<td>Matriks bobot kecil yang dipakai di seluruh posisi</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>Filter</td>
+<td>Satu kernel beserta biasnya; menghasilkan satu feature map</td>
+</tr>
+<tr>
+<td>Bobot bersama</td>
+<td>Weight sharing</td>
+<td>Satu set bobot dipakai di semua posisi spasial</td>
+</tr>
+<tr>
+<td>Feature map</td>
+<td>Feature map / activation map</td>
+<td>Keluaran satu filter berupa matriks</td>
+</tr>
+<tr>
+<td>Stride</td>
+<td>Stride</td>
+<td>Jarak geser kernel antar posisi</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Padding</td>
+<td>Penambahan nilai (biasanya 0) di tepi masukan</td>
+</tr>
+<tr>
+<td>Padding same</td>
+<td>Same padding</td>
+<td>Padding yang mempertahankan ukuran spasial untuk stride 1</td>
+</tr>
+<tr>
+<td>Dilation</td>
+<td>Dilation / atrous</td>
+<td>Jarak antar elemen kernel, memperluas receptive field</td>
+</tr>
+<tr>
+<td>Receptive field</td>
+<td>Receptive field</td>
+<td>Wilayah masukan yang mempengaruhi satu nilai keluaran</td>
+</tr>
+<tr>
+<td>Translational equivariance</td>
+<td>Translational equivariance</td>
+<td>Pergeseran masukan menghasilkan pergeseran keluaran yang sama</td>
+</tr>
+<tr>
+<td>Pooling</td>
+<td>Pooling</td>
+<td>Peringkasan wilayah menjadi satu nilai</td>
+</tr>
+<tr>
+<td>Max pooling</td>
+<td>Max pooling</td>
+<td>Mengambil nilai maksimum dalam jendela</td>
+</tr>
+<tr>
+<td>Average pooling</td>
+<td>Average pooling</td>
+<td>Mengambil rata-rata dalam jendela</td>
+</tr>
+<tr>
+<td>Global average pooling</td>
+<td>Global average pooling</td>
+<td>Merata-ratakan seluruh feature map menjadi satu nilai per kanal</td>
+</tr>
+<tr>
+<td>Fully convolutional</td>
+<td>Fully convolutional network</td>
+<td>Jaringan tanpa layer fully connected, hanya konvolusi dan pooling</td>
+</tr>
+<tr>
+<td>ConvTranspose</td>
+<td>Transposed convolution</td>
+<td>Konvolusi yang memperbesar resolusi, dipakai di generator</td>
+</tr>
+<tr>
+<td>Kanal</td>
+<td>Channel</td>
+<td>Dimensi kedalaman tensor citra atau feature map</td>
+</tr>
+<tr>
+<td>Residual connection</td>
+<td>Residual / skip connection</td>
+<td>Jalur pintas <code>y = x + F(x)</code></td>
+</tr>
+<tr>
+<td>Shortcut 1x1</td>
+<td>1x1 projection shortcut</td>
+<td>Konvolusi 1x1 untuk menyamakan kanal pada residual</td>
+</tr>
+<tr>
+<td>Pre-activation</td>
+<td>Pre-activation residual</td>
+<td>Normalisasi dan aktivasi sebelum layer di dalam blok residual</td>
+</tr>
+<tr>
+<td>Batch normalization</td>
+<td>Batch normalization</td>
+<td>Normalisasi memakai statistik batch</td>
+</tr>
+<tr>
+<td>Layer normalization</td>
+<td>Layer normalization</td>
+<td>Normalisasi per sampel lintas fitur</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">B. Urutan dan Memori</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recurrence</td>
+<td>Recurrence</td>
+<td>Perhitungan berulang yang membawa state antar langkah</td>
+</tr>
+<tr>
+<td>Unroll</td>
+<td>Unroll / unfolding</td>
+<td>Menjabarkan recurrence menjadi rangkaian langkah setara</td>
+</tr>
+<tr>
+<td>Hidden state</td>
+<td>Hidden state</td>
+<td>Vektor ringkasan masa lalu yang dibawa antar langkah</td>
+</tr>
+<tr>
+<td>State sel</td>
+<td>Cell state</td>
+<td>Jalur memori jangka panjang pada LSTM</td>
+</tr>
+<tr>
+<td>BPTT</td>
+<td>Backpropagation through time</td>
+<td>Backprop pada jaringan yang di-unroll sepanjang waktu</td>
+</tr>
+<tr>
+<td>Vanishing gradient</td>
+<td>Vanishing gradient</td>
+<td>Gradien mengecil sampai lapisan awal tidak terlatih</td>
+</tr>
+<tr>
+<td>Exploding gradient</td>
+<td>Exploding gradient</td>
+<td>Gradien membesar sampai loss menjadi <code>nan</code></td>
+</tr>
+<tr>
+<td>Gradient clipping</td>
+<td>Gradient clipping</td>
+<td>Membatasi norma gradien pada ambang tertentu</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>Gate</td>
+<td>Pengali 0 sampai 1 yang mengatur aliran informasi</td>
+</tr>
+<tr>
+<td>Input gate</td>
+<td>Input gate</td>
+<td>Gate yang menentukan berapa banyak kandidat masuk ke state sel</td>
+</tr>
+<tr>
+<td>Forget gate</td>
+<td>Forget gate</td>
+<td>Gate yang menentukan berapa banyak state lama dipertahankan</td>
+</tr>
+<tr>
+<td>Output gate</td>
+<td>Output gate</td>
+<td>Gate yang menentukan bagian state sel yang keluar sebagai hidden state</td>
+</tr>
+<tr>
+<td>Kandidat</td>
+<td>Candidate state</td>
+<td>Nilai baru yang diusulkan sebelum digabung lewat gate</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>Long short-term memory</td>
+<td>Sel berulang dengan gate dan state sel</td>
+</tr>
+<tr>
+<td>GRU</td>
+<td>Gated recurrent unit</td>
+<td>Varian lebih ringkas dengan dua gate</td>
+</tr>
+<tr>
+<td>Bidirectional</td>
+<td>Bidirectional RNN</td>
+<td>RNN yang membaca urutan dari dua arah</td>
+</tr>
+<tr>
+<td>Sequence-to-sequence</td>
+<td>Sequence-to-sequence</td>
+<td>Model yang memetakan satu urutan ke urutan lain</td>
+</tr>
+<tr>
+<td>Teacher forcing</td>
+<td>Teacher forcing</td>
+<td>Memberi target sebenarnya sebagai masukan langkah berikutnya saat pelatihan</td>
+</tr>
+<tr>
+<td>Truncated BPTT</td>
+<td>Truncated BPTT</td>
+<td>BPTT yang dipotong pada panjang tetap agar hemat memori</td>
+</tr>
+<tr>
+<td>Jendela</td>
+<td>Window / lookback</td>
+<td>Panjang urutan masukan untuk satu prediksi</td>
+</tr>
+<tr>
+<td>Baseline naive</td>
+<td>Naive baseline</td>
+<td>Pembanding sederhana, misalnya mengulang nilai terakhir</td>
+</tr>
+<tr>
+<td>Autoregressive</td>
+<td>Autoregressive</td>
+<td>Model yang memakai keluarannya sendiri sebagai masukan berikutnya</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">C. Attention dan Transformer</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attention</td>
+<td>Attention</td>
+<td>Pembobotan nilai berdasarkan kemiripan query dan key</td>
+</tr>
+<tr>
+<td>Self-attention</td>
+<td>Self-attention</td>
+<td>Attention antar posisi dalam satu urutan yang sama</td>
+</tr>
+<tr>
+<td>Cross-attention</td>
+<td>Cross-attention</td>
+<td>Attention dari satu urutan ke urutan lain</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>Query (Q)</td>
+<td>Proyeksi yang menentukan "apa yang dicari"</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>Key (K)</td>
+<td>Proyeksi yang menentukan "apa yang ditawarkan"</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Value (V)</td>
+<td>Proyeksi yang menjadi isi yang diambil</td>
+</tr>
+<tr>
+<td>Scaled dot-product attention</td>
+<td>Scaled dot-product attention</td>
+<td><code>softmax(QK^T/sqrt(d_k))V</code></td>
+</tr>
+<tr>
+<td>Skala</td>
+<td>Scaling factor</td>
+<td>Pembagi <code>sqrt(d_k)</code> agar logits tidak meledak</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>Softmax</td>
+<td>Mengubah skor menjadi bobot yang berjumlah 1</td>
+</tr>
+<tr>
+<td>Multi-head attention</td>
+<td>Multi-head attention</td>
+<td>Beberapa attention paralel pada subruang berbeda</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>Head</td>
+<td>Satu jalur attention dengan proyeksi sendiri</td>
+</tr>
+<tr>
+<td>d_model</td>
+<td>Model dimension</td>
+<td>Lebar embedding utama transformer</td>
+</tr>
+<tr>
+<td>d_k</td>
+<td>Key dimension</td>
+<td>Lebar proyeksi per head, <code>d_model/h</code></td>
+</tr>
+<tr>
+<td>Causal mask</td>
+<td>Causal mask</td>
+<td>Penutup posisi masa depan agar tidak terlihat</td>
+</tr>
+<tr>
+<td>Attention mask</td>
+<td>Attention mask</td>
+<td>Penutup token padding atau posisi tertentu</td>
+</tr>
+<tr>
+<td>Positional encoding</td>
+<td>Positional encoding</td>
+<td>Penanda posisi yang ditambahkan ke embedding</td>
+</tr>
+<tr>
+<td>Rotary embedding</td>
+<td>Rotary position embedding (RoPE)</td>
+<td>Posisi relatif lewat rotasi pasangan dimensi</td>
+</tr>
+<tr>
+<td>Learned position embedding</td>
+<td>Learned position embedding</td>
+<td>Tabel posisi yang dilatih, bukan sinusoidal</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>Transformer</td>
+<td>Arsitektur berbasis attention tanpa recurrence</td>
+</tr>
+<tr>
+<td>Encoder</td>
+<td>Encoder</td>
+<td>Bagian yang mengolah masukan menjadi representasi</td>
+</tr>
+<tr>
+<td>Decoder</td>
+<td>Decoder</td>
+<td>Bagian yang menghasilkan keluaran token demi token</td>
+</tr>
+<tr>
+<td>Feed-forward network</td>
+<td>Feed-forward network (FFN)</td>
+<td>Dua layer linear dengan aktivasi di tengah</td>
+</tr>
+<tr>
+<td>Pre-LN</td>
+<td>Pre-layer normalization</td>
+<td>Normalisasi sebelum sublayer di dalam residual</td>
+</tr>
+<tr>
+<td>Post-LN</td>
+<td>Post-layer normalization</td>
+<td>Normalisasi setelah penjumlahan residual</td>
+</tr>
+<tr>
+<td>Residual stream</td>
+<td>Residual stream</td>
+<td>Jalur penjumlahan utama yang dilewati semua blok</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>Context window</td>
+<td>Panjang maksimum token yang dapat diproses</td>
+</tr>
+<tr>
+<td>Kompleksitas kuadratik</td>
+<td>Quadratic complexity</td>
+<td>Biaya attention tumbuh <code>O(n^2)</code> terhadap panjang urutan</td>
+</tr>
+<tr>
+<td>Flash attention</td>
+<td>Flash attention</td>
+<td>Implementasi attention hemat memori lewat tiling</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">D. Pelatihan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward pass</td>
+<td>Forward pass</td>
+<td>Perhitungan dari masukan menuju loss</td>
+</tr>
+<tr>
+<td>Backward pass</td>
+<td>Backward pass</td>
+<td>Perhitungan gradien dari loss menuju parameter</td>
+</tr>
+<tr>
+<td>Autograd</td>
+<td>Automatic differentiation</td>
+<td>Mesin PyTorch yang mencatat operasi dan menghitung gradien</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>Epoch</td>
+<td>Satu putaran penuh atas data latih</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>Batch / mini-batch</td>
+<td>Sebagian data dalam satu langkah optimizer</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>Learning rate</td>
+<td>Ukuran langkah pembaruan parameter</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>Optimizer</td>
+<td>Algoritma pembaruan parameter, misalnya Adam</td>
+</tr>
+<tr>
+<td>Warmup</td>
+<td>Learning rate warmup</td>
+<td>Menaikkan learning rate secara bertahap di awal pelatihan</td>
+</tr>
+<tr>
+<td>Weight decay</td>
+<td>Weight decay</td>
+<td>Penalti bobot besar</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>Dropout</td>
+<td>Mematikan unit acak saat pelatihan</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Overfitting</td>
+<td>Model hafal data latih, gagal pada data uji</td>
+</tr>
+<tr>
+<td>Underfitting</td>
+<td>Underfitting</td>
+<td>Model terlalu sederhana untuk pola data</td>
+</tr>
+<tr>
+<td>Generalisasi</td>
+<td>Generalization</td>
+<td>Kemampuan bekerja pada data yang tidak dipakai melatih</td>
+</tr>
+<tr>
+<td>Data leakage</td>
+<td>Data leakage</td>
+<td>Informasi uji masuk ke pelatihan</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>Parameter</td>
+<td>Bobot dan bias yang diperbarui optimizer</td>
+</tr>
+<tr>
+<td>Hyperparameter</td>
+<td>Hyperparameter</td>
+<td>Nilai yang ditetapkan sebelum pelatihan</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>Checkpoint</td>
+<td>Salinan bobot pada satu titik pelatihan</td>
+</tr>
+<tr>
+<td>Mixed precision</td>
+<td>Mixed precision</td>
+<td>Pelatihan dengan campuran float16 dan float32</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">E. Metrik dan Evaluasi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akurasi</td>
+<td>Accuracy</td>
+<td>Proporsi prediksi yang benar</td>
+</tr>
+<tr>
+<td>Cross-entropy</td>
+<td>Cross-entropy</td>
+<td>Loss untuk klasifikasi banyak kelas</td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>Mean squared error</td>
+<td>Rata-rata kuadrat selisih</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>Root mean squared error</td>
+<td>Akar MSE, satuannya sama dengan target</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>Confusion matrix</td>
+<td>Tabel jumlah prediksi per kelas aktual dan prediksi</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Precision</td>
+<td>Proporsi prediksi positif yang benar</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>Recall</td>
+<td>Proporsi positif aktual yang ditemukan</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>F1 score</td>
+<td>Rata-rata harmonik precision dan recall</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Baseline</td>
+<td>Model pembanding sederhana</td>
+</tr>
+<tr>
+<td>Ablation</td>
+<td>Ablation study</td>
+<td>Menguji kontribusi satu komponen dengan mematikannya</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>Random seed</td>
+<td>Angka pengatur acak agar hasil dapat diulang</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Reproducibility</td>
+<td>Kemampuan memperoleh hasil yang sama dengan seed dan versi sama</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

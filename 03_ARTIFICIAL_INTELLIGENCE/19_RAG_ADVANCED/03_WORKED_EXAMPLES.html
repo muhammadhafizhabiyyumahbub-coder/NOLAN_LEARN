@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: RAG ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 19</p>
+<h1>CONTOH PENGERJAAN: RAG ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 19 &middot; CONTOH PENGERJAAN: R</span><span>AI-19</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: RAG ADVANCED</h1>
+<p>Semua angka berasal dari eksekusi nyata (scikit-learn 1.9.1, NumPy 2.5.5, seed tetap) atau hitungan tangan yang dicocokkan dengan eksekusi.</p>
+<h2 class="sec">Contoh A: BM25 satu dokumen dengan tangan</h2>
+<p><strong>Diketahui.</strong> 8 dokumen, <code>avgdl=9.5</code>. Query "pompa ballast". Dokumen <code>d1</code> panjang 11 kata, memuat "pompa" dan "ballast" masing-masing sekali. <code>k1=1.5</code>, <code>b=0.75</code>.</p>
+<p><strong>Langkah 1: hitung df dan IDF.</strong></p>
+<figure class="formula"><pre><code>df(pompa)=3   -&gt; IDF = ln((8-3+0.5)/(3+0.5)+1) = ln(2.5714) = 0.94446
+df(ballast)=4 -&gt; IDF = ln((8-4+0.5)/(4+0.5)+1) = ln(2.0000) = 0.69315
+</code></pre></figure>
+<p><strong>Langkah 2: hitung faktor saturasi.</strong></p>
+<figure class="formula formula--data"><pre><code>denom = tf + k1*(1 - b + b*|d|/avgdl)
+      = 1 + 1.5*(1 - 0.75 + 0.75*11/9.5)
+      = 1 + 1.5*(0.25 + 0.86842)
+      = 2.67763
+
+faktor = tf*(k1+1)/denom = 2.5/2.67763 = 0.93365
+</code></pre></figure>
+<p><strong>Langkah 3: jumlahkan.</strong></p>
+<figure class="formula formula--data"><pre><code>pompa  : 0.94446*0.93365 = 0.88181
+ballast: 0.69315*0.93365 = 0.64716
+total  : 1.52897
+</code></pre></figure>
+<p><strong>Verifikasi.</strong> Kode di notebook memberi <code>d1 = 1.529</code>. Dokumen <code>d3</code> dan <code>d7</code> tidak memuat kata query, skornya 0.</p>
+<p><strong>Jawaban:</strong> <code>1.52897</code>.</p>
+<h2 class="sec">Contoh B: IDF untuk kata umum</h2>
+<p><strong>Diketahui.</strong> Kata "kapal" muncul di 5 dari 8 dokumen.</p>
+<p><strong>Langkah 1: substitusi.</strong></p>
+<figure class="formula formula--data"><pre><code>IDF = ln((8 - 5 + 0.5)/(5 + 0.5) + 1)
+    = ln(3.5/5.5 + 1)
+    = ln(1.63636)
+    = 0.49248
+</code></pre></figure>
+<p><strong>Langkah 2: bandingkan.</strong> "pompa" (df=3) punya IDF 0.94446; "kapal" (df=5) punya 0.49248. Kata yang muncul di hampir semua dokumen hampir tidak membedakan.</p>
+<p><strong>Langkah 3: kasus df = N.</strong> Jika <code>df=8</code>:</p>
+<figure class="formula"><pre><code>IDF = ln((8-8+0.5)/(8+0.5)+1) = ln(0.05882+1) = ln(1.05882) = 0.05716
+</code></pre></figure>
+<p>Nilai positif kecil, bukan nol. Rumus BM25 tidak pernah memberi IDF negatif, berbeda dari IDF klasik <code>ln(N/df)</code> yang menjadi nol saat <code>df=N</code>.</p>
+<p><strong>Jawaban:</strong> 0.49248; kata umum tetap diberi bobot kecil, bukan nol.</p>
+<h2 class="sec">Contoh C: Hybrid search dan hasil per query</h2>
+<p><strong>Diketahui.</strong> Korpus 8 dokumen, tiga query, penilaian relevansi manual.</p>
+<figure class="formula formula--data"><pre><code>pompa ballast          -&gt; {d1}
+ballast treatment uv   -&gt; {d2, d8}
+tekanan pipa bocor     -&gt; {d6}
+</code></pre></figure>
+<p><strong>Langkah 1: peringkat.</strong></p>
+<figure class="formula formula--data"><pre><code>BM25  : d1, d5, d4, d6, d8, d2, d3, d7
+TFIDF : d1, d5, d4, d8, d6, d2, d3, d7
+RRF   : d1, d5, d4, d6, d8, d2, d3, d7
+</code></pre></figure>
+<p><strong>Langkah 2: hitung RRF untuk d6 dan d8.</strong></p>
+<figure class="formula"><pre><code>d6: 1/(60+4) + 1/(60+5) = 0.015625 + 0.015385 = 0.031010
+d8: 1/(60+5) + 1/(60+4) = 0.031010
+</code></pre></figure>
+<p>Seri, karena posisi mereka bertukar.</p>
+<p><strong>Langkah 3: hitung P@2 dan R@2 untuk query 2</strong> (<code>rel={d2,d8}</code>).</p>
+<figure class="formula formula--data"><pre><code>BM25  : d2, d6   -&gt; hanya d2 relevan  -&gt; P@2 = 1/2 = 0.5, R@2 = 1/2 = 0.5
+TFIDF : d2, d8   -&gt; keduanya relevan -&gt; P@2 = 2/2 = 1.0, R@2 = 2/2 = 1.0
+RRF   : d2, lalu d6 dan d8 seri di peringkat 3
+        -&gt; pemilihan seri jatuh ke d6 -&gt; P@2 = 0.5, R@2 = 0.5
+</code></pre></figure>
+<p>Seri RRF terjadi karena <code>d6</code> dan <code>d8</code> bertukar posisi antara dua daftar, sehingga skornya sama persis. Urutan akhir bergantung pada urutan kunci kamus, bukan pada kualitas dokumen. Ini kelemahan praktis RRF yang harus disadari.</p>
+<p>Ringkasan eksekusi:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>BM25 P@1 / P@2 / R@2</th>
+<th>TF-IDF</th>
+<th>RRF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pompa ballast</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+</tr>
+<tr>
+<td>ballast treatment uv</td>
+<td>1.0 / 0.5 / 0.5</td>
+<td>1.0 / 1.0 / 1.0</td>
+<td>1.0 / 0.5 / 0.5</td>
+</tr>
+<tr>
+<td>tekanan pipa bocor</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+</tr>
+<tr>
+<td>Rata-rata</td>
+<td>1.0 / 0.5 / 0.833</td>
+<td>1.0 / 0.667 / 1.0</td>
+<td>1.0 / 0.5 / 0.833</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Langkah 4: tafsirkan.</strong> RRF tidak mengalahkan TF-IDF di sini. Penyebabnya: pada query kedua, TF-IDF menempatkan <code>d8</code> lebih tinggi daripada BM25, dan RRF merata-ratakan posisi sehingga keunggulan itu hilang. Ini bukti bahwa fusion dapat merugikan.</p>
+<p><strong>Jawaban:</strong> rata-rata R@2 BM25 0.833, TF-IDF 1.000, RRF 0.833. Klaim "hybrid selalu lebih baik" tidak didukung data ini.</p>
+<h2 class="sec">Contoh D: Memori indeks dan penghematan IVF</h2>
+<p><strong>Diketahui.</strong> 1.000.000 vektor, <code>d=768</code>, float32 (4 byte) atau int8 (1 byte). IVF <code>nlist=1000</code>, <code>nprobe=10</code>.</p>
+<p><strong>Langkah 1: hitung memori vektor.</strong></p>
+<figure class="formula"><pre><code>float32: 1.000.000 * 768 * 4 = 3.072.000.000 byte = 3.072 GB
+int8   : 1.000.000 * 768 * 1 = 768.000.000 byte   = 0.768 GB
+</code></pre></figure>
+<p><strong>Langkah 2: hitung porsi yang dipindai.</strong></p>
+<figure class="formula"><pre><code>nprobe/nlist = 10/1000 = 0.01 -&gt; 1 persen
+</code></pre></figure>
+<p>Dengan 1 persen data, latensi turun sekitar dua orde, tetapi recall tidak otomatis 99 persen. Cluster yang salah dapat menyimpan tetangga terdekat.</p>
+<p><strong>Langkah 3: konsekuensi praktis.</strong> 3,07 GB hanya untuk vektor, belum termasuk ID, metadata, dan overhead indeks HNSW (biasanya beberapa kali lebih besar). Itu sebabnya kuantisasi dan pemilihan <code>d</code> (misalnya 384) menjadi keputusan nyata, bukan detail.</p>
+<p><strong>Jawaban:</strong> 3.072 GB float32, 0.768 GB int8, 1 persen data dipindai pada <code>nprobe=10</code>.</p>
+<h2 class="sec">Contoh E: Chunking</h2>
+<p><strong>Diketahui.</strong> Dokumen 1.000 token, chunk 200, overlap 50.</p>
+<p><strong>Langkah 1: hitung stride.</strong></p>
+<figure class="formula"><pre><code>stride = 200 - 50 = 150
+</code></pre></figure>
+<p><strong>Langkah 2: hitung jumlah chunk.</strong></p>
+<figure class="formula"><pre><code>n = ceil((1000 - 200)/150) + 1 = ceil(5.333) + 1 = 7
+</code></pre></figure>
+<p><strong>Langkah 3: posisi awal.</strong></p>
+<figure class="formula"><pre><code>0, 150, 300, 450, 600, 750, 900
+</code></pre></figure>
+<p>Chunk terakhir mulai di 900 dan hanya berisi 100 token. Total token yang diindeks: <code>6*200 + 100 = 1.300</code>, yaitu 30 persen lebih banyak dari dokumen karena overlap.</p>
+<p><strong>Jawaban:</strong> 7 chunk, 1.300 token terindeks, chunk terakhir terpotong.</p>
+<h2 class="sec">Contoh F: Proksi RAGAS</h2>
+<p><strong>Diketahui.</strong> Konteks 3 chunk, 2 relevan; 4 chunk relevan total; jawaban memuat 5 klaim, 3 didukung konteks.</p>
+<p><strong>Langkah 1: hitung precision dan recall konteks.</strong></p>
+<figure class="formula"><pre><code>context precision = 2/3 = 0.6667
+context recall    = 3/4 = 0.75
+</code></pre></figure>
+<p><strong>Langkah 2: hitung faithfulness.</strong></p>
+<figure class="formula"><pre><code>faithfulness = 3/5 = 0.60
+</code></pre></figure>
+<p>Dua klaim tidak didukung: "membunuh organisme" (konteks menyebut filter dan UV, bukan hasilnya) dan "mengganti seal tiap bulan" (frekuensi tidak ada di konteks).</p>
+<p><strong>Langkah 3: hitung relevansi proksi.</strong></p>
+<figure class="formula formula--data"><pre><code>kata tanya (8 unik) : apa, fungsi, pompa, ballast, dan, bagaimana, treatment, air
+kata jawab (18 unik): pompa, ballast, memindahkan, air, laut, antar, tangki, untuk,
+                      mengatur, trim, sistem, treatment, memakai, filter, uv,
+                      membunuh, organisme, dan
+
+irisan  = {pompa, ballast, air, treatment, dan} = 5
+gabungan = 8 + 18 - 5 = 21
+relevansi = 5/21 = 0.2381
+</code></pre></figure>
+<p>Angka 0.2381 cocok dengan keluaran kode. Perhatikan bahwa metrik ini menghukum parafrase: jawaban yang benar tetapi memakai kata berbeda mendapat skor rendah.</p>
+<p><strong>Jawaban:</strong> faithfulness 0.60, precision 0.6667, recall 0.75, relevansi proksi 0.2381.</p>
+<h2 class="sec">Contoh G: Kegagalan sinonim dan multi-hop</h2>
+<p><strong>Diketahui.</strong> Query "penggerak utama kapal". Dokumen target: <code>d7</code> ("Mesin diesel mengubah energi termal menjadi energi mekanik poros").</p>
+<p><strong>Langkah 1: periksa token.</strong> Kata "penggerak" dan "utama" tidak ada di korpus. BM25 memberi skor 0 untuk keduanya di <code>d7</code>.</p>
+<p><strong>Langkah 2: hasil retriever.</strong> BM25 dua teratas: <code>d4</code>, <code>d8</code>. TF-IDF dua teratas: <code>d4</code>, <code>d8</code>. Target <code>d7</code> tidak muncul.</p>
+<p><strong>Langkah 3: multi-hop.</strong> Untuk pertanyaan "dokumen apa yang memeriksa pengelolaan air ballast?":</p>
+<figure class="formula"><pre><code>hop 1: &quot;pompa ballast&quot; -&gt; d1 (memindahkan air antar tangki)
+hop 2: dari d1, cari &quot;sertifikat IOPP&quot; -&gt; d8
+</code></pre></figure>
+<p>Satu langkah dengan query asli berhenti di <code>d1</code> dan tidak menemukan <code>d8</code>.</p>
+<p><strong>Jawaban:</strong> kedua retriever leksikal gagal pada sinonim; multi-hop membutuhkan langkah tambahan yang eksplisit.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

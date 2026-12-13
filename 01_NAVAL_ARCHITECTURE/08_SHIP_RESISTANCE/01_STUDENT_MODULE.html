@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-08 - SHIP RESISTANCE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 08</p>
+<h1>MODUL NAV-08 - SHIP RESISTANCE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 08 &middot; MODUL NAV-08 - SHIP </span><span>NAV-08</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-08 - SHIP RESISTANCE</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance Bab 5 (Resistance and Powering), ITTC 1958 (garis gesek), OpenNAOE (geometri dan komponen hambatan). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari "berapa daya" ke "berapa hambatan"</h3>
+<p>Modul Ship Design memberi cara cepat menebak daya mesin dengan koefisien Admiralty. Cara itu berguna untuk titik awal, tetapi buta terhadap bentuk: ia tidak tahu apakah lambung ramping atau gemuk. Modul ini menutup celah itu. Pertanyaannya sederhana: <strong>berapa gaya yang melawan kapal saat ia bergerak pada kecepatan tertentu?</strong></p>
+<p>Jawabannya adalah hambatan total <code>R_T</code> (dalam newton). Begitu <code>R_T</code> diketahui, daya yang dibutuhkan hanya <code>R_T</code> dikali kecepatan. Tidak ada misteri mesin di sini: mesin hanya perlu menghasilkan gaya dorong yang mengalahkan <code>R_T</code>.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Mengapa hambatan penting</h3>
+<p>Hambatan menentukan biaya bahan bakar, ukuran mesin, dan kecepatan yang bisa dicapai. Kapal yang hambatannya 10% lebih besar memakai sekitar 10% lebih banyak bahan bakar pada kecepatan yang sama. Karena itu perancang menghabiskan banyak usaha memperhalus bentuk lambung: memindahkan bahu (shoulder), meruncingkan buritan, memilih panjang yang tepat. Modul ini menunjukkan bagian mana dari hambatan yang bisa dipengaruhi bentuk dan bagian mana yang tidak.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hambatan</td>
+<td>Resistance</td>
+<td>Gaya yang melawan gerak kapal di air</td>
+</tr>
+<tr>
+<td>Hambatan gesek</td>
+<td>Frictional resistance</td>
+<td>Hambatan akibat gesekan lapisan batas air pada kulit lambung</td>
+</tr>
+<tr>
+<td>Hambatan bentuk</td>
+<td>Form resistance</td>
+<td>Tambahan hambatan tekan akibat bentuk tiga dimensi lambung</td>
+</tr>
+<tr>
+<td>Hambatan gelombang</td>
+<td>Wave resistance</td>
+<td>Hambatan akibat energi yang dipakai membangkitkan sistem gelombang kapal</td>
+</tr>
+<tr>
+<td>Hambatan sisa</td>
+<td>Residuary resistance</td>
+<td>Hambatan selain gesek: bentuk + gelombang, sulit dihitung, banyak dari uji model</td>
+</tr>
+<tr>
+<td>Lapisan batas</td>
+<td>Boundary layer</td>
+<td>Lapisan air tipis dekat kulit yang kecepatannya terhambat</td>
+</tr>
+<tr>
+<td>Bilangan Reynolds</td>
+<td>Reynolds number (Re)</td>
+<td>Re = V·L/ν; ukuran rezim aliran (laminar atau turbulen)</td>
+</tr>
+<tr>
+<td>Viskositas kinematik</td>
+<td>Kinematic viscosity (ν)</td>
+<td>Ukuran kekentalan air; ν air laut 15 °C sekitar 1,19×10⁻⁶ m²/s</td>
+</tr>
+<tr>
+<td>Garis gesek ITTC 1958</td>
+<td>ITTC 1958 friction line</td>
+<td>Rumus Cf = 0,075/(log10 Re − 2)² untuk kapal turbulen</td>
+</tr>
+<tr>
+<td>Luas permukaan basah</td>
+<td>Wetted surface area (S)</td>
+<td>Luas kulit lambung yang bersentuhan dengan air (m²)</td>
+</tr>
+<tr>
+<td>Faktor bentuk</td>
+<td>Form factor (1+k)</td>
+<td>Pengali hambatan gesek untuk menutup hambatan bentuk</td>
+</tr>
+<tr>
+<td>Angka Froude</td>
+<td>Froude number (Fn)</td>
+<td>Fn = V/√(g·L); pengendali hambatan gelombang</td>
+</tr>
+<tr>
+<td>Hump dan hollow</td>
+<td>Hump and hollow</td>
+<td>Puncak dan lembah pada kurva hambatan akibat interferensi gelombang</td>
+</tr>
+<tr>
+<td>Daya efektif</td>
+<td>Effective power (PE)</td>
+<td>Daya untuk menarik kapal: PE = R_T·V</td>
+</tr>
+<tr>
+<td>Efek skala</td>
+<td>Scale effect</td>
+<td>Selisih hambatan model dan kapal karena Re berbeda</td>
+</tr>
+<tr>
+<td>Keserupaan Froude</td>
+<td>Froude similarity</td>
+<td>Syarat konversi model ke kapal: Fn sama</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Komponen Hambatan</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Pemecahan hambatan total</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Hambatan Kapal <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/>
+        <rect x="80" y="133.84" width="100" height="146.16" fill="#1673b8" rx="3"/>
+        <text x="130" y="125.84" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">304.5</text>
+        <text x="130" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Hambatan Gesek (Rf)</text>
+        <line x1="80" y1="280" x2="180" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+        <rect x="240" y="222.64" width="100" height="57.36" fill="#f08a24" rx="3"/>
+        <text x="290" y="214.64" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">119.5</text>
+        <text x="290" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Hambatan Gelombang (Rw)</text>
+        <line x1="240" y1="280" x2="340" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+        <rect x="400" y="47.68000000000001" width="100" height="232.32" fill="#0b2a4a" rx="3"/>
+        <text x="450" y="39.68000000000001" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">484.0</text>
+        <text x="450" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Total (Rt)</text>
+        <line x1="400" y1="280" x2="500" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+    <rect x="500" y="20" width="180" height="100" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="510" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="510" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Cf = 0.075/(lnC − 2.04)</text>
+    <text x="510" y="82" fill="#1673b8" font-size="12">Fn = V/√(g·L) = 0.178</text>
+    <text x="510" y="104" fill="#1673b8" font-size="12">V = 5 m/s, L = 120 m</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Komponen Hambatan Gesek &amp; Gelombang</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">Gaya (kN)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p>Hambatan total dipecah menjadi bagian-bagian menurut asal fisiknya. Pemecahan yang dipakai di sini:</p>
+<figure class="formula"><p class="lead-in"><code>R_T = R_F  +  R_form  +  R_W  +  R_AA  +  R_App
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> semua <code>R</code> dalam newton (N). Rinciannya:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Nama</th>
+<th>Sumber fisik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R_F</code></td>
+<td>Hambatan gesek</td>
+<td>Tegangan geser air pada seluruh permukaan basah (lapisan batas)</td>
+</tr>
+<tr>
+<td><code>R_form</code></td>
+<td>Hambatan bentuk</td>
+<td>Tekanan akibat lambung tiga dimensi (bukan pelat datar): bagian dari hambatan viskous</td>
+</tr>
+<tr>
+<td><code>R_W</code></td>
+<td>Hambatan gelombang</td>
+<td>Energi membangkitkan gelombang haluan dan buritan</td>
+</tr>
+<tr>
+<td><code>R_AA</code></td>
+<td>Hambatan udara</td>
+<td>Aliran udara pada bangunan atas (kecil, biasanya 2-4%)</td>
+</tr>
+<tr>
+<td><code>R_App</code></td>
+<td>Hambatan tambahan</td>
+<td>Kemudi, poros, tonjolan, appendage</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>R_F</code> dan <code>R_form</code> bersama disebut <strong>hambatan viskous (viscous resistance)</strong> karena keduanya berasal dari kekentalan air. <code>R_W</code> (dan sebagian kecil komponen lain) disebut <strong>hambatan sisa (residuary resistance)</strong> karena ia adalah sisa setelah hambatan gesek dikurangi, dan paling mudah diperoleh dari uji model.</p>
+<p class="lead-in"><strong>Asumsi penting:</strong> modul ini menganggap <code>R_AA</code> dan <code>R_App</code> sudah termasuk dalam margin (sea margin), sehingga fokus pada hambatan viskous dan gelombang. Ini penyederhanaan yang lazim pada tahap preliminer.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Hambatan gesek yang dominan pada kapal lambat</h3>
+<p>Untuk kapal lambat (Fn &lt; 0,20), hambatan gesek bisa mencapai 70-85% dari hambatan total. Untuk kapal cepat, porsi hambatan gelombang membesar. Karena itu kapal lambat didesain untuk memperkecil luas permukaan basah, sedangkan kapal cepat didesain untuk memperhalus bentuk haluan dan buritan.</p>
+<hr>
+<h2 class="sec">4. Bilangan Reynolds dan Garis Gesek ITTC 1958</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Bilangan Reynolds</h3>
+<p>Aliran air mengelilingi lambung bukan aliran seragam. Dekat kulit ada <strong>lapisan batas (boundary layer)</strong>, tempat kecepatan air turun dari kecepatan kapal sampai nol di kulit. Sifat lapisan batas ini ditentukan oleh <strong>bilangan Reynolds</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>Re = (V × L) / ν
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>V</code> = kecepatan kapal (m/s), <code>L</code> = panjang antara tegak (m), <code>ν</code> = viskositas kinematik air (m²/s). <code>Re</code> tanpa satuan.</p>
+<p>Nilai <code>ν</code> bergantung suhu dan salinitas. Untuk air laut 15 °C, nilai baku:</p>
+<figure class="formula"><pre><code>ν = 1,19 × 10⁻⁶ m²/s      (air laut 15 °C)
+</code></pre></figure>
+<p>Air tawar 15 °C sedikit lebih kecil, <code>ν ≈ 1,14×10⁻⁶ m²/s</code>. Untuk modul ini dipakai air laut.</p>
+<p>Karena <code>L</code> dan <code>V</code> kapal nyata besar, <code>Re</code> kapal khas orde 10⁸ sampai 10⁹. Model uji berskala jauh lebih kecil <code>Re</code>-nya (orde 10⁶ sampai 10⁷), dan perbedaan inilah sumber <strong>efek skala</strong> yang dibahas di §10.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Garis gesek ITTC 1958</h3>
+<p>Koefisien hambatan gesek <code>Cf</code> (tanpa satuan) adalah tegangan geser dibagi tekanan dinamik. Garis gesek <strong>ITTC 1958</strong> (dikenal juga sebagai garis ITTC-57) adalah rumus baku untuk kapal dengan lapisan batas turbulen:</p>
+<figure class="formula"><p class="lead-in"><code>Cf = 0,075 / (log10 Re − 2)²
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Cf</code> tanpa satuan (koefisien), <code>Re</code> tanpa satuan. Rumus ini berlaku untuk pelat datar halus (smooth flat plate) turbulen, dan dipakai sebagai titik acuan hambatan gesek lambung sebelum dikoreksi faktor bentuk.</p>
+<p><strong>Alasan bentuk rumus.</strong> Tegangan geser lapisan batas tumbuh mengikuti logaritma Reynolds; rumus ini berasal dari teori lapisan batas turbulen Prandtl-Schlichting, yang dinyatakan dalam logaritma basis 10 agar mudah dipakai di zaman tabel. Ini garis empiris yang tervalidasi lebar, bukan turunan analitik murni.</p>
+<div class="callout callout--contoh"><strong>Contoh cepat</strong> untuk kapal contoh (<code>V = 5,551 m/s</code>, <code>L = 120 m</code>):</div>
+<figure class="formula"><pre><code>Re = 5,551 × 120 / 1,19×10⁻⁶ = 5,60 × 10⁸
+log10 Re = 8,748
+Cf = 0,075 / (8,748 − 2)² = 0,075 / 45,53 = 0,001647
+</code></pre></figure>
+<p>Perhitungan lengkap di Contoh A.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Derivation: Garis Gesek ITTC 1958</h3>
+<p><strong>Intuisi:</strong> Gesekan air pada kulit bukan gesekan kering. Ia tegangan geser lapisan batas turbulen. Tegangan geser itu tumbuh mengikuti logaritma bilangan Reynolds, bukan pangkat sederhana. Karena itu rumusnya berbentuk <code>(log Re)⁻²</code>, bukan <code>Re⁻ⁿ</code>.</p>
+<p><strong>Derivation formal:</strong></p>
+<ol>
+<li>Untuk pelat datar halus dengan lapisan batas turbulen, profil kecepatan dekat dinding mengikuti hukum logaritma (profil Prandtl). Dari sini tegangan geser dinding dinyatakan dalam bentuk logaritma.</li>
+<li>Prandtl-Schlichting menyatakan koefisien gesek pelat dalam logaritma basis 10:
+   <code>Cf = 0,455 / (log10 Re)^2,58</code></li>
+<li>Bentuk itu kurang praktis untuk perhitungan tangan. ITTC (1957/1958) menyederhanakannya menjadi bentuk dua suku yang setara pada rentang Re kapal:
+   <code>Cf = 0,075 / (log10 Re − 2)²</code></li>
+<li>Konstanta 0,075 dan pengurangan 2 adalah hasil penyetelan kurva pada data pelat halus; keduanya membuat bentuk ini mendekati Prandtl-Schlichting tanpa pangkat pecahan.</li>
+<li>Koefisien gesek mengambil acuan tegangan dinamik <code>½ρV²</code>: <code>Cf = τ_w / (½ρV²)</code>.</li>
+</ol>
+<p><strong>Interpretasi:</strong>
+- <code>Cf</code> turun saat <code>Re</code> naik (kapal lebih cepat atau lebih panjang). Gaya geseknya tetap naik karena <code>R_F ∝ V²</code>.
+- Rumus ini empiris: tervalidasi lebar, bukan turunan analitik tertutup.</p>
+<p><strong>Limitasi derivation:</strong>
+- Valid untuk pelat datar halus dengan aliran turbulen (kapal: hampir selalu). Kapal model kecil bisa sebagian laminar.
+- Tidak memuat kekasaran permukaan; itu ditambahkan terpisah lewat koreksi kekasaran (ITTC-78, lihat §12).
+- Koefisien bergantung pada definisi panjang <code>L</code>; jangan mencampur <code>Cf</code> dengan <code>L</code> yang berbeda.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Asumsi &amp; Limitasi Modul Ini</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asumsi</th>
+<th>Valid</th>
+<th>Tidak Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cf</code> garis ITTC 1958</td>
+<td>Fn rendah (sekitar &lt; 0,19), aliran turbulen, pelat halus</td>
+<td>Kapal cepat/rejim planing (Fn besar)</td>
+</tr>
+<tr>
+<td>Lambung halus (smooth)</td>
+<td>Permukaan bersih, baru dari dok</td>
+<td>Fouling/kekasaran (tambah koreksi <code>CA</code>)</td>
+</tr>
+<tr>
+<td><code>L</code> = LBP pada <code>Re</code></td>
+<td>Konvensi ITTC memakai LBP</td>
+<td>Memakai LOA atau panjang model</td>
+</tr>
+<tr>
+<td><code>ν</code> air laut 15 °C</td>
+<td>Rentang suhu operasi normal</td>
+<td>Air sangat dingin/panas (<code>ν</code> beda)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">5. Luas Permukaan Basah</h2>
+<p>Hambatan gesek sebanding dengan <strong>luas permukaan basah (wetted surface area, S)</strong>, yaitu luas kulit lambung yang tercelup. Bentuk lambung terlalu rumit untuk diukur langsung pada tahap awal, jadi dipakai rumus perkiraan. Yang dipakai di sini adalah <strong>Denny-Mumford</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>S = 1,7 × L × T + ∇ / T
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>S</code> = luas permukaan basah (m²), <code>L</code>, <code>T</code> dalam m, <code>∇</code> = volume displacement (m³). Suku <code>1,7·L·T</code> menghitung kulit bidang dasar dan sisi, suku <code>∇/T</code> menambahkan bagian bentuk lengkung.</p>
+<div class="callout callout--contoh"><strong>Contoh</strong> untuk kapal contoh (<code>L = 120 m</code>, <code>T = 8 m</code>, <code>∇ = 14.432 m³</code>):</div>
+<figure class="formula"><pre><code>S = 1,7 × 120 × 8 + 14.432 / 8 = 1.632 + 1.804 = 3.436 m²
+</code></pre></figure>
+<blockquote class="quote"><p><strong>Cek kewajaran:</strong> kapal kargo 120 m dengan permukaan basah sekitar 3.400 m² masuk akal. Rumus lain (mis. <code>S = L·(1,7T + Cb·B)</code>) memberi 3.437 m², hanya beda 1 m². Nilai ini dianggap baik.</p></blockquote>
+<div class="callout callout--catatan"><strong>Catatan:</strong> Denny-Mumford tidak memakai Cb secara eksplisit, sehingga akurasinya paling baik untuk bentuk lambung menengah (kargo, bulk carrier). Untuk bentuk ekstrem (sangat ramping atau sangat penuh), dipakai rumus lain atau integrasi offsets.</div>
+<hr>
+<h2 class="sec">6. Hambatan Gesek dan Hambatan Bentuk</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Hambatan gesek</h3>
+<p>Setelah <code>Cf</code> dan <code>S</code> diketahui, gaya hambatan gesek:</p>
+<figure class="formula"><p class="lead-in"><code>R_F = ½ × ρ × S × V² × Cf
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ρ</code> = massa jenis air laut (1.025 kg/m³), <code>S</code> dalam m², <code>V</code> dalam m/s, <code>Cf</code> tanpa satuan. Hasil <code>R_F</code> dalam newton.</p>
+<p>Suku <code>½ρV²</code> adalah <strong>tekanan dinamik (dynamic pressure)</strong>. Mengalikannya dengan <code>S</code> dan <code>Cf</code> memberi gaya geser total. Inilah bentuk baku semua komponen hambatan dalam modul ini: satu tekanan dinamik dikali luas acuan dan satu koefisien.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Hambatan bentuk dan faktor bentuk</h3>
+<p>Pelat datar dan lambung tiga dimensi tidak sama. Lambung yang melengkung mengubah distribusi tekanan dan menebalkan lapisan batas, sehingga menambah hambatan viskous di atas <code>R_F</code>. Tambahan ini disebut <strong>hambatan bentuk</strong>, dan biasanya dinyatakan sebagai <strong>faktor bentuk (form factor)</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>R_form = k × R_F          atau          R_F + R_form = (1 + k) × R_F
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>k</code> tanpa satuan. Nilai <code>(1+k)</code> tipikal:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bentuk lambung</th>
+<th>(1+k)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kapal penuh, satu baling-baling (tanker, bulk besar)</td>
+<td>1,20-1,30</td>
+</tr>
+<tr>
+<td>Kapal kargo menengah (general cargo, container kecil)</td>
+<td>1,15-1,22</td>
+</tr>
+<tr>
+<td>Kapal ramping, dua baling-baling (penumpang, feri)</td>
+<td>1,05-1,15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cara menentukan k (Prohaska).</strong> Faktor bentuk tidak dihitung dari rumus geometri sederhana, melainkan dari uji model: model ditarik pada beberapa kecepatan Froude rendah, lalu <code>Cf/Cw</code> diplot terhadap <code>Fn⁴/Cw</code>. Titik potong kurva di Fn = 0 memberi <code>(1+k)</code>. Modul ini memakai nilai tipikal <code>(1+k) = 1,20</code> sebagai asumsi.</p>
+<p>Hambatan viskous total:</p>
+<figure class="formula"><pre><code>R_viskous = R_F + R_form = (1 + k) × R_F
+</code></pre></figure>
+<hr>
+<h2 class="sec">7. Hambatan Gelombang</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Asal hambatan gelombang</h3>
+<p>Kapal bergerak menekan air, dan air yang ternaik-turun membentuk sistem gelombang yang berjalan bersama kapal. Energi yang dipakai membangkitkan gelombang ini diambil dari gaya dorong, dan itulah <strong>hambatan gelombang</strong>. Ia dikendalikan oleh <strong>angka Froude</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>Fn = V / √(g × L)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>V</code> (m/s), <code>g = 9,81 m/s²</code>, <code>L</code> (m). <code>Fn</code> tanpa satuan.</p>
+<p>Hambatan gelombang bukan fungsi sederhana dari kecepatan. Pada Froude rendah ia kecil, lalu tumbuh cepat setelah Fn melewati sekitar 0,20; setelah Fn sekitar 0,45, kapal memasuki rejim planing dan hukumnya berubah lagi. Karena itu kapal kargo lambat (Fn 0,15-0,20) hemat, sedang kapal penumpang cepat (Fn &gt; 0,35) boros: porsi terbesar daya habis untuk gelombang.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Hump dan hollow</h3>
+<p>Bila hambatan gelombang diplot terhadap kecepatan, muncul puncak (hump) dan lembah (hollow). Hump terjadi saat gelombang haluan dan buritan saling memperkuat; hollow saat saling meniadakan. Fenomena ini menjelaskan mengapa menaikkan kecepatan sedikit kadang <strong>menurunkan</strong> hambatan gelombang (kapal "naik di atas ombaknya sendiri"). Pada tahap preliminer, hump dan hollow diabaikan dan dipakai satu koefisien gelombang rata-rata.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Menentukan C_W</h3>
+<p>Sinopsis:</p>
+<ul>
+<li><strong>Uji model (paling andal):</strong> model ditarik, <code>C_T</code> diukur, <code>C_W</code> diperoleh dari selisih. Ini standar industri.</li>
+<li><strong>Metode regresi:</strong> Holtrop-Mennen dan sejenisnya memakai parameter bentuk untuk memperkirakan <code>C_W</code>.</li>
+<li><strong>Nilai tipikal (untuk latihan):</strong> kapal lambat <code>C_W ≈ 0,0004-0,0010</code>, kapal cepat jauh lebih besar.</li>
+</ul>
+<p>Modul ini memakai <code>C_W = 0,0006</code> sebagai asumsi untuk kapal contoh (Fn ≈ 0,16). Hambatan gelombang:</p>
+<figure class="formula"><pre><code>R_W = ½ × ρ × S × V² × C_W
+</code></pre></figure>
+<p>Perhatikan: <code>R_W</code> ditulis dengan luas acuan yang sama (<code>S</code>) seperti hambatan gesek. Ini konvensi umum; bila luas acuan berbeda (mis. <code>∇^(2/3)</code>), koefisiennya pun berbeda. Selalu periksa luas acuan sebelum memakai nilai <code>C_W</code> dari sumber lain.</p>
+<hr>
+<h2 class="sec">8. Hambatan Total dan Daya Efektif</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Hambatan total (pendekatan ITTC)</h3>
+<p>Menggabungkan seluruh komponen:</p>
+<figure class="formula"><p class="lead-in"><code>R_T = ½ × ρ × S × V² × C_T ,        dengan     C_T = Cf × (1 + k) + C_W
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>C_T</code> = koefisien hambatan total (tanpa satuan). Persamaan ini bentuk ringkas dari <code>R_T = R_F + R_form + R_W</code>.</p>
+<p>Untuk kapal contoh, dengan <code>Cf = 0,001647</code>, <code>(1+k) = 1,20</code>, <code>C_W = 0,0006</code>:</p>
+<figure class="formula"><pre><code>C_T = 0,001647 × 1,20 + 0,0006 = 0,001976 + 0,0006 = 0,002576
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">8.2</span> Daya efektif</h3>
+<p><strong>Daya efektif (effective power, PE)</strong> adalah daya yang dibutuhkan untuk menarik kapal pada kecepatan tertentu, belum memperhitungkan kerugian baling-baling dan poros:</p>
+<figure class="formula"><p class="lead-in"><code>P_E = R_T × V
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>R_T</code> dalam N, <code>V</code> dalam m/s, <code>P_E</code> dalam watt (W).</p>
+<p>Untuk kapal contoh (<code>R_T = 139.796 N</code>, <code>V = 5,551 m/s</code>):</p>
+<figure class="formula"><pre><code>P_E = 139.796 × 5,551 = 776.000 W = 776 kW
+</code></pre></figure>
+<p>Daya efektif ini adalah masukan untuk modul Ship Propulsion: dari <code>P_E</code>, daya poros <code>P_S</code> diperoleh dengan membagi serangkaian efisiensi.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Membandingkan dengan Admiralty</h3>
+<p>Estimasi Admiralty di modul Ship Design memberi daya poros, sedangkan <code>P_E</code> di sini justru daya efektif. Hubungannya:</p>
+<figure class="formula"><pre><code>P_S = P_E / η_D
+</code></pre></figure>
+<p>dengan <code>η_D</code> = efisiensi propulsif (dibahas di Ship Propulsion I, nilai tipikal 0,6-0,7). Artinya <code>P_S</code> khas sekitar 1,4-1,7 kali <code>P_E</code>. Untuk kapal contoh, bila <code>η_D = 0,65</code>, maka <code>P_S ≈ 1.194 kW</code>. Bandingkan dengan estimasi Admiralty yang bergantung pada asumsi <code>Ca</code>; keduanya sekarang dapat diperiksa silang.</p>
+<hr>
+<h2 class="sec">9. Hambatan Gesek adalah Rezim, Bukan Satu Angka</h2>
+<p>Hambatan gesek bergantung pada <code>Cf</code>, dan <code>Cf</code> bergantung pada <code>Re</code>. Karena <code>Re</code> berubah dengan kecepatan, <code>Cf</code> pun berubah. Untuk kapal contoh:</p>
+<ul>
+<li>pada <code>V = 5,551 m/s</code> (10,79 kn): <code>Re = 5,60×10⁸</code>, <code>Cf = 0,001647</code>.</li>
+<li>pada <code>V = 7,202 m/s</code> (14,0 kn): <code>Re = 7,26×10⁸</code>, <code>Cf = 0,001593</code>.</li>
+</ul>
+<p>Cf <strong>turun</strong> saat kecepatan naik (Re naik), karena lapisan batas turbulen makin efisien. Namun <code>R_F</code> tetap naik, karena <code>R_F</code> sebanding <code>V²</code>. Jadi jangan simpulkan "kapal cepat lebih hemat". Yang turun hanya koefisien, bukan gayanya.</p>
+<hr>
+<h2 class="sec">10. Konversi Model ke Kapal (Efek Skala)</h2>
+<p>Model uji dibuat dari kayu atau lilin pada skala geometris <code>λ = L_kapal / L_model</code>. Untuk meniru kapal, model ditarik pada kecepatan yang memberi <strong>Fn sama</strong> (keserupaan Froude):</p>
+<figure class="formula"><pre><code>V_model = V_kapal / √λ
+</code></pre></figure>
+<p>Namun <code>Re</code> model jauh lebih kecil, sehingga <code>Cf</code> model lebih besar. Koefisien hambatan tidak boleh langsung disalin; yang boleh disalin adalah <strong>C_W</strong> (hambatan gelombang tidak bergantung pada Re). Prosedurnya:</p>
+<figure class="formula"><p class="lead-in"><code>C_W = C_T(model) − Cf(model) × (1 + k)
+C_T(kapal) = Cf(kapal) × (1 + k) + C_W
+</code></pre></figure>
+<p><strong>Simbol:</strong> semua <code>C</code> tanpa satuan. Langkah ini disebut <strong>koreksi efek skala</strong>, dan wajib dilakukan sebelum hasil model dipakai untuk kapal. Contoh C mengerjakannya angka demi angka.</p>
+<p><strong>Inti fisiknya.</strong> Hambatan gelombang sama untuk model dan kapal (karena Fn sama), tetapi hambatan gesek model lebih besar (karena Re lebih kecil). Bila perbedaan ini tidak dikoreksi, kapal akan tampak lebih boros daripada kenyataan.</p>
+<hr>
+<h2 class="sec">11. Contoh Pengerjaan</h2>
+<p>Tiga contoh langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li>Menghitung hambatan gesek <code>R_F</code> dan hambatan bentuk <code>R_form</code> kapal contoh dari bilangan Reynolds dan garis ITTC 1958.</li>
+<li>Menghitung hambatan gelombang, hambatan total, dan daya efektif <code>P_E</code>.</li>
+<li>Mengonversi hasil uji model skala 1:25 ke kapal penuh dengan koreksi efek skala.</li>
+</ol>
+<hr>
+<h2 class="sec">12. Studi Kasus: Mengapa Kapal yang Sama Memakai Daya Berbeda di Dua Perairan</h2>
+<p>Seorang operator mengeluh: kapal yang sama, pada kecepatan yang sama, memakai daya 12% lebih tinggi setelah berlayar enam bulan sejak dok terakhir. Penyebabnya bukan mesin, melainkan <strong>hambatan</strong>.</p>
+<ol>
+<li><strong>Fouling lambung</strong> (teritip, alga) menaikkan kekasaran permukaan basah, yang menaikkan <code>Cf</code>. Ada koreksi kekasaran <code>ΔCf</code> di ITTC-78 yang tumbuh seiring waktu.</li>
+<li><strong>Fouling baling-baling</strong> menurunkan efisiensi baling-baling (dibahas di Ship Propulsion).</li>
+<li><strong>Cuaca dan arus</strong> menaikkan hambatan efektif di laut.</li>
+</ol>
+<p>Inilah alasan <strong>sea margin 15%</strong> dipakai di Ship Design: menutup pertumbuhan hambatan antar dok. Tanpa margin, kapal kehilangan kecepatan dinas di akhir siklus dok dan operator terpaksa menaikkan rpm, yang mempercepat keausan mesin.</p>
+<hr>
+<h2 class="sec">13. Kesalahan Umum</h2>
+<p><strong>Kesalahan 1: Menukar <code>Re</code> kapal dan model.</strong>
+- Penyebab: lupa bahwa <code>Cf</code> bergantung pada <code>Re</code>, bukan pada kecepatan saja.
+- Perbaikan: hitung <code>Re</code> dengan panjang yang benar (yang dipakai untuk definisi Cf), dan pakai <code>ν</code> yang sesuai suhu. Jangan campur panjang model dan panjang kapal.</p>
+<p><strong>Kesalahan 2: Memakai <code>V</code> dalam knot pada rumus gaya.</strong>
+- Penyebab: kecepatan sering disebut dalam knot.
+- Perbaikan: semua rumus gaya dan daya memakai <code>V</code> dalam m/s. Konversi lebih dulu: 1 knot = 0,514444 m/s.</p>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menjumlahkan Cf dan Cw tanpa faktor bentuk.</strong>
+- Penyebab: lupa hambatan bentuk.
+- Perbaikan: <code>C_T = Cf(1+k) + C_W</code>. Faktor <code>(1+k)</code> menutup hambatan bentuk; mengabaikannya meremehkan hambatan viskous 15-30%.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Menganggap hambatan gelombang bisa dihitung pasti dari rumus sederhana.</strong>
+- Penyebab: rumus yang dipakai tampak seperti rumus eksak.
+- Perbaikan: <code>C_W</code> adalah asumsi atau hasil uji model. Sebutkan sumbernya. Pada tahap preliminer, satu nilai rata-rata diterima, tetapi jangan diklaim akurat.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Memakai luas acuan yang salah.</strong>
+- Penyebab: <code>C_W</code> dari sumber berbeda memakai luas acuan berbeda (<code>S</code> atau <code>∇^(2/3)</code>).
+- Perbaikan: periksa luas acuan tiap koefisien. Mencampur koefisien dengan luas acuan berbeda menghasilkan gaya yang salah sepuluh kali lipat.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Lupa efek skala.</strong>
+- Penyebab: hasil model disalin langsung ke kapal.
+- Perbaikan: koreksi <code>Cf</code> perbedaan Re sebelum menyimpulkan hambatan kapal.</div>
+<p><strong>Kesalahan 7: Memakai <code>Rn</code> dan <code>Re</code> seolah dua besaran berbeda.</strong>
+- Penyebab: notasi berbeda di tiap sumber (ITTC memakai <code>Re</code>, sebagian teks memakai <code>Rn</code>).
+- Perbaikan: <code>Rn</code> dan <code>Re</code> adalah besaran yang sama, yaitu bilangan Reynolds. Pakai satu notasi, satu definisi panjang <code>L</code>, dan satu nilai <code>ν</code>. Jangan menghitung <code>Cf</code> dengan <code>Re</code> dari satu panjang lalu memakainya untuk gaya dengan panjang lain.</p>
+<p><strong>Kesalahan 8: Mencampur <code>Cf</code> (koefisien gesek) dengan <code>CA</code> (koreksi kekasaran).</strong>
+- Penyebab: keduanya koefisien gesek pelat dan sama-sama ditambahkan dalam <code>C_T</code>.
+- Perbaikan: <code>Cf</code> adalah hambatan gesek pelat halus (garis ITTC 1958). <code>CA</code> adalah correlation/kekasaran allowance (ITTC-78) yang menutup kekasaran permukaan dan efek skala, dan ditambahkan terpisah: <code>C_T = Cf(1+k) + CA + C_W</code>. Jangan memakai <code>CA</code> sebagai pengganti <code>Cf</code> atau sebaliknya.</p>
+<hr>
+<h2 class="sec">14. Ringkasan</h2>
+<ul>
+<li>Hambatan total: <code>R_T = R_F + R_form + R_W + R_AA + R_App</code>, dengan fokus preliminer pada <code>R_F</code>, <code>R_form</code>, <code>R_W</code>.</li>
+<li>Bilangan Reynolds: <code>Re = V·L/ν</code>; air laut 15 °C <code>ν = 1,19×10⁻⁶ m²/s</code>.</li>
+<li>Garis gesek ITTC 1958: <code>Cf = 0,075/(log10 Re − 2)²</code>.</li>
+<li>Luas permukaan basah (Denny-Mumford): <code>S = 1,7·L·T + ∇/T</code>.</li>
+<li>Hambatan gesek: <code>R_F = ½ρSV²Cf</code>; hambatan bentuk: <code>R_form = k·R_F</code>, dengan <code>(1+k)</code> tipikal 1,15-1,30.</li>
+<li>Hambatan gelombang dikendalikan angka Froude; dinyatakan <code>R_W = ½ρSV²C_W</code>, dengan <code>C_W</code> dari uji model atau nilai tipikal.</li>
+<li>Hambatan total: <code>R_T = ½ρSV²[Cf(1+k) + C_W]</code>; daya efektif: <code>P_E = R_T·V</code>.</li>
+<li>Konversi model ke kapal: <code>V_model = V_kapal/√λ</code> (Fn sama), lalu koreksi <code>Cf</code> (efek skala); <code>C_W</code> sama untuk keduanya.</li>
+</ul>
+<hr>
+<h2 class="sec">15. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">16. Fluid Mechanics Dasar (Pelengkap)</h2>
+<p>Bagian ini menambahkan dasar mekanika fluida yang dipakai modul ini. Ia tidak mengubah angka mana pun di atas, hanya menjelaskan mengapa rumusnya berbentuk begitu.</p>
+<h3 class="subsec"><span class="h3num">16.1</span> Persamaan Bernoulli</h3>
+<p><strong>Intuisi.</strong> Air yang mengalir membawa energi dalam tiga bentuk: energi tekanan, energi ketinggian, dan energi kinetik. Sepanjang satu garis arus (streamline) tanpa gesekan, jumlah ketiganya tetap. Air yang dipercepat harus membayarnya dengan tekanan yang turun.</p>
+<p><strong>Teori.</strong> Bernoulli adalah bentuk kekekalan energi per satuan volume untuk aliran ideal: tak termampatkan (incompressible), tunak (steady), tanpa gesekan (inviscid), dan berlaku sepanjang satu streamline.</p>
+<p class="lead-in"><strong>Rumus.</strong></p>
+<figure class="formula"><p class="lead-in"><code>P + ρgh + ½ρV² = konstan
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>P</code> = tekanan statis (Pa), <code>ρ</code> = massa jenis (kg/m³), <code>g</code> = 9,81 m/s², <code>h</code> = ketinggian di atas acuan (m), <code>V</code> = kecepatan aliran (m/s). Tiap suku berdimensi tekanan. Suku <code>½ρV²</code> adalah tekanan dinamik yang sama seperti di §6.1, suku <code>ρgh</code> adalah tekanan hidrostatik.</p>
+<div class="callout callout--contoh"><strong>Contoh.</strong> Air mengalir mendatar, dari titik tenang (<code>V ≈ 0</code>) ke aliran <code>V = 5,551 m/s</code> (kecepatan kapal contoh). Pada ketinggian sama, <code>ρgh</code> hilang, sehingga <code>P</code> turun sebesar tekanan dinamik:</div>
+<figure class="formula"><pre><code>ΔP = ½ × 1025 × 5,551² = 15.792 Pa ≈ 15,8 kPa
+</code></pre></figure>
+<p><strong>Common mistakes.</strong>
+- Memakai Bernoulli di dalam lapisan batas atau di daerah aliran pisah (bangun buritan), padahal syaratnya tanpa gesekan.
+- Memakai Bernoulli antara dua titik pada dua streamline berbeda.
+- Mencampur tekanan absolut dan tekanan gauge dalam satu persamaan.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Bilangan Reynolds: rezim laminar dan turbulen</h3>
+<p><strong>Intuisi.</strong> Aliran bisa rapi (laminar, lapisan sejajar) atau kacau (turbulen, bercampur). Yang menentukan adalah perbandingan gaya inersia terhadap gaya viskous, yaitu bilangan Reynolds.</p>
+<p><strong>Teori.</strong> <code>Re</code> adalah rasio gaya inersia (<code>≈ ρV²L²</code>) terhadap gaya viskous (<code>≈ μVL</code>). Nilai kritis menandai peralihan rezim.</p>
+<p class="lead-in"><strong>Rumus.</strong></p>
+<figure class="formula"><p class="lead-in"><code>Re = (ρ × V × L) / μ    ≡    Re = (V × L) / ν
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ρ</code> (kg/m³), <code>V</code> (m/s), <code>L</code> (m), <code>μ</code> = viskositas dinamik (Pa·s), <code>ν = μ/ρ</code> = viskositas kinematik (m²/s). <code>Re</code> tanpa satuan. Kedua bentuk setara; modul ini memakai <code>ν = 1,19×10⁻⁶ m²/s</code> (§4.1).</p>
+<p>Batas rezim pada pelat datar halus:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rezim</th>
+<th>Rentang Re</th>
+<th>Sifat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laminar</td>
+<td>Re &lt; 5×10⁵</td>
+<td>aliran teratur, lapisan sejajar</td>
+</tr>
+<tr>
+<td>Transisi</td>
+<td>5×10⁵ sampai 3×10⁶</td>
+<td>tidak stabil, bergantian</td>
+</tr>
+<tr>
+<td>Turbulen</td>
+<td>Re &gt; 3×10⁶</td>
+<td>bercampur, gesek dinding lebih besar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lambung kapal selalu berada jauh di atas <code>10⁶</code> (kapal contoh <code>Re = 5,60×10⁸</code>), sehingga lapisan batasnya turbulen. Karena itu dipakai garis ITTC 1958 (§4.2), bukan rumus laminar seperti Blasius <code>Cf = 0,074/Re^0,2</code>.</p>
+<div class="callout callout--contoh"><strong>Contoh.</strong> Kapal contoh: <code>Re = 5,60×10⁸</code> (turbulen). Model skala 1:25 pada Fn sama: <code>V_model = 5,551/√25 = 1,110 m/s</code>, <code>L_model = 4,8 m</code>, sehingga:</div>
+<figure class="formula"><pre><code>Re_model = 1,110 × 4,8 / 1,19×10⁻⁶ = 4,48 × 10⁶
+</code></pre></figure>
+<p>Nilai ini masih turbulen, tetapi sekitar 100 kali lebih kecil dari kapal. Selisih inilah sumber efek skala (§10).</p>
+<p><strong>Common mistakes.</strong>
+- Memakai rumus gesek laminar untuk kapal, padahal <code>Re</code> kapal jauh di atas transisi.
+- Menganggap <code>Re</code> model sama dengan <code>Re</code> kapal.
+- Lupa mengganti <code>ν</code> bila suhu air jauh dari 15 °C.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Bilangan Froude: kapan hambatan gelombang dominan</h3>
+<p><strong>Intuisi.</strong> Hambatan gelombang dikendalikan gravitasi, bukan kekentalan. Seberapa cepat kapal relatif terhadap gelombang yang ia bangkitkan diukur oleh bilangan Froude.</p>
+<p><strong>Teori.</strong> Pola gelombang ditentukan <code>Fn</code>. Gelombang haluan dan buritan berinterferensi, sehingga porsi hambatan gelombang berubah cepat terhadap kecepatan.</p>
+<p class="lead-in"><strong>Rumus.</strong></p>
+<figure class="formula"><p class="lead-in"><code>Fn = V / √(g × L)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>V</code> (m/s), <code>g = 9,81 m/s²</code>, <code>L</code> (m), <code>Fn</code> tanpa satuan.</p>
+<p>Peta rezim hambatan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fn</th>
+<th>Rezim</th>
+<th>Komponen dominan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0,20</td>
+<td>kapal lambat (displacement)</td>
+<td>gesek (70-85% dari <code>R_T</code>)</td>
+</tr>
+<tr>
+<td>0,20-0,30</td>
+<td>sedang</td>
+<td>gelombang tumbuh cepat</td>
+</tr>
+<tr>
+<td>0,30-0,45</td>
+<td>cepat (semi-displacement)</td>
+<td>gelombang dominan</td>
+</tr>
+<tr>
+<td>&gt; 0,45</td>
+<td>planing</td>
+<td>lift hidrodinamik, bukan gelombang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jadi <strong>hambatan gelombang dominan bila <code>Fn &gt; 0,20</code></strong>, dan menjadi pengendali utama setelah <code>Fn</code> sekitar 0,30.</p>
+<div class="callout callout--contoh"><strong>Contoh.</strong> Kapal contoh (<code>V = 5,551 m/s</code>, <code>L = 120 m</code>):</div>
+<figure class="formula"><pre><code>Fn = 5,551 / √(9,81 × 120) = 5,551 / 34,31 = 0,162
+</code></pre></figure>
+<p><code>Fn = 0,162 &lt; 0,20</code>, jadi hambatan gesek dominan. Ini sejalan dengan §3.2 dan alasan <code>C_W = 0,0006</code> cukup kecil untuk kapal contoh.</p>
+<p><strong>Common mistakes.</strong>
+- Memakai <code>LOA</code> padahal Fn didefinisikan terhadap <code>L</code> yang konsisten (<code>LBP</code> di modul ini).
+- Menyimpulkan hambatan gelombang dapat diabaikan hanya karena kapal lambat: pada <code>Fn</code> 0,20-0,25 ia sudah naik tajam.
+- Menukar peran <code>Fn</code> dan <code>Re</code>: keduanya tanpa satuan, tetapi <code>Fn</code> mengatur gelombang (gravitasi) dan <code>Re</code> mengatur gesek (kekentalan).</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Kapan garis ITTC 1958 valid</h3>
+<p><strong>Intuisi.</strong> Garis ITTC 1958 adalah kurva gesek untuk pelat halus berlapis batas turbulen. Ia menebak hambatan gesek dengan baik selama syaratnya dipenuhi.</p>
+<p><strong>Teori, syarat valid.</strong>
+- <code>Fn &lt; 0,20</code> (kapal displacement lambat sampai sedang). Di atas itu, hambatan bentuk dan gelombang tidak lagi bisa diringkas menjadi satu koefisien tetap.
+- Lambung halus (smooth hull): permukaan bersih dari fouling dan cat kasar.
+- Aliran turbulen, praktisnya <code>Re &gt; 10⁶</code> (selalu benar untuk kapal; model kecil harus dipicu turbulensinya dengan kawat pemicu).
+- <code>Cf</code> didefinisikan terhadap panjang yang konsisten (<code>LBP</code>), bukan <code>LOA</code> atau panjang model.</p>
+<p>Di luar syarat ini (kapal cepat/planing, lambung berkekasaran), <code>Cf</code> diambil dari uji model aktual dan ditambah koreksi kekasaran <code>ΔCf</code>/<code>CA</code> (ITTC-78, lihat §12).</p>
+<div class="callout callout--contoh"><strong>Contoh.</strong> Kapal contoh: <code>Fn = 0,162 &lt; 0,20</code>, <code>Re = 5,60×10⁸</code> (turbulen), lambung baru dari dok (halus). Semua syarat terpenuhi, sehingga garis ITTC 1958 sah dipakai untuk <code>Cf = 0,001647</code>.</div>
+<p><strong>Common mistakes.</strong>
+- Memakai ITTC 1958 pada kapal planing (<code>Fn &gt; 0,45</code>).
+- Memakainya pada model kecil tanpa memicu turbulensi, sehingga <code>Cf</code> model terlalu kecil.
+- Mengharap ITTC 1958 menutup kekasaran permukaan; koreksi <code>ΔCf</code>/<code>CA</code> harus ditambahkan terpisah (lihat Kesalahan 8 di §13).</p>
+<hr>
+<h2 class="sec">17. Core: Lapisan Batas (Boundary Layer)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Air yang menyentuh kulit kapal tidak bisa mengalir secepat air di kejauhan. Tepat di permukaan lambung, air menempel dan kecepatannya praktis nol (syarat no-slip). Menjauhi dinding, kecepatan naik dari nol sampai kecepatan aliran bebas. Lapisan tipis tempat kecepatan berubah itu disebut <strong>lapisan batas</strong> (boundary layer). Di dalam lapisan inilah gaya gesek bekerja, dan tebalnya menentukan berapa banyak air yang "terseret" kapal.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Teori</h3>
+<p>Lapisan batas mulai sebagai aliran laminar di hulu, lalu berubah turbulen bila <code>Re</code> cukup besar. Untuk lambung kapal, hampir seluruh permukaan berlapis batas turbulen (lihat §16.2). Dalam lapisan turbulen, kecepatan rata-rata waktu naik seperti pangkat 1/7 dari jarak dinding (profil 1/7-power).</p>
+<p>Tebalnya lapisan batas bertambah ke arah buritan (<code>δ</code> tumbuh ~ <code>x^(4/5)</code>). Karena gesek menyerap momentum aliran, muncul dua ukuran turunan: <strong>displacement thickness</strong> <code>δ*</code> (seolah lambung menjadi lebih tebal karena air tertahan) dan <strong>momentum thickness</strong> <code>θ</code> (ukuran hilangnya momentum). Gaya gesek dinding (shear stress) <code>τ_w</code> sebanding dengan kuadrat kecepatan dan dinyatakan sebagai koefisien gesek lokal <code>Cf_local</code>.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>δ   ≈ 0,37 x / Re_x^(1/5)      (tebal lapisan batas, pelat datar turbulen)
+δ*  ≈ δ / 8                     (displacement thickness, profil 1/7)
+θ   ≈ 7 δ / 72                  (momentum thickness, profil 1/7)
+Cf_local = τ_w / (½ ρ V²) ≈ 0,0592 / Re_x^(1/5)
+Re_x = V x / ν
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Simbol</th>
+<th>Arti</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>δ</code></td>
+<td>tebal lapisan batas pada jarak x dari hulu</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>δ*</code></td>
+<td>displacement thickness</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>θ</code></td>
+<td>momentum thickness</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>jarak dari titik hulu (leading edge)</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>Re_x</code></td>
+<td>bilangan Reynolds lokal pada x</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>τ_w</code></td>
+<td>tegangan geser dinding</td>
+<td>Pa</td>
+</tr>
+<tr>
+<td><code>Cf_local</code></td>
+<td>koefisien gesek lokal</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pangkat 1/5 lepas karena bila dinyatakan terhadap panjang total, rumus ini setara dengan hukum pangkat 1/7 yang dipakai pelat datar.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Contoh hitung (kapal contoh)</h3>
+<p>Ambil ujung buritan kapal contoh: <code>x = L = 120 m</code>, <code>V = 5,551 m/s</code>, <code>ν = 1,19×10⁻⁶ m²/s</code>. Dari §4.1, <code>Re = 5,60×10⁸</code>, sehingga:</p>
+<figure class="formula"><pre><code>Re^(1/5) = (5,60×10⁸)^(1/5) = 56,2
+δ  = 0,37 × 120 / 56,2 = 44,4 / 56,2 = 0,79 m
+δ* = 0,79 / 8 = 0,099 m
+Cf_local = 0,0592 / 56,2 = 0,00105
+</code></pre></figure>
+<p>Tebal lapisan batas di buritan sekitar <strong>0,79 m</strong>, hampir satu meter. <code>δ* = 0,099 m</code> berarti lambung terasa hampir 10 cm lebih tebal bagi aliran. Koefisien gesek lokal di buritan <code>Cf_local = 0,00105</code>; harga ini adalah nilai lokal di titik terakhir, bukan nilai rata-rata. Koefisien gesek rata-rata seluruh lambung <code>Cf = 0,001647</code> (garis ITTC 1958, §4.2) lebih tinggi karena ia mencakup bagian hulu yang bergesek lebih kuat, dan garis ITTC 1958 sendiri adalah garis log yang sedikit berbeda dari hukum pangkat 1/7. Modul ini memakai ITTC 1958 untuk <code>R_F</code>.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai rumus lapisan batas laminar (Blasius) untuk lambung.</strong> <code>Re</code> kapal di atas <code>10⁶</code>, lapisan batasnya turbulen.</li>
+<li><strong>Menyamakan <code>Cf_local</code> dengan <code>Cf</code> rata-rata.</strong> Yang masuk perhitungan hambatan total adalah harga rata-rata sepanjang <code>L</code>, bukan harga di satu titik.</li>
+<li><strong>Mengira lapisan batas tipis sehingga bisa diabaikan.</strong> Pada kapal contoh ia setebal 0,79 m, memengaruhi aliran masuk ke baling-baling (wake, §R7).</li>
+<li><strong>Mengabaikan syarat no-slip.</strong> Tanpa no-slip tidak ada gesek dinding sama sekali.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">17.6</span> Limitasi</h3>
+<ul>
+<li>Rumus di atas berlaku untuk <strong>pelat datar halus</strong> tanpa gradien tekanan. Lambung kapal melengkung, sehingga ada gradien tekanan yang menebalkan atau menipiskan lapisan batas.</li>
+<li>Rumus <code>δ</code> memberi <strong>orde besaran</strong>, bukan nilai presisi; koefisien 0,37 adalah hasil pencocokan empiris.</li>
+<li>Lapisan batas nyata lebih rumit di haluan (stagnasi), di sekitar bilga, dan bila terjadi aliran pisah (separation).</li>
+<li>Nilai air di sini memakai <code>ν = 1,19×10⁻⁶ m²/s</code> (air laut 15 °C); suhu lain menggeser <code>Re</code> dan <code>δ</code>.</li>
+</ul>
+<hr>
+<h2 class="sec">18. Core: Hambatan Gelombang (Wave-Making Resistance)</h2>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>Kapal yang bergerak menekan air. Air yang didorong ke hulu harus mengalir mengelilingi dan di bawah lambung, lalu naik lagi di buritan. Gerakan naik turun permukaan ini membangkitkan <strong>gelombang</strong> yang ikut bergerak bersama kapal. Energi yang dipakai untuk membangun dan memelihara gelombang itu diambil dari mesin, dan muncul sebagai <strong>hambatan gelombang</strong> <code>R_W</code>. Gelombang ikut bergerak bersama air, bukan tertinggal, sehingga kapal selalu "mendaki" sistem gelombangnya sendiri.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> Teori</h3>
+<p>Ada dua sistem gelombang yang saling tumpang tindih. <strong>Gelombang melintang</strong> (transverse) menjalar tegak lurus arah kapal, dibentuk gelombang haluan dan gelombang buritan. <strong>Gelombang memancar</strong> (diverging) keluar meninggalkan kapal membentuk sudut tetap sekitar 19°28' dari garis tengah (yang menjadikan batas pola gelombang seluruhnya berbentuk baji sudut 2 × 19°28' ≈ 38°56'). Gelombang haluan dan buritan bertemu dan berinterferensi: kadang saling memperkuat (hump, hambatan melonjak), kadang saling meniadakan (hollow, hambatan sedikit turun). Karena gravitasi yang mengendalikan gelombang, penentu utamanya adalah <strong>bilangan Froude</strong> <code>Fn</code>. Tidak ada rumus analitik tertutup yang umum untuk <code>R_W</code>; nilainya diambil dari uji model atau regresi, lalu diringkas menjadi koefisien <code>C_W</code>.</p>
+<h3 class="subsec"><span class="h3num">18.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>R_W = ½ ρ V² S C_W
+Fn  = V / √(g L)
+V_hull ≈ 1,34 √(L dalam ft)     [kn]   (kecepatan &quot;hull speed&quot;, sekitar Fn = 0,4)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>R_W</code> (N), <code>ρ</code> (kg/m³), <code>V</code> (m/s), <code>S</code> (m²), <code>C_W</code> koefisien hambatan gelombang (tanpa satuan), <code>g = 9,81 m/s²</code>, <code>L</code> (m), <code>Fn</code> (tanpa satuan). Modul ini memakai <code>C_W = 0,0006</code> berlabel asumsi.</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Contoh hitung (kapal contoh)</h3>
+<p>Kapal contoh: <code>ρ = 1.025 kg/m³</code>, <code>V = 5,551 m/s</code>, <code>S = 3.436 m²</code>, <code>C_W = 0,0006</code>.</p>
+<figure class="formula"><pre><code>R_W = ½ × 1.025 × 5,551² × 3.436 × 0,0006
+    = 512,5 × 30,81 × 3.436 × 0,0006
+    = 32.557 N ≈ 32,6 kN
+</code></pre></figure>
+<p>Bilangan Froude dan kecepatan hull:</p>
+<figure class="formula"><pre><code>Fn = 5,551 / √(9,81 × 120) = 5,551 / 34,31 = 0,162
+V_hull ≈ 1,34 × √(393,7 ft) = 1,34 × 19,84 = 26,6 kn
+</code></pre></figure>
+<p>Kapal berjalan <code>10,79 kn</code>, jauh di bawah <code>V_hull ≈ 26,6 kn</code>, pada <code>Fn = 0,162</code>. Karena itu gelombang baru kecil: <code>R_W = 32,6 kN</code> hanya sekitar <code>32,6 / 139,8 = 23%</code> dari <code>R_T</code>, sisanya (77%) didominasi hambatan gesek. Ini sejalan dengan kesimpulan §16.3 bahwa pada <code>Fn &lt; 0,20</code> gesek yang dominan.</p>
+<h3 class="subsec"><span class="h3num">18.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai <code>C_W</code> yang sama untuk semua kecepatan.</strong> <code>C_W</code> naik tajam terhadap <code>Fn</code>; hampir dua kali lipat tiap penambahan <code>Fn</code> sekitar 0,1 di rezim displacement.</li>
+<li><strong>Menyimpulkan gelombang bisa diabaikan pada kapal lambat.</strong> <code>C_W</code> boleh kecil pada <code>Fn 0,162</code>, tetapi mulai <code>Fn 0,20</code> ia tumbuh cepat.</li>
+<li><strong>Mencampur gelombang kapal dengan gelombang laut.</strong> Yang dibahas di sini gelombang yang dibangkitkan lambung, bukan gelombang lingkungan.</li>
+<li><strong>Memakai <code>LOA</code> untuk <code>Fn</code> dan <code>V_hull</code>.</strong> Pakai <code>LBP</code> agar konsisten dengan seluruh modul.</li>
+<li><strong>Menganggap penurunan hambatan pada hollow berarti kapal untung besar.</strong> Interferensi bekerja bolak-balik dan hanya menggeser puncak/lembah, bukan menghapus gelombang.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">18.6</span> Limitasi</h3>
+<ul>
+<li><code>C_W = 0,0006</code> adalah <strong>asumsi</strong> contoh. Nilai sebenarnya berasal dari uji model (ITTC-78) atau regresi Holtrop-Mennen/CFD.</li>
+<li>Model gelombang Kelvin berlaku untuk air dalam (deep water). Di perairan dangkal gelombang berubah bentuk dan <code>R_W</code> bisa naik atau turun.</li>
+<li>Tidak berlaku untuk kapal planing (<code>Fn &gt; 0,45</code>), saat daya angkat hidrodinamik mengambil alih dan hambatan gelombang berhenti mendominasi.</li>
+<li>Hambatan gelombang sulit dihitung skala, sehingga <code>R_W</code> diambil dari model pada <code>Fn</code> yang sama dan dianggap tak berubah antara model dan kapal (§19).</li>
+</ul>
+<hr>
+<h2 class="sec">19. Core: Efek Skala dan Ekstrapolasi Froude (Scale Effects)</h2>
+<h3 class="subsec"><span class="h3num">19.1</span> Intuisi</h3>
+<p>Hambatan kapal diukur lewat model kecil di kolam uji, bukan pada kapal penuh, karena mahal. Tetapi model dan kapal tidak sederajat: pada <code>Fn</code> yang sama, gesekan bekerja berbeda. Penjelasannya, model dan kapal tak bisa sama <code>Re</code> (viskositas tetap), padahal gesek bergantung <code>Re</code>. Sebaliknya pola gelombang hanya bergantung <code>Fn</code> dan bentuk, jadi bisa sama. Dari sini dibangun jembatan dari hasil model ke kapal: <strong>ekstrapolasi Froude</strong>.</p>
+<h3 class="subsec"><span class="h3num">19.2</span> Teori</h3>
+<p>Kesebangunan yang dipakai adalah <strong>kesamaan Froude</strong>: <code>Fn_model = Fn_kapal</code>. Dengan lambang skala <code>λ = L_kapal / L_model</code>, kecepatan model mengikuti <code>V_m = V_s / √λ</code>. Hambatan dipisah menjadi dua bagian. Bagian yang bergantung viskositas (gesek + bentuk) diskalakan terpisah memakai <code>Re</code> masing-masing; bagian gelombang (dan sisa bentuk) dianggap sama pada <code>Fn</code> yang sama dan ikut skala massa <code>λ³</code>. Koefisien total ini disebut hambatan total <code>C_T</code>:</p>
+<figure class="formula"><pre><code>C_T = R_T / (½ ρ V² S)
+</code></pre></figure>
+<p>Hambatan gesek model dan kapal berbeda jauh karena <code>Re</code> berbeda; rasionya mengukur besar efek skala.</p>
+<h3 class="subsec"><span class="h3num">19.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>λ  = L_s / L_m
+V_m = V_s / √λ                       (kesamaan Froude)
+Fn_m = Fn_s
+C_TS = C_TM − C_FM + C_FS + C_A      (ekstrapolasi Froude tiga suku)
+C_F  = 0,075 / (log10 Re − 2)²       (garis gesek ITTC 1958)
+C1   = C_FM / C_FS                    (faktor efek skala gesek)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>λ</code> faktor skala (tanpa satuan), <code>V</code> (m/s), <code>C_T</code>, <code>C_F</code>, <code>C_A</code> koefisien (tanpa satuan), <code>C_A</code> koreksi korelasi kekasaran (roughness correlation allowance), <code>C1</code> rasio efek skala gesek (tanpa satuan). Subskrip <code>S</code> = kapal (ship), <code>M</code> = model, <code>T</code> = total, <code>F</code> = gesek (friction).</p>
+<h3 class="subsec"><span class="h3num">19.4</span> Contoh hitung (kapal contoh)</h3>
+<p>Skala model <code>1:25</code>, jadi <code>λ = 25</code>. Kecepatan dan panjang model:</p>
+<figure class="formula"><pre><code>V_m = V_s / √λ = 5,551 / 5 = 1,110 m/s
+L_m = 120 / 25 = 4,8 m
+Re_m = V_m L_m / ν = 1,110 × 4,8 / 1,19×10⁻⁶ = 4,48×10⁶
+</code></pre></figure>
+<p>Koefisien gesek dari garis ITTC 1958:</p>
+<figure class="formula"><pre><code>log10 Re_m = log10(4,48×10⁶) = 6,651  → C_FM = 0,075 / (6,651 − 2)² = 0,00347
+log10 Re_s = log10(5,60×10⁸) = 8,748  → C_FS = 0,075 / (8,748 − 2)² = 0,001647
+</code></pre></figure>
+<p>Efek skala gesek:</p>
+<figure class="formula"><pre><code>C1 = C_FM / C_FS = 0,00347 / 0,001647 = 2,11
+</code></pre></figure>
+<p>Walaupun model menjalani <code>Re</code> yang sama rezimnya (turbulen), koefisien geseknya <strong>2,11 kali</strong> koefisien gesek kapal. Inilah sebabnya hambatan gesek model tidak boleh langsung didiskalakan; ia harus dihitung ulang pada <code>Re</code> kapal. Hambatan gelombang, sebaliknya, diteruskan apa adanya karena <code>Fn</code> sama, lalu ditambah koreksi korelasi <code>C_A</code> untuk menutup selisih kekasaran dan towing bracket.</p>
+<h3 class="subsec"><span class="h3num">19.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Menyamakan <code>Re</code> model dan kapal.</strong> Tidak mungkin pada uji bebas; <code>Re_kapal</code> sekitar 100 kali <code>Re_model</code>.</li>
+<li><strong>Mendiskalakan seluruh hambatan dengan <code>λ³</code> saja.</strong> Hanya komponen yang mengikuti kesebangunan massa (gelombang) yang boleh; gesek harus dihitung ulang pada <code>Re</code> kapal.</li>
+<li><strong>Lupa koreksi korelasi <code>C_A</code>.</strong> Selisih kekasaran model (halus) dan kapal (berkarat, berkulit) harus ditutup, umumnya lewat <code>C_A</code> empiris.</li>
+<li><strong>Menjalankan model tanpa pemicu turbulensi.</strong> Model kecil bisa berlapis batas laminar, membuat <code>C_FM</code> terlalu kecil dan ekstrapolasi salah.</li>
+<li><strong>Menukar skala.</strong> <code>λ = L_kapal / L_model</code>; memakai kebalikannya membalik koreksi gesek.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">19.6</span> Limitasi</h3>
+<ul>
+<li>Ekstrapolasi Froude sah hanya bila <strong>bentuk geometris sebangun</strong> dan <code>Fn</code> sama persis; model yang tidak sebangun (misal lambung berbeda) membatalkan asumsi.</li>
+<li><code>C_A</code> bersifat empiris, bergantung tipe kapal dan kondisi kekasaran yang diasumsikan.</li>
+<li>Ketidakpastian uji model lebih besar pada model kecil (efek dinding kolam, hambatan udara, kesalahan pengukuran kecil jadi besar setelah diskala).</li>
+<li>Hasil ekstrapolasi adalah perkiraan daya, bukan jaminan; kapal nyata diuji lewat sea trial dan kecepatan kontrak.</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (LBP 120 m, B 20 m, T 8 m, Cb 0,752, ∇ 14.432 m³, V 10,79 kn) sama dengan batch 1 (NAV-02) dan Hydrostatics (NAV-11). Faktor bentuk (1+k) = 1,20, koefisien gelombang C_W = 0,0006, dan viskositas ν = 1,19×10⁻⁶ m²/s diberi label "asumsi". Kapal ini bukan spesifikasi kapal nyata. Untuk desain sebenarnya, hambatan gelombang diambil dari uji model (ITTC-78) atau metode regresi Holtrop-Mennen.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

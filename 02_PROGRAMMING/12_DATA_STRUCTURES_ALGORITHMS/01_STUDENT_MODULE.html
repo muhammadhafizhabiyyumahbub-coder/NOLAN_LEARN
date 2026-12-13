@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DATA STRUCTURES & ALGORITHMS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 12</p>
+<h1>DATA STRUCTURES & ALGORITHMS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 12 &middot; DATA STRUCTURES & AL</span><span>PRG-12</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>DATA STRUCTURES &amp; ALGORITHMS</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Program yang benar belum tentu cukup cepat. Dua solusi yang sama-sama menghasilkan daftar terurut bisa berbeda waktu dari milidetik menjadi menit ketika data tumbuh dari seribu menjadi sejuta baris. Perbedaannya ada pada struktur data dan algoritma.</p>
+<p>Analogi sederhana: mencari satu nama di tumpukan kartu yang tidak tersusun membutuhkan pemeriksaan satu per satu. Jika kartu disusun menurut abjad, pencarian bisa memotong ruang pencarian menjadi separuh setiap langkah. Struktur yang sama (kartu) dengan organisasi berbeda memberi biaya berbeda.</p>
+<p>Modul ini memakai tiga pertanyaan sebagai pegangan:</p>
+<ol>
+<li>Operasi apa yang paling sering dilakukan? Baca, sisip, hapus, atau cari.</li>
+<li>Berapa besar data? Ribuan, jutaan, atau miliaran.</li>
+<li>Berapa batas waktu yang dapat diterima?</li>
+</ol>
+<p>Jawaban tiga pertanyaan itu menentukan pilihan. Tanpa itu, memilih <code>list</code> atau <code>dict</code> hanya kebiasaan.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Struktur data</td>
+<td>Data structure</td>
+<td>Cara menyimpan dan mengatur data agar operasi tertentu murah.</td>
+</tr>
+<tr>
+<td>Algoritma</td>
+<td>Algorithm</td>
+<td>Urutan langkah terbatas untuk menyelesaikan masalah.</td>
+</tr>
+<tr>
+<td>Kompleksitas waktu</td>
+<td>Time complexity</td>
+<td>Laju pertumbuhan jumlah operasi terhadap ukuran input.</td>
+</tr>
+<tr>
+<td>Notasi Big-O</td>
+<td>Big-O notation</td>
+<td>Batas atas pertumbuhan, misalnya <code>O(n)</code> atau <code>O(n log n)</code>.</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>List</td>
+<td>Array dinamis berurutan; akses indeks cepat.</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>Dictionary / hash map</td>
+<td>Pemetaan kunci ke nilai berbasis hash.</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Set</td>
+<td>Himpunan unik tanpa pasangan nilai.</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td>Hash</td>
+<td>Angka hasil fungsi yang memetakan kunci ke indeks.</td>
+</tr>
+<tr>
+<td>Collision</td>
+<td>Collision</td>
+<td>Dua kunci berbeda mendapat indeks hash sama.</td>
+</tr>
+<tr>
+<td>Load factor</td>
+<td>Load factor</td>
+<td>Rasio jumlah entri terhadap jumlah slot.</td>
+</tr>
+<tr>
+<td>Binary search tree</td>
+<td>BST</td>
+<td>Pohon biner dengan urutan kiri &lt; akar &lt; kanan.</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Graph</td>
+<td>Kumpulan simpul dan sisi.</td>
+</tr>
+<tr>
+<td>BFS</td>
+<td>Breadth-first search</td>
+<td>Penelusuran per lapisan dengan queue.</td>
+</tr>
+<tr>
+<td>DFS</td>
+<td>Depth-first search</td>
+<td>Penelusuran sedalam mungkin dengan stack atau rekursi.</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>Queue</td>
+<td>Struktur FIFO, keluar dari depan.</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>Stack</td>
+<td>Struktur LIFO, keluar dari belakang.</td>
+</tr>
+<tr>
+<td>Stabil</td>
+<td>Stable sort</td>
+<td>Urutan elemen bernilai sama dipertahankan.</td>
+</tr>
+<tr>
+<td>In-place</td>
+<td>In-place</td>
+<td>Algoritma memakai memori tambahan sedikit.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. List vs Dict: Biaya Operasi</h2>
+<p><code>list</code> menyimpan elemen berurutan di memori. Karena posisi bisa dihitung, <code>data[i]</code> langsung menuju elemen ke-i. Namun mencari nilai tertentu berarti memeriksa satu per satu sampai ketemu. <code>dict</code> menyimpan pasangan kunci-nilai dan memakai hash untuk menghitung lokasi. Pencarian kunci rata-rata langsung menuju slot yang benar.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Operasi</th>
+<th><code>list</code></th>
+<th><code>dict</code></th>
+<th><code>set</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akses indeks</td>
+<td><code>O(1)</code></td>
+<td>tidak berlaku</td>
+<td>tidak berlaku</td>
+</tr>
+<tr>
+<td>Cari nilai</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code> rata-rata</td>
+<td><code>O(1)</code> rata-rata</td>
+</tr>
+<tr>
+<td>Sisip di akhir</td>
+<td><code>O(1)</code> amortized</td>
+<td><code>O(1)</code> rata-rata</td>
+<td><code>O(1)</code> rata-rata</td>
+</tr>
+<tr>
+<td>Sisip di depan</td>
+<td><code>O(n)</code></td>
+<td>tidak berlaku</td>
+<td>tidak berlaku</td>
+</tr>
+<tr>
+<td>Hapus</td>
+<td><code>O(n)</code> bila cari dulu</td>
+<td><code>O(1)</code> rata-rata</td>
+<td><code>O(1)</code> rata-rata</td>
+</tr>
+<tr>
+<td>Terburuk</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code> bila semua collision</td>
+<td><code>O(n)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh memilih:</p>
+<figure class="formula formula--data"><pre><code># Salah: cek keanggotaan berulang di list
+def ada_di_list(daftar, target):
+    return target in daftar          # O(n)
+
+# Benar: cek keanggotaan di set
+def ada_di_set(himpunan, target):
+    return target in himpunan        # O(1) rata-rata
+</code></pre></figure>
+<p>Jika <code>n = 1.000.000</code> dan pemeriksaan dilakukan 1.000 kali, versi <code>list</code> bisa mencapai sekitar <code>10^9</code> langkah, sedangkan versi <code>set</code> sekitar <code>10^3</code> langkah. Angka ini hitungan orde, bukan waktu detik.</p>
+<h3 class="subsec">Kapan <code>list</code> tetap dipilih</h3>
+<ul>
+<li>Data perlu urutan dan indeks.</li>
+<li>Data kecil (di bawah ratusan) sehingga perbedaan tidak terasa.</li>
+<li>Operasi utama menyisip di akhir dan membaca berurutan.</li>
+<li>Butuh pengurutan yang stabil dan akses slice.</li>
+</ul>
+<h3 class="subsec">Kapan <code>dict</code> atau <code>set</code> dipilih</h3>
+<ul>
+<li>Pencarian sering dan data besar.</li>
+<li>Menghitung frekuensi.</li>
+<li>Menghapus duplikat.</li>
+<li>Membuat indeks dari kunci ke nilai.</li>
+</ul>
+<h2 class="sec">4. Sorting: Bubble dan Merge</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Bubble sort</h3>
+<p>Bubble sort membandingkan pasangan bersebelahan dan menukar bila urutannya salah. Setiap putaran mendorong nilai terbesar ke ujung kanan. Optimasi berhenti bila satu putaran tidak ada tukar.</p>
+<figure class="formula formula--data"><pre><code>def bubble_sort(data):
+    a = list(data)
+    for i in range(len(a)):
+        swapped = False
+        for j in range(len(a) - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a
+</code></pre></figure>
+<p>Kompleksitas: <code>O(n^2)</code> pada kasus terburuk dan rata-rata, <code>O(n)</code> bila data sudah terurut karena putaran pertama tidak menukar apa pun. Bubble sort stabil dan in-place, tetapi lambat untuk data besar.</p>
+<p>Contoh terverifikasi pada <code>[5, 1, 4, 2, 8]</code>: 9 perbandingan dan 4 pertukaran, hasil <code>[1, 2, 4, 5, 8]</code>.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Merge sort</h3>
+<p>Merge sort membagi data menjadi dua bagian sampai ukuran satu, lalu menggabungkan dua bagian terurut. Penggabungan membandingkan elemen depan kedua bagian.</p>
+<figure class="formula formula--data"><pre><code>def merge_sort(data):
+    a = list(data)
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    out = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            out.append(left[i]); i += 1
+        else:
+            out.append(right[j]); j += 1
+    out.extend(left[i:])
+    out.extend(right[j:])
+    return out
+</code></pre></figure>
+<p>Kompleksitas: <code>O(n log n)</code> di semua kasus, tetapi membutuhkan memori tambahan <code>O(n)</code> untuk daftar gabungan. Merge sort stabil.</p>
+<p>Contoh terverifikasi pada <code>[38, 27, 43, 3, 9, 82, 10]</code> menghasilkan <code>[3, 9, 10, 27, 38, 43, 82]</code>.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Perbandingan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Algoritma</th>
+<th>Terbaik</th>
+<th>Rata-rata</th>
+<th>Terburuk</th>
+<th>Memori</th>
+<th>Stabil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble</td>
+<td><code>O(n)</code></td>
+<td><code>O(n^2)</code></td>
+<td><code>O(n^2)</code></td>
+<td><code>O(1)</code></td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code></td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Python <code>sorted</code></td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code></td>
+<td>Ya</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk pekerjaan nyata, pakai <code>sorted</code> atau <code>list.sort</code>. Bubble dan merge ditulis di sini untuk memahami mekanisme, bukan untuk menggantikan library.</p>
+<h2 class="sec">5. Hash Map</h2>
+<p>Hash map menyimpan pasangan kunci-nilai. Langkah dasarnya:</p>
+<ol>
+<li>Hitung <code>h = hash(key)</code>.</li>
+<li>Petakan <code>h</code> ke indeks slot, misalnya <code>h % kapasitas</code>.</li>
+<li>Simpan nilai di slot itu.</li>
+<li>Saat collision, gunakan probing atau chaining.</li>
+</ol>
+<p>Load factor adalah <code>jumlah_entri / jumlah_slot</code>. Bila terlalu tinggi, collision meningkat dan operasi melambat. Implementasi Python memperbesar tabel saat load factor melewati ambang tertentu.</p>
+<p>Contoh frekuensi kata:</p>
+<figure class="formula formula--data"><pre><code>def word_freq(text):
+    freq = {}
+    for word in text.lower().replace(&quot;.&quot;, &quot; &quot;).replace(&quot;,&quot;, &quot; &quot;).split():
+        freq[word] = freq.get(word, 0) + 1
+    return freq
+
+print(word_freq(&quot;ship ship tanker ship tanker barge&quot;))
+# {'ship': 3, 'tanker': 2, 'barge': 1}
+</code></pre></figure>
+<p>Tanpa <code>dict</code>, versi <code>list</code> harus mencari kata satu per satu sehingga total biaya menjadi <code>O(n^2)</code> untuk <code>n</code> kata. Dengan <code>dict</code>, totalnya <code>O(n)</code> rata-rata.</p>
+<h3 class="subsec">Catatan collision</h3>
+<p>Kunci yang bisa di-hash belum tentu unik. Dua kata bisa memetakan ke indeks sama. Hash map yang benar menangani collision, bukan menganggapnya tidak akan terjadi. Untuk latihan, <code>dict</code> Python sudah menangani ini.</p>
+<h2 class="sec">6. Binary Search Tree</h2>
+<p>Binary search tree (BST) menyimpan kunci dengan aturan: semua kunci di subtree kiri lebih kecil dari akar, semua di subtree kanan lebih besar. Pencarian membandingkan kunci dengan akar lalu turun ke satu sisi.</p>
+<figure class="formula formula--data"><pre><code>class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key &lt; root.key:
+        root.left = insert(root.left, key)
+    elif key &gt; root.key:
+        root.right = insert(root.right, key)
+    return root
+</code></pre></figure>
+<p>Traversal:</p>
+<ul>
+<li>In-order: kiri, akar, kanan. Hasilnya terurut naik.</li>
+<li>Pre-order: akar, kiri, kanan. Berguna untuk menyalin struktur.</li>
+<li>Post-order: kiri, kanan, akar. Berguna untuk menghapus struktur.</li>
+</ul>
+<figure class="formula formula--data"><pre><code>def inorder(root):
+    if root is None:
+        return []
+    return inorder(root.left) + [root.key] + inorder(root.right)
+
+def height(root):
+    if root is None:
+        return -1
+    return 1 + max(height(root.left), height(root.right))
+</code></pre></figure>
+<p>Untuk <code>[50, 30, 70, 20, 40, 60, 80]</code>, in-order menghasilkan <code>[20, 30, 40, 50, 60, 70, 80]</code> dan tinggi (jumlah sisi) 2.</p>
+<p>Kompleksitas pencarian rata-rata <code>O(log n)</code> bila pohon seimbang, tetapi bisa menjadi <code>O(n)</code> bila data masuk berurutan sehingga pohon menjadi rantai. Karena itu ada pohon seimbang seperti AVL dan red-black tree. Modul ini hanya membahas BST dasar.</p>
+<h2 class="sec">7. Graph: BFS dan DFS</h2>
+<p>Graph terdiri dari simpul (node) dan sisi (edge). Representasi umum:</p>
+<ul>
+<li>Adjacency list: <code>{"A": ["B", "C"], ...}</code>. Hemat memori untuk graph jarang.</li>
+<li>Adjacency matrix: tabel <code>n x n</code>. Cepat untuk cek sisi, boros memori.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">7.1</span> BFS</h3>
+<p>BFS menelusuri per lapisan memakai queue. Simpul yang berjarak <code>d</code> dari awal diproses sebelum simpul berjarak <code>d+1</code>. Pada graph tanpa bobot, BFS memberi jarak terpendek dalam jumlah sisi.</p>
+<figure class="formula formula--data"><pre><code>from collections import deque
+
+def bfs(graph, start, goal):
+    q = deque([(start, 0)])
+    seen = {start}
+    while q:
+        node, dist = q.popleft()
+        if node == goal:
+            return dist
+        for nb in graph[node]:
+            if nb not in seen:
+                seen.add(nb)
+                q.append((nb, dist + 1))
+    return -1
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.2</span> DFS</h3>
+<p>DFS menelusuri sedalam mungkin sebelum mundur. Implementasi rekursif memakai call stack; versi iteratif memakai stack eksplisit.</p>
+<figure class="formula formula--data"><pre><code>def dfs_order(graph, start):
+    order = []
+    seen = set()
+    def go(v):
+        seen.add(v)
+        order.append(v)
+        for nb in graph[v]:
+            if nb not in seen:
+                go(nb)
+    go(start)
+    return order
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.3</span> Perbandingan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>BFS</th>
+<th>DFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Struktur bantu</td>
+<td>Queue (FIFO)</td>
+<td>Stack atau rekursi (LIFO)</td>
+</tr>
+<tr>
+<td>Menemukan jalur terpendek tanpa bobot</td>
+<td>Ya</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Memori</td>
+<td>Lebar graph</td>
+<td>Kedalaman graph</td>
+</tr>
+<tr>
+<td>Cocok untuk</td>
+<td>Jarak minimum, level</td>
+<td>Deteksi siklus, topologi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">8. Contoh Pengerjaan: Jalur Terpendek Graph Pelabuhan</h2>
+<p>Graph pelabuhan tanpa bobot:</p>
+<figure class="formula formula--data"><pre><code>A: B, C
+B: A, D
+C: A, D, E
+D: B, C, F
+E: C, F
+F: D, E
+</code></pre></figure>
+<p>Pertanyaan: berapa jarak terpendek dari A ke F?</p>
+<p>Langkah BFS:</p>
+<ol>
+<li>A jarak 0. Masukkan B dan C jarak 1.</li>
+<li>B jarak 1. Masukkan D jarak 2.</li>
+<li>C jarak 1. D sudah terlihat, masukkan E jarak 2.</li>
+<li>D jarak 2. Masukkan F jarak 3.</li>
+<li>E jarak 2. F sudah terlihat.</li>
+<li>F jarak 3. Kembalikan 3.</li>
+</ol>
+<p>Jalur yang mungkin: <code>A -&gt; B -&gt; D -&gt; F</code> atau <code>A -&gt; C -&gt; E -&gt; F</code>, keduanya 3 sisi. Hasil eksekusi dengan urutan adjacency di atas: jarak 3, jalur <code>['A', 'B', 'D', 'F']</code>.</p>
+<h2 class="sec">9. Studi Kasus: Jalur Evakuasi Antar Kompartemen</h2>
+<p>Kapal dibagi menjadi kompartemen yang dihubungkan pintu atau tangga. Saat latihan evakuasi, kru perlu tahu rute terpendek dari kompartemen mesin ke titik kumpul. Bila setiap sambungan dianggap satu sisi tanpa bobot, BFS memberi jumlah pintu minimum yang harus dilewati.</p>
+<p>Batasan model:</p>
+<ul>
+<li>Bobot pintu (lebar, hambatan, asap) tidak diperhitungkan.</li>
+<li>Kapasitas orang per jalur tidak diperhitungkan.</li>
+<li>Graph dianggap statis; pintu yang tertutup harus dihapus dari adjacency list.</li>
+</ul>
+<p>Untuk perencanaan nyata, model ini harus digabung dengan analisis keselamatan kebakaran dan laju aliran orang.</p>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<ul>
+<li>
+<p>Kesalahan: memakai <code>list</code> untuk cek keanggotaan berulang pada data besar.
+  Penyebab: tidak mempertimbangkan kompleksitas.
+  Perbaikan: pakai <code>set</code> atau <code>dict</code> bila urutan tidak dibutuhkan.</p>
+</li>
+<li>
+<p>Kesalahan: menganggap BFS selalu memberi jalur terpendek pada graph berbobot.
+  Penyebab: BFS hanya menghitung jumlah sisi, bukan jumlah bobot.
+  Perbaikan: untuk graph berbobot, pakai Dijkstra atau Bellman-Ford.</p>
+</li>
+<li>
+<p>Kesalahan: menganggap BST selalu <code>O(log n)</code>.
+  Penyebab: data masuk berurutan membuat pohon menjadi rantai.
+  Perbaikan: gunakan pohon seimbang atau acak urutan masukan.</p>
+</li>
+<li>
+<p>Kesalahan: lupa menandai simpul graph sebagai sudah dilihat.
+  Penyebab: graph punya siklus.
+  Perbaikan: pakai <code>seen</code> sebelum memasukkan simpul ke queue atau stack.</p>
+</li>
+<li>
+<p>Kesalahan: mengukur performa hanya dengan satu kali <code>time</code>.
+  Penyebab: cache, beban sistem, dan noise.
+  Perbaikan: ulangi beberapa kali, pakai median, atau hitung langkah algoritma.</p>
+</li>
+</ul>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li><code>list</code> unggul untuk akses indeks dan urutan, tetapi pencarian <code>O(n)</code>.</li>
+<li><code>dict</code> dan <code>set</code> memberi pencarian <code>O(1)</code> rata-rata dengan biaya memori.</li>
+<li>Bubble sort <code>O(n^2)</code>, merge sort <code>O(n log n)</code> tetapi butuh memori tambahan.</li>
+<li>Hash map memakai hash, menangani collision, dan menjaga load factor.</li>
+<li>BST memberi pencarian <code>O(log n)</code> bila seimbang, <code>O(n)</code> bila tidak.</li>
+<li>BFS memakai queue dan memberi jarak terpendek pada graph tanpa bobot.</li>
+<li>DFS memakai stack atau rekursi dan cocok untuk penelusuran mendalam.</li>
+<li>Pilihan struktur data bergantung pada operasi dominan dan ukuran data.</li>
+</ul>
+<h2 class="sec">12. Latihan</h2>
+<p>Lihat <code>04_PRACTICE_QUESTIONS.md</code>. Kunci ada di <code>05_ANSWER_KEY.md</code> dan jangan dibuka sebelum selesai.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

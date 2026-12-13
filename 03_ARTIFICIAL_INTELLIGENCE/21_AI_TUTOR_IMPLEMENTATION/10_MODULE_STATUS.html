@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STATUS: IMPLEMENTASI AI TUTOR</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 21</p>
+<h1>STATUS: IMPLEMENTASI AI TUTOR</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 21 &middot; STATUS: IMPLEMENTASI</span><span>AI-21</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>STATUS: IMPLEMENTASI AI TUTOR</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode modul</td>
+<td>AI-21</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><code>D:/NOLAN_LEARNING_CENTER/03_ARTIFICIAL_INTELLIGENCE/21_AI_TUTOR_IMPLEMENTATION/</code></td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>BATCH 16, GATE 2 CONTENT, Minggu 40</td>
+</tr>
+<tr>
+<td>Penyusun</td>
+<td>Raka (Penulis Kode &amp; Skrip Hitung)</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-09</td>
+</tr>
+<tr>
+<td>Standar acuan</td>
+<td><code>00_SYSTEM_MANAGEMENT/QUALITY_STANDARDS/MODULE_TEMPLATE.md</code>, pembanding <code>06_LLM_RAG_AGENTS</code> dan <code>04_AI_NAVAL_ASSISTANT</code></td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code> (prosa), <code>ponytail</code> level full</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Gate Checklist</h2>
+<ul>
+<li>[ ] <strong>GATE 1 RESEARCH:</strong> sumber terverifikasi, <code>08_REFERENCES_AND_SOURCES.md</code> ada.
+  Tidak dikerjakan di batch ini. Lima tautan dicantumkan di <code>00</code>; status HTTP belum dicek.</li>
+<li>[x] <strong>GATE 2 CONTENT:</strong> materi + contoh + kode berjalan.
+  Lulus self-check: 16/16 sel kode notebook dieksekusi tanpa error, semua <code>assert</code> lulus. Endpoint diuji lewat <code>TestClient</code>. Angka di materi cocok dengan keluaran.</li>
+<li>[ ] <strong>GATE 3 LEARNING DESIGN:</strong> <code>00</code> + <code>07</code> ada, struktur jelas.
+  File ada. Glosarium 55 entri. Penilaian diserahkan ke reviewer.</li>
+<li>[ ] <strong>GATE 4 ASSESSMENT:</strong> <code>04</code> + <code>05</code> ada, 4 level.
+  File ada. Empat level lengkap dengan kunci terpisah.</li>
+<li>[ ] <strong>GATE 5 TECHNICAL REVIEW:</strong> <code>09_REVIEW_REPORT.md</code> ada.
+  Belum ada review independen. Angka diperiksa lewat eksekusi.</li>
+<li>[ ] <strong>GATE 6 FINAL QA:</strong> semua file ada, sitasi lengkap.
+  Delapan file yang diminta ada. Verifikasi independen belum.</li>
+<li>[ ] <strong>GATE 7 APPROVAL:</strong> disetujui, status PUBLISHED.
+  Menunggu.</li>
+</ul>
+<h2 class="sec">Status</h2>
+<ul>
+<li>Saat ini: <strong>DRAFT</strong> (GATE 2 lulus; gate lain belum)</li>
+<li>Siklus revisi: 0</li>
+<li>Catatan: tidak ada commit atau push Git pada batch ini.</li>
+<li>Tanggal update: 2026-12-09</li>
+</ul>
+<h2 class="sec">Daftar File</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_MODULE_OVERVIEW.md</code></td>
+<td>Ada</td>
+<td>10 objektif, prasyarat, 10 jam, minggu 40, instalasi</td>
+</tr>
+<tr>
+<td><code>01_STUDENT_MODULE.md</code></td>
+<td>Ada</td>
+<td>14 bagian: KB, retrieval, 9 mode, progres, FastAPI, keamanan</td>
+</tr>
+<tr>
+<td><code>03_WORKED_EXAMPLES.md</code></td>
+<td>Ada</td>
+<td>4 contoh dengan keluaran nyata</td>
+</tr>
+<tr>
+<td><code>04_PRACTICE_QUESTIONS.md</code></td>
+<td>Ada</td>
+<td>4 level</td>
+</tr>
+<tr>
+<td><code>05_ANSWER_KEY.md</code></td>
+<td>Ada</td>
+<td>Kunci + pembahasan</td>
+</tr>
+<tr>
+<td><code>06_PRACTICAL_EXERCISE.ipynb</code></td>
+<td>Ada</td>
+<td>30 sel, 16 sel kode, 3 latihan L2, 1 mini project L4</td>
+</tr>
+<tr>
+<td><code>07_GLOSSARY.md</code></td>
+<td>Ada</td>
+<td>55 istilah</td>
+</tr>
+<tr>
+<td><code>10_MODULE_STATUS.md</code></td>
+<td>File ini</td>
+<td>Gate, bukti, temuan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Lingkungan Eksekusi</h2>
+<p>Windows, CPython 3.14.9. <code>python</code> tidak ada di PATH shell; eksekusi memakai <code>Start-Process</code> dengan path absolut venv dan file skrip.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Paket</th>
+<th>Versi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numpy</td>
+<td>2.5.5</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.9.1</td>
+</tr>
+<tr>
+<td>torch</td>
+<td>2.15.0+cpu</td>
+</tr>
+<tr>
+<td>fastapi</td>
+<td>0.166.0</td>
+</tr>
+<tr>
+<td>pydantic</td>
+<td>2.14.4</td>
+</tr>
+<tr>
+<td>httpx</td>
+<td>0.29.0 (untuk <code>fastapi.testclient</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tidak ada API LLM, model pretrained, atau koneksi jaringan yang dipakai saat eksekusi.</p>
+<h2 class="sec">Bukti Eksekusi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Yang dijalankan</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Validasi JSON notebook</td>
+<td><code>json.load</code> berhasil; 30 sel, 16 sel kode</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Eksekusi semua sel kode notebook</td>
+<td>16/16 OK, 0 sel gagal, semua <code>assert</code> lulus</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sebaran kategori KB</td>
+<td>Naval 16, Programming 11, AI 7, Integrated 7 = 41</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Retrieval "Apa itu Cb?"</td>
+<td>NAV-02 0,2750 ; NAV-07 0,2549 ; NAV-04 0,2498</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Retrieval "Rumus hambatan gelombang"</td>
+<td>NAV-10 0,5426</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Retrieval "Bagaimana cara membuat kue?"</td>
+<td>kosong, <code>abstained=True</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pemeriksa silang torch vs sklearn</td>
+<td>NAV-02 0,275 sama; max diff 1,63e-08</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mode socratic "Apa itu Cb?"</td>
+<td>keluaran pertama pertanyaan, bukan definisi</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Quiz NAV-06</td>
+<td>4 pilihan, kunci SHIP STABILITY</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Progres s1</td>
+<td>NAV-06 0,21 (benar lalu salah), NAV-10 0,30</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Endpoint via TestClient</td>
+<td>health 41 modul; mode asing 422; jawaban luar korpus abstained</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>POST /answer</code></td>
+<td>mastery NAV-06 = 0,30 setelah satu jawaban benar</td>
+</tr>
+<tr>
+<td>13</td>
+<td>L2.1 tambah KB ke-42</td>
+<td>NAV-17 0,5316 untuk "batas emisi SOx"; dipulihkan ke 41</td>
+</tr>
+<tr>
+<td>14</td>
+<td>L2.2 cosine manual/sklearn/torch</td>
+<td>0,7035 ketiganya</td>
+</tr>
+<tr>
+<td>15</td>
+<td>L2.3 mode definition</td>
+<td>memuat NAV-06</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Pemeriksaan karakter</td>
+<td>0 em dash pada 8 file teks dan notebook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Angka yang Diverifikasi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nilai</th>
+<th>Lokasi</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skor "Apa itu Cb?"</td>
+<td>§4.2, Contoh A</td>
+<td>0,2750 / 0,2549 / 0,2498</td>
+</tr>
+<tr>
+<td>Skor "Rumus hambatan gelombang"</td>
+<td>§4.2, Contoh A</td>
+<td>0,5426</td>
+</tr>
+<tr>
+<td>Selisih torch vs sklearn</td>
+<td>§4.3, Contoh B</td>
+<td>1,63e-08</td>
+</tr>
+<tr>
+<td>Cosine manual (a,b)</td>
+<td>Contoh B</td>
+<td>0,7035</td>
+</tr>
+<tr>
+<td>Mastery NAV-06 benar lalu salah</td>
+<td>Contoh D</td>
+<td>0,3 lalu 0,21</td>
+</tr>
+<tr>
+<td>Overall s1</td>
+<td>Contoh D</td>
+<td>0,15 (satu benar, satu salah)</td>
+</tr>
+<tr>
+<td>Skor NAV-17 (L2.1)</td>
+<td>Notebook</td>
+<td>0,5316</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Temuan Terbuka</h2>
+<ol>
+<li><strong>Tidak ada API LLM.</strong> Jawaban mode learning dan conversation ekstraktif dari field <code>text</code>. Kualitas bahasa tidak diklaim.</li>
+<li><strong>TF-IDF bukan embedding semantik.</strong> Ia mencocokkan kata. Query "Cb" mengenai tiga modul karena Cb muncul di tiga modul; itu benar untuk konteks berbeda, tetapi menandakan pemeringkatan belum tajam.</li>
+<li><strong>Torch hanya pemeriksa silang.</strong> Tidak ada jaringan saraf atau embedding terlatih; torch dipakai untuk membandingkan cosine.</li>
+<li><strong>Mode socratic belum menghitung putaran.</strong> Aturan desain "buka jawaban setelah dua sampai tiga putaran gagal" belum diimplementasikan. Ini gap antara modul 20 dan 21 yang harus ditutup.</li>
+<li><strong>Kunci disimpan di objek mode.</strong> Lapisan layanan membuang kunci sebelum mengirim pada kasus exam, tetapi quiz di <code>/ask</code> mengembalikan objek lengkap di field <code>reply</code>. Produksi perlu memisahkan serialisasi kunci secara eksplisit.</li>
+<li><strong>Ambang 0,20 dan pita 0,4 dikalibrasi pada contoh.</strong> Sampel terlalu kecil untuk klaim umum.</li>
+<li><strong>Korpus 41 entri ringkas.</strong> Hasil tidak mewakili korpus dengan ribuan dokumen.</li>
+<li><strong>Mastery langkah 0,3 adalah pilihan.</strong> Belum dikalibrasi terhadap data belajar nyata.</li>
+<li><strong>Tidak ada linter atau type checker.</strong> Kode diuji lewat eksekusi dan <code>assert</code>.</li>
+<li><strong><code>fastapi.testclient</code> memakai httpx dan memunculkan peringatan deprecation.</strong> Uji tetap lulus; ketergantungan ini dicatat.</li>
+<li><strong>Tautan belum dicek HTTP.</strong></li>
+<li><strong>Output notebook tidak disimpan di file.</strong> Angka berasal dari eksekusi skrip pengganti dengan kode yang sama.</li>
+</ol>
+<h2 class="sec">Catatan Kejujuran</h2>
+<ul>
+<li>Entri KB adalah ringkasan setia dari modul, dengan <code>id</code> dan <code>title</code> yang dapat diperiksa.</li>
+<li>Tidak ada API, model pretrained, atau data eksternal yang dikirim keluar.</li>
+<li>Semua angka berasal dari eksekusi nyata atau hitungan tangan yang dapat diulang.</li>
+<li>Tidak ada commit atau push Git.</li>
+</ul>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STATUS - MATHEMATICS FOR ML</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 02</p>
+<h1>STATUS - MATHEMATICS FOR ML</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 02 &middot; STATUS - MATHEMATICS</span><span>AI-02</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>STATUS - MATHEMATICS FOR ML</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode modul</td>
+<td>AI-02</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><code>D:/NOLAN_LEARNING_CENTER/03_ARTIFICIAL_INTELLIGENCE/02_MATHEMATICS_FOR_ML/</code></td>
+</tr>
+<tr>
+<td>Dikerjakan</td>
+<td>Raka (Penulis Kode &amp; Skrip Hitung), GATE 2 CONTENT</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Standar acuan</td>
+<td><code>00_SYSTEM_MANAGEMENT/QUALITY_STANDARDS/MODULE_TEMPLATE.md</code></td>
+</tr>
+<tr>
+<td>Rencana batch</td>
+<td><code>00_SYSTEM_MANAGEMENT/MASTER_CURRICULUM/BATCH_PRODUCTION_PLAN.md</code> (BATCH 9, modul 2)</td>
+</tr>
+<tr>
+<td>Kurikulum</td>
+<td><code>CURRICULUM_48WEEK.md</code> Minggu 32</td>
+</tr>
+<tr>
+<td>Runtime terverifikasi</td>
+<td>Python 3.14.9, NumPy 2.5.5, scikit-learn 1.9.1 (<code>D:/multi-agent/.venv</code>)</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code> (prosa, tanpa em dash, tanpa buzzword), <code>antislop-copywriting</code>, <code>ponytail</code> level full. Tidak ada skill UI: deliverable Markdown, bukan kode antarmuka</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Gate Checklist</h2>
+<ul>
+<li>[ ] <strong>GATE 1 RESEARCH (bima):</strong> sumber terverifikasi, <code>08_REFERENCES_AND_SOURCES.md</code> ada.
+  Belum. Rujukan yang dipakai di badan teks: scikit-learn User Guide (Linear Models, SGD), NumPy User Guide (Linear algebra), dokumentasi Python <code>math</code>. Belum ada file sitasi.</li>
+<li>[x] <strong>GATE 2 CONTENT (raka/sakti):</strong> <code>01_STUDENT_MODULE.md</code> + <code>03_WORKED_EXAMPLES.md</code> ada, rumus benar.
+  Raka: kedua file ditulis; 28 butir angka diverifikasi dengan NumPy (tabel di bawah); 9 blok kode dieksekusi, seluruh keluaran cocok dengan teks. Sakti belum dijalankan.</li>
+<li>[ ] <strong>GATE 3 LEARNING DESIGN (laras):</strong> <code>00_MODULE_OVERVIEW.md</code> + <code>07_GLOSSARY.md</code> ada, struktur jelas.
+  Raka menulis draf 00 dan 07; verifikasi desain oleh Laras belum. <code>02_VISUAL_GUIDE.md</code> (diagram shape) disarankan.</li>
+<li>[ ] <strong>GATE 4 ASSESSMENT (tara):</strong> <code>04_PRACTICE_QUESTIONS.md</code> + <code>05_ANSWER_KEY.md</code> ada, 4 level lengkap.
+  Belum diproduksi. Bukan lingkup GATE 2.</li>
+<li>[ ] <strong>GATE 5 TECHNICAL REVIEW (damar):</strong> <code>09_REVIEW_REPORT.md</code> ada, semua rumus benar.
+  Belum diproduksi.</li>
+<li>[ ] <strong>GATE 6 FINAL QA (nadia):</strong> semua file ada, sitasi lengkap, folder benar.
+  Belum dijalankan. 5 dari 11 file ada (00, 01, 03, 07, 10).</li>
+<li>[ ] <strong>GATE 7 APPROVAL (Nolan):</strong> disetujui, status PUBLISHED.
+  Belum.</li>
+</ul>
+<h2 class="sec">Daftar File</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_MODULE_OVERVIEW.md</code></td>
+<td>Ada (draf GATE 2/3)</td>
+</tr>
+<tr>
+<td><code>01_STUDENT_MODULE.md</code></td>
+<td>Ada (GATE 2), 10 bagian, 1 blok kode</td>
+</tr>
+<tr>
+<td><code>02_VISUAL_GUIDE.md</code></td>
+<td>Belum (GATE 3, disarankan)</td>
+</tr>
+<tr>
+<td><code>03_WORKED_EXAMPLES.md</code></td>
+<td>Ada (GATE 2), 8 contoh, 8 blok kode</td>
+</tr>
+<tr>
+<td><code>04_PRACTICE_QUESTIONS.md</code></td>
+<td>Belum (GATE 4)</td>
+</tr>
+<tr>
+<td><code>05_ANSWER_KEY.md</code></td>
+<td>Belum (GATE 4)</td>
+</tr>
+<tr>
+<td><code>06_PRACTICAL_EXERCISE.ipynb</code></td>
+<td>Belum (opsional, ada versi latihan di modul ML I)</td>
+</tr>
+<tr>
+<td><code>07_GLOSSARY.md</code></td>
+<td>Ada (draf GATE 2/3), 42 istilah</td>
+</tr>
+<tr>
+<td><code>08_REFERENCES_AND_SOURCES.md</code></td>
+<td>Belum (GATE 1)</td>
+</tr>
+<tr>
+<td><code>09_REVIEW_REPORT.md</code></td>
+<td>Belum (GATE 5)</td>
+</tr>
+<tr>
+<td><code>10_MODULE_STATUS.md</code></td>
+<td>File ini</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Verifikasi Angka (self-check GATE 2)</h2>
+<p>Semua baris dihitung ulang dengan NumPy 2.5.5 pada Python 3.14.9, bukan diperkirakan.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+<th>Cara cek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dot <code>(1,5; -2; 0,5)·(2; 1; -1)</code></td>
+<td>0,5</td>
+<td>3 - 2 - 0,5</td>
+</tr>
+<tr>
+<td>Norm vektor bobot</td>
+<td>2,5495</td>
+<td>sqrt(6,5)</td>
+</tr>
+<tr>
+<td>Norm vektor fitur</td>
+<td>2,4495</td>
+<td>sqrt(6)</td>
+</tr>
+<tr>
+<td>Cosine similarity</td>
+<td>0,0801</td>
+<td>0,5 / (2,5495×2,4495)</td>
+</tr>
+<tr>
+<td>Sudut</td>
+<td>85,41°</td>
+<td>arccos(0,0801)</td>
+</tr>
+<tr>
+<td>A(2×3) @ b(3,)</td>
+<td>[-2, -2]</td>
+<td>baris 1: 1-3; baris 2: 4-6</td>
+</tr>
+<tr>
+<td>X(5×3) @ w + b</td>
+<td>[0,885; 0,768; 0,905; 0,755; 0,710]</td>
+<td>5 kapal, 3 fitur, b = 0,5</td>
+</tr>
+<tr>
+<td>P(cacat) dua galangan</td>
+<td>0,029</td>
+<td>0,02×0,7 + 0,05×0,3</td>
+</tr>
+<tr>
+<td>P(+) tes cacat</td>
+<td>0,117</td>
+<td>0,95×0,02 + 0,10×0,98</td>
+</tr>
+<tr>
+<td>P(cacat|+)</td>
+<td>0,1624</td>
+<td>0,019 / 0,117</td>
+</tr>
+<tr>
+<td>f'(0) analitik, f=(w-3)²+2w</td>
+<td>-4</td>
+<td>2(0-3)+2</td>
+</tr>
+<tr>
+<td>f'(0) numerik, h=1e-6</td>
+<td>-4,000000</td>
+<td>beda hingga pusat</td>
+</tr>
+<tr>
+<td>GD 30 langkah, η=0,1</td>
+<td>w = 1,9975; f = 5,0</td>
+<td>menuju stasioner w = 2</td>
+</tr>
+<tr>
+<td>Gradien 2D di (1,2)</td>
+<td>(2, 12)</td>
+<td>2w₁, 6w₂</td>
+</tr>
+<tr>
+<td>Loss awal MSE (3 sampel)</td>
+<td>12,0833</td>
+<td>(2,25+9+25)/3</td>
+</tr>
+<tr>
+<td>∂L/∂w, ∂L/∂b</td>
+<td>-15; -6,3333</td>
+<td>2/3 dari jumlah residual</td>
+</tr>
+<tr>
+<td>Satu langkah η=0,01</td>
+<td>w = 0,65; b = 0,0633</td>
+<td>tanda minus bertemu gradien negatif</td>
+</tr>
+<tr>
+<td>Loss sesudah langkah</td>
+<td>9,5792</td>
+<td>prediksi (0,7133; 1,3633; 2,0133)</td>
+</tr>
+<tr>
+<td>Batch GD 500 iterasi</td>
+<td>w 2,532; b 2,9325; MSE 0,9849</td>
+<td>data sintetis, seed 3</td>
+</tr>
+<tr>
+<td>SGD 200 epoch</td>
+<td>w 2,4905; b 3,2021; MSE 0,9646</td>
+<td>satu sampel per pembaruan</td>
+</tr>
+<tr>
+<td>OLS scikit-learn</td>
+<td>w 2,4861; b 3,2329; MSE 0,9644</td>
+<td>acuan kuadrat terkecil</td>
+</tr>
+<tr>
+<td>Learning rate 0,1, 5 langkah</td>
+<td>0,3277; f 0,1074</td>
+<td>faktor 0,8</td>
+</tr>
+<tr>
+<td>Learning rate 1,1, 5 langkah</td>
+<td>-2,4883; f 6,1917</td>
+<td>divergen</td>
+</tr>
+<tr>
+<td>f(x)=x²+3x di x=2</td>
+<td>f = 10; f' = 7</td>
+<td>2(2)+3</td>
+</tr>
+<tr>
+<td>Turunan numerik di x=2</td>
+<td>7,000000</td>
+<td>beda hingga pusat</td>
+</tr>
+<tr>
+<td>GD satu langkah dari x=2</td>
+<td>x = 1,3; f = 5,59</td>
+<td>2 - 0,1×7</td>
+</tr>
+<tr>
+<td>SGD satu langkah, L=½w², η=0,1</td>
+<td>1 → 0,9</td>
+<td>1 - 0,1×1</td>
+</tr>
+<tr>
+<td>SGD tiga langkah</td>
+<td>0,9; 0,81; 0,729; loss 0,265721</td>
+<td>kali 0,9 tiap langkah</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Eksekusi Kode</h2>
+<p>Seluruh blok python diekstrak dari Markdown lalu dijalankan berurutan pada Python 3.14.9 / NumPy 2.5.5 / scikit-learn 1.9.1, exit code 0. Jumlah blok: 1 di <code>01</code>, 8 di <code>03</code>. Seluruh keluaran identik dengan teks "Keluaran" di dokumen, termasuk:</p>
+<figure class="formula formula--data"><pre><code>01: (5, 3) (3,) [0.885 0.768 0.905 0.755 0.71 ]
+03 A: dot 0.5 | 0.0801 | Av [-2. -2.]
+03 B: P(+) 0.117 | P(D|+) 0.1624
+03 C: analytic -4.0 numeric -4.0 | w after 30 steps 1.9975 f 5.0 | grad 2D [ 2. 12.]
+03 D: loss 12.0833 gw -15.0 gb -6.3333 | next 0.65 0.0633 loss 9.5792
+03 E: GD [2.532, 2.9325, 0.9849] | SGD [2.4905, 3.2021, 0.9646] | OLS 2.4861 3.2329 0.9644
+03 F: 0.1 sampai 1.1, termasuk divergen f 6.1917
+03 G: f(2) 10.0 df(2) 7.0 | numeric 7.0 | x1 1.3 f 5.59
+03 H: 0.9 | [0.9, 0.81, 0.729] loss 0.265721
+</code></pre></figure>
+<h2 class="sec">Catatan Proses</h2>
+<p>Folder ini sempat ditulis oleh dua proses paralel pada 2026-12-08 (draf pertama dengan contoh dot product <code>[2,-1,3]</code>, draf kedua dengan contoh berbasis data kapal dan scikit-learn). Versi yang ada sekarang adalah draf kedua yang dilengkapi Contoh G dan Contoh H agar dua contoh wajib batch terpenuhi: gradien <code>x²+3x</code> di <code>x=2</code> sama dengan 7, dan satu langkah SGD <code>w=1</code>, <code>lr=0,1</code> menjadi 0,9. Draf pertama tidak dipakai; isinya tidak dihapus dari catatan, hanya tidak menjadi file final.</p>
+<p>Klaim versi Python di draf kedua semula "3.13.7"; seluruh keluaran diuji ulang di 3.14.9 dan cocok, sehingga teks dikoreksi menjadi 3.14.9.</p>
+<h2 class="sec">Temuan Terbuka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tingkat</th>
+<th>Lokasi</th>
+<th>Masalah</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>Catatan</td>
+<td>header semua file</td>
+<td>Kode <code>AI-02</code> mengikuti urutan BATCH 9 (modul 2). Belum ada registry kode modul AI.</td>
+<td>Konfirmasi ke Nolan; ganti seragam bila skema ditetapkan lain.</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Catatan</td>
+<td><code>00_MODULE_OVERVIEW.md</code></td>
+<td>Estimasi 12 jam (6 teori + 6 latihan) lebih besar dari biasanya karena modul memuat scikit-learn.</td>
+<td>Laras menyesuaikan bila beban mingguan ditetapkan lain.</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>Catatan</td>
+<td><code>03_WORKED_EXAMPLES.md</code> Contoh E</td>
+<td>Contoh GD, SGD, dan OLS memakai data sintetis dengan seed tetap; hasil deterministik tetapi bukan data nyata.</td>
+<td>Sudah dinyatakan di teks; jangan dikutip sebagai benchmark.</td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>Catatan</td>
+<td><code>01_STUDENT_MODULE.md</code> §7</td>
+<td>Studi kasus Cb memakai data kapal dari modul naval, bukan dataset ML nyata.</td>
+<td>Cukup sebagai ilustrasi; ganti bila modul ML I punya dataset resmi.</td>
+</tr>
+<tr>
+<td>S-5</td>
+<td>Catatan</td>
+<td>modul</td>
+<td>Tidak ada <code>02_VISUAL_GUIDE.md</code>; diagram shape <code>(n,d) @ (d,)</code> adalah titik salah paham paling umum.</td>
+<td>Produksi di GATE 3.</td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>Catatan</td>
+<td><code>01_STUDENT_MODULE.md</code> §10</td>
+<td>Latihan menunjuk ke <code>03_MACHINE_LEARNING/06_PRACTICAL_EXERCISE.ipynb</code>; file itu ada, tetapi isinya milik modul ML I dan belum diperiksa untuk modul ini.</td>
+<td>Tara memeriksa saat GATE 4.</td>
+</tr>
+<tr>
+<td>S-7</td>
+<td>Lingkungan</td>
+<td>mesin kerja</td>
+<td><code>python</code> tidak ada di PATH; eksekusi memakai path penuh <code>.venv</code>.</td>
+<td>Arahkan pelajar ke venv atau pasang Python di PATH.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Status: DRAFT (GATE 2 CONTENT)</h2>
+<ul>
+<li>00, 01, 03, 07, 10 ada. Seluruh 28 butir angka di tabel verifikasi PASS.</li>
+<li>9 blok kode dieksekusi, keluaran cocok dengan dokumen.</li>
+<li>Sakti, Damar, dan Nadia belum dijalankan. Sitasi formal belum ada, jadi modul belum layak PUBLISHED.</li>
+<li>Tanggal update: 2026-12-08.</li>
+</ul>
+<p><em>Disusun oleh Raka (GATE 2), Kantor 1. Skill: <code>antislop</code>, <code>antislop-copywriting</code>, <code>ponytail</code> full.</em></p>
+<div class="extra flashcards" id="flashcards">
+<h2 class="sec">Flashcard Istilah (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; ketuk kartu untuk membalik. 7 istilah dari glosarium.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-1</div><div class="flashcard-face flashcard-back">Catatan<br><small>header semua file</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-2</div><div class="flashcard-face flashcard-back">Catatan<br><small>`00_MODULE_OVERVIEW.md`</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-3</div><div class="flashcard-face flashcard-back">Catatan<br><small>`03_WORKED_EXAMPLES.md` Contoh E</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-4</div><div class="flashcard-face flashcard-back">Catatan<br><small>`01_STUDENT_MODULE.md` §7</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-5</div><div class="flashcard-face flashcard-back">Catatan<br><small>modul</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-6</div><div class="flashcard-face flashcard-back">Catatan<br><small>`01_STUDENT_MODULE.md` §10</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S-7</div><div class="flashcard-face flashcard-back">Lingkungan<br><small>mesin kerja</small></div></div></div>
+</div></div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACHINE LEARNING I</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 03</p>
+<h1>MACHINE LEARNING I</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 03 &middot; MACHINE LEARNING I</span><span>AI-03</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MACHINE LEARNING I</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Machine learning (ML) adalah cara membuat program yang aturannya tidak ditulis tangan, tetapi dipelajari dari contoh. Pada modul ini contohnya berupa tabel kapal: setiap baris berisi dimensi dan satu angka Cb. Program tidak diberi rumus Cb. Ia diberi 112 baris, lalu diminta menebak 28 baris yang tidak pernah dilihat.</p>
+<p>Tiga hal yang harus dipisahkan sejak awal:</p>
+<ul>
+<li><strong>Data</strong> adalah tabel. Satu baris = satu contoh (satu kapal). Satu kolom = satu variabel.</li>
+<li><strong>Model</strong> adalah fungsi yang memetakan input ke output, misalnya <code>Cb = f(LOA, B, T)</code>. Bentuk fungsi ditentukan algoritma, sedangkan angkanya dipelajari dari data.</li>
+<li><strong>Evaluasi</strong> adalah pengukuran error pada data yang tidak dipakai melatih. Tanpa langkah ini, model hanya bisa menghafal.</li>
+</ul>
+<p>Pola kerja yang dipakai berulang:</p>
+<figure class="formula"><pre><code>data -&gt; pisahkan fitur dan target -&gt; train/test split -&gt; latih model
+     -&gt; prediksi di test set -&gt; ukur metrik -&gt; cross-validation
+</code></pre></figure>
+<p>Semua langkah memakai scikit-learn dengan API yang sama: <code>model.fit(X_train, y_train)</code> lalu <code>model.predict(X_test)</code>. Setelah pola ini terbentuk, mengganti algoritma hanya mengganti satu baris.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pembelajaran terawasi</td>
+<td>Supervised learning</td>
+<td>Model belajar dari pasangan input dan jawaban benar.</td>
+</tr>
+<tr>
+<td>Fitur</td>
+<td>Feature</td>
+<td>Kolom input, misalnya LOA atau B.</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Target / label</td>
+<td>Kolom yang ditebak, misalnya Cb atau tipe kapal.</td>
+</tr>
+<tr>
+<td>Himpunan latih</td>
+<td>Training set</td>
+<td>Data untuk <code>fit</code>.</td>
+</tr>
+<tr>
+<td>Himpunan uji</td>
+<td>Test set</td>
+<td>Data untuk mengukur generalisasi.</td>
+</tr>
+<tr>
+<td>Regresi</td>
+<td>Regression</td>
+<td>Target berupa angka kontinu.</td>
+</tr>
+<tr>
+<td>Klasifikasi</td>
+<td>Classification</td>
+<td>Target berupa kelas diskret.</td>
+</tr>
+<tr>
+<td>Generalisasi</td>
+<td>Generalization</td>
+<td>Kemampuan model bekerja pada data baru.</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Overfitting</td>
+<td>Model menghafal data latih, error di data baru membesar.</td>
+</tr>
+<tr>
+<td>Kebocoran data</td>
+<td>Data leakage</td>
+<td>Informasi dari test set masuk ke proses latihan.</td>
+</tr>
+<tr>
+<td>Validasi silang</td>
+<td>Cross-validation</td>
+<td>Data dibagi beberapa lipatan, setiap lipatan pernah menjadi uji.</td>
+</tr>
+<tr>
+<td>Koefisien</td>
+<td>Coefficient</td>
+<td>Berat tiap fitur pada model linear.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Daftar lengkap 75 istilah ada di <code>07_GLOSSARY.md</code>.</p>
+<h2 class="sec">3. Data dan Masalah</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Dataset sintetis</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+import pandas as pd
+
+def buat_data_kapal(n=140, seed=42):
+    rng = np.random.default_rng(seed)
+    loa = rng.uniform(150, 340, n)
+    b = rng.uniform(22, 50, n)
+    t = rng.uniform(8, 16, n)
+    cb = 0.96 - 0.0009 * loa + 0.0008 * b + 0.0015 * t + rng.normal(0, 0.012, n)
+    return pd.DataFrame({
+        &quot;LOA&quot;: loa.round(1), &quot;B&quot;: b.round(1), &quot;T&quot;: t.round(1), &quot;Cb&quot;: cb.round(4),
+    })
+
+df = buat_data_kapal()
+print(df.head())
+print(df.describe().round(3))
+</code></pre></figure>
+<p>Keluaran <code>describe()</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>statistik</th>
+<th>LOA</th>
+<th>B</th>
+<th>T</th>
+<th>Cb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>count</td>
+<td>140.000</td>
+<td>140.000</td>
+<td>140.000</td>
+<td>140.000</td>
+</tr>
+<tr>
+<td>mean</td>
+<td>242.591</td>
+<td>35.632</td>
+<td>12.172</td>
+<td>0.788</td>
+</tr>
+<tr>
+<td>std</td>
+<td>52.603</td>
+<td>8.355</td>
+<td>2.331</td>
+<td>0.049</td>
+</tr>
+<tr>
+<td>min</td>
+<td>151.400</td>
+<td>22.400</td>
+<td>8.100</td>
+<td>0.679</td>
+</tr>
+<tr>
+<td>25%</td>
+<td>194.100</td>
+<td>28.200</td>
+<td>10.175</td>
+<td>0.750</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>239.350</td>
+<td>35.700</td>
+<td>12.300</td>
+<td>0.787</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>286.325</td>
+<td>43.525</td>
+<td>14.225</td>
+<td>0.831</td>
+</tr>
+<tr>
+<td>max</td>
+<td>335.400</td>
+<td>49.800</td>
+<td>16.000</td>
+<td>0.883</td>
+</tr>
+</tbody>
+</table></div>
+<p>Koefisien yang ditanam:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Variabel</th>
+<th>Koefisien sebenarnya</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>intercept</td>
+<td>0.960</td>
+<td>Nilai dasar</td>
+</tr>
+<tr>
+<td>LOA</td>
+<td>-0.0009 per meter</td>
+<td>Kapal lebih panjang cenderung lebih ramping</td>
+</tr>
+<tr>
+<td>B</td>
+<td>+0.0008 per meter</td>
+<td>Lebar menambah blockiness pada data ini</td>
+</tr>
+<tr>
+<td>T</td>
+<td>+0.0015 per meter</td>
+<td>Sarat menambah blockiness pada data ini</td>
+</tr>
+<tr>
+<td>noise</td>
+<td>sd 0.012</td>
+<td>Variasi yang tidak bisa dijelaskan tiga fitur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tugas model adalah menemukan angka-angka ini dari 140 baris. Ia tidak akan menemukannya persis karena noise dan sampling. Yang diharapkan adalah angka dekat.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Mengapa Cb dipakai</h3>
+<p>Block coefficient didefinisikan:</p>
+<figure class="formula"><pre><code>Cb = volume displacement / (L * B * T)
+</code></pre></figure>
+<p>dengan L, B, T dalam meter dan volume dalam m³. Nilainya sekitar 0.6 untuk container yang ramping sampai 0.85 untuk tanker yang gemuk. Karena Cb adalah rasio, satuannya kosong.</p>
+<p>Pada modul Naval Architecture, Cb dihitung dari volume yang sudah diketahui. Di sini arahnya dibalik: Cb ditebak dari tiga dimensi. Untuk kapal nyata arah ini lemah, sebab dua kapal dengan LOA, B, T sama bisa punya bentuk lambung berbeda dan Cb berbeda. Dataset sintetis sengaja memasang hubungan linear supaya pelajar bisa memeriksa apakah model menemukan koefisien yang ditanam. Jangan membawa model ini ke pekerjaan desain.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Melihat korelasi</h3>
+<figure class="formula"><pre><code>print(df.corr(numeric_only=True).round(3))
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>LOA</th>
+<th>B</th>
+<th>T</th>
+<th>Cb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOA</td>
+<td>1.000</td>
+<td>0.002</td>
+<td>0.020</td>
+<td>-0.960</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.002</td>
+<td>1.000</td>
+<td>-0.043</td>
+<td>0.081</td>
+</tr>
+<tr>
+<td>T</td>
+<td>0.020</td>
+<td>-0.043</td>
+<td>1.000</td>
+<td>0.082</td>
+</tr>
+<tr>
+<td>Cb</td>
+<td>-0.960</td>
+<td>0.081</td>
+<td>0.082</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Korelasi LOA terhadap Cb adalah -0.96: makin panjang kapal pada rentang data ini, makin kecil Cb. Korelasi bukan bukti sebab-akibat, dan pada data sintetis ini korelasi hanya mencerminkan koefisien yang ditanam. Fitur B dan T berkorelasi lemah dengan target, tetapi tetap dipakai karena regresi berganda menghitung pengaruhnya setelah LOA diperhitungkan.</p>
+<p>Scatter plot dua panel:</p>
+<figure class="formula formula--data"><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(1, 2, figsize=(9, 3.5))
+ax[0].scatter(df[&quot;LOA&quot;], df[&quot;Cb&quot;], s=18)
+ax[0].set_xlabel(&quot;LOA (m)&quot;)
+ax[0].set_ylabel(&quot;Cb&quot;)
+ax[0].set_title(&quot;Cb vs LOA&quot;)
+ax[1].scatter(df[&quot;B&quot;], df[&quot;Cb&quot;], s=18)
+ax[1].set_xlabel(&quot;B (m)&quot;)
+ax[1].set_title(&quot;Cb vs B&quot;)
+fig.tight_layout()
+plt.show()
+</code></pre></figure>
+<p>Panel kiri menunjukkan pola turun yang rapat. Panel kanan menunjukkan awan tanpa pola jelas. Ini petunjuk awal sebelum model dilatih: LOA akan menjadi fitur dominan.</p>
+<h2 class="sec">4. Train/Test Split</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Aturan dasar</h3>
+<p>Model tidak boleh diuji pada data yang dipakai melatih. Jika diuji pada data yang sama, model yang menghafal akan terlihat sempurna. Pembagian umum 80/20 atau 75/25. Untuk dataset kecil, 80/20 lazim.</p>
+<figure class="formula formula--data"><pre><code>from sklearn.model_selection import train_test_split
+
+X = df[[&quot;LOA&quot;, &quot;B&quot;, &quot;T&quot;]]
+y = df[&quot;Cb&quot;]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+print(X_train.shape, X_test.shape)
+</code></pre></figure>
+<p>Keluaran: <code>(112, 3) (28, 3)</code>. Dataset 140 baris terbagi menjadi 112 latih dan 28 uji. <code>random_state=42</code> membuat pembagian sama setiap kali dijalankan, sehingga hasil di modul ini dapat direproduksi. Angka 42 tidak istimewa, hanya kebiasaan.</p>
+<p>Parameter penting:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_size</code></td>
+<td>Proporsi data uji, misalnya 0.2</td>
+</tr>
+<tr>
+<td><code>random_state</code></td>
+<td>Seed untuk pembagian acak</td>
+</tr>
+<tr>
+<td><code>shuffle</code></td>
+<td>Default <code>True</code>, data diacak sebelum dipisah</td>
+</tr>
+<tr>
+<td><code>stratify</code></td>
+<td>Menjaga proporsi kelas, dipakai untuk klasifikasi</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">4.2</span> Data leakage</h3>
+<p>Data leakage adalah kesalahan yang membuat skor terlihat bagus tetapi tidak berarti. Tiga contoh yang sering terjadi:</p>
+<ol>
+<li><strong>Normalisasi sebelum split.</strong> Rata-rata dan simpangan baku dihitung dari seluruh data, termasuk test set. Informasi test bocor ke preprocessing. Benar: <code>fit</code> scaler pada train, lalu <code>transform</code> train dan test.</li>
+<li><strong>Target ikut sebagai fitur.</strong> Kolom <code>Cb</code> tidak sengaja masuk ke <code>X</code>. Model langsung menyalin jawaban.</li>
+<li><strong>Duplikat antar-split.</strong> Kapal yang sama muncul di train dan test. Model mengenali barisnya, bukan polanya.</li>
+</ol>
+<figure class="formula formula--data"><pre><code># Salah: scaler melihat seluruh data
+# scaler.fit(X)
+# X_all = scaler.transform(X)
+
+# Benar: scaler hanya belajar dari train
+# scaler.fit(X_train)
+# X_train_s = scaler.transform(X_train)
+# X_test_s = scaler.transform(X_test)
+</code></pre></figure>
+<p>Pada modul ini fitur tidak diskalakan karena <code>LinearRegression</code> tidak membutuhkannya. Aturan leakage tetap wajib dipahami, sebab akan dipakai lagi saat memakai <code>StandardScaler</code> pada logistic regression dan neural network.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Stratification</h3>
+<p>Untuk klasifikasi, pembagian acak bisa membuat satu kelas langka. <code>stratify=y</code> menjaga proporsi kelas di train dan test. Pada dataset 200 kapal dengan 104 container dan 96 tanker, pembagian 75/25 menghasilkan 26 dan 24 tanker di test, sama dengan proporsi keseluruhan.</p>
+<figure class="formula formula--data"><pre><code>Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.25, random_state=42, stratify=yc
+)
+</code></pre></figure>
+<h2 class="sec">5. Linear Regression</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Bentuk model</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Matriks Kebingungan <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="300" fill="#f8f6f0"/><rect x="80" y="60" width="120" height="120" fill="#1673b8" opacity="0.3" stroke="#1673b8" stroke-width="2"/><text x="140.0" y="112.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">TP</text><text x="140.0" y="135.0" text-anchor="middle" fill="#1673b8" font-size="18">180</text><rect x="80" y="180" width="120" height="120" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="140.0" y="232.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">FP</text><text x="140.0" y="255.0" text-anchor="middle" fill="#f08a24" font-size="18">20</text><rect x="200" y="60" width="120" height="120" fill="#c2452d" opacity="0.24" stroke="#c2452d" stroke-width="2"/><text x="260.0" y="112.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">FN</text><text x="260.0" y="135.0" text-anchor="middle" fill="#c2452d" font-size="18">15</text><rect x="200" y="180" width="120" height="120" fill="#0b2a4a" opacity="0.3" stroke="#0b2a4a" stroke-width="2"/><text x="260.0" y="232.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">TN</text><text x="260.0" y="255.0" text-anchor="middle" fill="#0b2a4a" font-size="18">185</text><text x="200" y="50" text-anchor="middle" fill="#0b2a4a" font-size="12">Prediksi</text><text x="70" y="180.0" text-anchor="middle" fill="#0b2a4a" font-size="12" transform="rotate(-90,70,180)">Aktual</text>
+    <rect x="400" y="40" width="270" height="180" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="410" y="60" fill="#f08a24" font-size="12" font-weight="bold">METRIK</text>
+    <text x="410" y="85" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Accuracy = (TP+TN) / Total</text>
+    <text x="410" y="110" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Precision = TP / (TP+FP)</text>
+    <text x="410" y="135" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Recall = TP / (TP+FN)</text>
+    <text x="410" y="160" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">F1 = 2×P×R / (P+R)</text>
+    <text x="410" y="195" fill="#1673b8" font-size="12">Contoh: TP=180, FP=20, FN=15, TN=185</text>
+    <text x="410" y="210" fill="#1673b8" font-size="12">Acc=0.926, F1=0.905</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Matriks Kebingungan &amp; Metrik</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p>Regresi linear menganggap target adalah jumlah kontribusi tiap fitur:</p>
+<figure class="formula"><pre><code>y_hat = b0 + b1*x1 + b2*x2 + b3*x3
+</code></pre></figure>
+<p>Untuk kasus ini:</p>
+<figure class="formula"><pre><code>Cb_hat = b0 + b1*LOA + b2*B + b3*T
+</code></pre></figure>
+<p><code>b0</code> adalah intercept, <code>b1</code> sampai <code>b3</code> adalah koefisien. Model mencari angka-angka itu dengan <strong>ordinary least squares (OLS)</strong>, yaitu memilih koefisien yang meminimalkan jumlah kuadrat residual:</p>
+<figure class="formula"><pre><code>minimize  sum((y_i - y_hat_i)^2)
+</code></pre></figure>
+<p>Residual adalah selisih antara nilai sebenarnya dan nilai prediksi. Kuadrat dipakai agar error positif dan negatif tidak saling meniadakan, dan agar error besar dihukum lebih berat.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Melatih di scikit-learn</h3>
+<figure class="formula formula--data"><pre><code>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+print(&quot;intercept:&quot;, model.intercept_)
+print(&quot;koefisien:&quot;, dict(zip(X.columns, model.coef_)))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>intercept: 0.962121
+koefisien: {'LOA': -0.0009087, 'B': 0.0004981, 'T': 0.0023189}
+</code></pre></figure>
+<p>Bandingkan dengan koefisien yang ditanam:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Ditaman</th>
+<th>Ditemukan model</th>
+<th>Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>intercept</td>
+<td>0.960</td>
+<td>0.9621</td>
+<td>+0.0021</td>
+</tr>
+<tr>
+<td>LOA</td>
+<td>-0.0009</td>
+<td>-0.0009087</td>
+<td>-0.0000087</td>
+</tr>
+<tr>
+<td>B</td>
+<td>+0.0008</td>
+<td>+0.0004981</td>
+<td>-0.0003019</td>
+</tr>
+<tr>
+<td>T</td>
+<td>+0.0015</td>
+<td>+0.0023189</td>
+<td>+0.0008189</td>
+</tr>
+</tbody>
+</table></div>
+<p>LOA hampir tepat. B dan T meleset lebih jauh, karena kontribusinya kecil dibanding noise 0.012 dan jumlah data hanya 112. Ini bukan bug, melainkan ketidakpastian statistik. Dengan menambah data, selisih biasanya mengecil.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Membaca koefisien</h3>
+<p>Koefisien dibaca <strong>dengan satuan fitur</strong>, dan hanya berlaku pada rentang data:</p>
+<ul>
+<li>LOA: -0.0009087 per meter. Setiap tambahan 100 m menurunkan prediksi Cb sekitar 0.091, dengan B dan T tetap.</li>
+<li>B: +0.0004981 per meter. Setiap tambahan 10 m menaikkan prediksi sekitar 0.005.</li>
+<li>T: +0.0023189 per meter. Setiap tambahan 1 m menaikkan prediksi sekitar 0.0023.</li>
+</ul>
+<p>Intercept 0.9621 adalah prediksi saat LOA, B, dan T semuanya nol. Kapal dengan LOA 0 tidak ada, jadi intercept <strong>tidak boleh</strong> dibaca sebagai "Cb kapal dasar". Ia hanya titik potong matematis.</p>
+<p>Rentang data adalah LOA 151-335 m, B 22-50 m, T 8-16 m. Di luar rentang itu model melakukan <strong>extrapolasi</strong>, dan tidak ada jaminan hasilnya masuk akal. Ini berlaku untuk semua model ML, bukan hanya regresi.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Metrik regresi</h3>
+<figure class="formula"><pre><code>R²   = 1 - SS_res / SS_tot
+RMSE = sqrt(mean((y - y_hat)^2))
+MAE  = mean(|y - y_hat|)
+</code></pre></figure>
+<ul>
+<li><strong>R²</strong> adalah proporsi varians target yang dijelaskan model. Nilai 1 berarti sempurna, 0 berarti sama baiknya dengan menebak rata-rata. Nilai negatif berarti lebih buruk dari rata-rata.</li>
+<li><strong>RMSE</strong> adalah akar rata-rata error kuadrat, satuannya sama dengan target (di sini tanpa satuan, karena Cb rasio). RMSE sensitif pada error besar.</li>
+<li><strong>MAE</strong> adalah rata-rata error absolut, lebih mudah dibaca dan tidak terlalu dihukum oleh outlier.</li>
+</ul>
+<figure class="formula formula--data"><pre><code>from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import numpy as np
+
+pred_train = model.predict(X_train)
+pred_test = model.predict(X_test)
+
+print(&quot;R2 train:&quot;, r2_score(y_train, pred_train))
+print(&quot;R2 test :&quot;, r2_score(y_test, pred_test))
+print(&quot;RMSE test:&quot;, np.sqrt(mean_squared_error(y_test, pred_test)))
+print(&quot;MAE test :&quot;, mean_absolute_error(y_test, pred_test))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>R2 train: 0.9358
+R2 test : 0.9524
+RMSE test: 0.0097
+MAE test : 0.0079
+</code></pre></figure>
+<p>Tafsiran:</p>
+<ul>
+<li>Model menjelaskan sekitar 95% varians Cb di test set.</li>
+<li>Error tipikal sekitar 0.008 sampai 0.010 satuan Cb, yaitu sekitar 1.2% dari rata-rata Cb 0.788.</li>
+<li>R² test sedikit lebih tinggi dari R² train. Ini kebetulan test set kecil (28 baris), bukan bukti model "lebih baik di data baru". Cross-validation di §6 memberi gambaran yang lebih stabil.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.5</span> Prediksi satu kapal</h3>
+<figure class="formula formula--data"><pre><code>kapal_baru = pd.DataFrame({&quot;LOA&quot;: [280.0], &quot;B&quot;: [40.0], &quot;T&quot;: [12.0]})
+pred = model.predict(kapal_baru)[0]
+print(pred)
+</code></pre></figure>
+<p>Keluaran: <code>0.7554</code>.</p>
+<p>Nilai dari rumus tanpa noise: <code>0.96 - 0.0009*280 + 0.0008*40 + 0.0015*12 = 0.758</code>. Model memberi 0.7554, selisih 0.0026, masih di dalam error tipikal.</p>
+<p>Interval kasar berbasis RMSE: <code>0.7554 ± 2*0.0097</code>, yaitu sekitar 0.736 sampai 0.775. Ini bukan confidence interval resmi. Ia hanya aturan praktis jika residual kira-kira normal dan tersebar merata. Untuk interval yang benar, gunakan bootstrap atau library statistik.</p>
+<h3 class="subsec"><span class="h3num">5.6</span> Asumsi dan batas</h3>
+<p>Regresi linear klasik berasumsi:</p>
+<ol>
+<li>Hubungan antara fitur dan target mendekati linear.</li>
+<li>Residual saling bebas.</li>
+<li>Varians residual kira-kira konstan (homoscedasticity).</li>
+<li>Residual kira-kira normal, terutama untuk interval dan uji signifikansi.</li>
+<li>Fitur tidak terlalu berkorelasi satu sama lain (tidak ada multikolinearitas ekstrem).</li>
+</ol>
+<p>scikit-learn tidak memeriksa asumsi ini. Ia hanya menghitung koefisien. Pemeriksaan residual dilakukan terpisah dengan plot residual atau uji statistik. Pada modul ini asumsi tidak diuji, karena tujuannya mengenal API dan metrik, bukan melakukan inferensi statistik.</p>
+<h2 class="sec">6. Cross-Validation</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Mengapa perlu</h3>
+<p>Satu train/test split menghasilkan satu angka. Angka itu bergantung pada baris mana yang kebetulan masuk test. Dengan 28 baris test, satu kapal ekstrem bisa menggeser R² cukup jauh. Cross-validation mengulang pembagian beberapa kali dan merata-ratakan hasilnya.</p>
+<p><strong>K-fold cross-validation</strong> membagi data menjadi K lipatan. Untuk K=5, model dilatih 5 kali. Setiap kali, satu lipatan menjadi uji dan empat lainnya menjadi latih. Semua baris pernah menjadi uji tepat satu kali.</p>
+<figure class="formula formula--data"><pre><code>Lipatan 1: [UJI][latih][latih][latih][latih]
+Lipatan 2: [latih][UJI][latih][latih][latih]
+...
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">6.2</span> Kode</h3>
+<figure class="formula formula--data"><pre><code>from sklearn.model_selection import KFold, cross_val_score
+
+cv = cross_val_score(
+    LinearRegression(), X, y,
+    cv=KFold(5, shuffle=True, random_state=42),
+    scoring=&quot;r2&quot;,
+)
+print(cv)
+print(&quot;mean&quot;, cv.mean(), &quot;sd&quot;, cv.std())
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>[0.9524 0.9436 0.9470 0.9263 0.9072]
+mean 0.9353 sd 0.0165
+</code></pre></figure>
+<p>Tafsiran: skor R² berkisar 0.907 sampai 0.952. Rata-rata 0.935 dengan simpangan baku 0.017. Angka ini lebih jujur daripada satu split, karena menunjukkan variasi antar-lipatan.</p>
+<p><code>shuffle=True</code> mengacak urutan sebelum membagi. Tanpa shuffle, <code>KFold</code> membagi data sesuai urutan baris. Jika data diurutkan berdasarkan LOA, lipatan pertama bisa berisi kapal pendek semua, dan skornya bias.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Memilih K</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>K</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>Kompromi umum, cepat</td>
+<td>Sedikit bias untuk dataset kecil</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Lebih stabil</td>
+<td>10 kali latih, lebih lambat</td>
+</tr>
+<tr>
+<td>LOOCV (K=n)</td>
+<td>Hampir tidak bias</td>
+<td>Sangat lambat, varians tinggi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk 140 baris, K=5 cukup. K=10 juga wajar. Jangan memakai K=2 atau K=3 untuk dataset sekecil ini, karena data latih tiap lipatan terlalu sedikit.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Cross-validation bukan pengganti test set</h3>
+<p>Cross-validation dipakai untuk memilih model dan hyperparameter. Setelah pilihan dikunci, model akhir dilatih pada seluruh data latih dan diuji <strong>sekali</strong> pada test set. Jika test set dipakai berulang kali untuk memilih, ia berubah menjadi validation set dan skornya tidak lagi netral.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>Latih model, cross-validation, pilih hyperparameter</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Laporan akhir, sekali saja</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">6.5</span> Hyperparameter</h3>
+<p>Hyperparameter adalah pengaturan yang tidak dipelajari dari data, misalnya <code>max_depth</code> pada decision tree atau <code>C</code> pada logistic regression. Pencarian hyperparameter memakai cross-validation di dalam train set, misalnya <code>GridSearchCV</code>. Modul ini hanya memakai satu nilai agar mekanismenya terlihat. Pencarian otomatis dibahas di modul berikutnya.</p>
+<h2 class="sec">7. Logistic Regression</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Mengapa bukan regresi linear</h3>
+<p>Untuk klasifikasi biner, target hanya 0 atau 1. Regresi linear bisa menghasilkan 1.7 atau -0.3, yang tidak bisa dibaca sebagai peluang. Logistic regression memetakan kombinasi linear ke rentang 0 sampai 1 dengan fungsi sigmoid:</p>
+<figure class="formula"><pre><code>z = b0 + b1*x1 + ... + bn*xn
+p = 1 / (1 + exp(-z))
+</code></pre></figure>
+<p><code>p</code> adalah peluang kelas positif. Keputusan dibuat dengan threshold, default 0.5:</p>
+<figure class="formula"><pre><code>prediksi = 1 jika p &gt;= 0.5, selain itu 0
+</code></pre></figure>
+<p>Kebalikan sigmoid adalah log-odds:</p>
+<figure class="formula"><pre><code>log(p / (1-p)) = z
+</code></pre></figure>
+<p>Jadi logistic regression adalah model linear pada skala log-odds, bukan pada skala peluang. Ini yang membuatnya tetap "linear" walau outputnya melengkung.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Dataset klasifikasi</h3>
+<p>Dataset kedua berisi 200 kapal dengan label <code>Tipe</code>: 0 = container, 1 = tanker. Cb digeser 0.08 untuk tanker, lalu diberi noise. Fitur yang dipakai: <code>Cb</code> dan <code>LOA</code>.</p>
+<figure class="formula formula--data"><pre><code>def buat_data_tipe(n=200, seed=7):
+    rng = np.random.default_rng(seed)
+    loa = rng.uniform(150, 340, n)
+    b = rng.uniform(22, 50, n)
+    t = rng.uniform(8, 16, n)
+    tipe = rng.integers(0, 2, n)
+    cb = (0.72 - 0.0003 * loa + 0.0005 * b + 0.002 * t
+          + 0.08 * tipe + rng.normal(0, 0.015, n))
+    return pd.DataFrame({
+        &quot;LOA&quot;: loa.round(1), &quot;B&quot;: b.round(1), &quot;T&quot;: t.round(1),
+        &quot;Cb&quot;: cb.round(4), &quot;Tipe&quot;: tipe,
+    })
+
+dc = buat_data_tipe()
+print(dc.groupby(&quot;Tipe&quot;)[&quot;Cb&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;std&quot;]).round(3))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>       count   mean    std
+Tipe
+0        104  0.688  0.025
+1         96  0.769  0.024
+</code></pre></figure>
+<p>Kedua kelas berimpit di sekitar Cb 0.70-0.76. Tidak ada threshold tunggal yang memisahkan sempurna, sehingga akurasi tidak akan 100%.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Melatih model</h3>
+<figure class="formula formula--data"><pre><code>from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+Xc = dc[[&quot;Cb&quot;, &quot;LOA&quot;]]
+yc = dc[&quot;Tipe&quot;]
+
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.25, random_state=42, stratify=yc
+)
+
+logreg = LogisticRegression(max_iter=1000)
+logreg.fit(Xc_train, yc_train)
+
+pred = logreg.predict(Xc_test)
+print(&quot;akurasi:&quot;, accuracy_score(yc_test, pred))
+print(confusion_matrix(yc_test, pred))
+print(classification_report(yc_test, pred, target_names=[&quot;container&quot;, &quot;tanker&quot;]))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>akurasi: 0.88
+[[26  0]
+ [ 6 18]]
+              precision    recall  f1-score   support
+   container      0.812     1.000     0.897        26
+      tanker      1.000     0.750     0.857        24
+    accuracy                          0.880        50
+</code></pre></figure>
+<p><code>max_iter=1000</code> menaikkan batas iterasi optimizer. Default 100 kadang tidak cukup saat fitur tidak diskalakan, dan scikit-learn akan memberi <code>ConvergenceWarning</code>.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Confusion matrix dan metrik</h3>
+<p>Baris = kelas sebenarnya, kolom = kelas prediksi. Dengan tanker sebagai kelas positif:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>prediksi container</th>
+<th>prediksi tanker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>container (26)</td>
+<td>TN = 26</td>
+<td>FP = 0</td>
+</tr>
+<tr>
+<td>tanker (24)</td>
+<td>FN = 6</td>
+<td>TP = 18</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>accuracy  = (TP + TN) / total = (18 + 26) / 50 = 0.88
+precision = TP / (TP + FP)    = 18 / 18       = 1.00
+recall    = TP / (TP + FN)    = 18 / 24       = 0.75
+F1        = 2PR / (P + R)     = 0.857
+</code></pre></figure>
+<ul>
+<li><strong>Precision</strong> menjawab: dari semua yang ditebak tanker, berapa yang benar. Di sini 1.00, tidak ada container yang salah disebut tanker.</li>
+<li><strong>Recall</strong> menjawab: dari semua tanker sebenarnya, berapa yang tertangkap. Di sini 0.75, enam tanker lolos sebagai container.</li>
+<li><strong>F1</strong> adalah rata-rata harmonik precision dan recall, dipakai saat keduanya sama penting.</li>
+</ul>
+<p>Akurasi 0.88 terdengar bagus, tetapi baseline kelas mayoritas adalah 26/50 = 0.52. Model menambah 0.36 di atas baseline. Selalu laporkan baseline, sebab dataset tidak seimbang bisa membuat akurasi menipu.</p>
+<p>Pilihan metrik bergantung biaya kesalahan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situasi</th>
+<th>Metrik utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salah positif mahal (misalnya menuduh kapal tanker)</td>
+<td>Precision</td>
+</tr>
+<tr>
+<td>Salah negatif mahal (misalnya melewatkan tanker)</td>
+<td>Recall</td>
+</tr>
+<tr>
+<td>Keduanya seimbang</td>
+<td>F1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">7.5</span> Peluang dan threshold</h3>
+<figure class="formula"><pre><code>contoh = pd.DataFrame({&quot;Cb&quot;: [0.65, 0.80], &quot;LOA&quot;: [250.0, 250.0]})
+print(logreg.predict_proba(contoh).round(3))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula"><pre><code>[[0.574 0.426]
+ [0.468 0.532]]
+</code></pre></figure>
+<p>Kolom pertama adalah P(container), kolom kedua P(tanker). Cb 0.65 menghasilkan P(tanker) 0.426, Cb 0.80 menghasilkan 0.532. Threshold 0.5 memisahkan keduanya, tetapi marginnya tipis. Jika biaya melewatkan tanker tinggi, threshold diturunkan menjadi 0.4, dan kedua contoh akan disebut tanker.</p>
+<p>Threshold bukan bagian dari model. Ia keputusan operasional, dan harus dipilih dari data validasi, bukan test set.</p>
+<h3 class="subsec"><span class="h3num">7.6</span> Membaca koefisien</h3>
+<figure class="formula"><pre><code>print(logreg.coef_)      # [[2.826 0.001]]
+print(logreg.intercept_) # [-2.267]
+</code></pre></figure>
+<p>Koefisien Cb 2.826 berarti setiap kenaikan 1.0 satuan Cb menaikkan log-odds tanker sebesar 2.826. Karena rentang Cb hanya sekitar 0.2, satuan 1.0 terlalu besar untuk dibaca langsung. Per 0.01 Cb, log-odds naik 0.0283, dan odds naik <code>exp(0.0283) = 1.029</code>, sekitar 2.9%.</p>
+<p>Koefisien LOA 0.001 per meter sangat kecil. Setelah Cb masuk, LOA hampir tidak menambah informasi. Ini masuk akal pada data sintetis, karena tipe ditanam lewat pergeseran Cb, bukan lewat LOA.</p>
+<h3 class="subsec"><span class="h3num">7.7</span> Regularisasi</h3>
+<p><code>LogisticRegression</code> memakai regularisasi L2 secara default dengan kekuatan <code>C=1.0</code>. Regularisasi menghukum koefisien besar agar model tidak terlalu percaya pada satu fitur. Nilai <code>C</code> kecil berarti regularisasi kuat.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C</code></td>
+<td>Kebalikan kekuatan regularisasi, default 1.0</td>
+</tr>
+<tr>
+<td><code>penalty</code></td>
+<td><code>"l2"</code> default, <code>"l1"</code> membuat sebagian koefisien nol</td>
+</tr>
+<tr>
+<td><code>solver</code></td>
+<td>Algoritma optimizer, default <code>"lbfgs"</code></td>
+</tr>
+<tr>
+<td><code>max_iter</code></td>
+<td>Batas iterasi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk data kecil dan fitur sedikit, default biasanya cukup. <code>StandardScaler</code> dianjurkan sebelum logistic regression jika fitur punya skala sangat berbeda. Di sini Cb dan LOA berbeda skala (0.7 vs 250), tetapi model tetap konvergen dan hasilnya wajar. Skala yang tidak seragam membuat interpretasi koefisien antar-fitur tidak sebanding.</p>
+<h2 class="sec">8. Decision Tree</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Cara kerja</h3>
+<p>Decision tree membagi data dengan pertanyaan berurutan, misalnya "Cb &lt;= 0.73?". Setiap pembagian dipilih agar kedua kelompok hasilnya lebih homogen daripada sebelumnya. Pembagian berhenti saat kelompok cukup murni, kedalaman maksimum tercapai, atau jumlah sampel per daun terlalu kecil.</p>
+<p>Setiap jalur dari akar ke daun adalah aturan <code>if/else</code>. Karena itu pohon mudah dibaca dan dijelaskan ke orang non-teknis, kelebihan utamanya dibanding model linear.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Gini impurity</h3>
+<p>Ukuran ketidakmurnian yang dipakai default:</p>
+<figure class="formula"><pre><code>Gini = 1 - sum(p_i^2)
+</code></pre></figure>
+<p>Untuk dua kelas dengan proporsi 50/50, Gini = <code>1 - (0.25 + 0.25) = 0.5</code> (maksimum). Untuk kelompok murni 100/0, Gini = 0. Setiap split dipilih untuk menurunkan Gini tertimbang sebesar mungkin.</p>
+<p>Alternatifnya <code>criterion="entropy"</code>, yang memakai information gain. Pada banyak kasus hasilnya mirip. Gini lebih cepat karena tidak memakai logaritma.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Kedalaman dan overfitting</h3>
+<p>Tanpa batas, pohon terus membelah sampai setiap daun berisi satu kelas. Di data latih, akurasinya bisa 1.0. Di data baru, pohon seperti ini rapuh: ia menghafal noise.</p>
+<p><code>max_depth</code> membatasi jumlah tingkat. Semakin dalam, semakin kompleks model:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>max_depth</th>
+<th>Akurasi train</th>
+<th>Akurasi test</th>
+<th>Jumlah daun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.9733</td>
+<td>0.9400</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.9733</td>
+<td>0.9400</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.0000</td>
+<td>0.9800</td>
+<td>6</td>
+</tr>
+<tr>
+<td>tanpa batas</td>
+<td>1.0000</td>
+<td>0.9800</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pada dataset ini pohon tanpa batas berhenti sendiri di kedalaman 3, karena hanya ada dua fitur dan 150 baris latih. Jadi tabel di atas belum menunjukkan overfitting parah. Untuk melihatnya, tambahkan fitur noise atau perkecil data. Aturan umum tetap: pilih kedalaman lewat cross-validation, bukan lewat data test.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> Kode dan keluaran</h3>
+<figure class="formula formula--data"><pre><code>from sklearn.tree import DecisionTreeClassifier, export_text
+
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(Xc_train, yc_train)
+print(&quot;akurasi:&quot;, accuracy_score(yc_test, tree.predict(Xc_test)))
+print(export_text(tree, feature_names=list(Xc.columns)))
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>akurasi: 0.98
+|--- Cb &lt;= 0.73
+|   |--- Cb &lt;= 0.72
+|   |   |--- class: 0
+|   |--- Cb &gt;  0.72
+|   |   |--- LOA &lt;= 272.00
+|   |   |   |--- class: 0
+|   |   |--- LOA &gt;  272.00
+|   |   |   |--- class: 1
+|--- Cb &gt;  0.73
+|   |--- Cb &lt;= 0.74
+|   |   |--- LOA &lt;= 248.90
+|   |   |   |--- class: 0
+|   |   |--- LOA &gt;  248.90
+|   |   |   |--- class: 1
+|   |--- Cb &gt;  0.74
+|   |   |--- class: 1
+</code></pre></figure>
+<p>Pohon menemukan bahwa Cb 0.73 adalah pemisah utama. Di wilayah abu-abu 0.72-0.74, LOA dipakai sebagai pemisah kedua. Ini masuk akal: di data sintetis, Cb adalah sinyal utama dan LOA adalah sinyal lemah.</p>
+<h3 class="subsec"><span class="h3num">8.5</span> Feature importance</h3>
+<figure class="formula"><pre><code>print(dict(zip(Xc.columns, tree.feature_importances_.round(3))))
+</code></pre></figure>
+<p>Keluaran: <code>{'Cb': 0.918, 'LOA': 0.082}</code>.</p>
+<p>Feature importance mengukur seberapa besar penurunan impurity yang disumbangkan fitur. Ia bukan arah pengaruh. Nilai 0.918 berarti Cb menyumbang 91.8% penurunan impurity, bukan berarti Cb "91.8% benar".</p>
+<p>Batasan importance: fitur dengan banyak nilai unik (seperti LOA kontinu) lebih mudah dipilih secara kebetulan, dan importance tidak menunjukkan arah naik/turun. Untuk arah, gunakan pohon itu sendiri atau permutation importance.</p>
+<h3 class="subsec"><span class="h3num">8.6</span> Mengapa tree mengalahkan logistic di sini</h3>
+<p>Akurasi logistic 0.88, tree 0.98. Penyebabnya bukan tree "lebih canggih", tetapi bentuk batas keputusan. Logistic regression memakai satu garis lurus pada skala log-odds. Tree memakai potongan bertingkat, sehingga bisa menangani wilayah abu-abu dengan aturan berbeda di kiri dan kanan.</p>
+<p>Konsekuensinya: jika hubungan sebenarnya linear, logistic regression biasanya lebih stabil dan butuh data lebih sedikit. Jika hubungan bertingkat atau berinteraksi, tree lebih cocok. Aturan praktis: coba model sederhana dulu, lalu bandingkan dengan cross-validation.</p>
+<h2 class="sec">9. Alur Kerja dan Kesalahan Umum</h2>
+<h3 class="subsec"><span class="h3num">9.1</span> Resep kerja</h3>
+<ol>
+<li>Tentukan pertanyaan: angka (regresi) atau kelas (klasifikasi).</li>
+<li>Siapkan tabel, periksa tipe data dan nilai hilang.</li>
+<li>Pisahkan <code>X</code> dan <code>y</code>.</li>
+<li>Split train/test, dengan <code>stratify</code> untuk klasifikasi.</li>
+<li>Latih model paling sederhana.</li>
+<li>Ukur pada train dan test, bandingkan metrik dengan baseline.</li>
+<li>Cross-validation untuk mengecek kestabilan.</li>
+<li>Ubah satu hal (fitur, algoritma, hyperparameter), ulangi.</li>
+<li>Laporkan hasil beserta batasannya.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">9.2</span> Kesalahan umum</h3>
+<ul>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Skor test 0.99 pada percobaan pertama.
+  Penyebab: target bocor sebagai fitur, atau model diuji pada data latih.
+  Perbaikan: periksa daftar kolom <code>X</code>, pastikan split dilakukan sebelum preprocessing.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> <code>ConvergenceWarning</code> pada <code>LogisticRegression</code>.
+  Penyebab: fitur berskala sangat berbeda atau <code>max_iter</code> terlalu kecil.
+  Perbaikan: <code>StandardScaler</code> (fit di train) dan/atau <code>max_iter=1000</code>.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Akurasi 0.95 tetapi model tidak berguna.
+  Penyebab: dataset tidak seimbang, 95% data satu kelas.
+  Perbaikan: bandingkan dengan baseline kelas mayoritas, lihat precision/recall per kelas.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> R² negatif.
+  Penyebab: model lebih buruk daripada menebak rata-rata, biasanya karena split buruk atau model salah.
+  Perbaikan: periksa kebocoran, rentang data, dan pilih model yang sesuai.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Hasil berubah setiap dijalankan.
+  Penyebab: <code>random_state</code> tidak diset.
+  Perbaikan: set <code>random_state</code> pada split, model, dan <code>KFold</code>.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Koefisien besar dianggap fitur paling penting.
+  Penyebab: satuan fitur berbeda.
+  Perbaikan: bandingkan setelah standardisasi, atau baca importance pada skala yang sama.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Model dipakai untuk LOA 500 m.
+  Penyebab: lupa batas rentang data.
+  Perbaikan: tolak input di luar rentang latih, atau beri label "extrapolasi".</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan:</strong> Menyetel threshold berulang di test set.
+  Penyebab: test set berubah menjadi validation set.
+  Perbaikan: pilih threshold di data validasi/cross-validation, lalu uji sekali.</div>
+</li>
+</ul>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Supervised learning membutuhkan pasangan input dan target. Regresi untuk angka, klasifikasi untuk kelas.</li>
+<li>Train/test split mencegah model diuji pada data yang dihafalnya. Data leakage membatalkan manfaat ini.</li>
+<li><code>LinearRegression</code> mencari koefisien dengan OLS. Koefisien hanya berlaku pada rentang data dan satuannya mengikuti fitur.</li>
+<li>R² mengukur proporsi varians yang dijelaskan, RMSE dan MAE mengukur besar error dalam satuan target.</li>
+<li>Cross-validation mengulang pembagian K kali dan melaporkan rata-rata serta simpangan baku, lebih stabil daripada satu split.</li>
+<li><code>LogisticRegression</code> memetakan kombinasi linear ke peluang lewat sigmoid. Threshold adalah keputusan operasional.</li>
+<li>Confusion matrix adalah dasar precision, recall, dan F1. Akurasi saja menipu pada data tidak seimbang.</li>
+<li><code>DecisionTreeClassifier</code> membelah data dengan aturan if/else. <code>max_depth</code> mengendalikan kompleksitas dan overfitting.</li>
+<li>Model yang lebih kompleks tidak otomatis lebih baik. Bandingkan dengan baseline dan cross-validation.</li>
+</ul>
+<h2 class="sec">11. Latihan</h2>
+<p>Latihan level 2 dan mini project ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>. Contoh perhitungan lengkap ada di <code>03_WORKED_EXAMPLES.md</code>.</p>
+<h2 class="sec">Bacaan Resmi</h2>
+<ul>
+<li>scikit-learn, LinearRegression: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html</li>
+<li>scikit-learn, LogisticRegression: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html</li>
+<li>scikit-learn, DecisionTreeClassifier: https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html</li>
+<li>scikit-learn, cross-validation: https://scikit-learn.org/stable/modules/cross_validation.html</li>
+<li>scikit-learn, metrics: https://scikit-learn.org/stable/modules/model_evaluation.html</li>
+</ul>
+<hr>
+<h2 class="sec">§19. Model Calibration (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">19.1</span> Intuisi</h3>
+<p>Model prediksi probabilitas. Calibration = probabilitas cocok dengan frekuensi aktual.</p>
+<h3 class="subsec"><span class="h3num">19.2</span> Reliability Diagram</h3>
+<p>10 bin probabilitas, plot pred vs aktual. Diagonal = sempurna.</p>
+<h3 class="subsec"><span class="h3num">19.3</span> Temperature Scaling</h3>
+<p>Prob T = exp(z/T) / Σ exp(z'/T). T&gt;1 → lembut, T&lt;1 → tajam. Learn T dari val set. Brier Score: Σ(p - y)²/n, kecil = baik.</p>
+<h3 class="subsec"><span class="h3num">19.4</span> Common Mistakes</h3>
+<ol>
+<li>Calibrate di train (leakage) 2. Ubah threshold tanpa recalibrate</li>
+</ol>
+<hr>
+<h2 class="sec">§20. Interpretability (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">20.1</span> Intuisi</h3>
+<p>"Kenapa model prediksi ini?" Feature importance = pengaruh tiap fitur ke output.</p>
+<h3 class="subsec"><span class="h3num">20.2</span> SHAP Concept</h3>
+<p>SHAP value = kontribusi fitur, additive, fair (Shapley). Permutation importance: acak fitur, lihat metrik drop.</p>
+<h3 class="subsec"><span class="h3num">20.3</span> Contoh</h3>
+<p>import shap. explainer = shap.TreeExplainer(model), shap.summary_plot(shap_values, X)</p>
+<h3 class="subsec"><span class="h3num">20.4</span> Common Mistakes</h3>
+<ol>
+<li>Importance ≠ causal 2. SHAP mahal (perplex) 3. Interpret global, lupa local</li>
+</ol>
+<hr>
+<h2 class="sec">§21. Experiment Tracking (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">21.1</span> Intuisi</h3>
+<p>Eksperimen ML = banyak parameter. Butuh log: apa yang dicoba, hasilnya apa.</p>
+<h3 class="subsec"><span class="h3num">21.2</span> MLflow Concept</h3>
+<p>mlflow.log_param, log_metric, log_model. Compare runs, track version.</p>
+<h3 class="subsec"><span class="h3num">21.3</span> Contoh</h3>
+<p>import mlflow. mlflow.start_run("grid_search"). for lr in [0.01,0.1]: mlflow.log_param("lr",lr); train; mlflow.log_metric("rmse",rmse). mlflow.end_run().</p>
+<h3 class="subsec"><span class="h3num">21.4</span> Common Mistakes</h3>
+<ol>
+<li>Hanya log final (bukan tiap trial) 2. Tanpa seed (reproducibility)</li>
+</ol>
+<hr>
+<h2 class="sec">§22. Model + Data Versioning (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">22.1</span> Intuisi</h3>
+<p>Model + data harus reproducible. Versioning = track versi model + dataset.</p>
+<h3 class="subsec"><span class="h3num">22.2</span> DVC Concept</h3>
+<p>DVC = Git untuk data besar. dvc add data.csv, dvc push, dvc pull. Model registry: mlflow (stage: staging/production).</p>
+<h3 class="subsec"><span class="h3num">22.3</span> Common Mistakes</h3>
+<ol>
+<li>Data berubah tanpa version 2. Model deploy tanpa metadata (versi data)</li>
+</ol>
+<hr>
+<h2 class="sec">§23. Evaluation Pipeline (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">23.1</span> Intuisi</h3>
+<p>Eval = metrik + prosedur + report. Bukan sekali, tapi pipeline (auto).</p>
+<h3 class="subsec"><span class="h3num">23.2</span> Komponen</h3>
+<p>Metric selection (RMSE/AUC/accuracy sesuai problem), Cross-val (K-fold), Report (table + plot).</p>
+<h3 class="subsec"><span class="h3num">23.3</span> Contoh</h3>
+<p>Pipeline: load → split → train → cross_val → metrics → report (HTML/CSV). Auto-run saat data/model berubah.</p>
+<h3 class="subsec"><span class="h3num">23.4</span> Common Mistakes</h3>
+<ol>
+<li>Metrik salah (accuracy di imbalanced) 2. Tidak ada baseline 3. Report tidak actionable</li>
+</ol>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

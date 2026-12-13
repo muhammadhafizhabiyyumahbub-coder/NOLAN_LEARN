@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL 01 - COMPUTER FUNDAMENTALS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>MODUL 01 - COMPUTER FUNDAMENTALS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; MODUL 01 - COMPUTER </span><span>PRG-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL 01 - COMPUTER FUNDAMENTALS</h1>
+<p><em>Sumber utama: Python 3 documentation (Tutorial, Built-in Types, Floating Point Arithmetic), IEEE 754, Unicode Standard (UTF-8). Daftar tautan ada di akhir dokumen dan diperiksa 2026-12-08.</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Komputer mengolah dua keadaan, bukan angka</h3>
+<p>Komputer digital menyimpan semua data sebagai rangkaian dua keadaan listrik atau magnet: ada tegangan atau tidak, termagnetisasi atau tidak. Satu keadaan disebut <strong>bit</strong>, dan satu-satunya nilai yang bisa ditulis adalah 0 dan 1. Karena itu semua yang pelajar lihat di layar, termasuk teks, gambar, dan tabel hydrostatics, pada akhirnya adalah deretan bit.</p>
+<p>Ini bukan detail teknis yang bisa dilewati. Tiga masalah praktis di Python hanya bisa dijelaskan dengan model bit:</p>
+<ol>
+<li><strong>Bilangan bulat tidak terbatas.</strong> <code>2**1000</code> dihitung tepat. Di bahasa lain hasilnya overflow. Penyebabnya: Python menyimpan bilangan bulat sebagai deretan kata mesin (bignum), bukan sebagai satu blok 32 atau 64 bit.</li>
+<li><strong>Bilangan pecahan tidak eksak.</strong> <code>0.1 + 0.2</code> menghasilkan <code>0.30000000000000004</code>. Penyebabnya: 0,1 tidak punya representasi biner berhingga, persis seperti 1/3 tidak punya desimal berhingga.</li>
+<li><strong>Teks punya panjang byte, bukan panjang karakter.</strong> <code>"kapal"</code> 5 byte, <code>"⚓"</code> 3 byte. Penyebabnya: UTF-8 memakai jumlah byte berbeda per karakter.</li>
+</ol>
+<p>Modul ini membangun model tersebut dari bawah: bit, representasi angka, memori, CPU, I/O, lalu algoritma.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Konvensi angka di modul ini</h3>
+<p>Prosa memakai koma desimal Indonesia (1,025) dan titik ribuan (20.000). Kode dan keluaran program memakai titik desimal (1.025), sesuai sintaks Python. Bilangan biner ditulis <code>0b...</code> dan heksadesimal <code>0x...</code> bila itu literal Python; di tabel, basis ditulis di subscript kata (biner, hex).</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci</h2>
+<p>Daftar lengkap di <code>07_GLOSSARY.md</code>. Istilah inti:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>Bit (binary digit)</td>
+<td>Satuan data terkecil, bernilai 0 atau 1</td>
+</tr>
+<tr>
+<td>Bita</td>
+<td>Byte</td>
+<td>8 bit; rentang nilai 0-255</td>
+</tr>
+<tr>
+<td>Nibble</td>
+<td>Nibble</td>
+<td>4 bit; satu digit heksadesimal</td>
+</tr>
+<tr>
+<td>Biner</td>
+<td>Binary</td>
+<td>Sistem bilangan basis 2</td>
+</tr>
+<tr>
+<td>Heksadesimal</td>
+<td>Hexadecimal</td>
+<td>Sistem bilangan basis 16, digit 0-9 dan A-F</td>
+</tr>
+<tr>
+<td>Komplemen dua</td>
+<td>Two's complement</td>
+<td>Cara menyandikan bilangan negatif: balik bit lalu tambah 1</td>
+</tr>
+<tr>
+<td>Titik mengambang</td>
+<td>Floating point</td>
+<td>Representasi bilangan pecahan sebagai tanda, eksponen, dan mantissa</td>
+</tr>
+<tr>
+<td>Presisi</td>
+<td>Precision</td>
+<td>Jumlah digit bermakna yang bisa disimpan tanpa galat</td>
+</tr>
+<tr>
+<td>Unit pengolah pusat</td>
+<td>Central Processing Unit (CPU)</td>
+<td>Sirkuit yang mengambil, menerjemahkan, dan menjalankan instruksi</td>
+</tr>
+<tr>
+<td>Memori cache</td>
+<td>Cache</td>
+<td>Memori kecil dan cepat di antara CPU dan RAM</td>
+</tr>
+<tr>
+<td>Memori akses acak</td>
+<td>Random Access Memory (RAM)</td>
+<td>Memori kerja yang isinya hilang saat daya mati</td>
+</tr>
+<tr>
+<td>Penyimpanan permanen</td>
+<td>Secondary storage</td>
+<td>SSD/HDD yang menyimpan data tanpa daya</td>
+</tr>
+<tr>
+<td>Masukan/keluaran</td>
+<td>Input/Output (I/O)</td>
+<td>Pertukaran data dengan perangkat luar: keyboard, disk, jaringan</td>
+</tr>
+<tr>
+<td>Pengodean karakter</td>
+<td>Character encoding</td>
+<td>Aturan memetakan karakter ke byte (ASCII, UTF-8)</td>
+</tr>
+<tr>
+<td>Algoritma</td>
+<td>Algorithm</td>
+<td>Urutan langkah terbatas yang menyelesaikan masalah</td>
+</tr>
+<tr>
+<td>Kompleksitas waktu</td>
+<td>Time complexity</td>
+<td>Laju pertumbuhan jumlah operasi terhadap ukuran masukan, ditulis O(...)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Bit, Byte, dan Sistem Bilangan</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Satuan data</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Satuan</th>
+<th>Ukuran</th>
+<th>Nilai berbeda</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bit</td>
+<td>1 keadaan</td>
+<td>2</td>
+<td>0 atau 1</td>
+</tr>
+<tr>
+<td>nibble</td>
+<td>4 bit</td>
+<td>16</td>
+<td>tepat satu digit hex</td>
+</tr>
+<tr>
+<td>byte (bita)</td>
+<td>8 bit</td>
+<td>256</td>
+<td>satuan alamat memori terkecil yang bisa dialamati</td>
+</tr>
+<tr>
+<td>word</td>
+<td>bergantung arsitektur</td>
+<td>2^64 pada mesin 64-bit</td>
+<td>lebar register CPU umum</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kapasitas: <code>jumlah nilai = 2^n</code> untuk n bit. Contoh: 8 bit = 2^8 = 256 nilai, yaitu 0 sampai 255. Untuk bilangan bertanda (<em>signed</em>), 8 bit memberi -128 sampai 127 (lihat §4).</p>
+<p>Satuan kapasitas penyimpanan: 1 KiB = 1024 byte, sedangkan produsen disk memakai 1 KB = 1000 byte. Selisih inilah sumber perbedaan antara "500 GB" di kemasan dan angka yang lebih kecil di sistem operasi. Modul ini memakai 1024 saat menghitung dan menyebut satuannya.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Bilangan biner: nilai posisi</h3>
+<p>Setiap posisi bit bernilai pangkat 2, dari kanan: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+<p>Contoh: <code>10011100</code> (biner)</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Posisi</th>
+<th>7</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nilai posisi</td>
+<td>128</td>
+<td>64</td>
+<td>32</td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Kontribusi</td>
+<td>128</td>
+<td>0</td>
+<td>0</td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jumlah: 128 + 16 + 8 + 4 = <strong>156</strong>.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Desimal ke biner: bagi dua berulang</h3>
+<p>Bagi bilangan dengan 2, catat sisanya, ulangi sampai hasil bagi 0, lalu baca sisa dari bawah ke atas.</p>
+<p>Contoh 156:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Pembagian</th>
+<th>Hasil bagi</th>
+<th>Sisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>156 / 2</td>
+<td>78</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>78 / 2</td>
+<td>39</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>39 / 2</td>
+<td>19</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>19 / 2</td>
+<td>9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9 / 2</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4 / 2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2 / 2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1 / 2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sisa dibaca dari langkah 8 ke langkah 1: <code>10011100</code>. Hasil ini sama dengan §3.2, jadi pemeriksaan silang berhasil.</p>
+<p>Untuk bilangan yang lebih besar dari 255, caranya sama; hasilnya hanya lebih panjang. Jangan memotong pada 8 bit kecuali soalnya memang meminta representasi 8-bit (lihat §4).</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Heksadesimal: alasan keberadaannya</h3>
+<p>Heksadesimal (basis 16) dipakai karena satu digit hex = tepat 4 bit. Mengubah biner 32 bit ke hex jauh lebih cepat dibaca manusia daripada 32 digit 0/1. Warna HTML (<code>#FF8800</code>), alamat memori, dan dump file semuanya memakai hex.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Desimal</th>
+<th>Biner 4 bit</th>
+<th>Hex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0001</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0010</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0011</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0100</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0101</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0110</td>
+<td>6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0111</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1000</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1001</td>
+<td>9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1010</td>
+<td>A</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1011</td>
+<td>B</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1100</td>
+<td>C</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1101</td>
+<td>D</td>
+</tr>
+<tr>
+<td>14</td>
+<td>1110</td>
+<td>E</td>
+</tr>
+<tr>
+<td>15</td>
+<td>1111</td>
+<td>F</td>
+</tr>
+</tbody>
+</table></div>
+<p>Konversi biner ke hex: kelompokkan 4 bit dari kanan, beri nol di kiri bila perlu. <code>10011100</code> → <code>1001 1100</code> → <code>9C</code>. Konversi balik: ganti tiap digit hex dengan 4 bit. <code>9C</code> → <code>10011100</code>. Verifikasi: <code>int("9C", 16)</code> di Python menghasilkan 156.</p>
+<p>Konversi desimal ke hex bisa lewat biner (bagi dua, kelompokkan) atau bagi 16 berulang. Untuk angka besar, cara bagi 16 lebih singkat.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Teks: dari karakter ke byte</h3>
+<p>Setiap karakter dipetakan ke satu bilangan yang disebut <strong>code point</strong>. ASCII memetakan 128 karakter ke 0-127; <code>ord("T")</code> = 84 = <code>0x54</code>. ASCII cukup untuk bahasa Inggris, tidak untuk aksara lain.</p>
+<p>Unicode memberi nomor untuk semua aksara. <strong>UTF-8</strong> adalah cara menyimpan nomor itu sebagai byte dengan panjang berubah:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rentang code point</th>
+<th>Byte UTF-8</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U+0000 - U+007F</td>
+<td>1</td>
+<td><code>"T"</code> → <code>54</code></td>
+</tr>
+<tr>
+<td>U+0080 - U+07FF</td>
+<td>2</td>
+<td><code>"é"</code> → <code>C3 A9</code></td>
+</tr>
+<tr>
+<td>U+0800 - U+FFFF</td>
+<td>3</td>
+<td><code>"⚓"</code> (U+2693) → <code>E2 9A 93</code></td>
+</tr>
+<tr>
+<td>U+10000 - U+10FFFF</td>
+<td>4</td>
+<td>sebagian karakter emoji</td>
+</tr>
+</tbody>
+</table></div>
+<p>Konsekuensinya: <code>len</code> pada teks menghitung karakter (code point) di Python 3, sedangkan ukuran file menghitung byte. <code>len("⚓")</code> = 1, tetapi <code>len("⚓".encode("utf-8"))</code> = 3. Saat membaca file yang salah encoding, muncul galat <code>UnicodeDecodeError</code>; solusinya menyebut encoding dengan benar (<code>encoding="utf-8"</code>), bukan menebak.</p>
+<h3 class="subsec"><span class="h3num">3.6</span> Data biner</h3>
+<p>Tidak semua file berisi teks. Gambar, PDF, dan file <code>.npy</code> NumPy berisi byte apa adanya. Python membedakan keduanya secara tegas: <code>str</code> untuk teks, <code>bytes</code> untuk data mentah. <code>open(path, "rb")</code> mengembalikan bytes; <code>open(path, "r", encoding="utf-8")</code> mengembalikan str. Mencampur keduanya menghasilkan <code>TypeError</code>, dan itu memang disengaja agar tidak ada teks yang diam-diam rusak.</p>
+<hr>
+<h2 class="sec">4. Bilangan Negatif dan Bilangan Pecahan</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Masalah tanda</h3>
+<p>Cara naif menyimpan negatif adalah <em>sign-magnitude</em>: bit paling kiri jadi tanda, sisanya besar nilai. <code>00000101</code> = 5, <code>10000101</code> = -5. Masalahnya: ada dua representasi nol (<code>00000000</code> dan <code>10000000</code>), dan penjumlahan butuh rangkaian khusus.</p>
+<p>Solusi yang dipakai semua CPU modern: <strong>two's complement</strong>. Bilangan negatif dibentuk dengan membalik semua bit lalu menambah 1. Contoh untuk -37 pada 8 bit:</p>
+<ol>
+<li>+37 = <code>00100101</code></li>
+<li>balik bit = <code>11011010</code></li>
+<li>tambah 1 = <code>11011011</code></li>
+</ol>
+<p>Verifikasi: <code>11011011</code> sebagai unsigned = 128+64+16+8+2+1 = 219. Dan 219 + 37 = 256 = 2^8, sehingga 219 berperilaku seperti -37 modulo 256. Itulah inti two's complement: pengurangan dilakukan sebagai penjumlahan modulo 2^n, dan CPU tidak butuh rangkaian terpisah.</p>
+<p>Rentang 8 bit: -128 sampai +127. Angka paling negatif (-128) tidak punya pasangan positif; negasinya menghasilkan dirinya sendiri. Rentang umum: <code>-2^(n-1)</code> sampai <code>2^(n-1) - 1</code>.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Overflow</h3>
+<p>Bila hasil operasi melebihi rentang, bit teratas hilang. Pada 8 bit, 127 + 1 menghasilkan <code>10000000</code>, yang dibaca -128. Ini <strong>integer overflow</strong>, dan pada sistem nyata pernah menjatuhkan roket Ariane 5 (1996) karena konversi float ke integer 16-bit melewati batas.</p>
+<p>Python tidak mengalami ini untuk <code>int</code>: objeknya tumbuh sesuai kebutuhan, dan hasil <code>2**1000</code> tepat. Tetapi NumPy memakai tipe C berukuran tetap (<code>int8</code>, <code>int64</code>), jadi overflow kembali muncul di array. Modul NumPy membahasnya lagi.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Floating point (IEEE 754)</h3>
+<p>Bilangan pecahan disimpan sebagai tiga bagian:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>double (64 bit)</th>
+<th>single (32 bit)</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tanda</td>
+<td>1 bit</td>
+<td>1 bit</td>
+<td>0 positif, 1 negatif</td>
+</tr>
+<tr>
+<td>eksponen</td>
+<td>11 bit</td>
+<td>8 bit</td>
+<td>pangkat 2, dengan bias 1023 (double) atau 127 (single)</td>
+</tr>
+<tr>
+<td>mantissa (fraksi)</td>
+<td>52 bit</td>
+<td>23 bit</td>
+<td>bagian pecahan dari bentuk 1.xxx</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nilai = (-1)^tanda × 1.mantissa × 2^(eksponen - bias). Karena mantissa selalu diawali 1, bit itu tidak disimpan; inilah sebabnya presisi efektif double sekitar 15-17 digit desimal.</p>
+<p>Contoh: 12,5 = <code>1100,1</code> biner = 1,1001 × 2^3. Eksponen = 3 + 127 = 130 = <code>10000010</code>, mantissa = <code>1001000...0</code>. Susunan 32 bit: <code>0 10000010 10010000000000000000000</code> = <code>0x41480000</code>. Cek di Python: <code>struct.unpack("&gt;f", bytes.fromhex("41480000"))[0]</code> menghasilkan <code>12.5</code>.</p>
+<p><strong>Mengapa 0,1 tidak eksak.</strong> 0,1 = 1/10. Dalam basis 2, penyebut harus pangkat 2 agar pecahannya berhingga. 10 bukan pangkat 2, jadi 0,1 menjadi deret tak berhingga yang dipotong pada 52 bit. Hasilnya bilangan terdekat, bukan 0,1 sebenarnya. Karena itu:</p>
+<figure class="formula formula--data"><pre><code>&gt;&gt;&gt; 0.1 + 0.2
+0.30000000000000004
+&gt;&gt;&gt; 0.1 + 0.2 == 0.3
+False
+&gt;&gt;&gt; import math; math.isclose(0.1 + 0.2, 0.3, rel_tol=1e-9)
+True
+</code></pre></figure>
+<p>Aturan praktis:
+- Jangan bandingkan float dengan <code>==</code>. Pakai <code>math.isclose(a, b, rel_tol=...)</code>.
+- Untuk uang atau hitungan yang harus eksak, pakai <code>decimal.Decimal</code> atau satuan terkecil (sen, gram).
+- Galat pembulatan menumpuk saat menjumlahkan jutaan angka. Untuk penjumlahan besar, urutkan dari nilai terkecil ke terbesar atau pakai <code>math.fsum</code>, yang memakai penjumlahan presisi diperluas.</p>
+<hr>
+<h2 class="sec">5. CPU, Memori, dan Hierarki Kecepatan</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Siklus CPU</h3>
+<p>CPU menjalankan siklus <strong>fetch-decode-execute</strong>: ambil instruksi dari memori, terjemahkan, jalankan, tulis hasil. Clock 3 GHz berarti 3 miliar siklus per detik, tetapi satu instruksi bisa memakan beberapa siklus, dan akses memori bisa memakan ratusan siklus. Karena itu kecepatan program jarang ditentukan oleh aritmetika, lebih sering oleh <strong>pola akses memori</strong>.</p>
+<p>Beberapa core berarti beberapa alur instruksi berjalan bersamaan. Ini tidak otomatis mempercepat program Python biasa, karena satu program Python berjalan pada satu thread utama (kecuali memakai multiprocessing atau library yang melepas GIL, seperti NumPy).</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Hierarki memori</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tingkat</th>
+<th>Ukuran khas</th>
+<th>Waktu akses khas</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register</td>
+<td>ratusan byte</td>
+<td>&lt; 1 ns</td>
+<td>nilai yang sedang dihitung</td>
+</tr>
+<tr>
+<td>Cache L1</td>
+<td>32-64 KB per core</td>
+<td>sekitar 1 ns</td>
+<td>data dan instruksi panas</td>
+</tr>
+<tr>
+<td>Cache L2</td>
+<td>0,5-2 MB per core</td>
+<td>sekitar 5-10 ns</td>
+<td>data yang baru dipakai</td>
+</tr>
+<tr>
+<td>Cache L3</td>
+<td>8-64 MB (dibagi)</td>
+<td>sekitar 20-40 ns</td>
+<td>data bersama antar core</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>8-64 GB</td>
+<td>sekitar 100 ns</td>
+<td>program dan data aktif</td>
+</tr>
+<tr>
+<td>SSD NVMe</td>
+<td>0,5-4 TB</td>
+<td>puluhan sampai ratusan µs</td>
+<td>file</td>
+</tr>
+<tr>
+<td>HDD</td>
+<td>1-20 TB</td>
+<td>sekitar 5-10 ms</td>
+<td>arsip</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka di atas adalah orde besaran per 2026, bukan spesifikasi alat tertentu. Yang perlu diingat adalah rasionya: RAM sekitar 100 kali lebih lambat dari L1, dan disk ribuan kali lebih lambat dari RAM. Program yang mengakses data berurutan jauh lebih cepat daripada yang melompat acak, karena cache memuat blok berdekatan sekaligus.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Memori sebagai array byte</h3>
+<p>RAM adalah deret byte bernomor; nomornya disebut <strong>alamat</strong>. Model inilah yang membuat array NumPy cepat: 1 juta <code>float64</code> disimpan sebagai 8 juta byte berurutan, tanpa objek per angka. Sebaliknya, <code>list</code> Python menyimpan <strong>pointer</strong> ke objek terpisah, masing-masing dengan header. Inilah sebabnya list 1 juta angka memakan puluhan MB, sedangkan array NumPy 8 MB.</p>
+<p>Ukuran objek CPython 3.13 pada mesin 64-bit (diukur, bukan perkiraan):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Objek</th>
+<th><code>sys.getsizeof</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> (int kecil)</td>
+<td>28 byte</td>
+</tr>
+<tr>
+<td><code>1.0</code> (float)</td>
+<td>24 byte</td>
+</tr>
+<tr>
+<td><code>"a"</code></td>
+<td>42 byte</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td>88 byte</td>
+</tr>
+<tr>
+<td><code>{"a": 1}</code></td>
+<td>184 byte</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka-angka ini menjelaskan dua hal: objek Python punya overhead tetap, dan struktur data yang tampak sederhana bisa mahal untuk data besar. Modul NumPy menunjukkan cara menghilangkan overhead itu.</p>
+<hr>
+<h2 class="sec">6. Input/Output dan Alur Data</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Tiga jalur I/O</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jalur</th>
+<th>Contoh</th>
+<th>Satuan data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manusia</td>
+<td>keyboard, layar</td>
+<td>teks (lalu diencode)</td>
+</tr>
+<tr>
+<td>Penyimpanan</td>
+<td>file CSV, notebook</td>
+<td>byte di disk</td>
+</tr>
+<tr>
+<td>Jaringan</td>
+<td>API, database</td>
+<td>byte dalam paket</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua jalur pada akhirnya memindahkan byte. Perbedaannya hanya pada lapisan yang mengubah byte menjadi tipe data.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Alur membaca file CSV</h3>
+<p>Kasus nyata di naval architecture: tabel hidrostatik dari software lines plan, diekspor sebagai CSV.</p>
+<ol>
+<li><strong>Buka file sebagai byte.</strong> <code>open("hidrostatik.csv", "rb")</code>.</li>
+<li><strong>Decode ke teks.</strong> <code>data.decode("utf-8")</code>. Bila file dari Excel berbahasa Indonesia, encoding bisa <code>cp1252</code>; salah pilih menghasilkan <code>UnicodeDecodeError</code> atau karakter aneh.</li>
+<li><strong>Pisahkan baris dan kolom.</strong> <code>splitlines()</code> lalu <code>split(",")</code>.</li>
+<li><strong>Ubah teks menjadi angka.</strong> <code>float("15.2")</code>; bila file memakai koma desimal, ganti koma menjadi titik lebih dulu, karena <code>float("15,2")</code> gagal.</li>
+<li><strong>Simpan sebagai struktur.</strong> list of dict, atau DataFrame di Pandas.</li>
+</ol>
+<p>Kesalahan di langkah 4 adalah penyebab paling umum data "hilang" saat diolah: kolom yang terlihat angka sebenarnya masih string, sehingga penjumlahan menghasilkan penggabungan teks.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Buffering dan mengapa keluaran bisa tertunda</h3>
+<p>Menulis ke disk atau layar melewati buffer: data dikumpulkan lalu dikirim dalam blok besar, karena satu operasi tulis per karakter terlalu mahal. Akibat praktis: saat program panjang berjalan, <code>print</code> bisa muncul terlambat. Pada Python, <code>print(..., flush=True)</code> memaksa keluaran keluar segera. Ini berguna saat memantau program yang menghitung ribuan iterasi.</p>
+<hr>
+<h2 class="sec">7. Algoritma Dasar</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Definisi dan pseudocode</h3>
+<p><strong>Algoritma</strong> adalah urutan langkah terbatas yang mengubah masukan menjadi keluaran. Pseudocode menuliskan langkah tanpa terikat sintaks bahasa.</p>
+<figure class="formula formula--data"><pre><code>fungsi cari_linear(daftar, target):
+    untuk setiap elemen pada daftar:
+        jika elemen = target: kembalikan posisinya
+    kembalikan &quot;tidak ditemukan&quot;
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.2</span> Pencarian linear</h3>
+<p>Periksa elemen satu per satu. Data tidak perlu terurut. Jumlah pemeriksaan terburuk = n.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ukuran data (n)</th>
+<th>Pemeriksaan terburuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>1.000.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kompleksitas waktu <strong>O(n)</strong>: waktu tumbuh sebanding ukuran data.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Pencarian biner</h3>
+<p>Syarat: data <strong>terurut</strong>. Periksa elemen tengah; bila target lebih kecil, buang separuh kanan; bila lebih besar, buang separuh kiri. Setiap langkah memotong ruang pencarian menjadi separuh.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ukuran data (n)</th>
+<th>Pemeriksaan terburuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1.000</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>20</td>
+</tr>
+<tr>
+<td>1.000.000.000</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kompleksitas <strong>O(log n)</strong>. Menambahkan satu digit nol hanya menambah satu langkah. Inilah alasan indeks database dan pencarian di file terurut memakai strategi ini.</p>
+<p>Konsekuensi penting: bila data dicari berulang kali, <strong>mengurutkan sekali</strong> lalu memakai pencarian biner lebih murah daripada pencarian linear setiap kali. Urutan mengubah biaya dari O(n log n) sekali menjadi O(log n) per pencarian.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Pengurutan sederhana (bubble sort)</h3>
+<p>Bandingkan pasangan bersebelahan; tukar bila urutannya salah; ulangi sampai tidak ada tukar.</p>
+<figure class="formula formula--data"><pre><code>untuk i dari 0 sampai n-2:
+    untuk j dari 0 sampai n-2-i:
+        jika daftar[j] &gt; daftar[j+1]: tukar
+</code></pre></figure>
+<p>Contoh <code>[5, 1, 4]</code>:
+- Putaran 1: <code>[1, 4, 5]</code> (dua tukar)
+- Putaran 2: <code>[1, 4, 5]</code> (tidak ada tukar, selesai)</p>
+<p>Bubble sort <strong>O(n²)</strong>: untuk 10.000 data, sekitar 100 juta perbandingan. Untuk data kapal berukuran ribuan baris, ini masih terasa. Python punya <code>sorted()</code> dan <code>list.sort()</code> yang memakai Timsort dengan kompleksitas O(n log n); jangan menulis bubble sort untuk produksi, tulis hanya untuk belajar.</p>
+<h3 class="subsec"><span class="h3num">7.5</span> Memperkirakan waktu jalan</h3>
+<p>Asumsikan komputer menjalankan sekitar 10^8 sampai 10^9 operasi sederhana per detik (orde besaran, bukan janji). Dengan asumsi 10^9:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>O(n)</th>
+<th>O(n log n)</th>
+<th>O(n²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.000</td>
+<td>1 µs</td>
+<td>10 µs</td>
+<td>1 ms</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>1 ms</td>
+<td>20 ms</td>
+<td>1.000 s (16,7 menit)</td>
+</tr>
+<tr>
+<td>10.000.000</td>
+<td>10 ms</td>
+<td>0,23 s</td>
+<td>27 jam</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tabel ini menjelaskan mengapa pemilihan algoritma lebih penting daripada membeli CPU lebih cepat: mempercepat CPU 2 kali tidak menolong algoritma O(n²) pada data 10 juta baris.</p>
+<hr>
+<h2 class="sec">8. Studi Kasus: Membaca Tabel Hidrostatik</h2>
+<p>Sebuah file CSV berisi tiga kolom: <code>T</code> (sarat, m), <code>nabla</code> (volume displacement, m³), <code>KB</code> (m). Pelajar ingin menghitung satu nilai di antara dua baris, yang tidak ada di tabel.</p>
+<p>Langkah yang benar:</p>
+<ol>
+<li>Baca file sebagai teks UTF-8 (bila dari Excel lokal, cek <code>cp1252</code>).</li>
+<li>Lewati baris header.</li>
+<li>Ubah setiap baris menjadi <code>dict</code> dengan nilai <code>float</code>. Baris yang gagal dikonversi dicatat, tidak dibuang diam-diam.</li>
+<li>Urutkan berdasarkan <code>T</code> (data sudah terurut; verifikasi dengan memeriksa).</li>
+<li>Cari posisi dua baris yang mengapit nilai T yang dicari memakai pencarian biner.</li>
+<li>Interpolasi linear: <code>nabla = y1 + (y2 - y1) × (T - x1) / (x2 - x1)</code>.</li>
+</ol>
+<p>Dua kesalahan yang sering terjadi: membaca kolom sebagai string lalu menjumlahkannya (hasilnya teks tergabung), dan memakai <code>==</code> untuk membandingkan <code>T</code> hasil hitungan dengan nilai tabel, sehingga baris yang seharusnya cocok tidak ditemukan. Keduanya berakar pada representasi data, bukan pada rumus.</p>
+<hr>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mengira 1 KB = 1000 byte di semua konteks</td>
+<td>Produsen disk memakai basis 10, sistem operasi basis 2</td>
+<td>Sebut satuan dengan jelas; 1 KiB = 1024 B</td>
+</tr>
+<tr>
+<td>Menulis 8 bit untuk angka &gt; 255 lalu bingung</td>
+<td>Memotong representasi tanpa memperhatikan rentang</td>
+<td>Cek rentang dulu; perlu bit lebih banyak atau tipe lebih besar</td>
+</tr>
+<tr>
+<td>Membandingkan <code>0.1 + 0.2 == 0.3</code></td>
+<td>Galat representasi IEEE 754</td>
+<td><code>math.isclose</code> dengan toleransi yang masuk akal</td>
+</tr>
+<tr>
+<td>Menyimpan uang sebagai float</td>
+<td>Pecahan desimal tidak eksak di basis 2</td>
+<td>Simpan dalam sen (int) atau <code>Decimal</code></td>
+</tr>
+<tr>
+<td>Menyamakan <code>len()</code> teks dengan ukuran file</td>
+<td><code>len()</code> menghitung karakter; file berisi byte</td>
+<td><code>len(s.encode("utf-8"))</code> untuk ukuran byte</td>
+</tr>
+<tr>
+<td>Menganggap CPU lebih cepat selalu menolong</td>
+<td>Algoritma O(n²) tetap tumbuh kuadratik</td>
+<td>Pilih algoritma yang tepat lebih dulu, ukur sesudahnya</td>
+</tr>
+<tr>
+<td>Menganggap list besar murah</td>
+<td>List menyimpan pointer + objek per elemen</td>
+<td>Pakai NumPy untuk data numerik besar</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Data disimpan sebagai bit; byte = 8 bit; hex dipakai karena 4 bit = 1 digit.</li>
+<li>Konversi desimal ke biner: bagi 2 berulang, baca sisa dari bawah. Biner ke hex: kelompokkan 4 bit.</li>
+<li>Bilangan negatif memakai two's complement; 8 bit memberi -128 sampai 127; overflow memotong bit teratas (Python <code>int</code> bebas dari ini, NumPy tidak).</li>
+<li>Float IEEE 754 menyimpan tanda, eksponen, mantissa; 0,1 tidak eksak, jadi bandingkan dengan toleransi.</li>
+<li>CPU cepat, memori hierarkis; akses berurutan jauh lebih cepat daripada acak. Objek Python punya overhead; array NumPy tidak.</li>
+<li>Teks = karakter yang diencode; UTF-8 1-4 byte per karakter. Data biner dibaca sebagai <code>bytes</code>.</li>
+<li>Pencarian linear O(n), biner O(log n) (butuh data terurut), bubble sort O(n²). Pilihan algoritma mengalahkan kecepatan CPU.</li>
+</ul>
+<p>Latihan soal 4 level dan kunci jawaban disusun di gate terpisah (GATE 4). Latihan mandiri modul ini: kerjakan ulang kelima contoh di <code>03_WORKED_EXAMPLES.md</code> tanpa melihat langkah.</p>
+<hr>
+<h2 class="sec">Sumber</h2>
+<p>Diperiksa 2026-12-08, semua merespons HTTP 200.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topik</th>
+<th>Sumber</th>
+<th>Tautan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tutorial Python</td>
+<td>Python 3 Tutorial</td>
+<td>https://docs.python.org/3/tutorial/index.html</td>
+</tr>
+<tr>
+<td>Tipe bawaan (int, float, str, bytes)</td>
+<td>Built-in Types</td>
+<td>https://docs.python.org/3/library/stdtypes.html</td>
+</tr>
+<tr>
+<td>Galat dan pengecualian</td>
+<td>Built-in Exceptions</td>
+<td>https://docs.python.org/3/library/exceptions.html</td>
+</tr>
+<tr>
+<td>Fungsi bawaan (<code>int</code>, <code>open</code>, <code>len</code>)</td>
+<td>Built-in Functions</td>
+<td>https://docs.python.org/3/library/functions.html</td>
+</tr>
+<tr>
+<td>Aritmetika floating point</td>
+<td>Floating Point Arithmetic: Issues and Limitations</td>
+<td>https://docs.python.org/3/tutorial/floatingpoint.html</td>
+</tr>
+<tr>
+<td>Standar float biner</td>
+<td>IEEE 754</td>
+<td>https://en.wikipedia.org/wiki/IEEE_754</td>
+</tr>
+<tr>
+<td>Pengodean UTF-8</td>
+<td>Unicode Standard, Chapter 3 (UTF-8)</td>
+<td>https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/</td>
+</tr>
+<tr>
+<td>Gaya penulisan kode</td>
+<td>PEP 8</td>
+<td>https://peps.python.org/pep-0008/</td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan: hasil HTTP hanya bukti halaman dapat diakses saat diperiksa, bukan jaminan isinya tidak berubah. Angka ukuran objek di §5.3 adalah hasil pengukuran lokal CPython 3.13.7, dicatat di <code>10_MODULE_STATUS.md</code>.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

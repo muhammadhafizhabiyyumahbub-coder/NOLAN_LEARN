@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATE 6 QA REPORT - SHIP GEOMETRY I & II + LINES PLAN</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 02</p>
+<h1>GATE 6 QA REPORT - SHIP GEOMETRY I & II + LINES PLAN</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 02 &middot; GATE 6 QA REPORT - S</span><span>NAV-02</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GATE 6 QA REPORT - SHIP GEOMETRY I &amp; II + LINES PLAN</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewer</td>
+<td>Nadia (Final QA, GATE 6)</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Modul</td>
+<td>NAV-02 Ship Geometry I &amp; II dan NAV-03 Lines Plan (Batch 1 Naval Architecture)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><code>D:/NOLAN_LEARNING_CENTER/01_NAVAL_ARCHITECTURE/02_SHIP_GEOMETRY/</code> dan <code>.../03_LINES_PLAN/</code></td>
+</tr>
+<tr>
+<td>File dibaca</td>
+<td>00, 01, 02, 03, 04, 05, 07, 08, 09, 10 di kedua folder (20 file Markdown). <code>06_PRACTICAL_EXERCISE.ipynb</code> tidak ada di kedua folder</td>
+</tr>
+<tr>
+<td>Metode</td>
+<td>Baca manual seluruh file; hitung ulang angka dengan Python; cek identitas koefisien; cek jumlah soal, bobot rubrik, dan glosarium; pindai mojibake; cek rujukan silang file</td>
+</tr>
+<tr>
+<td>Perubahan file</td>
+<td>Hanya file laporan ini dan salinannya di <code>03_LINES_PLAN/10_QA_REPORT.md</code>. Materi tidak diubah</td>
+</tr>
+<tr>
+<td>Batas</td>
+<td>URL sumber tidak dibuka ulang. Kecocokan definisi diperiksa terhadap teks modul, identitas koefisien, dan formula standar ICLL 1966 Reg. 38 untuk sheer</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Ringkasan</h2>
+<p>Status Batch 1: <strong>PERLU_REVISI</strong>.</p>
+<ul>
+<li>4 temuan BLOCKER, 13 temuan MODERATE.</li>
+<li>Hitung ulang: <strong>49/49 butir PASS di NAV-02</strong> dan <strong>17/17 butir PASS di NAV-03</strong>. Tidak ada galat aritmetika, pembulatan, atau satuan pada contoh dan kunci.</li>
+<li>Rubrik L4 kedua modul benar: 40 + 30 + 20 + 10 = 100.</li>
+<li>Tidak ada mojibake atau karakter rusak di 20 file.</li>
+<li>Struktur file wajib lengkap (00, 01, 02, 03, 04, 05, 07, 08, 09, 10); <code>06</code> opsional tidak ada.</li>
+<li>Yang menahan gate bukan hitungan, melainkan empat hal: data gambar yang salah di <code>02_VISUAL_GUIDE.md</code>, rumus sheer yang salah di <code>01_STUDENT_MODULE.md</code>, tabel nilai tipikal yang melanggar identitas di <code>08_REFERENCES_AND_SOURCES.md</code> NAV-02, dan definisi proyeksi yang terbalik di <code>08_REFERENCES_AND_SOURCES.md</code> NAV-03.</li>
+</ul>
+<h3 class="subsec">Checklist 9 butir QA</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Butir</th>
+<th>Status</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Rumus dan hitungan</td>
+<td>SEBAGIAN</td>
+<td>66/66 hitung PASS; rumus sheer NAV-02 salah (QA-02)</td>
+</tr>
+<tr>
+<td>2. Konsistensi definisi</td>
+<td>GAGAL</td>
+<td>Rentang koefisien tidak konsisten (QA-04); proyeksi NAV-03 terbalik (QA-12)</td>
+</tr>
+<tr>
+<td>3. Soal versus kunci</td>
+<td>LULUS dengan catatan</td>
+<td>Semua soal punya kunci; Q1.2 NAV-03 memakai data Q2.1 (QA-16)</td>
+</tr>
+<tr>
+<td>4. Rubrik</td>
+<td>LULUS</td>
+<td>40 + 30 + 20 + 10 = 100 di kedua modul</td>
+</tr>
+<tr>
+<td>5. Mojibake/encoding</td>
+<td>LULUS</td>
+<td>0 temuan di 20 file</td>
+</tr>
+<tr>
+<td>6. Kejelasan pedagogis</td>
+<td>PERLU_REVISI</td>
+<td>Istilah extreme tidak didefinisikan (QA-05), istilah lendut salah (QA-07), gambar 02 salah data (QA-01), diagram 3 salah jumlah (QA-08)</td>
+</tr>
+<tr>
+<td>7. Glosarium</td>
+<td>SEBAGIAN</td>
+<td>02: 52 entri tetapi 4 istilah penting hilang (QA-06); 03: 41 entri lengkap</td>
+</tr>
+<tr>
+<td>8. Rujukan kredibel</td>
+<td>SEBAGIAN</td>
+<td>Penerbit kredibel; tabel nilai tipikal 02 dan definisi 08 NAV-03 salah (QA-03, QA-12)</td>
+</tr>
+<tr>
+<td>9. Struktur file</td>
+<td>LULUS dengan catatan</td>
+<td>File wajib ada; 06 opsional tidak ada; 00/10/09 kedaluwarsa (QA-10, QA-11, QA-13, QA-14, QA-15)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Temuan NAV-02 - Ship Geometry I &amp; II</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Temuan</th>
+<th>Bukti (file:baris)</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QA-01</td>
+<td>BLOCKER</td>
+<td>Baris WL2 pada Diagram 5 memakai data kapal NAV-03 (LBP 90 m), bukan data kapal contoh NAV-02 (LBP 120 m). Baris itu diintegrasikan tidak menghasilkan Awp 1.968 m². Dengan h = 12 m hasilnya 1.372,8 m²; dengan h = 9 m (kapal asal baris) hasilnya 1.029,6 m². Label dan alt text tetap menulis 1.968 m². Ilustrator akan menggambar tabel yang bertentangan dengan angka di modul.</td>
+<td><code>02_VISUAL_GUIDE.md:100-108</code>; bandingkan <code>01_STUDENT_MODULE.md:79</code> (y = 0; 6,5; 8,8; 9,9; 10; 10; 10; 9,9; 8,6; 6,5; 0)</td>
+<td>Ganti baris WL2 dengan ordinat §3.2 kapal contoh NAV-02. Pertahankan anotasi Am 158 m² hanya sebagai angka dari Contoh A, bukan hasil integrasi kolom tabel gambar. Hapus klaim bahwa satu kolom tabel gambar menghasilkan 158 m².</td>
+</tr>
+<tr>
+<td>QA-02</td>
+<td>BLOCKER</td>
+<td>Rumus sheer standar salah. Modul menulis <code>25 x (L/100 + 10)</code> mm di haluan, buritan setengahnya. ICLL 1966 Reg. 38 Table 38.1 memakai <code>25 (L/3 + 10)</code> mm di AP dan <code>50 (L/3 + 10)</code> mm di FP. Untuk L = 120 m, rumus modul memberi 280 mm di haluan dan 140 mm di buritan; nilai ICLL 2.500 mm dan 1.250 mm. Selisih sekitar 9 kali.</td>
+<td><code>01_STUDENT_MODULE.md:292</code></td>
+<td>Ganti dengan <code>25 (L/3 + 10)</code> mm di AP dan <code>50 (L/3 + 10)</code> mm di FP, atau hapus angka dan cukup rujuk aturan klasifikasi/ICLL. Jangan menulis <code>L/100</code>.</td>
+</tr>
+<tr>
+<td>QA-03</td>
+<td>BLOCKER</td>
+<td>Tabel "Nilai Tipikal" di 08 melanggar identitas yang diajarkan modul. Baris VLCC: Cb 0,80-0,85; Cm 0,98-0,995; Cp 0,75-0,80; Cwp 0,70-0,80. Dengan Cb 0,85 dan Cm 0,99, Cp = 0,859, bukan 0,75-0,80. Karena Cvp = Cb/Cw dan Cvp &lt;= 1, maka Cw harus &gt;= Cb; Cwp 0,70-0,80 tidak mungkin untuk Cb 0,80-0,85. Baris bulk juga mustahil: Cb 0,82 dan Cw 0,78 memberi Cvp 1,05.</td>
+<td><code>08_REFERENCES_AND_SOURCES.md:154-159</code>, khususnya <code>:156</code> (VLCC) dan <code>:158</code> (bulk)</td>
+<td>Susun ulang tabel dari triple yang memenuhi <code>Cb = Cp x Cm</code> dan <code>Cw x Cvp = Cb</code>; tambahkan kolom Cvp. Jika ingin mempertahankan rentang independen, beri label tegas "rentang ilustratif, tidak harus memenuhi identitas" dan jangan pakai tabel untuk contoh angka.</td>
+</tr>
+<tr>
+<td>QA-04</td>
+<td>MODERATE</td>
+<td>Rentang Cp/Cb/Cm tidak konsisten antar bagian. <code>01</code> menulis Cb tanker/bulk 0,75-0,85 dan Cp tanker/bulk 0,75-0,82; dengan Cm 0,97-0,99, Cb 0,85 memberi Cp sekitar 0,86, di luar 0,82. <code>05</code> menulis Cp tanker 0,80-0,85, rentang ketiga yang berbeda. Container: Cb 0,60-0,70 dengan Cm 0,95-0,98 memberi Cp sampai 0,74, tetapi modul menulis 0,60-0,70.</td>
+<td><code>01_STUDENT_MODULE.md:188,201</code>; <code>05_ANSWER_KEY.md:168</code>; <code>08_REFERENCES_AND_SOURCES.md:156-158</code></td>
+<td>Pilih satu set rentang yang konsisten dengan <code>Cp = Cb/Cm</code> dan sebutkan bahwa rentang tipikal adalah orientasi, bukan nilai yang harus memenuhi identitas persis. Samakan angka di 01, 05, dan 08.</td>
+</tr>
+<tr>
+<td>QA-05</td>
+<td>MODERATE</td>
+<td>Soal 1.4 menguji "moulded vs extreme", tetapi istilah "extreme" tidak didefinisikan di modul dan tidak ada di glosarium. Kunci menjawab dengan definisi yang tidak pernah diberikan di materi.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:48-55</code>; <code>01_STUDENT_MODULE.md:29-41</code> (tabel istilah tidak memuat extreme); <code>07_GLOSSARY.md:5-58</code>; kunci di <code>05_ANSWER_KEY.md:39-45</code></td>
+<td>Tambahkan satu baris definisi moulded vs extreme di §2 dan entri glosarium, atau ganti Q1.4 dengan istilah yang sudah didefinisikan.</td>
+</tr>
+<tr>
+<td>QA-06</td>
+<td>MODERATE</td>
+<td>Glosarium 02 tidak lengkap untuk istilah yang dipakai materi dan gambar: <code>centerline</code>, <code>deadrise</code>, <code>extreme</code>, dan <code>LCG</code> tidak punya entri. Akibatnya checklist 02 "label sama persis dengan glosarium" tidak terpenuhi.</td>
+<td><code>07_GLOSSARY.md:5-58</code>; pemakaian <code>02_VISUAL_GUIDE.md:44,48-49</code>; <code>04_PRACTICE_QUESTIONS.md:53</code>; <code>01_STUDENT_MODULE.md:323</code> (LCG)</td>
+<td>Tambahkan entri <code>Garis tengah (centerline)</code>, <code>Sudut mati dasar (deadrise)</code>, <code>Ukuran extreme</code>, dan <code>LCG</code>. Perbarui "Total: 52 istilah" dan angka di <code>00</code> serta <code>10</code>.</td>
+</tr>
+<tr>
+<td>QA-07</td>
+<td>MODERATE</td>
+<td>Istilah "lendut" dipakai untuk lengkung yang bukan lendut. Judul §8 "Shear (Lendut Memanjang)" menyebut shear sebagai lendut memanjang, padahal shear adalah kenaikan garis geladak di ujung. Glosarium juga menulis "Lendut geladak" untuk camber.</td>
+<td><code>01_STUDENT_MODULE.md:276</code>; <code>07_GLOSSARY.md:15</code></td>
+<td>Ganti judul menjadi "Shear (Kenaikan Garis Geladak)" dan entri camber menjadi "Camber (Kelengkungan Melintang Geladak)". Hindari "lendut" untuk camber/shear.</td>
+</tr>
+<tr>
+<td>QA-08</td>
+<td>MODERATE</td>
+<td>Diagram 3 menyebut "Sepuluh penampang", padahal kapal contoh punya 11 stasiun (0-10). Deskripsi juga menempatkan stasiun 5 (midships) di kelompok buritan kiri, bukan di garis tengah.</td>
+<td><code>02_VISUAL_GUIDE.md:59-72</code>, khususnya <code>:63</code> dan <code>:72</code></td>
+<td>Tulis "11 penampang"; letakkan stasiun 5 di centerline; bagi 0-4 buritan dan 6-10 haluan, atau beri catatan bahwa stasiun 5 adalah midships.</td>
+</tr>
+<tr>
+<td>QA-09</td>
+<td>MODERATE</td>
+<td>Konvensi <code>WL0 = baseline</code> dipakai sebagai fakta universal, padahal itu konvensi contoh. Gambar kapal nyata bisa memakai datum berbeda.</td>
+<td><code>02_VISUAL_GUIDE.md:100</code>; <code>01_STUDENT_MODULE.md:257</code></td>
+<td>Tambahkan label "konvensi contoh ini; periksa datum pada gambar kapal yang dipakai" di tabel dan alt text.</td>
+</tr>
+<tr>
+<td>QA-10</td>
+<td>MODERATE</td>
+<td><code>00_MODULE_OVERVIEW.md</code> sudah kedaluwarsa: masih berlabel GATE 2, menyebut 04/05/09 belum diproduksi, dan tidak memasukkan ketiganya ke tabel file.</td>
+<td><code>00_MODULE_OVERVIEW.md:3,38,61</code></td>
+<td>Perbarui gate, status, tabel file, dan estimasi waktu setelah 04/05/09 ada.</td>
+</tr>
+<tr>
+<td>QA-11</td>
+<td>MODERATE</td>
+<td><code>10_MODULE_STATUS.md</code> sudah kedaluwarsa: menyatakan 7 dari 11 file ada dan 04/05/09 belum ada, padahal hanya 06 yang tidak ada. Jumlah glosarium di file ini 50, sedangkan 07 menulis 52.</td>
+<td><code>10_MODULE_STATUS.md:17-26,41</code>; <code>07_GLOSSARY.md:60</code></td>
+<td>Perbarui checklist gate, daftar file, dan jumlah istilah. Samakan dengan isi folder.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Bukti hitung QA-01 dan QA-03</h3>
+<ul>
+<li>Baris WL2 di <code>02_VISUAL_GUIDE.md</code>: <code>0; 4,0; 6,0; 7,0; 7,4; 7,5; 7,4; 7,0; 6,0; 4,0; 0</code>.</li>
+<li>Simpson, h = 12 m, faktor 2: <code>2 x (12/3) x [0 + 4(29,5) + 2(26,8) + 0] = 1.372,8 m²</code>.</li>
+<li>Simpson, h = 9 m (kapal NAV-03): <code>2 x (9/3) x 171,6 = 1.029,6 m²</code>.</li>
+<li>Nilai yang diklaim: 1.968 m². Tidak ada kombinasi h yang menghasilkan 1.968 dari baris itu.</li>
+<li>Baris yang benar dari <code>01_STUDENT_MODULE.md:79</code>: <code>0; 6,5; 8,8; 9,9; 10,0; 10,0; 10,0; 9,9; 8,6; 6,5; 0</code>; dengan h = 12 m menghasilkan <code>2 x 4 x 246,0 = 1.968 m²</code>.</li>
+<li>VLCC: <code>0,85 / 0,99 = 0,859</code>; <code>0,80 / 0,80 = 1,000</code> dan <code>0,80 / 0,70 = 1,143</code> untuk Cvp. Cvp &gt; 1 tidak fisis.</li>
+<li>Bulk: <code>0,82 / 0,97 = 0,845</code>; <code>0,82 / 0,78 = 1,051</code> untuk Cvp.</li>
+</ul>
+<h2 class="sec">Temuan NAV-03 - Lines Plan</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Temuan</th>
+<th>Bukti (file:baris)</th>
+<th>Rekomendasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QA-12</td>
+<td>BLOCKER</td>
+<td>Definisi proyeksi di bagian "Istilah Kunci Lines Plan" terbalik dan bertentangan dengan modul 01. 08 menulis waterline "kurva di body plan", buttock line "kurva di top view", dan shear "kelengkungan garis air". Modul 01 menulis waterline lurus horizontal di body plan dan kurva di half-breadth plan; buttock line kurva di sheer plan dan lurus di half-breadth plan; sheer adalah kenaikan garis geladak.</td>
+<td><code>08_REFERENCES_AND_SOURCES.md:130-132</code> dan <code>:146</code>; bandingkan <code>01_STUDENT_MODULE.md:93-95,101-107,168</code></td>
+<td>Ganti definisi dengan tabel 01 §4.2-§4.3 dan §7. Hapus "shear = kelengkungan garis air"; tulis "shear = kenaikan garis geladak di haluan/buritan". Ini blocker karena siswa yang memakai 08 akan menjawab Q1.2/Q1.3 dengan definisi terbalik.</td>
+</tr>
+<tr>
+<td>QA-13</td>
+<td>MODERATE</td>
+<td>Kedua <code>09_REVIEW_REPORT.md</code> byte-identik: 09 NAV-02 menyebut 8 soal dan 41 istilah (padahal 11 soal dan 52 istilah), 09 NAV-03 masih berjudul "SHIP GEOMETRY" dan menyebut "Materi Ship Geometry I&amp;II". Keduanya memakai rekomendasi SG-01 yang justru salah (waterline kurva di body plan, buttock kurva di top view). Laporan ini tidak bisa dipakai sebagai bukti GATE 5 untuk salah satu modul.</td>
+<td><code>09_REVIEW_REPORT.md:1-13</code>; hash identik dengan <code>../02_SHIP_GEOMETRY/09_REVIEW_REPORT.md</code> (MD5 2472540d755cb2f76ecbe2ff63b40d1e); <code>:29-31</code></td>
+<td>Tulis ulang 09 khusus NAV-03, atau tandai "placeholder, bukan review valid". Jangan menerapkan SG-01 apa adanya; lihat QA-12 untuk definisi yang benar.</td>
+</tr>
+<tr>
+<td>QA-14</td>
+<td>MODERATE</td>
+<td><code>00_MODULE_OVERVIEW.md</code> sudah kedaluwarsa: masih berlabel GATE 2 dan menyebut 04/05/09 belum ada.</td>
+<td><code>00_MODULE_OVERVIEW.md:3,38,61</code></td>
+<td>Perbarui gate, status, dan tabel file.</td>
+</tr>
+<tr>
+<td>QA-15</td>
+<td>MODERATE</td>
+<td><code>10_MODULE_STATUS.md</code> sudah kedaluwarsa: menyatakan 7 dari 11 file ada, 04/05/09 belum ada, GATE 1 hanya 7 sumber, dan GATE 2 belum dicek. Padahal 08 memuat 12 sumber dan 04/05/09 ada.</td>
+<td><code>10_MODULE_STATUS.md:16-26,41-43</code>; <code>08_REFERENCES_AND_SOURCES.md:4-114</code></td>
+<td>Perbarui checklist, daftar file, dan jumlah sumber.</td>
+</tr>
+<tr>
+<td>QA-16</td>
+<td>MODERATE</td>
+<td>Kunci Q1.2(d) memakai data stasiun 6/WL1 = 7,6 m yang baru muncul di tabel Q2.1, padahal Q1.2 berada di Level 1 dan tidak memberi tabel. Siswa tidak bisa memeriksa contoh tanpa membuka soal berikutnya.</td>
+<td><code>04_PRACTICE_QUESTIONS.md:31-39</code>; <code>05_ANSWER_KEY.md:40</code>; tabel di <code>04_PRACTICE_QUESTIONS.md:66-70</code></td>
+<td>Beri tabel mini di Q1.2, atau ganti contoh dengan pernyataan umum tanpa angka.</td>
+</tr>
+<tr>
+<td>QA-17</td>
+<td>MODERATE</td>
+<td>Kunci Q4.1(e) menyimpulkan kapal "paling mirip bulk carrier atau kargo bertipe penuh", padahal Cb 0,730 berada di bawah batas bawah bulk (0,75-0,85) dan Cp 0,739 juga di bawah rentang bulk 0,75-0,82. Klasifikasi seharusnya "kargo sedang, mendekati batas bawah bulk".</td>
+<td><code>05_ANSWER_KEY.md:183-188</code>; <code>../02_SHIP_GEOMETRY/01_STUDENT_MODULE.md:188</code></td>
+<td>Perbaiki kalimat klasifikasi dan alasan angkanya.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Verifikasi yang Lulus</h2>
+<h3 class="subsec">1. Rumus dan hitungan</h3>
+<p>Rumus hidrostatik inti benar; pengecualian rumus sheer dibahas di QA-02.</p>
+<ul>
+<li>Simpson pertama untuk Awp dan volume, termasuk faktor 2 untuk setengah lebar.</li>
+<li><code>Awp</code>, <code>Cw</code>, <code>nabla</code>, <code>Cb</code>, <code>Cm</code>, <code>Cp</code>, <code>Cvp</code>, <code>TPC</code>, <code>MCT1cm</code>, <code>FWA</code>, dan <code>Delta = rho x nabla</code>.</li>
+<li>Identitas <code>Cb = Cp x Cm</code> dan <code>Cb = Cvp x Cw</code> konsisten di seluruh contoh.</li>
+<li><code>MCT1cm = Delta x GML/(100 x L)</code> benar; <code>GML</code> mendekati <code>BML</code> adalah aproksimasi yang wajar dan sudah ditandai sebagai aproksimasi.</li>
+<li><code>FWA = Delta/(4 x TPC)</code> benar; faktor 4 sudah menyerap konversi cm ke mm.</li>
+</ul>
+<p>Hitung ulang per blok:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Blok</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NAV-02</td>
+<td>Contoh A: volume, Cm, Cb, Cp, Delta</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Contoh B: volume, Cm, Cb, Cp, Cw, Cvp, 2 identitas</td>
+<td>8/8 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Contoh C: Awp, TPC, FWA, cek cara kedua</td>
+<td>4/4 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q2.1: volume, Cb</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q2.2: knot ke km/jam, m/s, waktu, menit, jarak nm, km</td>
+<td>6/6 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q2.3: Awp, TPC, FWA, cek cara kedua</td>
+<td>4/4 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q2.4: volume, Cb, Cm, Cp dua cara</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q3.2: volume, Cb salah, Cb benar</td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td>Q4.1: 6 besaran + 6 cek</td>
+<td>12/12 PASS</td>
+</tr>
+<tr>
+<td>NAV-02</td>
+<td><strong>Total</strong></td>
+<td><strong>49/49 PASS</strong></td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td>Contoh A: Awp, Cw</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td>Contoh B: volume, Cb, Cm, Cp, identitas</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td>Q2.1: tiga pembacaan sel</td>
+<td>3/3 PASS</td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td>Q2.3: Awp, Cw</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td>Q4.1: volume, Cb, Cm, Cp, identitas</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>NAV-03</td>
+<td><strong>Total</strong></td>
+<td><strong>17/17 PASS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan: yang dihitung ulang adalah seluruh angka yang muncul di contoh dan kunci yang punya nilai numerik. Tidak ada kesalahan pembulatan atau satuan.</p>
+<h3 class="subsec">2. Soal versus kunci</h3>
+<ul>
+<li>NAV-02: 11 soal (L1 4, L2 4, L3 2, L4 1), semua punya jawaban di 05.</li>
+<li>NAV-03: 8 soal (L1 3, L2 3, L3 1, L4 1), semua punya jawaban di 05.</li>
+<li>Tidak ada soal tanpa kunci, tidak ada kunci untuk soal yang tidak ada.</li>
+<li>Bobot L4 NAV-02: A 40 + B 30 + C 20 + D 10 = 100.</li>
+<li>Bobot L4 NAV-03: A 40 + B 30 + C 20 + D 10 = 100.</li>
+</ul>
+<h3 class="subsec">3. Glosarium</h3>
+<ul>
+<li>NAV-02: 52 entri, sesuai footer <code>07:60</code>; tetapi belum lengkap untuk istilah yang dipakai (QA-06).</li>
+<li>NAV-03: 41 entri, sesuai footer <code>07:49</code>; istilah yang dipakai di 01/02/04 sudah tercakup.</li>
+</ul>
+<h3 class="subsec">4. Encoding</h3>
+<ul>
+<li>20 file Markdown dipindai. Tidak ada <code>U+FFFD</code>, <code>U+00C3</code>, <code>U+00C2</code>, atau <code>U+20AC</code>; tidak ada mojibake.</li>
+<li>Karakter non-ASCII yang ada hanya simbol matematis yang disengaja: <code>²</code>, <code>³</code>, <code>Delta</code>, <code>nabla</code>, <code>Sigma</code>, <code>rho</code>, <code>x</code>, <code>S</code>, dan tanda baca.</li>
+</ul>
+<h3 class="subsec">5. Struktur file</h3>
+<ul>
+<li>File wajib ada di kedua folder: 00, 01, 02, 03, 04, 05, 07, 08, 09, 10.</li>
+<li><code>06_PRACTICAL_EXERCISE.ipynb</code> tidak ada di kedua folder. Ini opsional, bukan blocker, tetapi <code>00</code> dan <code>10</code> harus menyebutnya dengan status yang benar.</li>
+<li><code>09_REVIEW_REPORT.md</code> ada di kedua folder, tetapi isinya belum dipisah per modul (QA-13).</li>
+</ul>
+<h3 class="subsec">6. Rujukan</h3>
+<ul>
+<li>NAV-02 memuat 13 entri sumber: 12 terverifikasi penuh + 1 sebagian (Aalto). Penerbit kredibel: USNA, MIT OCW, ITTC, UK MCA, UTM, OpenNAOE.</li>
+<li>NAV-03 memuat 12 entri: 11 penuh + 1 sebagian (Aalto). Penerbit sama.</li>
+<li>Status akses dan tanggal verifikasi ditulis eksplisit. Catatan bahwa HTTP 200 bukan jaminan isi bagus.</li>
+<li>Yang tidak lulus pada bagian ini: tabel nilai tipikal NAV-02 (QA-03) dan definisi proyeksi NAV-03 (QA-12).</li>
+</ul>
+<h2 class="sec">Catatan Konflik</h2>
+<ol>
+<li><strong>Satu baris data, dua modul.</strong> Baris WL2 <code>0; 4,0; 6,0; 7,0; 7,4; 7,5; ...</code> adalah data kapal NAV-03 (LBP 90 m, h = 9 m). Baris itu masuk ke <code>02_VISUAL_GUIDE.md</code> dan diberi label Awp 1.968 m² milik kapal NAV-02. Ini bukan sekadar salah ketik: dua kapal berbeda dengan h berbeda.</li>
+<li><strong>09 GATE 5 bukan bukti yang sah untuk dua modul.</strong> Kedua file 09 identik. 09 NAV-02 menyebut 8 soal dan 41 istilah, padahal NAV-02 punya 11 soal dan 52 istilah. 09 NAV-03 menyebut "Ship Geometry". SG-01 di 09 juga memberi definisi proyeksi yang terbalik, dan definisi itu sudah masuk ke 08 NAV-03.</li>
+<li><strong>Rentang koefisien.</strong> Tiga sumber dalam batch ini memberi rentang Cp tanker yang berbeda: 01 §6.3 (0,75-0,82), 05 Q3.1 (0,80-0,85), dan 08 (0,75-0,80). Pilih satu dan sebutkan bahwa rentang itu orientasi.</li>
+<li><strong>Dokumen status versus isi folder.</strong> <code>00</code> dan <code>10</code> di kedua modul masih menggambarkan kondisi sebelum GATE 4/5. Ini membuat QA tidak bisa memakai status file sebagai bukti; harus cek isi folder.</li>
+</ol>
+<h2 class="sec">Status Akhir</h2>
+<p><strong>PERLU_REVISI.</strong></p>
+<p>Alasan:</p>
+<ul>
+<li>QA-01: gambar tabel offset NAV-02 akan memberi Awp yang salah (1.372,8 atau 1.029,6, bukan 1.968).</li>
+<li>QA-02: rumus sheer NAV-02 salah sekitar 9 kali dari ICLL.</li>
+<li>QA-03: tabel nilai tipikal NAV-02 melanggar identitas <code>Cb = Cp x Cm</code> dan <code>Cw x Cvp = Cb</code>.</li>
+<li>QA-12: definisi waterline/buttock/shear di 08 NAV-03 terbalik dan bertentangan langsung dengan 01.</li>
+</ul>
+<p>Yang sudah lulus: seluruh 66 butir hitung (49 NAV-02 + 17 NAV-03), seluruh soal punya kunci, rubrik 100 poin di kedua modul, tidak ada mojibake, dan struktur file wajib lengkap.</p>
+<p>Perbaikan minimum sebelum GATE 7:</p>
+<ol>
+<li>Ganti baris WL2 di <code>02_VISUAL_GUIDE.md</code> dengan data §3.2 NAV-02, atau hapus klaim Awp 1.968 dari Diagram 5.</li>
+<li>Ganti rumus sheer di <code>01_STUDENT_MODULE.md:292</code> dengan <code>25 (L/3 + 10)</code> mm di AP dan <code>50 (L/3 + 10)</code> mm di FP.</li>
+<li>Susun ulang tabel nilai tipikal <code>08_REFERENCES_AND_SOURCES.md:154-159</code> agar memenuhi identitas koefisien.</li>
+<li>Ganti definisi proyeksi <code>08_REFERENCES_AND_SOURCES.md:130-132,146</code> dengan definisi 01 §4.2-§4.3 dan §7.</li>
+<li>Perbarui <code>00</code> dan <code>10</code> di kedua modul; tulis ulang <code>09</code> per modul.</li>
+</ol>
+<p>Setelah lima butir itu masuk, QA bisa ditutup tanpa menghitung ulang angka. Temuan MODERATE lain sebaiknya masuk revisi yang sama karena semuanya perbaikan teks satu-dua baris.</p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram1 Waterplane</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Bidang Garis Air (Waterplane) & Awp</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal contoh: LBP 120 m · B 20 m · 11 stasiun · h = 12 m · Awp = 1.968 m²</text><path d="M 60.0 160.0 L 120.0 91.8 L 180.0 67.6 L 240.0 56.0 L 300.0 55.0 L 360.0 55.0 L 420.0 55.0 L 480.0 56.0 L 540.0 69.7 L 600.0 91.8 L 660.0 160.0 L 660.0 160.0 L 600.0 228.2 L 540.0 250.3 L 480.0 263.9 L 420.0 265.0 L 360.0 265.0 L 300.0 265.0 L 240.0 263.9 L 180.0 252.4 L 120.0 228.2 Z" fill="#1673b8" fill-opacity="0.15" stroke="#1673b8" stroke-width="1.5"/><line x1="60" y1="160.0" x2="660" y2="160.0" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><text x="64" y="154.0" font-size="9" fill="#f08a24">garis tengah</text><line x1="60.0" y1="160.0" x2="60.0" y2="160.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="60.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">0</text><line x1="120.0" y1="91.8" x2="120.0" y2="228.2" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="120.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">1</text><line x1="180.0" y1="67.6" x2="180.0" y2="252.4" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="180.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">2</text><line x1="240.0" y1="56.0" x2="240.0" y2="263.9" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="240.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">3</text><line x1="300.0" y1="55.0" x2="300.0" y2="265.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="300.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">4</text><line x1="360.0" y1="55.0" x2="360.0" y2="265.0" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="360.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">5</text><line x1="420.0" y1="55.0" x2="420.0" y2="265.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="420.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">6</text><line x1="480.0" y1="56.0" x2="480.0" y2="263.9" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="480.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">7</text><line x1="540.0" y1="69.7" x2="540.0" y2="250.3" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="540.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">8</text><line x1="600.0" y1="91.8" x2="600.0" y2="228.2" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="600.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">9</text><line x1="660.0" y1="160.0" x2="660.0" y2="160.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="660.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">10</text><text x="123.0" y="94.75" font-size="8" fill="#1673b8">6.5</text><text x="183.0" y="70.6" font-size="8" fill="#1673b8">8.8</text><text x="243.0" y="59.05" font-size="8" fill="#1673b8">9.9</text><text x="303.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="363.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="423.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="483.0" y="59.05" font-size="8" fill="#1673b8">9.9</text><text x="543.0" y="72.7" font-size="8" fill="#1673b8">8.6</text><text x="603.0" y="94.75" font-size="8" fill="#1673b8">6.5</text><line x1="360.0" y1="55.0" x2="360.0" y2="265.0" stroke="#0b2a4a" stroke-width="2"/><text x="365.0" y="160.0" font-size="11" font-weight="700" fill="#0b2a4a">B = 20 m</text><text x="360.0" y="118.0" text-anchor="middle" font-size="12" font-weight="700" fill="#f08a24">Awp = 1.968 m²</text><rect x="520" y="270" width="170" height="34" rx="4" fill="#0b2a4a"/><text x="525" y="282" font-size="9" fill="#fff">Cw = Awp/(L×B) = 0,820</text><text x="525" y="296" font-size="9" fill="#f08a24">Simpson: Awp = 2×(h/3)×Σ</text><text x="60" y="279" font-size="9" fill="#6b7a8d">buritan (AP)</text><text x="660" y="279" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (FP)</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram1 Waterplane — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram2 Midship Section</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" style="max-width:600px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="300.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 2 — Penampang Tengah (Midship Section) & Am</text><text x="300.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">Stasiun 5 (midships) · B 20 m · T 8 m · Am 158 m²</text><path d="M 50.0 50.0 L 100.0 50.0 C 100.0 127.5, 100.0 282.5, 150.0 360.0 L 450.0 360.0 C 500.0 282.5, 500.0 127.5, 500.0 50.0 L 550.0 50.0 L 550.0 50.0 Z" fill="#1673b8" fill-opacity="0.2" stroke="#0b2a4a" stroke-width="1.5"/><line x1="50.0" y1="50.0" x2="550.0" y2="50.0" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="46.0" y="46.0" text-anchor="end" font-size="9" fill="#f08a24">garis air (WL)</text><line x1="50.0" y1="360.0" x2="550.0" y2="360.0" stroke="#6b7a8d" stroke-width="1"/><text x="46.0" y="372.0" text-anchor="end" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="50.0" y1="40.0" x2="550.0" y2="40.0" stroke="#0b2a4a" stroke-width="2"/><text x="300.0" y="36.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a4a">B = 20 m</text><line x1="560.0" y1="360.0" x2="560.0" y2="50.0" stroke="#0b2a4a" stroke-width="2"/><text x="564.0" y="205.0" font-size="11" font-weight="700" fill="#0b2a4a">T = 8 m</text><text x="300.0" y="205.0" text-anchor="middle" font-size="13" font-weight="700" fill="#f08a24">Am = 158 m²</text><rect x="440" y="370" width="150" height="36" rx="4" fill="#0b2a4a"/><text x="445" y="384" font-size="10" fill="#fff">Cm = Am/(B×T)</text><text x="445" y="398" font-size="10" fill="#fff" font-weight="700">Cm = 0,988</text><rect x="50.0" y="50.0" width="500.0" height="77.5" fill="#e8f1fb" opacity="0.5"/><text x="300.0" y="92.8" text-anchor="middle" font-size="9" fill="#1f2733">20 m × 2 m</text><rect x="75.0" y="127.5" width="450.0" height="77.5" fill="#d4e8fa" opacity="0.5"/><text x="300.0" y="170.2" text-anchor="middle" font-size="9" fill="#1f2733">18 m × 2 m</text><rect x="125.0" y="205.0" width="350.0" height="77.5" fill="#e8f1fb" opacity="0.5"/><text x="300.0" y="247.8" text-anchor="middle" font-size="9" fill="#1f2733">14 m × 2 m</text><rect x="150.0" y="282.5" width="300.0" height="77.5" fill="#d4e8fa" opacity="0.5"/><text x="300.0" y="325.2" text-anchor="middle" font-size="9" fill="#1f2733">12 m × 2 m</text><text x="300.0" y="412" text-anchor="middle" font-size="9" fill="#6b7a8d">4 pias mendatar · Am ≈ Σ(lebar × tinggi) · bilga (bilge) di sisi · deadrise kecil di dasar</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram2 Midship Section — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram3 Body Plan</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420" width="100%" style="max-width:750px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="375.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 3 — Rencana Badan (Body Plan) dengan Shear</text><text x="375.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">11 penampang · stasiun 0-5 kiri (buritan) · 6-10 kanan (haluan) · cermin</text><line x1="375.0" y1="55" x2="375.0" y2="365" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><text x="379.0" y="67" font-size="9" fill="#f08a24">garis tengah</text><path d="M 321.3 272.0 C 321.3 310.8, 348.2 295.3, 375.0 295.3 C 401.8 295.3, 428.7 310.8, 428.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="375.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">0</text><line x1="321.3" y1="268.0" x2="428.7" y2="268.0" stroke="#f08a24" stroke-width="1.5"/><path d="M 153.9 272.0 C 153.9 361.0, 230.9 325.4, 308.0 325.4 C 385.1 325.4, 462.1 361.0, 462.1 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="308.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">1</text><line x1="153.9" y1="265.6" x2="462.1" y2="265.6" stroke="#f08a24" stroke-width="1.5"/><path d="M 34.9 272.0 C 34.9 387.0, 138.0 341.0, 241.0 341.0 C 344.0 341.0, 447.1 387.0, 447.1 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="241.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">2</text><path d="M -55.2 272.0 C -55.2 391.2, 59.4 343.5, 174.0 343.5 C 288.6 343.5, 403.2 391.2, 403.2 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="174.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">3</text><path d="M -129.9 272.0 C -129.9 391.2, -11.5 343.5, 107.0 343.5 C 225.5 343.5, 343.9 391.2, 343.9 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="107.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">4</text><path d="M -198.5 272.0 C -198.5 391.2, -79.2 343.5, 40.0 343.5 C 159.2 343.5, 278.5 391.2, 278.5 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="40.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">5</text><path d="M 204.3 272.0 C 204.3 391.2, 323.1 343.5, 442.0 343.5 C 560.9 343.5, 679.7 391.2, 679.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="442.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">6</text><path d="M 276.7 272.0 C 276.7 391.2, 392.8 343.5, 509.0 343.5 C 625.2 343.5, 741.3 391.2, 741.3 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="509.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">7</text><path d="M 358.0 272.0 C 358.0 391.2, 467.0 343.5, 576.0 343.5 C 685.0 343.5, 794.0 391.2, 794.0 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="576.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">8</text><path d="M 461.0 272.0 C 461.0 374.9, 552.0 333.7, 643.0 333.7 C 734.0 333.7, 825.0 374.9, 825.0 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="643.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">9</text><line x1="461.0" y1="265.6" x2="825.0" y2="265.6" stroke="#f08a24" stroke-width="1.5"/><path d="M 613.3 272.0 C 613.3 332.3, 661.6 308.2, 710.0 308.2 C 758.4 308.2, 806.7 332.3, 806.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="710.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">10</text><line x1="613.3" y1="268.0" x2="806.7" y2="268.0" stroke="#f08a24" stroke-width="1.5"/><text x="810.7" y="272.0" font-size="9" fill="#f08a24">shear</text><line x1="40" y1="272.0" x2="710" y2="272.0" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="44" y="268.0" font-size="9" fill="#f08a24">garis air (waterline)</text><text x="-1300.0" y="412" text-anchor="middle" font-size="10" fill="#6b7a8d">buritan (st. 0-5)</text><text x="2050.0" y="412" text-anchor="middle" font-size="10" fill="#6b7a8d">haluan (st. 6-10)</text><text x="375.0" y="292.0" text-anchor="middle" font-size="9" fill="#6b7a8d">Cm dibaca dari st. 5 · shear di atas garis air (tidak masuk ∇)</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram3 Body Plan — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram4 Sectional Area</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 340" width="100%" style="max-width:650px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="325.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 4 — Kurva Luas Penampang & Volume Displacement</text><text x="325.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">11 stasiun · h = 12 m · ∇ = 14.432 m³ · Cb = 0,752</text><line x1="60" y1="280.0" x2="610" y2="280.0" stroke="#1f2733" stroke-width="1.5"/><line x1="60" y1="50" x2="60" y2="280.0" stroke="#1f2733" stroke-width="1.5"/><line x1="60" y1="85.9" x2="610" y2="85.9" stroke="#6b7a8d" stroke-width="1" stroke-dasharray="6,4"/><text x="606" y="81.9" text-anchor="end" font-size="9" fill="#6b7a8d">L×B×T = 19.200 m³ (balok)</text><path d="M 60.0 280.0 L 60.0 270.3 L 115.0 199.9 L 170.0 136.9 L 225.0 102.9 L 280.0 90.8 L 335.0 88.3 L 390.0 89.5 L 445.0 98.0 L 500.0 119.9 L 555.0 168.4 L 610.0 248.5 L 610.0 280.0 Z" fill="#1673b8" fill-opacity="0.2"/><path d="M 60.0 270.3 L 115.0 199.9 L 170.0 136.9 L 225.0 102.9 L 280.0 90.8 L 335.0 88.3 L 390.0 89.5 L 445.0 98.0 L 500.0 119.9 L 555.0 168.4 L 610.0 248.5 " fill="none" stroke="#0b2a4a" stroke-width="2"/><circle cx="60.0" cy="270.3" r="3" fill="#0b2a4a"/><text x="60.0" y="262.3" text-anchor="middle" font-size="9" fill="#1f2733">8</text><circle cx="115.0" cy="199.9" r="3" fill="#0b2a4a"/><text x="115.0" y="191.9" text-anchor="middle" font-size="9" fill="#1f2733">66</text><circle cx="170.0" cy="136.9" r="3" fill="#0b2a4a"/><text x="170.0" y="128.9" text-anchor="middle" font-size="9" fill="#1f2733">118</text><circle cx="225.0" cy="102.9" r="3" fill="#0b2a4a"/><text x="225.0" y="94.9" text-anchor="middle" font-size="9" fill="#1f2733">146</text><circle cx="280.0" cy="90.8" r="3" fill="#0b2a4a"/><text x="280.0" y="82.8" text-anchor="middle" font-size="9" fill="#1f2733">156</text><circle cx="335.0" cy="88.3" r="3" fill="#f08a24"/><text x="335.0" y="80.3" text-anchor="middle" font-size="9" fill="#1f2733">158</text><circle cx="390.0" cy="89.5" r="3" fill="#0b2a4a"/><text x="390.0" y="81.5" text-anchor="middle" font-size="9" fill="#1f2733">157</text><circle cx="445.0" cy="98.0" r="3" fill="#0b2a4a"/><text x="445.0" y="90.0" text-anchor="middle" font-size="9" fill="#1f2733">150</text><circle cx="500.0" cy="119.9" r="3" fill="#0b2a4a"/><text x="500.0" y="111.9" text-anchor="middle" font-size="9" fill="#1f2733">132</text><circle cx="555.0" cy="168.4" r="3" fill="#0b2a4a"/><text x="555.0" y="160.4" text-anchor="middle" font-size="9" fill="#1f2733">92</text><circle cx="610.0" cy="248.5" r="3" fill="#0b2a4a"/><text x="610.0" y="240.5" text-anchor="middle" font-size="9" fill="#1f2733">26</text><text x="60.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">0</text><text x="115.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">1</text><text x="170.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">2</text><text x="225.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">3</text><text x="280.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">4</text><text x="335.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">5</text><text x="390.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">6</text><text x="445.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">7</text><text x="500.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">8</text><text x="555.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">9</text><text x="610.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">10</text><text x="265.0" y="332" text-anchor="middle" font-size="10" fill="#6b7a8d">posisi memanjang (stasiun) · buritan → haluan</text><text x="16" y="165.0" text-anchor="middle" font-size="10" fill="#6b7a8d" transform="rotate(-90, 16, 165.0)">luas A (m²)</text><circle cx="335.0" cy="88.3" r="5" fill="none" stroke="#f08a24" stroke-width="2"/><text x="335.0" y="74.3" text-anchor="middle" font-size="10" font-weight="700" fill="#f08a24">puncak 158 m²</text><text x="335.0" y="207.2" text-anchor="middle" font-size="13" font-weight="700" fill="#f08a24">∇ = 14.432 m³</text><rect x="450" y="292" width="190" height="36" rx="4" fill="#0b2a4a"/><text x="455" y="306" font-size="9" fill="#fff">∇ = (h/3)[A₀+4ΣAᵍ+2ΣAᵉ+Aₙ]</text><text x="455" y="320" font-size="10" fill="#fff" font-weight="700">Cb = ∇/(L×B×T) = 0,752</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram4 Sectional Area — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram5 Offset Table</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" style="max-width:600px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="300.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Tabel Offset Dua Arah</text><text x="300.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">Setengah lebar (m) per stasiun per garis air · sumber semua kurva</text><text x="92" y="52" text-anchor="end" font-size="10" font-weight="700" fill="#0b2a4a">Garis air</text><text x="124.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">0</text><text x="172.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">1</text><text x="220.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">2</text><text x="268.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">3</text><text x="316.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">4</text><text x="364.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">5</text><text x="412.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">6</text><text x="460.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">7</text><text x="508.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">8</text><text x="556.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">9</text><text x="604.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">10</text><rect x="92" y="60" width="536" height="30" fill="#fbfcfe"/><text x="92" y="79.0" text-anchor="end" font-size="9" fill="#1f2733">WL0 (keel)</text><text x="124.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><text x="172.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.5</text><text x="220.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">1.2</text><text x="268.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.0</text><text x="316.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="364.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.8</text><text x="412.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="460.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.0</text><text x="508.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">1.2</text><text x="556.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.5</text><text x="604.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><rect x="92" y="90" width="536" height="30" fill="#f0f4f8"/><text x="92" y="109.0" text-anchor="end" font-size="9" fill="#1f2733">WL1 (mid)</text><text x="124.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><text x="172.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="220.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">4.8</text><text x="268.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">6.2</text><text x="316.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.0</text><text x="364.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.2</text><text x="412.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.0</text><text x="460.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">6.2</text><text x="508.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">4.9</text><text x="556.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="604.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><rect x="92" y="120" width="536" height="30" fill="#fff7ed"/><text x="92" y="139.0" text-anchor="end" font-size="9" fill="#1f2733">WL2 (WL desain)</text><text x="124.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">0.0</text><text x="172.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">6.5</text><text x="220.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">8.8</text><text x="268.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">9.9</text><text x="316.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="364.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="412.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="460.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">9.9</text><text x="508.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">8.6</text><text x="556.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">6.5</text><text x="604.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">0.0</text><line x1="110" y1="153.0" x2="570" y2="153.0" stroke="#f08a24" stroke-width="2"/><polygon points="570,149.0 576,153.0 570,157.0" fill="#f08a24"/><text x="340" y="167.0" text-anchor="middle" font-size="9" fill="#f08a24" font-weight="700">← baris = bidang garis air (waterplane) →</text><line x1="316.0" y1="64" x2="316.0" y2="146" stroke="#1673b8" stroke-width="2"/><polygon points="312.0,64 320.0,64 316.0,72" fill="#1673b8"/><text x="322.0" y="120" font-size="9" fill="#1673b8" font-weight="700">kolom = penampang</text><text x="300.0" y="372" text-anchor="middle" font-size="9" fill="#6b7a8d">WL2 (desain) = setengah lebar dari modul §3.2 · WL0/WL1 perkiraan skematik</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram5 Offset Table — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

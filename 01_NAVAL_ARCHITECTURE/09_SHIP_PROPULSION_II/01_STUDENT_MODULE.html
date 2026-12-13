@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-09 (II) - SHIP PROPULSION II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 09</p>
+<h1>MODUL NAV-09 (II) - SHIP PROPULSION II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 09 &middot; MODUL NAV-09 (II) - </span><span>NAV-09</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-09 (II) - SHIP PROPULSION II</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance Bab 6 (propulsion), MAN Basic Principles of Ship Propulsion (mesin, matching, shafting), OpenNAOE (geometri propeller). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari efisiensi ke perangkat keras</h3>
+<p>Ship Propulsion I menjawab "berapa daya poros dan gaya dorong". Modul ini menjawab "perangkat apa yang menghasilkannya, dan apakah semuanya cocok". Tiga keputusan saling terikat:</p>
+<ol>
+<li><strong>Mesin:</strong> jenis, rating, dan putaran. Pilihan menentukan seberapa berat dan besar ruang mesin.</li>
+<li><strong>Pencocokan:</strong> apakah daya mesin pada setiap rpm dapat diserap baling-baling tanpa membebani mesin berlebih.</li>
+<li><strong>Poros dan baling-baling:</strong> apakah poros cukup kuat, baling-baling cukup besar untuk menyerap daya, dan cukup aman dari kavitasi.</li>
+</ol>
+<p>Salah satu keputusan saja tidak cukup. Mesin terbaik tetap gagal bila baling-baling terlalu besar untuk rpm mesin, atau poros terlalu tipis untuk torsi. Modul ini menyatukan ketiganya menjadi satu pemeriksaan rancangan propulsi.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Mengapa matching adalah inti</h3>
+<p>Kurva baling-baling dan kurva mesin adalah dua kurva berbeda yang harus bersinggungan di titik kerja. Mesin yang salah dipilih, atau baling-baling dengan pitch yang salah, membuat mesin tidak pernah mencapai daya nominalnya (under-loaded) atau justru kelebihan beban (overloaded). Modul ini mengajarkan cara membaca dan menggeser titik kerja itu.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesin diesel 4-tak</td>
+<td>Four-stroke diesel engine</td>
+<td>Mesin pembakaran dalam: empat langkah piston per siklus</td>
+</tr>
+<tr>
+<td>Mesin putaran menengah</td>
+<td>Medium-speed engine</td>
+<td>Mesin diesel 500-1.000 rpm, biasanya 4-tak</td>
+</tr>
+<tr>
+<td>Mesin putaran rendah</td>
+<td>Low-speed engine</td>
+<td>Mesin diesel 100-200 rpm, biasanya 2-tak, langsung ke poros</td>
+</tr>
+<tr>
+<td>MCR</td>
+<td>Maximum continuous rating</td>
+<td>Daya maksimum mesin yang boleh dipakai terus-menerus</td>
+</tr>
+<tr>
+<td>NCR</td>
+<td>Normal continuous rating</td>
+<td>Daya kerja normal (biasanya 80-90% MCR)</td>
+</tr>
+<tr>
+<td>BMEP</td>
+<td>Brake mean effective pressure</td>
+<td>Tekanan rata-rata efektif rem; ukuran pemuatan mesin</td>
+</tr>
+<tr>
+<td>SFOC</td>
+<td>Specific fuel oil consumption</td>
+<td>Konsumsi bahan bakar spesifik (g/kWh)</td>
+</tr>
+<tr>
+<td>Hukum baling-baling</td>
+<td>Propeller law</td>
+<td>Daya baling-baling sebanding pangkat tiga putaran: P = c·n³</td>
+</tr>
+<tr>
+<td>Diagram matching</td>
+<td>Engine-propeller layout diagram</td>
+<td>Grafik kurva baling-baling dan batas mesin pada sumbu yang sama</td>
+</tr>
+<tr>
+<td>Margin laut</td>
+<td>Sea margin</td>
+<td>Tambahan daya (15%) untuk cuaca dan fouling</td>
+</tr>
+<tr>
+<td>Margin mesin</td>
+<td>Engine margin</td>
+<td>Cadangan antara daya servis dan NCR mesin</td>
+</tr>
+<tr>
+<td>Light running margin</td>
+<td>Light running margin</td>
+<td>Jarak kurva baling-baling servis di bawah titik berat mesin</td>
+</tr>
+<tr>
+<td>Sistem poros</td>
+<td>Shafting</td>
+<td>Poros dan bantalan yang menyalurkan daya mesin ke baling-baling</td>
+</tr>
+<tr>
+<td>Line shaft</td>
+<td>Line shaft</td>
+<td>Poros lurus di dalam kapal, tumpu pada bantalan antara</td>
+</tr>
+<tr>
+<td>Thrust bearing</td>
+<td>Thrust bearing</td>
+<td>Bantalan yang menahan gaya dorong dan menyalurkannya ke lambung</td>
+</tr>
+<tr>
+<td>Stern tube</td>
+<td>Stern tube</td>
+<td>Pipa lengan tempat poros baling-baling keluar dari lambung</td>
+</tr>
+<tr>
+<td>Propeller shaft</td>
+<td>Propeller shaft / tail shaft</td>
+<td>Poros terakhir yang membawa baling-baling</td>
+</tr>
+<tr>
+<td>Rasio kotak gigi</td>
+<td>Gear ratio</td>
+<td>Perbandingan putaran mesin dan putaran poros baling-baling</td>
+</tr>
+<tr>
+<td>Kavitasi</td>
+<td>Cavitation</td>
+<td>Pembentukan gelembung uap karena tekanan lokal turun di bawah tekanan uap air</td>
+</tr>
+<tr>
+<td>Blade area ratio</td>
+<td>Blade area ratio (Ae/A0)</td>
+<td>Luas blade terhadap luas cakram; dinaikkan untuk menekan kavitasi</td>
+</tr>
+<tr>
+<td>Kriteria Keller</td>
+<td>Keller criterion</td>
+<td>Rumus minimum luas blade untuk menghindari kavitasi</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Mesin Diesel 4-Tak</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Siklus empat langkah</h3>
+<p>Mesin diesel <strong>4-tak (four-stroke)</strong> menyelesaikan satu siklus pembakaran dalam empat langkah piston, dua putaran poros engkol:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Nama</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Intake (hisap)</td>
+<td>Piston turun, katup masuk terbuka, udara segar masuk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Compression (mampat)</td>
+<td>Piston naik, udara mampat dan panas (rasio kompresi 14-17)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Power (kerja)</td>
+<td>Bahan bakar disuntik, terbakar sendiri, gas mendorong piston turun</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exhaust (buang)</td>
+<td>Piston naik, katup buang terbuka, gas sisa keluar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Karena pembakaran berjalan <strong>sendiri</strong> (compression ignition), mesin diesel tidak butuh busi. Untuk kapal, justru sifat ini (torsi besar, efisiensi tinggi) yang dipakai.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Putaran menengah dan putaran rendah</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Putaran</th>
+<th>Siklus</th>
+<th>Pemakaian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-speed</td>
+<td>100-200 rpm</td>
+<td>2-tak</td>
+<td>Kapal besar langsung poros (tanker, kontainer besar, bulk besar)</td>
+</tr>
+<tr>
+<td>Medium-speed</td>
+<td>500-1.000 rpm</td>
+<td>4-tak</td>
+<td>Kapal menengah, biasanya lewat kotak gigi (general cargo, feri, tunda)</td>
+</tr>
+<tr>
+<td>High-speed</td>
+<td>&gt; 1.000 rpm</td>
+<td>4-tak</td>
+<td>Kapal kecil, cepat, dan baling-baling ringan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mengapa modul ini memakai 4-tak putaran menengah.</strong> Kapal contoh (120 m, daya poros sekitar 1.200 kW) terlalu kecil untuk mesin 2-tak besar, dan armada kargo menengah umumnya memakai mesin 4-tak 700-900 rpm dengan <strong>kotak gigi (gearbox)</strong> untuk menurunkan putaran ke baling-baling. Jadi alur daya: mesin 4-tak ~900 rpm → gearbox <code>i ≈ 7</code> → poros baling-baling ~120 rpm.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Rating mesin</h3>
+<ul>
+<li><strong>MCR (maximum continuous rating):</strong> daya maksimum yang boleh dipakai terus-menerus tanpa melampaui batas termal dan mekanis. Ini rating yang tertulis pada pelat mesin.</li>
+<li><strong>NCR (normal continuous rating):</strong> daya kerja normal, biasanya 80-90% MCR. Mesin dipilih agar layanan laut berada di sekitar NCR, bukan MCR, sehingga ada cadangan.</li>
+<li><strong>Service rating:</strong> daya servis rata-rata pada kecepatan dinas.</li>
+</ul>
+<p><strong>BMEP (brake mean effective pressure)</strong> adalah tekanan rata-rata efektif yang bekerja pada piston; ia mengukur seberapa "keras" mesin bekerja relatif terhadap ukurannya. <strong>SFOC (specific fuel oil consumption)</strong> mengukur efisiensi bahan bakar (g/kWh). Mesin 4-tak modern menengah: SFOC sekitar 180-190 g/kWh. Semakin rendah SFOC, semakin hemat.</p>
+<hr>
+<h2 class="sec">4. Matching Mesin dan Baling-Baling</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Hukum baling-baling</h3>
+<p>Pada satu baling-baling tetap, daya yang diserap tumbuh dengan pangkat tiga putaran:</p>
+<figure class="formula"><p class="lead-in"><code>P = c × n³
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>P</code> = daya baling-baling (kW), <code>n</code> = putaran (rpm), <code>c</code> = konstanta baling-baling (bergantung pada diameter, pitch, dan bentuk). Hukum ini adalah <strong>kurva baling-baling (propeller curve)</strong>.</p>
+<p>Arti fisiknya: mempercepat 10% menaikkan daya terserap sekitar 33% (<code>1,1³ = 1,331</code>). Inilah sebab menaikkan rpm sedikit demi mengejar kecepatan bisa membebani mesin secara tak proporsional.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Kurva mesin dan diagram layout</h3>
+<p>Mesin digambarkan oleh <strong>kurva batas beban (engine limit line)</strong>, kira-kira garis dari titik MCR ke asal. Mesin diesel tidak boleh bekerja di atas garis ini (overload), dan bekerja terlalu jauh di bawahnya berarti tidak ekonomis.</p>
+<p><strong>Diagram layout mesin-baling-baling</strong> menempatkan kedua kurva pada sumbu rpm horizontal dan daya vertikal:</p>
+<ul>
+<li>kurva baling-baling servis (hukum <code>P = c·n³</code>) lewat titik layanan;</li>
+<li>kurva baling-baling laut (dengan sea margin), sedikit di atas kurva servis;</li>
+<li>garis batas mesin (MCR line);</li>
+<li>titik <strong>layout point</strong> adalah persinggungan yang direncanakan.</li>
+</ul>
+<p>Aturan pencocokan dua arah:</p>
+<ol>
+<li><strong>Mesin tidak boleh overload:</strong> pada setiap rpm, daya yang diserap baling-baling harus di bawah garis batas mesin.</li>
+<li><strong>Mesin tidak boleh grossly under-loaded:</strong> selisih terlalu besar berarti mesin terlalu besar, mahal, dan bekerja rendah efisiensi.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">4.3</span> Sea margin dan engine margin</h3>
+<ul>
+<li><strong>Sea margin (15%):</strong> kurva baling-baling laut digeser naik dari kurva servis, karena fouling dan cuaca menaikkan hambatan setelah beberapa bulan berlayar. Mesin harus mampu menyerap daya ini.</li>
+<li><strong>Engine margin (10%):</strong> jarak antara daya servis laut dan NCR mesin. Menjaga mesin bekerja di bawah batas, memberi cadangan untuk manuver dan cuaca ekstrem.</li>
+</ul>
+<p>Pada <code>P = c·n³</code>, kenaikan daya 15% berarti kenaikan putaran <code>1,15^(1/3) = 1,048</code>, sekitar 4,8%.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Memilih MCR</h3>
+<p>Prosedur singkat:</p>
+<ol>
+<li>Hitung daya servis laut: <code>P_sea = P_service × 1,15</code>.</li>
+<li>Putaran laut: <code>n_sea = n_service × 1,15^(1/3)</code>.</li>
+<li>Pilih mesin yang NCR-nya (80-90% MCR) sedikit di atas <code>P_sea</code>.</li>
+<li>Periksa bahwa pada <code>n_sea</code>, daya yang diserap baling-baling di bawah garis batas mesin.</li>
+</ol>
+<hr>
+<h2 class="sec">5. Sistem Poros (Shafting)</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Susunan dari mesin ke baling-baling</h3>
+<p>Alur mekanis daya:</p>
+<figure class="formula"><pre><code>Mesin ─▶ Kopling/kotak gigi ─▶ Line shaft ─▶ Thrust bearing ─▶ Propeller shaft ─▶ Baling-baling
+                                (bantalan antara)  (menahan dorong)  (lewat stern tube)
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kopling / gearbox</td>
+<td>Menghubungkan mesin ke poros; gearbox menurunkan putaran</td>
+</tr>
+<tr>
+<td>Line shaft</td>
+<td>Poros lurus di dalam kapal, menyalurkan torsi</td>
+</tr>
+<tr>
+<td>Intermediate bearing</td>
+<td>Bantalan penumpu line shaft</td>
+</tr>
+<tr>
+<td>Thrust bearing</td>
+<td>Menahan gaya dorong dan meneruskannya ke lambung (melalui fondasi)</td>
+</tr>
+<tr>
+<td>Stern tube</td>
+<td>Lengan kedap air tempat poros keluar; berisi bantalan poros buritan</td>
+</tr>
+<tr>
+<td>Propeller shaft (tail shaft)</td>
+<td>Poros terakhir yang membawa baling-baling, disegel di stern tube</td>
+</tr>
+<tr>
+<td>Stern tube bearing</td>
+<td>Bantalan di dalam stern tube; air-lubricated atau oil-lubricated</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Peran thrust bearing.</strong> Baling-baling mendorong kapal ke depan, dan gaya dorong itu harus disalurkan ke lambung. Thrust bearing yang melakukannya: ia mengubah gaya aksial poros menjadi gaya pada fondasi. Tanpa thrust bearing, poros akan terdorong keluar dari mesin.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Diameter poros</h3>
+<p>Poros menyalurkan torsi <code>Q</code>. Tegangan geser torsional:</p>
+<figure class="formula"><p class="lead-in"><code>τ = 16 × Q / (π × d³)          sehingga          d = (16 × Q / (π × τ_allow))^(1/3)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Q</code> = torsi (N·m), <code>d</code> = diameter poros (m), <code>τ_allow</code> = tegangan geser izin (Pa). <code>τ_allow</code> konservatif sekitar 30-40 MPa untuk baja poros dengan faktor keamanan dan pengaruh alur pasak (keyway).</p>
+<p>Aturan klasifikasi (IACS) memberi rumus lebih rinci yang memperhitungkan faktor material, faktor konsentrasi tegangan, dan putaran. Rumus di atas adalah pendekatan preliminer; untuk konstruksi nyata, diameter akhir mengikuti aturan kelas.</p>
+<hr>
+<h2 class="sec">6. Pemilihan Diameter dan Pitch Baling-Baling</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Dari daya dan rpm ke diameter</h3>
+<p>Dari gaya dorong dan putaran, dengan koefisien <code>K_T</code> seri B:</p>
+<figure class="formula"><p class="lead-in"><code>D = ( T / (K_T × ρ × n²) )^(1/4)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>T</code> (N), <code>ρ</code> = 1.025 kg/m³, <code>n</code> (rev/s), <code>K_T</code> (tanpa satuan, dibaca dari kurva air terbuka pada <code>J</code> kerja), <code>D</code> (m).</p>
+<div class="callout callout--hati"><strong>Penting:</strong> <code>K_T</code> bergantung pada <code>J</code>, dan <code>J = V_a/(n·D)</code> juga mengandung <code>D</code>. Jadi persamaan ini diselesaikan <strong>iteratif</strong>: tebak <code>K_T</code>, hitung <code>D</code>, hitung <code>J</code>, baca <code>K_T</code> baru dari kurva, ulangi sampai konvergen. Untuk latihan, nilai <code>K_T</code> pada <code>J</code> yang diharapkan dipakai langsung.</div>
+<h3 class="subsec"><span class="h3num">6.2</span> Pitch dari torsi</h3>
+<p>Setelah <code>D</code> diketahui, torsi dihitung dari daya terkirim:</p>
+<figure class="formula"><pre><code>Q = P_D / (2π × n)
+</code></pre></figure>
+<p>lalu <code>K_Q</code>:</p>
+<figure class="formula"><pre><code>K_Q = Q / (ρ × n² × D⁵)
+</code></pre></figure>
+<p>Pasangan <code>(K_T, K_Q, J)</code> yang konsisten dengan kurva air terbuka menentukan <strong>pitch ratio <code>P/D</code></strong> dari diagram seri B. Pitch:</p>
+<figure class="formula"><pre><code>P = (P/D) × D
+</code></pre></figure>
+<p><strong>Konsistensi efisiensi:</strong> <code>η_o = (J/2π)(K_T/K_Q)</code> harus sama dengan efisiensi yang diasumsikan di Ship Propulsion I. Bila tidak, pasangan <code>K_T</code>, <code>K_Q</code>, atau <code>J</code> salah.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Pemeriksaan kavitasi</h3>
+<p>Kavitasi terjadi bila tekanan lokal di sisi isap blade turun di bawah tekanan uap air, sehingga gelembung uap terbentuk lalu runtuh dan merusak blade. Pencegahan utamanya adalah <strong>memperbesar luas blade (blade area ratio)</strong>. Kriteria <strong>Keller</strong> memberi luas minimum:</p>
+<figure class="formula"><p class="lead-in"><code>Ae/A0 ≥ (1,3 + 0,3·Z) × T / ((p0 − pv) × D²) + k
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Z</code> = jumlah blade, <code>T</code> = gaya dorong (N), <code>D</code> (m), <code>p0</code> = tekanan absolut di poros baling-baling (Pa), <code>pv</code> = tekanan uap air (Pa), <code>k</code> = 0 untuk baling-baling cepat atau 0,1 untuk lambat. <code>p0</code> dihitung dari kedalaman poros:</p>
+<figure class="formula"><p class="lead-in"><code>p0 = p_atm + ρ × g × z_p
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>p_atm = 101.325 Pa</code>, <code>z_p</code> = kedalaman poros baling-baling (m). <code>pv ≈ 1.700 Pa</code> pada air 15 °C.</p>
+<p>Bila <code>Ae/A0</code> yang dipilih lebih besar dari minimum Keller, baling-baling dianggap cukup aman dari kavitasi pada titik desain. Untuk kecepatan tinggi, kriteria Burrill (yang memakai beban dorong per luas blade) memberi batas lebih ketat.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Pemilihan diameter: batas fisik</h3>
+<p>Diameter tidak boleh sembarang besar. Batas praktis:</p>
+<ul>
+<li><strong>Clearance terhadap lambung:</strong> ujung blade harus punya jarak aman (biasanya 15-25% D) dari kulit lambung.</li>
+<li><strong>Clearance terhadap sarat:</strong> baling-baling harus tetap terbenam saat kapal oleng dan di gelombang.</li>
+<li><strong>Putaran mesin:</strong> <code>D</code> dan <code>n</code> terikat lewat <code>J</code>; memperbesar <code>D</code> memungkinkan rpm lebih rendah untuk daya sama, tetapi dibatasi ruang buritan.</li>
+</ul>
+<p>Bila diameter dibatasi ruang, daya diserap dengan menaikkan pitch atau menambah jumlah blade, dengan konsekuensi efisiensi dan kavitasi.</p>
+<hr>
+<h2 class="sec">7. Pemeriksaan Konsistensi Rancangan</h2>
+<p>Rancangan propulsi dinyatakan konsisten bila seluruh rantai cocok:</p>
+<figure class="formula"><pre><code>R_T ─▶ T = R_T/(1−t) ─▶ V_a = V(1−w) ─▶ P_T = T·V_a ─▶ P_D = P_T/(η_o·η_R) ─▶ P_S = P_D/η_shaft
+</code></pre></figure>
+<p>lalu:</p>
+<ul>
+<li><code>D</code> dan <code>P</code> dari <code>P_D</code>, <code>n</code> dan kurva <code>K_T</code>-<code>K_Q</code>;</li>
+<li><code>η_o</code> hasil kurva harus sama dengan <code>η_o</code> yang dipakai di rantai;</li>
+<li><code>Z</code> dan <code>Ae/A0</code> memenuhi kriteria Keller;</li>
+<li><code>d</code> poros memenuhi tegangan izin;</li>
+<li>NCR mesin di atas <code>P_sea</code>, dan kurva baling-baling di bawah garis batas mesin.</li>
+</ul>
+<p>Bila satu mata rantai tidak cocok, ulangi dari titik yang salah. Ini pekerjaan iteratif, sama seperti design spiral.</p>
+<hr>
+<h2 class="sec">8. Studi Kasus: Kapal yang Tidak Mencapai Kecepatan Dinas</h2>
+<p>Sebuah kapal kargo baru tidak mencapai kecepatan kontrak. Mesin sudah bekerja pada MCR, tetapi kapal hanya 13,2 kn, bukan 14,0 kn. Analisis:</p>
+<ol>
+<li><strong>Kurva baling-baling terlalu berat.</strong> Bila pitch terlalu besar atau hambatan lebih tinggi dari perkiraan, kurva baling-baling naik, dan mesin mencapai batas torsi sebelum mencapai rpm penuh. Ini <strong>heavy running</strong>.</li>
+<li><strong>Fouling awal.</strong> Lambung yang tidak halus (cat kasar, fouling awal) menaikkan <code>R_T</code>, menggeser kurva ke atas.</li>
+<li><strong>Margin tidak cukup.</strong> Bila sea margin 15% ternyata kurang, kapal kehilangan kecepatan sebelum siklus dok.</li>
+</ol>
+<p>Perbaikan: kurangi pitch (re-pitch CPP atau ganti FPP), perbaiki permukaan lambung, atau terima kecepatan dinas yang lebih rendah. Pelajarannya: pemilihan pitch harus mempertimbangkan kurva hambatan <strong>dan</strong> margin, bukan hanya titik desain air tenang.</p>
+<hr>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Memakai rpm mentah pada hukum baling-baling tanpa konsistensi satuan.</strong>
+- Penyebab: <code>c</code> dihitung dengan rpm, lalu dipakai dengan rev/s (atau sebaliknya).
+- Perbaikan: tetapkan satuan sejak awal. Hukum <code>P = c·n³</code> benar untuk satuan apa pun asalkan <code>c</code> dihitung dengan satuan yang sama.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Memilih mesin tepat pada daya servis tanpa margin.</strong>
+- Penyebab: lupa sea margin dan engine margin.
+- Perbaikan: <code>P_MCR</code> harus di atas <code>P_sea = 1,15 × P_service</code>, dengan NCR di atasnya. Mesin tanpa margin akan overload saat fouling atau cuaca.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menyamakan MCR dan NCR.</strong>
+- Penyebab: keduanya "daya mesin".
+- Perbaikan: NCR = 80-90% MCR. Pelat mesin memberi MCR; titik kerja layanan biasanya di NCR.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Memilih diameter baling-baling hanya dari rumus, tanpa cek ruang buritan.</strong>
+- Penyebab: rumus memberi <code>D</code> "optimal" tanpa batas fisik.
+- Perbaikan: periksa clearance terhadap lambung dan sarat. Diameter yang tidak muat harus diturunkan, dengan kompensasi pitch atau jumlah blade.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Mengabaikan kavitasi.</strong>
+- Penyebab: baling-baling dianggap cukup bila menghasilkan dorong.
+- Perbaikan: periksa <code>Ae/A0</code> dengan kriteria Keller. Baling-baling yang kavitasi kehilangan dorong dan rusak dalam hitungan bulan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Menyamakan torsi di mesin dan di baling-baling.</strong>
+- Penyebab: lupa gearbox mengubah torsi dan rpm.
+- Perbaikan: gearbox menurunkan rpm dan menaikkan torsi. Hitung torsi poros dari <code>P_D</code> dan rpm poros, bukan rpm mesin.</div>
+<hr>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Mesin diesel 4-tak: empat langkah (hisap, mampat, kerja, buang); putaran menengah (500-1.000 rpm) lewat gearbox, putaran rendah (100-200 rpm) langsung.</li>
+<li>Rating: MCR (maksimum terus-menerus), NCR (80-90% MCR), service rating; BMEP mengukur pemuatan, SFOC mengukur efisiensi bahan bakar.</li>
+<li>Hukum baling-baling: <code>P = c·n³</code>. Matching: kurva baling-baling di bawah garis batas mesin, dengan sea margin 15% dan engine margin 10%.</li>
+<li>Sea margin menggeser kurva naik; <code>n_sea = n_service × 1,15^(1/3)</code>.</li>
+<li>Sistem poros: line shaft, thrust bearing, stern tube, propeller shaft, bantalan; thrust bearing menyalurkan dorong ke lambung.</li>
+<li>Diameter poros: <code>d = (16Q/(π·τ_allow))^(1/3)</code>; τ_allow konservatif 30-40 MPa; diameter akhir ikut aturan kelas.</li>
+<li>Diameter baling-baling: <code>D = (T/(K_T·ρ·n²))^(1/4)</code>, iteratif dengan <code>J</code>; pitch dari <code>K_Q</code> dan <code>P/D</code> seri B.</li>
+<li>Kavitasi dicegah dengan luas blade: <code>Ae/A0 ≥ (1,3+0,3Z)T/((p0−pv)D²) + k</code> (Keller).</li>
+</ul>
+<hr>
+<h2 class="sec">11. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">12. Core: Efisiensi Propulsi Keseluruhan (OCP, ETL)</h2>
+<h3 class="subsec"><span class="h3num">12.1</span> Intuisi</h3>
+<p>Mesin mengeluarkan daya poros; sebagian hilang di poros, sebagian di baling-baling, sebagian lagi karena interaksi lambung. Yang benar-benar berguna hanyalah daya yang mendorong kapal maju melawan hambatan, yaitu <code>P_E</code>. Pertanyaan sederhananya: dari tiap kilowatt yang keluar mesin, berapa yang jadi dorong berguna? Satu angka tunggal yang merangkum seluruh kerugian itu adalah <strong>OCP</strong> (overall propulsive coefficient, koefisien propulsi keseluruhan), dan faktor kebalikannya untuk sisi poros adalah <strong>ETL</strong>.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> Teori</h3>
+<p>Rantai daya punya empat batu loncatan, dari besar ke kecil:</p>
+<figure class="formula"><pre><code>P_S (shaft, keluar mesin)  →  P_D (delivered, di baling-baling)  →  P_T (thrust)  →  P_E (efektif)
+</code></pre></figure>
+<p>Tiap loncatan punya efisiensinya sendiri: <code>η_S</code> (poros), <code>η_o</code> (baling-baling air terbuka), <code>η_R</code> (rotative relative, beda air terbuka vs di belakang lambung), dan <code>η_H</code> (lambung, dari wake dan deduksi dorong). Mengalikan semuanya memberi satu angka dari mesin ke dorong berguna. Karena tiap faktor ≤ 1 kecuali <code>η_H</code> yang bisa sedikit di atas 1, hasil kalinya selalu di bawah 1 pada kapal normal. <code>P_E</code> jauh lebih kecil dari <code>P_S</code>, dan <code>OCP</code> mengukur seberapa jauh.</p>
+<h3 class="subsec"><span class="h3num">12.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>P_E  = P_S × η_S × η_o × η_R × η_H
+OCP  = P_E / P_S = η_S × η_o × η_R × η_H      (koefisien propulsi keseluruhan)
+ETL  = P_S / P_D = 1 / η_S                     (faktor kerugian transmisi poros)
+P_D  = P_S × η_S
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>P_S</code> daya poros (kW), <code>P_D</code> daya terkirim ke baling-baling (kW), <code>P_E</code> daya efektif (kW), <code>OCP</code> tanpa satuan, <code>ETL</code> tanpa satuan (≥ 1). <code>ETL</code> bukan efisiensi melainkan <strong>faktor kerugian</strong>: <code>P_D</code> dikali <code>ETL</code> memberi <code>P_S</code> yang dibutuhkan.</p>
+<h3 class="subsec"><span class="h3num">12.4</span> Contoh hitung (kapal contoh)</h3>
+<p>Kapal contoh: <code>P_S = 1.214,2 kW</code>, <code>P_D = 1.189,9 kW</code>, <code>η_S = 0,98</code>, <code>η_o = 0,55</code>, <code>η_R = 1,00</code>, <code>η_H = 1,186</code>.</p>
+<p><strong>OCP:</strong></p>
+<figure class="formula"><pre><code>OCP = 0,98 × 0,55 × 1,00 × 1,186 = 0,639
+</code></pre></figure>
+<p>Daya efektif yang diperoleh:</p>
+<figure class="formula"><pre><code>P_E = P_S × OCP = 1.214,2 × 0,639 = 776,0 kW
+</code></pre></figure>
+<p>Cocok dengan <code>P_E = 776,0 kW</code> dari Ship Resistance.</p>
+<p><strong>ETL:</strong></p>
+<figure class="formula"><pre><code>ETL = 1 / η_S = 1 / 0,98 = 1,0204
+P_D = P_S / ETL = 1.214,2 / 1,0204 = 1.189,9 kW
+</code></pre></figure>
+<p><code>OCP = 0,639</code> berarti hanya <strong>63,9%</strong> daya poros yang berguna mendorong kapal; sisanya 36,1% hilang di poros, baling-baling, dan interaksi lambung. <code>ETL = 1,0204</code> berarti kerugian di poros sekitar 2%.</p>
+<h3 class="subsec"><span class="h3num">12.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Mencampur <code>P_D</code> dan <code>P_S</code>.</strong> <code>P_S</code> adalah daya poros keluar mesin; <code>P_D</code> adalah daya yang sampai ke baling-baling setelah rugi poros. Selisihnya <code>η_S</code>.</li>
+<li><strong>Mengabaikan <code>η_S</code>.</strong> Bila poros dianggap sempurna (<code>η_S = 1</code>), <code>OCP</code> menjadi <code>P_E/P_D = 0,651</code>, bukan <code>P_E/P_S = 0,639</code>. Definisi OCP di modul ini memakai <code>P_S</code>.</li>
+<li><strong>Memakai hanya <code>η_o</code>.</strong> OCP mencakup baling-baling, lambung, dan poros sekaligus, bukan hanya efisiensi air terbuka.</li>
+<li><strong>Menganggap OCP bisa melebihi 1.</strong> <code>η_H &gt; 1</code> tidak otomatis membuat OCP &gt; 1; hasil kali seluruh efisiensi tetap di bawah 1 untuk kapal displacement normal.</li>
+<li><strong>Memakai <code>ETL</code> sebagai pengali ke arah salah.</strong> <code>ETL</code> mengubah <code>P_D</code> menjadi <code>P_S</code> (ke atas), bukan sebaliknya.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">12.6</span> Limitasi</h3>
+<ul>
+<li>Seluruh angka <code>η</code> di modul ini berlabel "asumsi"; OCP hasilnya adalah perkiraan desain, bukan pengukuran.</li>
+<li>OCP berubah terhadap kecepatan, sarat, dan kondisi laut; satu angka hanya berlaku pada titik desain.</li>
+<li><code>η_R</code> sering menghampiri 1 dan kadang diabaikan, tetapi pada bentuk buritan tertentu bisa menyimpang beberapa persen.</li>
+<li>OCP desain tidak menggantikan verifikasi konsumsi bahan bakar lewat <strong>sea trial</strong> (acuan ISO 15016); koreksi cuaca dan sarat dilakukan di sana.</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (LBP 120 m, V 10,79 kn) melanjutkan data Ship Resistance (NAV-08) dan Ship Propulsion I (NAV-09 bagian I): P_D = 1.189,9 kW, P_S = 1.214,2 kW, T = 168,4 kN. Nilai K_T 0,18, K_Q 0,026, P/D 0,85, n 120 rpm, rasio gear 7,0, MCR 1.800 kW @ 900 rpm, τ_allow 30 MPa, dan z_p 4,0 m diberi label "asumsi". Kapal ini bukan spesifikasi kapal nyata. Untuk desain sebenarnya, pakai diagram seri B Wageningen dan aturan IACS.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

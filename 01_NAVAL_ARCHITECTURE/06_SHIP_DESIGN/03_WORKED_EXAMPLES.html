@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP DESIGN PROCESS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>CONTOH PENGERJAAN - SHIP DESIGN PROCESS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; CONTOH PENGERJAAN - </span><span>NAV-13</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP DESIGN PROCESS</h1>
+<p>Tiga contoh berikut dikerjakan langkah demi langkah. Format setiap langkah: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>. Setiap langkah diakhiri pemeriksaan (cek) sederhana.</p>
+<p>Kerjakan setelah membaca §5 sampai §8 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: USNA EN400 (hidrostatika, stabilitas, design spiral), OpenNAOE (dimensi dan koefisien bentuk), Watson <em>Practical Ship Design</em> (metode preliminer). Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Ketiga contoh memakai satu rancangan hipotetis yang sama: bulk carrier, DWT 30.000 t, kecepatan dinas 14,0 knot, sarat 10,0 m. Nilai yang diasumsikan diberi label. Ini latihan metode preliminer, bukan spesifikasi kapal nyata.</p></blockquote>
+<p><strong>Rancangan acuan (dihasilkan di Contoh A, dipakai di Contoh B dan C):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Simbol</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang antara tegak</td>
+<td>L</td>
+<td>169</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Lebar moulded</td>
+<td>B</td>
+<td>26,0</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Sarat</td>
+<td>T</td>
+<td>10,0</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Koefisien blok</td>
+<td>Cb</td>
+<td>0,80</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Volume displacement</td>
+<td>∇</td>
+<td>35.152</td>
+<td>m³</td>
+</tr>
+<tr>
+<td>Displacement massa</td>
+<td>Δ</td>
+<td>36.031</td>
+<td>t</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">Contoh A - Memilih Cb dan Menetapkan Dimensi Utama</h2>
+<p><strong>Melatih:</strong> §5 (Cb dari jenis kapal dan Fn) dan §6 (dimensi dari volume).</p>
+<h3 class="subsec">Soal</h3>
+<p>Requirement bulk carrier:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kapasitas muatan (DWT)</td>
+<td>30.000</td>
+<td>t</td>
+</tr>
+<tr>
+<td>Kecepatan dinas (V)</td>
+<td>14,0</td>
+<td>knot</td>
+</tr>
+<tr>
+<td>Sarat maksimum (T)</td>
+<td>10,0</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Massa jenis air laut (ρ)</td>
+<td>1,025</td>
+<td>t/m³</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong> displacement, Cb, dan dimensi L, B, T.</p>
+<h3 class="subsec">Langkah 1: Displacement dari DWT dan lightweight</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Δ = DWT + LW</code></p>
+<p>Lightweight diesimasi dengan rasio LW/DWT. Untuk bulk carrier, rasio tipikal 0,18-0,25 (asumsi).</p>
+<figure class="formula"><pre><code>LW = 0,20 × DWT = 0,20 × 30.000 = 6.000 t
+Δ  = 30.000 + 6.000 = 36.000 t
+</code></pre></figure>
+<p><strong>Hasil:</strong> target <code>Δ = 36.000 t</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> lightweight 6.000 t wajar untuk bulk carrier 30.000 DWT (fraksi 0,20).</p></blockquote>
+<h3 class="subsec">Langkah 2: Volume displacement</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>∇ = Δ / ρ</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>∇ = 36.000 / 1,025
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>∇ = 35.122 m³</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> t / (t/m³) = m³. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Pilih koefisien blok (Cb)</h3>
+<p class="lead-in"><strong>Rumus angka Froude:</strong> <code>Fn = V / √(g × L)</code></p>
+<p>Panjang belum diketahui, jadi Fn diperkirakan awal dengan panjang kasar (L ≈ 169 m dari Langkah 4). Kecepatan dalam m/s:</p>
+<figure class="formula"><pre><code>V = 14,0 × 0,514444 = 7,202 m/s
+√(g × L) = √(9,81 × 169) = √1.657,89 = 40,72 m/s
+Fn = 7,202 / 40,72
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Fn = 0,177</code></p>
+<p>Fn &lt; 0,20 berarti kapal lambat (rezim tanker/bulk carrier besar). Dari tabel §5.2, Cb dipilih pada rentang 0,80-0,87. Ambil <strong>Cb = 0,80</strong>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> Cb 0,80 konsisten dengan Fn 0,177 dan dengan rentang bulk carrier (0,75-0,82) di NAV-02. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Dimensi utama dari volume</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>L × B × T = ∇ / Cb</code></p>
+<p>Sarat T sudah diikat requirement (10,0 m). Maka:</p>
+<figure class="formula"><pre><code>L × B = ∇ / (Cb × T) = 35.122 / (0,80 × 10,0)
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>L × B = 4.390,3 m²</code></p>
+<p>Ambil rasio <code>L/B = 6,5</code> (dalam rentang bulk carrier 6,0-7,0):</p>
+<figure class="formula"><pre><code>B = L / 6,5
+L × (L/6,5) = 4.390,3
+L² = 4.390,3 × 6,5 = 28.536,7
+L  = √28.536,7 = 168,9 m
+B  = 168,9 / 6,5  = 26,0 m
+</code></pre></figure>
+<p>Dibulatkan: <strong>L = 169 m, B = 26,0 m, T = 10,0 m</strong>.</p>
+<blockquote class="quote"><p><strong>Cek rasio:</strong> L/B = 169/26,0 = 6,50; B/T = 26,0/10,0 = 2,60; keduanya di dalam rentang bulk carrier. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 5: Periksa kembali displacement yang dicapai</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>∇ = Cb × L × B × T</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>∇ = 0,80 × 169 × 26,0 × 10,0 = 0,80 × 43.940
+∇ = 35.152 m³
+Δ = 35.152 × 1,025 = 36.031 t
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>∇ = 35.152 m³</code>, <code>Δ = 36.031 t</code></p>
+<blockquote class="quote"><p><strong>Cek selisih:</strong> target Δ 36.000 t, tercapai 36.031 t, selisih 31 t (0,09%). Selisih kecil ini diserap oleh penyesuaian sarat atau muatan pada putaran berikutnya. Wajar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Requirement (DWT, kecepatan, sarat) mengunci displacement dan Cb, sehingga dimensi utama tidak unik sampai rasio L/B dipilih. Rasio itulah keputusan perancang pada putaran ini.</li>
+<li>L 169 m berasal dari pilihan L/B = 6,5. Bila rasio diubah menjadi 6,0, L dan B akan berbeda, tetapi volume tetap sama. Perubahan rasio mengubah hambatan dan kekuatan memanjang, jadi pilihannya punya konsekuensi teknis (dibahas di modul lanjutan).</li>
+<li>Sarat T tetap 10,0 m karena diikat requirement; freeboard dan tinggi D diatur ICLL (diperiksa terpisah).</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Estimasi Daya Mesin</h2>
+<p><strong>Melatih:</strong> §7 (Admiralty coefficient, sea margin, engine margin).</p>
+<h3 class="subsec">Soal</h3>
+<p>Rancangan Contoh A: <code>Δ = 36.031 t</code>, <code>V = 14,0 knot</code>. Ambil Admiralty coefficient tipikal untuk kapal kargo lambat <code>Ca = 450</code> (daya dalam shp).</p>
+<p><strong>Ditanya:</strong> daya servis, daya terpasang (MCR), dan daya mesin yang dipilih.</p>
+<h3 class="subsec">Langkah 1: Daya poros servis (Admiralty)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>P = (Δ^(2/3) × V³) / Ca</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Δ^(2/3) = 36.031^(2/3) = 1.091
+V³ = 14,0³ = 2.744
+P = (1.091 × 2.744) / 450 = 2.993.430 / 450
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P_servis = 6.652 shp</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> Δ^(2/3) ≈ 1.091 (akar pangkat tiga 36.031 ≈ 33,03, lalu dikuadratkan). 33,03² = 1.090,9. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Konversi ke kilowatt</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>P (kW) = P (shp) × 0,7355</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>P_servis = 6.652 × 0,7355
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P_servis = 4.893 kW ≈ 4.890 kW</code></p>
+<h3 class="subsec">Langkah 3: Daya terpasang (MCR) dengan margin</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>P_MCR = P_servis × (1 + sea margin) × (1 + engine margin)</code></p>
+<p>Sea margin 15% dan engine margin 10% (nilai tipikal):</p>
+<figure class="formula"><pre><code>Faktor = 1,15 × 1,10 = 1,265
+P_MCR = 4.893 × 1,265
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P_MCR = 6.189 kW ≈ 6.190 kW</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> tanpa margin, daya hanya 4.890 kW. Setelah margin, naik 26,5% menjadi 6.190 kW. Wajar; margin menutup cuaca dan degradasi.</p></blockquote>
+<h3 class="subsec">Langkah 4: Pilih mesin dari daftar</h3>
+<p>Daya MCR yang dibutuhkan ≈ 6.190 kW. Dipilih mesin diesel putaran rendah dua langkah, enam silinder, dengan MCR sedikit di atas 6.190 kW (mis. 6.300 kW pada rating terpilih), agar mesin bekerja di bawah MCR maksimumnya.</p>
+<blockquote class="quote"><p><strong>Cek konsistensi (daya jenis):</strong> <code>6.300 kW / 30.000 t DWT = 0,21 kW/t DWT</code>, berada dalam rentang tipikal bulk carrier (0,18-0,22 kW/t). Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Estimasi Admiralty memberi titik awal cepat, tetapi tidak akurat: konstanta Ca bergantung pada bentuk lambung, yang justru sedang dirancang. Modul Ship Resistance menggantinya dengan perhitungan hambatan dari koefisien bentuk, dan modul Ship Propulsion menghubungkannya ke efisiensi propeller.</li>
+<li>Margin bukan pemborosan. Fouling lambung dan baling-baling menaikkan daya yang dibutuhkan 10-20% dalam setahun, sebelum dok berikutnya. Tanpa sea margin, kapal kehilangan kecepatan dinas di akhir siklus dok.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Pemeriksaan Berat, Stabilitas, dan Trim</h2>
+<p><strong>Melatih:</strong> §8 (keseimbangan berat, KG, GM, GZ, trim).</p>
+<h3 class="subsec">Soal</h3>
+<p>Rancangan Contoh A pada kondisi sarat penuh (<code>Δ ≈ 36.000 t</code>, <code>T = 10,0 m</code>, <code>L = 169 m</code>, <code>B = 26,0 m</code>, <code>Cb = 0,80</code>, <code>∇ = 35.152 m³</code>). Asumsi bentuk: <code>Cw = 0,85</code>. Midshipline berada pada 84,5 m dari AP.</p>
+<p><strong>Ditanya:</strong> tabel berat, KG, LCG, GM, GZ(30°), dan trim.</p>
+<h3 class="subsec">Langkah 1: Tabel berat (weight schedule)</h3>
+<p>DWT 30.000 t terdiri atas muatan (cargo), bahan bakar, air, dan bekal. Muatan = 30.000 − 1.200 − 300 = 28.500 t. VCG dan LCG tiap komponen <strong>diasumsikan wajar</strong> untuk bulk carrier sarat penuh.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>w (t)</th>
+<th>VCG (m)</th>
+<th>Momen vertikal (t·m)</th>
+<th>LCG (m dari AP)</th>
+<th>Momen memanjang (t·m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lightship</td>
+<td>6.000</td>
+<td>8,00</td>
+<td>48.000</td>
+<td>84,5</td>
+<td>507.000</td>
+</tr>
+<tr>
+<td>Muatan curah</td>
+<td>28.500</td>
+<td>10,50</td>
+<td>299.250</td>
+<td>84,5</td>
+<td>2.408.250</td>
+</tr>
+<tr>
+<td>Bahan bakar &amp; diesel oil</td>
+<td>1.200</td>
+<td>1,00</td>
+<td>1.200</td>
+<td>30,0</td>
+<td>36.000</td>
+</tr>
+<tr>
+<td>Air tawar &amp; bekal</td>
+<td>300</td>
+<td>3,00</td>
+<td>900</td>
+<td>25,0</td>
+<td>7.500</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>36.000</strong></td>
+<td></td>
+<td><strong>349.350</strong></td>
+<td></td>
+<td><strong>2.958.750</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="quote"><p><strong>Cek:</strong> Σw = 36.000 t = displacement target. Sesuai. Σmomen vertikal = 48.000 + 299.250 + 1.200 + 900 = 349.350 t·m.</p></blockquote>
+<h3 class="subsec">Langkah 2: KG dan LCG</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>KG = Σ(w·VCG)/Δ</code> dan <code>LCG = Σ(w·LCG)/Δ</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>KG  = 349.350 / 36.000 = 9,704 m
+LCG = 2.958.750 / 36.000 = 82,19 m dari AP
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>KG = 9,70 m</code>, <code>LCG = 82,19 m dari AP</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> LCG 82,19 m; midstrip 84,5 m, jadi LCG berada 2,31 m di belakang midship. Wajar untuk bulk carrier (bahan bakar dan mesin di buritan menarik LCG ke belakang).</p></blockquote>
+<h3 class="subsec">Langkah 3: Stabilitas awal (KB, BM, KM, GM)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>KB ≈ (T/3)×(2,5 − Cb/Cw)</code>, <code>BM = IT/∇</code> dengan <code>IT = Cw·L·B³/12</code>.</p>
+<p><strong>Substitusi KB:</strong></p>
+<figure class="formula"><pre><code>Cb/Cw = 0,80/0,85 = 0,941
+KB = (10,0/3) × (2,5 − 0,941) = 3,333 × 1,559
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>KB = 5,20 m</code></p>
+<p><strong>Substitusi BM:</strong></p>
+<figure class="formula"><pre><code>IT = 0,85 × 169 × 26,0³ / 12 = 0,85 × 169 × 17.576 / 12 = 210.400 m⁴
+BM = 210.400 / 35.152 = 5,99 m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>BM = 5,99 m</code></p>
+<figure class="formula"><pre><code>KM = KB + BM = 5,20 + 5,99 = 11,18 m
+GM = KM − KG = 11,18 − 9,70
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>GM = 1,48 m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> GM 1,48 m &gt; 0,15 m (ambang IMO). Positif, kapal stabil pada sudut kecil. Untuk bulk carrier sarat penuh, GM 1-2 m wajar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Lengan penegak GZ pada 30°</h3>
+<p class="lead-in"><strong>Rumus (wall-sided):</strong> <code>GZ ≈ sin θ × (GM + ½ × BM × tan² θ)</code></p>
+<p><strong>Substitusi (θ = 30°, sin 30° = 0,5000, tan 30° = 0,5774, tan² = 0,3333):</strong></p>
+<figure class="formula"><pre><code>½ × BM × tan²θ = 0,5 × 5,99 × 0,3333 = 0,998 m
+GZ(30°) = 0,5000 × (1,48 + 0,998) = 0,5000 × 2,478
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>GZ(30°) = 1,24 m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> GZ(30°) = 1,24 m &gt; 0,20 m (ambang IMO). Benar. Nilai ini estimasi wall-sided; kurva GZ eksak dibaca dari kurva silang (NAV-12).</p></blockquote>
+<h3 class="subsec">Langkah 5: Trim</h3>
+<p>LCB rancangan diambil <code>82,0 m dari AP</code> (asumsi bentuk: 1,48% L di belakang midship). Maka LCG (82,19 m) berada <code>δ = 0,19 m</code> di belakang LCB.</p>
+<p class="lead-in"><strong>Rumus MCT1cm:</strong> <code>MCT1cm = Δ·GML/(100·L)</code>, dengan <code>GML = KB + BML − KG</code> dan <code>BML = IL/∇</code>, <code>IL = Cw·B·L³/12</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><p class="lead-in"><code>IL  = 0,85 × 26,0 × 169³ / 12 = 8.889.400 m⁴
+BML = 8.889.400 / 35.152 = 252,9 m
+GML = 5,20 + 252,9 − 9,70 = 248,4 m
+MCT1cm = (36.000 × 248,4) / (100 × 169) = 8.942.400 / 16.900
+MCT1cm = 529 t·m/cm
+</code></pre></figure>
+<p><strong>Rumus trim:</strong> <code>Trim = (Δ × δ) / MCT1cm</code></p>
+<figure class="formula"><pre><code>Trim = (36.000 × 0,19) / 529 = 6.840 / 529
+Trim = 12,9 cm
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Trim = 12,9 cm ≈ 13 cm</code> (buritan turun, karena LCG di belakang LCB)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> trim 13 cm sangat kecil. Rancangan hampir even keel. Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Keseimbangan berat dan momen terpenuhi: Σw = Δ, KG = 9,70 m, GM = 1,48 m (stabil), GZ(30°) = 1,24 m (lulus ambang IMO), trim 13 cm (hampir even keel).</li>
+<li>Hasil ini adalah pemeriksaan <strong>satu kondisi pemuatan</strong> (sarat penuh, homogen). Kapal nyata diperiksa pada banyak kondisi (ballast, part load, muatan berat di atas). Kondisi ballast sering punya GM lebih besar tetapi trim lebih sulit.</li>
+<li>Seluruh angka preliminary ini memakai asumsi (Cw, LCB, VCG komponen). Untuk desain sebenarnya, GM dan GZ diambil dari kurva silang dan tabel hidrostatik kapal sungguhan.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Rumus kunci</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Dimensi utama</td>
+<td><code>Δ=DWT+LW</code>, <code>∇=Δ/ρ</code>, <code>Fn=V/√(gL)</code>, <code>L·B·T=∇/Cb</code></td>
+<td>Cb=0,80; Fn=0,177; L=169 m; B=26,0 m; T=10,0 m; ∇=35.152 m³; Δ=36.031 t</td>
+</tr>
+<tr>
+<td>B. Daya mesin</td>
+<td><code>P=Δ^(2/3)V³/Ca</code>, margin daya</td>
+<td>P_servis=4.893 kW; P_MCR=6.189 kW; mesin ≈ 6.300 kW</td>
+</tr>
+<tr>
+<td>C. Berat &amp; stabilitas</td>
+<td><code>KG=Σwz/Δ</code>, <code>GM=KB+BM−KG</code>, GZ wall-sided, <code>Trim=Δδ/MCT</code></td>
+<td>KG=9,70 m; GM=1,48 m; GZ(30°)=1,24 m; trim=12,9 cm</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Nilai lightweight, Cw, Ca, LCB, dan VCG komponen adalah asumsi wajar untuk latihan, bukan hasil pengukuran kapal sungguhan.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

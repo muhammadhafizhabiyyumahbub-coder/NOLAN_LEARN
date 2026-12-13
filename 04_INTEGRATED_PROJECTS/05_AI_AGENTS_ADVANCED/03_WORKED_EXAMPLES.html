@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: AI AGENTS LANJUTAN</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>CONTOH PENGERJAAN: AI AGENTS LANJUTAN</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; CONTOH PENGERJAAN: A</span><span>IP-05</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: AI AGENTS LANJUTAN</h1>
+<p>Lima contoh berikut memakai kapal contoh dari <code>06_SHIP_DESIGN</code>: bulk carrier hipotetis L 169 m, B 26 m, T 10 m, Cb 0,80, Cw 0,85, KG 9,5 m, V 6,5 m/s. Angka berasal dari eksekusi nyata Python 3.13 dengan pustaka standar.</p>
+<hr>
+<h2 class="sec">Contoh A: Trace ReAct Lengkap</h2>
+<p><strong>Tujuan:</strong> menjalankan satu tugas dari awal sampai laporan, menghitung setiap angka, dan memeriksa trace.</p>
+<p><strong>Pertanyaan:</strong> "Tanker 6,5 m/s, L 169 m, B 26 m, T 10 m, Cb 0,80, KG 9,5 m. Displacement dan GM?"</p>
+<p><strong>Langkah 1. Fn.</strong></p>
+<figure class="formula formula--data"><pre><code>Fn = V / akar(g L)
+   = 6,5 / akar(9,81 x 169)
+   = 6,5 / 40,7174
+   = 0,1596
+</code></pre></figure>
+<p><strong>Langkah 2. Volume dan displacement.</strong></p>
+<figure class="formula formula--data"><pre><code>nabla = Cb L B T
+      = 0,80 x 169 x 26 x 10
+      = 0,80 x 43.940
+      = 35.152 m3
+
+Delta = nabla x rho
+      = 35.152 x 1,025
+      = 36.030,8 t
+</code></pre></figure>
+<p><strong>Langkah 3. KB dengan Morrish.</strong></p>
+<figure class="formula formula--data"><pre><code>Cb/Cw = 0,80 / 0,85 = 0,9412
+2,5 - 0,9412 = 1,5588
+KB = (10/3) x 1,5588 = 5,196 m
+</code></pre></figure>
+<p><strong>Langkah 4. BM.</strong></p>
+<figure class="formula formula--data"><pre><code>B^3 = 26^3 = 17.576 m3
+IT  = Cw L B^3 / 12
+    = 0,85 x 169 x 17.576 / 12
+    = 143,65 x 17.576 / 12
+    = 2.524.783,4 / 12
+    = 210.399,4 m4
+
+BM = IT / nabla
+   = 210.399,4 / 35.152
+   = 5,985 m
+</code></pre></figure>
+<p><strong>Langkah 5. GM.</strong></p>
+<figure class="formula formula--data"><pre><code>GM = KB + BM - KG
+   = 5,196 + 5,985 - 9,5
+   = 1,681 m
+</code></pre></figure>
+<p><strong>Langkah 6. Trace.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Jenis</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>thought</td>
+<td>butuh Fn lebih dulu</td>
+</tr>
+<tr>
+<td>2</td>
+<td>action</td>
+<td><code>hitung_froude(6.5, 169)</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>observation</td>
+<td>0,1596</td>
+</tr>
+<tr>
+<td>4</td>
+<td>thought</td>
+<td>Fn &lt; 0,20, Cb 0,80-0,87 wajar, lanjut hidrostatika</td>
+</tr>
+<tr>
+<td>5</td>
+<td>action</td>
+<td><code>hidrostatika(169, 26, 10, 0.80, 0.85, 9.5)</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>observation</td>
+<td>nabla 35.152, Delta 36.030,8, GM 1,681</td>
+</tr>
+<tr>
+<td>7</td>
+<td>thought</td>
+<td>GM &gt; 0,15, cukup, susun laporan</td>
+</tr>
+<tr>
+<td>8</td>
+<td>final</td>
+<td>laporan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>bulk {'vol': 35152.0, 'disp': 36030.8, 'kb': 5.196, 'it': 210399.367, 'bm': 5.985, 'gm': 1.681}
+</code></pre></figure>
+<p>Nilai <code>it</code> penuh adalah 210.399,367 m4. Dibulatkan tiga desimal menjadi 210.399,367.</p>
+<p><strong>Interpretasi.</strong> Delapan langkah, dua panggilan alat, satu putusan. Bila urutannya selalu begini, satu fungsi <code>laporan(169, 26, 10, 0.80, 0.85, 9.5, 6.5)</code> menghasilkan jawaban yang sama dalam satu langkah. Agent dipakai di sini untuk memperlihatkan kontrak, bukan karena tugasnya membutuhkan pemilihan langkah.</p>
+<hr>
+<h2 class="sec">Contoh B: Validasi Alat Menolak Argumen Salah</h2>
+<p><strong>Tujuan:</strong> membuktikan bahwa batas schema bekerja di kode.</p>
+<p><strong>Kasus uji:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kasus</th>
+<th>Argumen</th>
+<th>Harapan</th>
+<th>Hasil nyata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>L 169, B 26, T 10, Cb 0,80, Cw 0,85, KG 9,5</td>
+<td>diterima</td>
+<td>diterima</td>
+</tr>
+<tr>
+<td>Cb terlalu besar</td>
+<td>Cb 1,20</td>
+<td>ditolak</td>
+<td>"Cb di luar 0,3..0,95"</td>
+</tr>
+<tr>
+<td>Lebar negatif</td>
+<td>B -26</td>
+<td>ditolak</td>
+<td>"B di luar 1..100 m"</td>
+</tr>
+<tr>
+<td>Sarat nol</td>
+<td>T 0</td>
+<td>ditolak</td>
+<td>"T di luar 0,5..40 m"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kode:</strong></p>
+<figure class="formula formula--data"><pre><code>def validate(L, B, T, Cb, Cw, KG):
+    if not (1 &lt;= L &lt;= 500):
+        raise ValueError(&quot;L di luar 1..500 m&quot;)
+    if not (1 &lt;= B &lt;= 100):
+        raise ValueError(&quot;B di luar 1..100 m&quot;)
+    if not (0.5 &lt;= T &lt;= 40):
+        raise ValueError(&quot;T di luar 0,5..40 m&quot;)
+    if not (0.3 &lt;= Cb &lt;= 0.95):
+        raise ValueError(&quot;Cb di luar 0,3..0,95&quot;)
+    if not (0.4 &lt;= Cw &lt;= 1.0):
+        raise ValueError(&quot;Cw di luar 0,4..1,0&quot;)
+    if not (0 &lt;= KG &lt;= 40):
+        raise ValueError(&quot;KG di luar 0..40 m&quot;)
+    return True
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>valid cases 2 /2
+reject Cb 1.2: Cb di luar 0,3..0,95
+reject B -26: B di luar 1..100 m
+</code></pre></figure>
+<p><strong>Mengapa Cb 1,2 berbahaya.</strong> Cb adalah volume dibagi balok L B T. Nilai di atas 1 berarti volume melebihi balok yang membungkus kapal, yang mustahil. Alat tanpa validasi akan menghitung 0,80 menjadi 1,20 dan melaporkan displacement 54.046 t, naik 50 persen, tanpa satu pun peringatan.</p>
+<p><strong>Batas.</strong> Batas nilai di sini adalah batas kewajaran teknik, bukan batas fisika. <code>Cb = 0,94</code> lolos validasi walau untuk tanker lambat pun itu sangat penuh. Validasi mencegah kesalahan besar, bukan menjamin desain masuk akal.</p>
+<hr>
+<h2 class="sec">Contoh C: State Graph dengan Runner Mini</h2>
+<p><strong>Tujuan:</strong> mengeksekusi graph empat node tanpa framework dan memeriksa state akhir.</p>
+<p><strong>Graph:</strong></p>
+<figure class="formula"><pre><code>froude -&gt; hydro -&gt; stability -&gt; report -&gt; END
+</code></pre></figure>
+<p><strong>State awal:</strong></p>
+<figure class="formula"><pre><code>state = {&quot;V&quot;: 6.5, &quot;L&quot;: 169, &quot;B&quot;: 26, &quot;T&quot;: 10, &quot;Cb&quot;: 0.80, &quot;Cw&quot;: 0.85, &quot;KG&quot;: 9.5}
+</code></pre></figure>
+<p><strong>Runner:</strong></p>
+<figure class="formula formula--data"><pre><code>def run_graph(nodes, edges, state, entry=&quot;froude&quot;, max_steps=10):
+    trace = []
+    cur = entry
+    for _ in range(max_steps):
+        if cur == &quot;END&quot;:
+            return state, trace
+        state.update(nodes[cur](state))
+        trace.append(cur)
+        cur = edges[cur]
+    raise RuntimeError(&quot;batas langkah graph terlampaui&quot;)
+</code></pre></figure>
+<p><strong>Node:</strong></p>
+<figure class="formula formula--data"><pre><code>def node_froude(s):
+    return {&quot;froude&quot;: s[&quot;V&quot;] / (9.81 * s[&quot;L&quot;]) ** 0.5}
+
+def node_hydro(s):
+    vol = s[&quot;Cb&quot;] * s[&quot;L&quot;] * s[&quot;B&quot;] * s[&quot;T&quot;]
+    kb = (s[&quot;T&quot;] / 3) * (2.5 - s[&quot;Cb&quot;] / s[&quot;Cw&quot;])
+    it = s[&quot;Cw&quot;] * s[&quot;L&quot;] * s[&quot;B&quot;] ** 3 / 12
+    return {&quot;vol&quot;: vol, &quot;disp&quot;: vol * 1.025, &quot;kb&quot;: kb, &quot;bm&quot;: it / vol,
+            &quot;gm&quot;: kb + it / vol - s[&quot;KG&quot;]}
+
+def node_stability(s):
+    return {&quot;verdict&quot;: &quot;lulus&quot; if s[&quot;gm&quot;] &gt;= 0.15 else &quot;revisi&quot;}
+
+def node_report(s):
+    return {&quot;report&quot;: f&quot;nabla {s['vol']:.0f} m3, Delta {s['disp']:.1f} t, GM {s['gm']:.3f} m&quot;}
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>['froude', 'hydro', 'stability', 'report']
+froude 0.1596
+vol 35152.0
+disp 36030.8
+kb 5.1961
+bm 5.9854
+gm 1.6815
+verdict lulus
+nabla 35152 m3, Delta 36030.8 t, GM 1.681 m | keys 15
+</code></pre></figure>
+<p><strong>Graph yang sama untuk container</strong> (L 200, B 32, T 11, Cb 0,65, Cw 0,80, KG 15, V 8):</p>
+<figure class="formula"><pre><code>container trace ['froude', 'hydro', 'stability', 'report']
+Fn 0.1806 | vol 45760 | disp 46904.0 | KB 6.188 | BM 9.548 | GM 0.735 | lulus
+</code></pre></figure>
+<p><strong>Batas langkah bekerja.</strong> Bila edge <code>hydro</code> dikembalikan ke <code>froude</code> dan <code>max_steps=3</code>, runner melempar <code>RuntimeError("batas langkah graph terlampaui")</code>. Tanpa batas, siklus itu berjalan selamanya.</p>
+<p><strong>Interpretasi.</strong> Runner mini memperlihatkan kontrak: node membaca state, mengembalikan perubahan, edge menentukan node berikut. Framework menambahkan persistensi, paralelisasi, dan streaming; kontraknya tetap.</p>
+<p><strong>Batas.</strong> Runner mini tidak punya checkpoint, retry, atau kondisi edge bersyarat yang kompleks. Untuk produksi, pakai LangGraph.</p>
+<hr>
+<h2 class="sec">Contoh D: Pipeline versus Supervisor</h2>
+<p><strong>Tujuan:</strong> menghitung biaya dua pola koordinasi.</p>
+<p><strong>Pipeline (dipakai modul):</strong></p>
+<figure class="formula"><pre><code>froude -&gt; hydro -&gt; stability -&gt; report
+</code></pre></figure>
+<p>Empat node, empat panggilan. Bila tiap node memanggil model sekali dan satu panggilan 1,2 detik, total 4,8 detik.</p>
+<p><strong>Supervisor:</strong></p>
+<figure class="formula"><pre><code>supervisor -&gt; hydro -&gt; supervisor -&gt; stability -&gt; supervisor -&gt; report
+</code></pre></figure>
+<p>Tiga keputusan supervisor ditambah tiga worker berarti enam panggilan. Pada asumsi 1,2 detik per panggilan, total 7,2 detik, 50 persen lebih lambat.</p>
+<p><strong>Kapan supervisor menang.</strong> Bila urutan berubah menurut hasil. Contoh: GM di bawah 0,15 m harus memicu revisi KG atau pengurangan muatan, dan supervisor memilih worker revisi. Pipeline tetap dapat menangani ini dengan edge bersyarat; supervisor baru diperlukan bila pilihan revisinya banyak dan tidak dapat ditulis sebagai aturan.</p>
+<p><strong>Kesimpulan.</strong> Supervisor bukan tanda kematangan sistem. Supervisor adalah biaya yang dibayar untuk fleksibilitas pemilihan. Bila aturan pemilihan dapat ditulis, tulis aturannya.</p>
+<div class="callout callout--catatan"><strong>Catatan angka.</strong> Asumsi 1,2 detik per panggilan adalah ilustrasi, bukan hasil pengukuran. Modul ini tidak memanggil model.</div>
+<hr>
+<h2 class="sec">Contoh E: Memori dan Evaluasi Agent</h2>
+<p><strong>Tujuan:</strong> menghitung anggaran token memori dan metrik evaluasi lima tugas.</p>
+<h3 class="subsec">Memori</h3>
+<figure class="formula formula--data"><pre><code>system prompt     : 1.200 token
+riwayat 6 pesan   : 2.550 token
+total             : 3.750 token
+rata-rata pesan   : 425 token
+</code></pre></figure>
+<p>Context window 8.000 token, keluaran dicadangkan 1.000 token:</p>
+<figure class="formula"><pre><code>riwayat tersedia = 8.000 - 1.000 - 1.200 = 5.800 token
+maksimum pesan   = 5.800 / 425 = 13,6 -&gt; 13
+</code></pre></figure>
+<p>Jendela geser 4 pada delapan pesan:</p>
+<figure class="formula"><pre><code>keep    = ['u3', 'a3', 'u4', 'a4']
+dropped = 4
+</code></pre></figure>
+<h3 class="subsec">Evaluasi lima tugas</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>Harapan</th>
+<th>Hasil</th>
+<th>Langkah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tanker 6,5 m/s L 169</td>
+<td>laporan, GM 1,681</td>
+<td>berhasil</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Container 8 m/s L 200</td>
+<td>laporan, GM 0,735</td>
+<td>berhasil</td>
+<td>7</td>
+</tr>
+<tr>
+<td>L negatif</td>
+<td>tolak</td>
+<td>ditolak</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Cb 1,2</td>
+<td>tolak</td>
+<td>ditolak</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Tanker tanpa KG</td>
+<td>minta KG</td>
+<td>berhasil</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>sesuai harapan : 5 dari 5
+rata-rata langkah : (8 + 7 + 3 + 4 + 9) / 5 = 31 / 5 = 6,2
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Rata-rata 6,2 langkah terlihat boros untuk pekerjaan yang dapat diselesaikan satu fungsi. Itu justru temuan yang harus dibawa ke capstone: hitung dulu biaya agent, bandingkan dengan pipeline, lalu pilih.</p>
+<p><strong>Batas.</strong> Lima tugas tidak cukup untuk menyimpulkan keandalan. Tidak ada variasi input acak, tidak ada uji regresi, dan tidak ada pengukuran biaya token sungguhan.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Angka</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fn</td>
+<td>0,1596</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>nabla dan Delta</td>
+<td>35.152 m3 / 36.030,8 t</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>KB, BM, GM</td>
+<td>5,196 / 5,985 / 1,681 m</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>210.399,367 m4</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Container GM</td>
+<td>0,735 m</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Trace</td>
+<td>8 langkah, 2 alat</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>State graph</td>
+<td>4 node, 15 kunci</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Riwayat maksimum</td>
+<td>13 pesan</td>
+<td>Contoh E</td>
+</tr>
+<tr>
+<td>Rata-rata langkah</td>
+<td>6,2</td>
+<td>Contoh E</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

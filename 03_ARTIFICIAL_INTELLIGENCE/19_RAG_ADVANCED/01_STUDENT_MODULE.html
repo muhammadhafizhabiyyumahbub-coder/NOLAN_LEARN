@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 19</p>
+<h1>RAG ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 19 &middot; RAG ADVANCED</span><span>AI-19</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>RAG ADVANCED</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Pipeline RAG dasar punya empat tahap: pecah dokumen menjadi chunk, ubah menjadi vektor, ambil chunk terdekat, susun jawaban dengan konteks itu. Pada demo, tahap "ambil terdekat" cukup dengan satu indeks dan satu query. Pada pemakaian nyata, tiga hal muncul:</p>
+<ol>
+<li><strong>Kata kunci penting.</strong> Nama model, kode suku cadang, dan nomor sertifikat tidak punya sinonim. Embedding sering melewatkannya, sebaliknya BM25 menangkapnya persis.</li>
+<li><strong>Indeks tumbuh.</strong> Satu juta vektor 768 dimensi membutuhkan 3,07 GB pada float32. Latensi dan memori menjadi keputusan arsitektur, bukan detail.</li>
+<li><strong>Evaluasi mudah menipu.</strong> Jawaban yang terdengar benar bisa tidak didukung konteks. Tanpa metrik yang jelas, perbaikan retrieval tidak dapat dibuktikan.</li>
+</ol>
+<p>Modul ini membahas ketiganya dengan angka yang dapat dihitung ulang.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval</td>
+<td>Retrieval</td>
+<td>Proses memilih dokumen atau chunk yang relevan</td>
+</tr>
+<tr>
+<td>Leksikal</td>
+<td>Lexical retrieval</td>
+<td>Pencocokan berbasis kata persis atau variannya</td>
+</tr>
+<tr>
+<td>Dense retrieval</td>
+<td>Dense retrieval</td>
+<td>Pencocokan berbasis vektor hasil encoder</td>
+</tr>
+<tr>
+<td>Sparse retrieval</td>
+<td>Sparse retrieval</td>
+<td>Representasi vektor jarang, misalnya TF-IDF atau BM25</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>Best matching 25</td>
+<td>Fungsi skor leksikal dengan saturasi term frequency</td>
+</tr>
+<tr>
+<td>IDF</td>
+<td>Inverse document frequency</td>
+<td>Ukuran kelangkaan kata di korpus</td>
+</tr>
+<tr>
+<td>Term frequency</td>
+<td>Term frequency (tf)</td>
+<td>Jumlah kemunculan kata dalam dokumen</td>
+</tr>
+<tr>
+<td>Saturasi</td>
+<td>Saturation</td>
+<td>Pertambahan skor yang melambat saat tf naik</td>
+</tr>
+<tr>
+<td>Normalisasi panjang</td>
+<td>Length normalization</td>
+<td>Koreksi skor terhadap panjang dokumen</td>
+</tr>
+<tr>
+<td>Hybrid search</td>
+<td>Hybrid search</td>
+<td>Penggabungan retriever leksikal dan dense</td>
+</tr>
+<tr>
+<td>Reciprocal rank fusion</td>
+<td>RRF</td>
+<td>Penggabungan peringkat dengan bobot <code>1/(k+rank)</code></td>
+</tr>
+<tr>
+<td>Reranker</td>
+<td>Reranker</td>
+<td>Model kedua yang menyusun ulang hasil teratas</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Embedding</td>
+<td>Vektor representasi teks atau citra</td>
+</tr>
+<tr>
+<td>Cosine similarity</td>
+<td>Cosine similarity</td>
+<td>Kemiripan sudut dua vektor</td>
+</tr>
+<tr>
+<td>ANN</td>
+<td>Approximate nearest neighbor</td>
+<td>Pencarian tetangga terdekat secara aproksimasi</td>
+</tr>
+<tr>
+<td>Flat index</td>
+<td>Brute-force / flat index</td>
+<td>Pencarian exact dengan membandingkan semua vektor</td>
+</tr>
+<tr>
+<td>IVF</td>
+<td>Inverted file index</td>
+<td>Indeks yang membagi vektor ke beberapa cluster</td>
+</tr>
+<tr>
+<td>nlist</td>
+<td>Number of lists</td>
+<td>Jumlah cluster pada IVF</td>
+</tr>
+<tr>
+<td>nprobe</td>
+<td>Number of probes</td>
+<td>Jumlah cluster yang diperiksa saat query</td>
+</tr>
+<tr>
+<td>HNSW</td>
+<td>Hierarchical navigable small world</td>
+<td>Graf berlapis untuk ANN</td>
+</tr>
+<tr>
+<td>M</td>
+<td>HNSW connectivity</td>
+<td>Jumlah tetangga per node</td>
+</tr>
+<tr>
+<td>efSearch</td>
+<td>HNSW search width</td>
+<td>Lebar pencarian saat query</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>Quantization</td>
+<td>Menyimpan vektor pada presisi lebih rendah</td>
+</tr>
+<tr>
+<td>Metadata filter</td>
+<td>Metadata filtering</td>
+<td>Menyaring hasil berdasarkan atribut, bukan vektor</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Namespace</td>
+<td>Pemisahan data dalam satu indeks terkelola</td>
+</tr>
+<tr>
+<td>Chunk</td>
+<td>Chunk</td>
+<td>Potongan dokumen yang diindeks</td>
+</tr>
+<tr>
+<td>Overlap</td>
+<td>Chunk overlap</td>
+<td>Bagian yang diulang antar chunk</td>
+</tr>
+<tr>
+<td>Chunk stride</td>
+<td>Stride</td>
+<td>Jarak awal antar chunk, <code>size - overlap</code></td>
+</tr>
+<tr>
+<td>Golden set</td>
+<td>Golden evaluation set</td>
+<td>Kumpulan query dengan jawaban dan dokumen acuan</td>
+</tr>
+<tr>
+<td>Faithfulness</td>
+<td>Faithfulness</td>
+<td>Proporsi klaim jawaban yang didukung konteks</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td>Answer relevancy</td>
+<td>Seberapa tepat jawaban terhadap pertanyaan</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td>Context precision</td>
+<td>Proporsi konteks terambil yang relevan</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td>Context recall</td>
+<td>Proporsi konteks relevan yang berhasil diambil</td>
+</tr>
+<tr>
+<td>RAGAS</td>
+<td>Retrieval augmented generation assessment</td>
+<td>Kerangka evaluasi RAG</td>
+</tr>
+<tr>
+<td>LLM as judge</td>
+<td>LLM as judge</td>
+<td>Memakai model bahasa sebagai penilai</td>
+</tr>
+<tr>
+<td>Multi-hop</td>
+<td>Multi-hop retrieval</td>
+<td>Retrieval bertahap yang butuh beberapa dokumen</td>
+</tr>
+<tr>
+<td>Query decomposition</td>
+<td>Query decomposition</td>
+<td>Memecah pertanyaan menjadi sub-pertanyaan</td>
+</tr>
+<tr>
+<td>Graph RAG</td>
+<td>Graph RAG</td>
+<td>Retrieval berbasis graf entitas dan relasi</td>
+</tr>
+<tr>
+<td>Community summary</td>
+<td>Community summary</td>
+<td>Ringkasan kelompok node pada graf</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. BM25</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Rumus</h3>
+<figure class="formula"><pre><code>score(q, d) = sum_{w in q} IDF(w) * (tf_wd * (k1 + 1)) / (tf_wd + k1 * (1 - b + b * |d| / avgdl))
+
+IDF(w) = ln( (N - df_w + 0.5) / (df_w + 0.5) + 1 )
+</code></pre></figure>
+<ul>
+<li><code>N</code> jumlah dokumen, <code>df_w</code> jumlah dokumen yang memuat <code>w</code>.</li>
+<li><code>tf_wd</code> frekuensi kata dalam dokumen, <code>|d|</code> panjang dokumen, <code>avgdl</code> panjang rata-rata.</li>
+<li><code>k1</code> mengatur saturasi tf; nilai lazim 1.2 sampai 2.0.</li>
+<li><code>b</code> mengatur normalisasi panjang; 0 berarti tanpa normalisasi, 1 berarti penuh.</li>
+</ul>
+<p>Penambahan <code>+1</code> di dalam logaritma mencegah IDF negatif saat kata muncul di lebih dari separuh dokumen. Tanpa itu, kata umum dapat menurunkan skor dokumen yang relevan.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Contoh hitung</h3>
+<p>Korpus 8 dokumen, <code>avgdl = 9.5</code>. Query "pompa ballast", dokumen <code>d1</code> (11 kata) memuat kedua kata sekali.</p>
+<figure class="formula"><pre><code>IDF(pompa)   = ln((8-3+0.5)/(3+0.5) + 1) = ln(2.5714) = 0.94446
+IDF(ballast) = ln((8-4+0.5)/(4+0.5) + 1) = ln(2.0)    = 0.69315
+</code></pre></figure>
+<p>Faktor saturasi untuk <code>tf=1</code>, <code>k1=1.5</code>, <code>b=0.75</code>, <code>|d|=11</code>, <code>avgdl=9.5</code>:</p>
+<figure class="formula formula--data"><pre><code>denom = 1 + 1.5*(1 - 0.75 + 0.75*11/9.5)
+      = 1 + 1.5*(0.25 + 0.86842)
+      = 1 + 1.67763
+      = 2.67763
+
+faktor = (1*2.5)/2.67763 = 0.93365
+</code></pre></figure>
+<p>Kontribusi:</p>
+<figure class="formula formula--data"><pre><code>pompa   : 0.94446*0.93365 = 0.88181
+ballast : 0.69315*0.93365 = 0.64716
+total   : 1.52897
+</code></pre></figure>
+<p>Hasil seluruh korpus: <code>d1 1.529</code>, <code>d5 1.0167</code>, <code>d4 0.9674</code>, <code>d6 0.7100</code>, <code>d8 0.7100</code>, <code>d2 0.6472</code>, <code>d3 0</code>, <code>d7 0</code>. Dua dokumen terakhir tidak memuat kata query sama sekali, jadi skornya nol.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Peran k1 dan b</h3>
+<p>Menaikkan <code>k1</code> membuat tf tinggi tidak cepat jenuh. Pada query yang sama:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>k1</th>
+<th>d1</th>
+<th>d5</th>
+<th>d4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>1.5754</td>
+<td>0.9833</td>
+<td>0.9571</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>1.5290</td>
+<td>1.0167</td>
+<td>0.9674</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>1.5040</td>
+<td>1.0365</td>
+<td>0.9733</td>
+</tr>
+</tbody>
+</table></div>
+<p>Saat <code>k1</code> naik, skor <code>d1</code> turun sedikit (karena normalisasi panjangnya paling merugikan) dan <code>d5</code> naik relatif. Urutan teratas tidak berubah di sini, tetapi pada korpus dengan dokumen panjang dan pengulangan kata, <code>k1</code> dapat membalik urutan. Nilai default bukan hukum.</p>
+<h2 class="sec">4. Dense Retrieval dan Indeks Vektor</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Embedding dan kemiripan</h3>
+<p>Encoder neural memetakan teks ke vektor <code>e(x) in R^d</code>. Kemiripan biasanya kosinus:</p>
+<figure class="formula"><pre><code>cos(a, b) = (a . b) / (||a|| ||b||)
+</code></pre></figure>
+<p>Kosinus mengabaikan panjang vektor, sehingga skala keluaran encoder tidak penting asalkan arahnya benar. Alternatifnya dot product (dipakai bila vektor sudah dinormalisasi) atau jarak Euclidean.</p>
+<p>Modul ini memakai TF-IDF sebagai pembanding leksikal kedua. Itu <strong>bukan</strong> dense retrieval: TF-IDF tetap bergantung pada kata yang sama, hanya dibobot IDF dan dinormalisasi. Konsekuensinya terlihat di §8: query sinonim gagal di kedua metode.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Jenis indeks</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Indeks</th>
+<th>Cara kerja</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat</td>
+<td>Bandingkan semua vektor</td>
+<td>Exact, sederhana</td>
+<td><code>O(n*d)</code> per query, lambat untuk <code>n</code> besar</td>
+</tr>
+<tr>
+<td>IVF</td>
+<td>Cluster lalu cari di sebagian cluster</td>
+<td>Jauh lebih cepat</td>
+<td>Perlu training, recall turun jika <code>nprobe</code> kecil</td>
+</tr>
+<tr>
+<td>HNSW</td>
+<td>Graf berlapis, telusuri tetangga terdekat</td>
+<td>Latensi rendah, recall tinggi</td>
+<td>Memori besar, build lebih lama</td>
+</tr>
+<tr>
+<td>Quantized</td>
+<td>Vektor dipadatkan (int8, PQ)</td>
+<td>Memori jauh lebih kecil</td>
+<td>Presisi turun</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka memori untuk 1.000.000 vektor:</p>
+<figure class="formula"><pre><code>float32, d=768: 1.000.000 * 768 * 4 byte = 3.072 GB
+int8,    d=768: 1.000.000 * 768 * 1 byte = 0.768 GB
+</code></pre></figure>
+<p>IVF dengan <code>nlist=1000</code> dan <code>nprobe=10</code> memeriksa 1 persen data per query. Itu penghematan besar, dengan risiko melewatkan tetangga yang berada di cluster lain. <code>nprobe</code> adalah tombol trade-off recall versus latensi.</p>
+<p>HNSW punya tombol serupa: <code>M</code> mengatur jumlah koneksi per node, <code>efSearch</code> mengatur lebar pencarian. <code>efSearch</code> lebih besar berarti recall lebih tinggi dan query lebih lambat.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Sketsa FAISS (belum dieksekusi)</h3>
+<figure class="formula formula--data"><pre><code>import faiss
+import numpy as np
+
+d = 768
+index = faiss.IndexFlatIP(d)               # exact, dot product
+# index = faiss.IndexIVFFlat(faiss.IndexFlatIP(d), d, 1000, faiss.METRIC_INNER_PRODUCT)
+
+vectors = np.random.rand(1000, d).astype(&quot;float32&quot;)
+vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+
+# index.train(vectors)                     # wajib untuk IVF
+index.add(vectors)
+scores, ids = index.search(vectors[:1], 5)
+</code></pre></figure>
+<p>Catatan kejujuran: <code>faiss-cpu</code> tidak terpasang di mesin uji modul ini, sehingga sketsa di atas tidak dijalankan. API <code>IndexFlatIP</code>, <code>train</code>, <code>add</code>, dan <code>search</code> stabil, tetapi verifikasi versi tetap perlu sebelum dipakai.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Pinecone dan vector DB terkelola</h3>
+<p>Pinecone, Weaviate, Milvus, dan Qdrant menyediakan indeks terkelola. Konsep yang perlu dipahami sama: vektor, metadata, namespace, dan metrik jarak. Yang berubah hanya siapa yang mengoperasikan.</p>
+<ul>
+<li><strong>Namespace</strong> memisahkan data per penyewa atau per versi dokumen dalam satu indeks.</li>
+<li><strong>Metadata filter</strong> menyaring sebelum atau sesudah ANN. Filter yang sangat selektif dapat membuat ANN kehilangan manfaatnya jika hasil teratas habis tersaring.</li>
+<li><strong>Konsistensi</strong> eventual pada layanan terdistribusi berarti dokumen baru belum tentu langsung terambil.</li>
+</ul>
+<h2 class="sec">5. Hybrid Search</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Reciprocal rank fusion</h3>
+<figure class="formula"><pre><code>RRF(d) = sum_{r in retrievers} 1 / (k + rank_r(d))
+</code></pre></figure>
+<p><code>rank</code> dimulai dari 1. <code>k</code> lazim 60. Nilai <code>k</code> kecil memberi bobot besar pada peringkat teratas; nilai besar meratakan.</p>
+<p>Contoh dari eksekusi, query "pompa ballast":</p>
+<figure class="formula formula--data"><pre><code>rank BM25  : d1, d5, d4, d6, d8, d2, d3, d7
+rank TFIDF : d1, d5, d4, d8, d6, d2, d3, d7
+
+RRF(d1) = 1/61 + 1/61 = 0.03279
+RRF(d5) = 1/62 + 1/62 = 0.03226
+RRF(d6) = 1/64 + 1/65 = 0.03101
+RRF(d8) = 1/65 + 1/64 = 0.03101
+</code></pre></figure>
+<p><code>d6</code> dan <code>d8</code> seri karena bertukar posisi di dua daftar, dan RRF memang simetris terhadap pertukaran itu.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Normalisasi skor versus peringkat</h3>
+<p>Alternatif RRF adalah menggabungkan skor setelah normalisasi (min-max atau z-score). Kelemahannya: distribusi skor BM25 dan kosinus berbeda dan berubah antar query. RRF hanya butuh urutan, sehingga lebih tahan terhadap perbedaan skala, tetapi ia membuang informasi jarak antar skor. Tidak ada pilihan yang unggul di semua kasus.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Kapan hybrid tidak menang</h3>
+<p>Pada korpus 8 dokumen dan query leksikal, hasil per query:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>BM25 P@1 / P@2 / R@2</th>
+<th>TF-IDF</th>
+<th>RRF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pompa ballast</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+</tr>
+<tr>
+<td>ballast treatment uv</td>
+<td>1.0 / 0.5 / 0.5</td>
+<td>1.0 / 1.0 / 1.0</td>
+<td>1.0 / 0.5 / 0.5</td>
+</tr>
+<tr>
+<td>tekanan pipa bocor</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+<td>1.0 / 0.5 / 1.0</td>
+</tr>
+<tr>
+<td><strong>Rata-rata</strong></td>
+<td>1.0 / 0.5 / 0.833</td>
+<td>1.0 / 0.667 / 1.0</td>
+<td>1.0 / 0.5 / 0.833</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pada query kedua, TF-IDF menempatkan dua dokumen relevan di dua teratas, sedangkan BM25 hanya satu. RRF mengikuti BM25 dan kehilangan keunggulan itu, karena BM25 memberi peringkat lebih tinggi pada dokumen yang tidak relevan dan RRF merata-ratakan kedua daftar. Ini contoh nyata bahwa <strong>fusion bukan perbaikan otomatis</strong>.</p>
+<p>Pelajaran: klaim "hybrid lebih baik" harus diuji per query dan pada korpus yang cukup besar. Pada 8 dokumen, satu peringkat yang berbeda sudah mengubah rata-rata.</p>
+<h2 class="sec">6. Evaluasi RAG</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Empat metrik</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Pertanyaan yang dijawab</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness</td>
+<td>Apakah jawaban didukung konteks</td>
+<td>klaim didukung / total klaim</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td>Apakah jawaban menjawab pertanyaan</td>
+<td>kemiripan pertanyaan dan jawaban</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td>Apakah konteks yang diambil relevan</td>
+<td>chunk relevan / chunk terambil</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td>Apakah konteks yang dibutuhkan terambil</td>
+<td>chunk relevan terambil / total chunk relevan</td>
+</tr>
+</tbody>
+</table></div>
+<p>RAGAS asli memakai LLM untuk memecah jawaban menjadi klaim dan menilai dukungan konteks, serta embedding untuk relevansi. Biayanya: setiap evaluasi memanggil model, hasilnya tidak deterministik, dan juri dapat bias.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Proksi yang dapat diverifikasi</h3>
+<p>Modul memakai proksi:</p>
+<figure class="formula formula--data"><pre><code>faithfulness      = 3/5 = 0.60
+answer relevancy  = irisan kata tanya dan jawab / gabungan = 0.2381
+context precision = 2/3 = 0.6667
+context recall    = 3/4 = 0.75
+</code></pre></figure>
+<p>Angka ini benar untuk definisi yang dipakai, tetapi <strong>bukan</strong> RAGAS. Klaim yang sah: "dengan proksi irisan kata, faithfulness 0.60". Klaim yang tidak sah: "skor RAGAS 0.60".</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Golden set</h3>
+<p>Evaluasi tanpa jawaban acuan hanya mengukur konsistensi, bukan kebenaran. Golden set minimal berisi:</p>
+<ol>
+<li>query,</li>
+<li>dokumen atau chunk yang benar-benar relevan,</li>
+<li>jawaban acuan singkat,</li>
+<li>klaim yang wajib muncul.</li>
+</ol>
+<p>Tanpa poin 2, context recall tidak dapat dihitung. Tanpa poin 3 dan 4, faithfulness hanya menilai dukungan terhadap konteks yang mungkin salah.</p>
+<h2 class="sec">7. Chunking</h2>
+<p>Chunk 200 token dengan overlap 50 pada dokumen 1.000 token:</p>
+<figure class="formula"><pre><code>stride = 200 - 50 = 150
+nchunks = ceil((1000 - 200)/150) + 1 = ceil(5.333) + 1 = 6 + 1 = 7
+</code></pre></figure>
+<p>Posisi awal: 0, 150, 300, 450, 600, 750, 900. Chunk terakhir mulai di 900 dan hanya berisi 100 token karena dokumen berakhir di 1.000. Overlap 50 berarti 50 token terakhir chunk ke-i sama dengan 50 token pertama chunk ke-(i+1), sehingga kalimat yang terpotong tetap utuh di salah satu chunk.</p>
+<p>Trade-off: chunk kecil meningkatkan presisi retrieval tetapi memecah konteks; chunk besar mempertahankan konteks tetapi menambah token yang tidak relevan dan memperbesar biaya LLM.</p>
+<h2 class="sec">8. Multi-hop dan Graph RAG</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Kegagalan leksikal</h3>
+<p>Query "penggerak utama kapal" tidak memuat kata "mesin" atau "diesel". BM25 dan TF-IDF sama-sama mengembalikan <code>d4</code> dan <code>d8</code> di dua teratas, sedangkan dokumen yang benar (<code>d7</code>, tentang mesin diesel) tidak muncul. Inilah batas retrieval leksikal: sinonim dan parafrase tidak tertangkap.</p>
+<p>Embedding neural mengurangi masalah ini, tetapi tidak menghapusnya. Nama produk dan kode unik tetap lebih baik ditangani leksikal. Karena itu hybrid dipakai: satu jalur menangkap makna, satu jalur menangkap string persis.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Multi-hop</h3>
+<p>Pertanyaan "Dokumen apa yang memeriksa pengelolaan air ballast?" membutuhkan dua langkah:</p>
+<ol>
+<li>Hop 1: ambil <code>d1</code> (pompa ballast memindahkan air antar tangki).</li>
+<li>Hop 2: dari <code>d1</code>, cari istilah lanjutan "sertifikat IOPP", yang menuju <code>d8</code>.</li>
+</ol>
+<p>Retriever satu langkah dengan query asli dapat langsung menemukan <code>d8</code> jika kata "sertifikat" ada di query. Jika tidak, ia berhenti di <code>d1</code> dan jawaban tidak lengkap.</p>
+<p>Pola implementasi:</p>
+<ol>
+<li><strong>Query decomposition:</strong> LLM memecah pertanyaan menjadi sub-pertanyaan, lalu tiap sub-pertanyaan dijalankan terpisah dan hasilnya digabung.</li>
+<li><strong>Iterative retrieval:</strong> ambil dokumen, ekstrak entitas baru, susun query berikutnya, ulangi sampai cukup atau batas langkah.</li>
+<li><strong>Self-ask:</strong> model menulis pertanyaan lanjutan sendiri sebelum menjawab.</li>
+</ol>
+<p>Biayanya bertambah: <code>h</code> hop berarti <code>h</code> kali retrieval dan <code>h</code> kali panggilan model. Batas langkah wajib ada untuk mencegah loop.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Graph RAG</h3>
+<p>Graph RAG membangun graf dari entitas dan relasi, misalnya:</p>
+<figure class="formula formula--data"><pre><code>(kapal) --[memiliki]--&gt; (sistem ballast)
+(sistem ballast) --[diatur oleh]--&gt; (sertifikat IOPP)
+(pompa) --[bagian dari]--&gt; (sistem ballast)
+</code></pre></figure>
+<p>Retrieval menjadi penelusuran: mulai dari node yang cocok dengan query, telusuri tetangga, kumpulkan konteks. Keunggulannya untuk pertanyaan yang butuh rangkuman lintas dokumen ("bagaimana sistem ballast diatur?"), karena jawabannya tersebar di beberapa node.</p>
+<p>Biaya membangun graf tidak kecil: ekstraksi entitas dan relasi butuh model, resolusi entitas (dua nama untuk hal yang sama) rawan salah, dan graf harus diperbarui saat dokumen berubah. Untuk korpus kecil dan pertanyaan faktual tunggal, hybrid search biasa lebih murah dan cukup.</p>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<ul>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: menyebut TF-IDF sebagai dense retrieval.</strong>
+  Penyebab: keduanya menghasilkan vektor.
+  Perbaikan: dense berarti representasi neural yang menangkap makna; TF-IDF tetap leksikal.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: memakai cosine pada vektor yang belum dinormalisasi.</strong>
+  Penyebab: mengira dot product sama dengan cosine.
+  Perbaikan: normalisasi dulu atau pakai metrik yang benar pada indeks.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: mengukur recall hanya pada hasil yang dikembalikan.</strong>
+  Penyebab: tidak punya golden set.
+  Perbaikan: tandai dokumen relevan sebelum evaluasi; tanpa itu, recall tidak terdefinisi.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: mengklaim hybrid selalu lebih baik.</strong>
+  Penyebab: mengutip satu query.
+  Perbaikan: laporkan per query dan rata-rata, termasuk kasus ketika hybrid kalah.</div>
+</li>
+<li>
+<p><strong>Kesalahan: memakai <code>nprobe=1</code> lalu menyimpulkan indeks rusak.</strong>
+  Penyebab: tidak memahami trade-off ANN.
+  Perbaikan: naikkan <code>nprobe</code> atau <code>efSearch</code> dan ukur recall terhadap flat index.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: menilai kualitas RAG hanya dari jawaban yang enak dibaca.</strong>
+  Penyebab: tidak ada metrik.
+  Perbaikan: pisahkan metrik retrieval (precision, recall) dan metrik generasi (faithfulness, relevancy).</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: chunk 500 token tanpa overlap.</strong>
+  Penyebab: mengira batas kalimat selalu rapi.
+  Perbaikan: pakai overlap atau pemecahan berbasis struktur (heading, paragraf).</div>
+</li>
+</ul>
+<h2 class="sec">10. Ringkasan</h2>
+<ol>
+<li>BM25 memberi skor leksikal dengan saturasi tf dan normalisasi panjang; IDF mencegah kata umum mendominasi.</li>
+<li>TF-IDF dengan cosine adalah pembanding leksikal, bukan dense retrieval.</li>
+<li>RRF menggabungkan peringkat dengan <code>1/(k+rank)</code>; skala skor tidak perlu disamakan.</li>
+<li>Hybrid bukan perbaikan otomatis: pada korpus 8 dokumen, RRF kalah dari TF-IDF pada satu query.</li>
+<li>1 juta vektor 768 dimensi memakan 3,07 GB pada float32 dan 0,77 GB pada int8.</li>
+<li>IVF <code>nlist=1000, nprobe=10</code> memindai 1 persen data; recall harus diukur terhadap flat index.</li>
+<li>RAGAS menilai faithfulness, answer relevancy, context precision, dan context recall; juri LLM menambah biaya dan variansi.</li>
+<li>Proksi berbasis aturan dapat dihitung ulang, tetapi tidak boleh disebut RAGAS.</li>
+<li>Query sinonim gagal di BM25 dan TF-IDF; embedding mengurangi, bukan menghapus, masalah ini.</li>
+<li>Multi-hop dan graph RAG menambah biaya; pakai hanya jika pertanyaan memang butuh lebih dari satu dokumen.</li>
+</ol>
+<h2 class="sec">11. Latihan</h2>
+<h2 class="sec">Lihat <code>04_PRACTICE_QUESTIONS.md</code>, lalu periksa <code>05_ANSWER_KEY.md</code> setelah selesai.</h2>
+<h2 class="sec">§14. Hallucination Control &amp; Guardrails (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>RAG = Retrieval-Augmented Generation. Hallucination = LLM jawab <strong>di luar</strong> konteks yang di-retrieve. Guardrails = mekanisme untuk menolak/menandai jawaban tidak didukung konteks.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Sumber Hallucination RAG</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Penyebab</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval miss (similarity rendah)</td>
+<td>LLM mengarang karena tidak ada context relevan</td>
+</tr>
+<tr>
+<td>Context ambigu</td>
+<td>2 source bertentangan, LLM pilih salah</td>
+</tr>
+<tr>
+<td>LLM over-generalize</td>
+<td>Context bilang "feeder 6000 DWT", LLM bilang "semua kapal 6000 DWT"</td>
+</tr>
+<tr>
+<td>Prompt tidak bound</td>
+<td>User: "apa Cb kapal selam?" → LLM jawab tanpa basis</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">14.3</span> Guardrails</h3>
+<ol>
+<li><strong>Threshold retrieval</strong>: similarity &lt; 0.20 → "Saya tidak menemukan informasi"</li>
+<li><strong>Citation required</strong>: jawaban WAJIB include <code>[source: file, section]</code></li>
+<li><strong>Self-check</strong>: bandingkan answer vs context (faithfulness score)</li>
+<li><strong>RAGAS faithfulness</strong>: skor 0-1, &lt; 0.7 = perlu review</li>
+</ol>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from sklearn.feature_extraction import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+class RAGGuardrails:
+    def __init__(self, threshold=0.20, require_citation=True):
+        self.threshold = threshold
+        self.require_citation = require_citation
+
+    def retrieve(self, query, corpus):
+        tfidf = TfidfVectorizer().fit_transform(corpus + [query])
+        sims = cosine_similarity(tfidf[-1], tfidf[:-1]).flatten()
+        top = np.argsort(sims)[::-1][:3]
+        results = [(corpus[i], sims[i], i) for i in top if sims[i] &gt;= self.threshold]
+        if not results:
+            return []
+        return results
+
+    def generate(self, query, context, llm_fn):
+        if not context:
+            return {&quot;answer&quot;: None, &quot;retrieved&quot;: False, &quot;faithfulness&quot;: 0}
+        answer = llm_fn(query, context)
+        context_lower = ' '.join(context).lower()
+        faithful = any(w in answer.lower() for w in context_lower.split() if len(w) &gt; 5)
+        return {&quot;answer&quot;: answer, &quot;retrieved&quot;: True, &quot;faithfulness&quot;: float(faithful),
+                &quot;citation_required&quot;: self.require_citation}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">14.4</span> RAGAS Faithfulness</h3>
+<p>Faithfulness = (number of claims in answer supported by context) / (total claims)
+&lt; 0.7 → hallucination, perlu regenerate atau reject</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Contoh</h3>
+<p>Query: "Apa GM kapal A?"
+Context: "Kapal A: GM = 1.681 m"
+Answer: "GM Kapal A adalah 1.681 m [source: 05_SHIP_STABILITY §7.2]"
+Faithfulness: 1.0</p>
+<p>Query: "Apa Cb kapal selam?"
+Context: (tidak ada)
+Answer: None (guardrail: similarity &lt; 0.20)</p>
+<h3 class="subsec"><span class="h3num">14.6</span> Common Mistakes</h3>
+<ol>
+<li><strong>Threshold terlalu rendah</strong> → noise masuk, LLM halusinasi</li>
+<li><strong>Tanpa citation</strong> → tidak bisa verify</li>
+<li><strong>Self-check hanya keyword</strong> → harus semantic (embedding)</li>
+<li><strong>Lupakan negative case</strong> → test query yang TIDAK ada di corpus</li>
+</ol>
+<hr>
+<h2 class="sec">§15. Retrieval Benchmark</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Tanpa tolok ukur, "retrieval-nya bagus" hanyalah perasaan. Benchmark menetapkan: pertanyaan apa, dokumen mana yang benar, dan metrik apa yang dibaca. Tiga hal itu harus ditentukan sebelum mengubah apa pun, supaya perbandingan bermakna.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Dataset design</h3>
+<p>Bentuk satu contoh:</p>
+<figure class="formula formula--data"><pre><code>{&quot;query&quot;: &quot;Berapa GM kapal MT Nusantara?&quot;,
+ &quot;relevant_ids&quot;: [&quot;05_SHIP_STABILITY#7.2&quot;],
+ &quot;answer&quot;: &quot;GM = 1.681 m&quot;,
+ &quot;type&quot;: &quot;single-hop&quot;}
+</code></pre></figure>
+<p>Aturan penyusunan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Aturan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sumber pertanyaan</td>
+<td>dari dokumen nyata di korpus, bukan dikarang</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>id chunk yang benar, bukan nomor halaman kasar</td>
+</tr>
+<tr>
+<td>Ukuran</td>
+<td>minimal 50 pertanyaan untuk sinyal awal; 200+ untuk keputusan</td>
+</tr>
+<tr>
+<td>Tipe</td>
+<td>campur single-hop, multi-hop, dan pertanyaan yang <strong>tidak ada jawabannya</strong></td>
+</tr>
+<tr>
+<td>Negatif</td>
+<td>minimal 10 pertanyaan yang jawabannya di luar korpus</td>
+</tr>
+<tr>
+<td>Kunci</td>
+<td>dibekukan sebelum tuning; tidak diubah setelah melihat hasil</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pertanyaan negatif adalah yang paling sering dilupakan. Sistem yang selalu mengembalikan sesuatu akan tampak baik pada set tanpa negatif.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Metrik</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Rumus</th>
+<th>Membaca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall@k</td>
+<td>jumlah pertanyaan dengan jawaban benar di top-k / total</td>
+<td>cakupan: apakah bukti masuk</td>
+</tr>
+<tr>
+<td>Precision@k</td>
+<td>chunk relevan di top-k / k</td>
+<td>kemurnian: apakah banyak noise</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td>rata-rata <code>1/rank</code> dokumen relevan pertama</td>
+<td>seberapa tinggi peringkat jawaban</td>
+</tr>
+<tr>
+<td>nDCG@k</td>
+<td>relevansi berbobot posisi, dinormalisasi</td>
+<td>peringkat dengan relevansi bertingkat</td>
+</tr>
+<tr>
+<td>Faithfulness</td>
+<td>klaim yang didukung konteks / total klaim</td>
+<td>apakah jawaban setia pada bukti</td>
+</tr>
+</tbody>
+</table></div>
+<p>MRR: bila jawaban ada di peringkat 1, kontribusinya 1.0; peringkat 2 memberi 0.5; peringkat 3 memberi 0.333; tidak ada di top-k memberi 0.</p>
+<figure class="formula formula--data"><pre><code>def recall_at_k(ranked_ids, relevant, k=5):
+    top = ranked_ids[:k]
+    return 1.0 if any(r in top for r in relevant) else 0.0
+
+def mrr(ranked_ids, relevant):
+    for i, doc in enumerate(ranked_ids, start=1):
+        if doc in relevant:
+            return 1.0 / i
+    return 0.0
+
+def evaluate(dataset, retriever, k=5):
+    rec = [recall_at_k(retriever(q), rel, k) for q, rel in dataset]
+    rr = [mrr(retriever(q), rel) for q, rel in dataset]
+    n = len(dataset)
+    return {&quot;recall@k&quot;: sum(rec) / n, &quot;mrr&quot;: sum(rr) / n, &quot;n&quot;: n}
+</code></pre></figure>
+<p>Contoh perhitungan tangan: tiga pertanyaan, peringkat dokumen benar 1, 2, dan tidak ada di top-5. MRR = <code>(1.0 + 0.5 + 0)/3 = 0.5</code>. Recall@5 = <code>2/3 ≈ 0.667</code>.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Faithfulness</h3>
+<p>Retrieval benar belum berarti jawaban benar. Faithfulness mengukur apakah setiap klaim dalam jawaban punya dukungan di konteks.</p>
+<figure class="formula"><pre><code>faithfulness = klaim didukung / total klaim
+</code></pre></figure>
+<p>Penilaian otomatis bisa memakai model sebagai juri (LLM-as-judge) atau pencocokan entitas dan angka. Keduanya harus divalidasi dengan sampel manual: kalau juri otomatis setuju dengan manusia kurang dari sekitar 80 persen, angkanya tidak layak jadi keputusan.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Contoh: evaluasi pada korpus Naval</h3>
+<figure class="formula formula--data"><pre><code>corpus = [
+    {&quot;id&quot;: &quot;05_SHIP_STABILITY#7.2&quot;, &quot;text&quot;: &quot;Kapal A memiliki GM = 1.681 m pada kondisi muat penuh.&quot;},
+    {&quot;id&quot;: &quot;05_SHIP_STABILITY#7.3&quot;, &quot;text&quot;: &quot;Kriteria IMO mensyaratkan luas GZ sampai 30 derajat minimal 0.055 m.rad.&quot;},
+    {&quot;id&quot;: &quot;03_LINES_PLAN#4.1&quot;,     &quot;text&quot;: &quot;Cb dihitung dari volume displacement dibagi L x B x T.&quot;},
+]
+
+def retriever(query):
+    q = set(query.lower().split())
+    scored = []
+    for doc in corpus:
+        overlap = len(q &amp; set(doc[&quot;text&quot;].lower().split()))
+        scored.append((overlap, doc[&quot;id&quot;]))
+    scored.sort(reverse=True)
+    return [doc_id for _, doc_id in scored]
+
+dataset = [
+    (&quot;Berapa GM Kapal A?&quot;, [&quot;05_SHIP_STABILITY#7.2&quot;]),
+    (&quot;Apa syarat luas GZ menurut IMO?&quot;, [&quot;05_SHIP_STABILITY#7.3&quot;]),
+    (&quot;Bagaimana Cb dihitung?&quot;, [&quot;03_LINES_PLAN#4.1&quot;]),
+    (&quot;Berapa harga bahan bakar HFO bulan ini?&quot;, []),
+]
+
+print(evaluate(dataset, retriever, k=3))
+</code></pre></figure>
+<p>Untuk pertanyaan negatif <code>relevant_ids</code> kosong. Ingat: <code>recall_at_k</code> mengembalikan 0 karena tidak ada yang cocok, padahal sistem <strong>seharusnya</strong> menolak. Karena itu metrik terpisah diperlukan:</p>
+<figure class="formula formula--data"><pre><code>def refusal_rate(dataset, pipeline, threshold=0.20):
+    negatives = [(q, rel) for q, rel in dataset if not rel]
+    if not negatives:
+        return None
+    refused = sum(1 for q, _ in negatives if pipeline(q) is None)
+    return refused / len(negatives)
+</code></pre></figure>
+<p>Angka keluaran bergantung isi korpus dan tokenisasi; modul ini tidak mengklaim nilai terukur.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Dataset dibuat dari jawaban model.</strong> Gejala: skor tinggi pada kesalahan yang sama. Label harus dari dokumen sumber.</li>
+<li><strong>Tidak ada pertanyaan negatif.</strong> Sistem yang selalu menjawab tampak sempurna.</li>
+<li><strong>Mengubah dataset setelah tuning.</strong> Perbandingan tidak lagi adil.</li>
+<li><strong>Hanya melaporkan satu metrik.</strong> Recall tinggi dengan MRR rendah berarti bukti masuk tetapi di peringkat bawah.</li>
+<li><strong>Mengukur retriever saja.</strong> Jawaban bisa tetap salah meski retrieval sempurna; ukur faithfulness juga.</li>
+<li><strong>Menganggap skor LLM-as-judge sebagai kebenaran.</strong> Validasi dengan manusia dulu.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.7</span> Limitasi</h3>
+<ul>
+<li>Contoh memakai pencocokan kata sederhana, bukan embedding; angkanya hanya untuk latihan mekanisme.</li>
+<li>50 pertanyaan belum cukup untuk klaim signifikan; selisih kecil bisa berasal dari variasi sampel.</li>
+<li>Metrik retrieval tidak mengukur biaya atau latensi, padahal keduanya bagian dari mutu layanan.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. Chunking Evaluation</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Chunking memotong dokumen menjadi unit retrieval. Terlalu kecil: satu fakta terpecah, retrieval mengembalikan potongan tanpa konteks. Terlalu besar: satu chunk memuat banyak topik, kemiripan menjadi kabur. Evaluasi chunking adalah mencari ukuran yang memberi hasil terbaik pada pertanyaan nyata, bukan ukuran yang terdengar wajar.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Strategi ukuran</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ukuran (token)</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128-256</td>
+<td>presisi tinggi, biaya prompt rendah</td>
+<td>konteks terpotong, retrieval perlu beberapa chunk</td>
+</tr>
+<tr>
+<td>512</td>
+<td>keseimbangan umum</td>
+<td>masih bisa memuat dua topik</td>
+</tr>
+<tr>
+<td>1024</td>
+<td>konteks utuh per bagian</td>
+<td>kemiripan kabur, prompt mahal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chunking berbasis struktur (judul, paragraf, tabel) sering mengalahkan ukuran tetap. Potong di batas bagian, lalu batasi ukuran maksimum.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Overlap</h3>
+<p>Overlap mengulang sejumlah token di antara chunk bersebelahan agar kalimat di batas tidak hilang.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Overlap</th>
+<th>Efek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>batas kehilangan konteks; kalimat terbelah</td>
+</tr>
+<tr>
+<td>10-15 persen</td>
+<td>kompromi lazim</td>
+</tr>
+<tr>
+<td>50 persen</td>
+<td>redundansi besar, indeks membengkak, retrieval mengembalikan hampir duplikat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rumus jumlah chunk:</p>
+<figure class="formula"><pre><code>jumlah_chunk = ceil((N - overlap) / (size - overlap))
+</code></pre></figure>
+<p>Untuk <code>N = 10000</code> token, <code>size = 512</code>, <code>overlap = 64</code>: <code>(10000 - 64) / (512 - 64) = 9936 / 448 = 22.18</code>, sehingga 23 chunk.</p>
+<p>Dengan <code>overlap = 0</code>: <code>10000 / 512 = 19.53</code>, yaitu 20 chunk. Overlap 64 menambah 3 chunk, sekitar 15 persen indeks.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Embedding quality</h3>
+<p>Ukuran chunk memengaruhi mutu embedding secara langsung:</p>
+<ul>
+<li>Chunk sangat pendek ("Gambar 3. Kurva GZ.") menghasilkan vektor yang tidak informatif.</li>
+<li>Chunk sangat panjang mencampur beberapa topik; vektor menjadi rata-rata yang kabur.</li>
+<li>Chunk dengan tabel kehilangan makna bila dipotong di tengah baris.</li>
+<li>Kalimat yang terbelah di batas chunk menghasilkan dua chunk yang keduanya tidak lengkap.</li>
+</ul>
+<p>Uji yang berguna: untuk 20 pertanyaan berlabel, periksa peringkat chunk benar. Bila chunk benar masuk top-5 tetapi jawabannya terpotong, masalahnya chunking, bukan retriever.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Contoh: membandingkan 256/512/1024</h3>
+<figure class="formula formula--data"><pre><code>def chunk_text(text, size, overlap=0):
+    step = size - overlap
+    if step &lt;= 0:
+        raise ValueError(&quot;overlap harus lebih kecil dari size&quot;)
+    return [text[i:i + size] for i in range(0, len(text), step)]
+
+def score_config(dataset, retriever, k=5):
+    hits = sum(1 for q, rel in dataset
+               if any(r in retriever(q)[:k] for r in rel))
+    return hits / len(dataset)
+
+for size in (256, 512, 1024):
+    for overlap in (0, size // 8):
+        chunks = chunk_text(document, size=size, overlap=overlap)
+        rec = score_config(dataset, build_retriever(chunks), k=5)
+        print(f&quot;size={size:4d} overlap={overlap:3d} chunks={len(chunks):3d} recall@5={rec:.3f}&quot;)
+</code></pre></figure>
+<p>Keluaran yang diharapkan: tabel dengan jumlah chunk naik saat ukuran turun dan saat overlap naik. Nilai recall bergantung korpus; yang dibandingkan adalah selisih antar konfigurasi pada dataset yang sama.</p>
+<h3 class="subsec"><span class="h3num">16.6</span> Membaca hasil</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pola hasil</th>
+<th>Tafsiran</th>
+<th>Tindakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256 buruk, 512 baik</td>
+<td>256 memotong konteks</td>
+<td>naikkan ukuran atau pakai batas paragraf</td>
+</tr>
+<tr>
+<td>1024 buruk, 512 baik</td>
+<td>chunk besar mengaburkan kemiripan</td>
+<td>turunkan ukuran</td>
+</tr>
+<tr>
+<td>semua mirip</td>
+<td>chunking bukan bottleneck</td>
+<td>periksa embedding atau query</td>
+</tr>
+<tr>
+<td>recall@5 naik tapi jawaban salah</td>
+<td>chunk benar tapi terpotong</td>
+<td>perbaiki batas potong</td>
+</tr>
+<tr>
+<td>recall naik, latensi naik tajam</td>
+<td>terlalu banyak chunk</td>
+<td>pertimbangkan ukuran lebih besar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pilih konfigurasi pada titik hasil mulai datar, bukan puncak sempit. Puncak sempit biasanya kebetulan pada dataset kecil.</p>
+<h3 class="subsec"><span class="h3num">16.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Memilih ukuran tanpa uji.</strong> Ukuran 512 bukan aturan alam; ia titik awal.</li>
+<li><strong>Overlap lebih besar dari setengah ukuran.</strong> Indeks penuh duplikat; retrieval mengembalikan chunk yang hampir sama.</li>
+<li><strong>Mengubah ukuran chunk tanpa membangun ulang indeks.</strong> Gejala: hasil lama, campur.</li>
+<li><strong>Memotong di tengah tabel atau rumus.</strong> Chunk kehilangan makna.</li>
+<li><strong>Membandingkan konfigurasi pada dataset berbeda.</strong> Selisih berasal dari dataset, bukan chunking.</li>
+<li><strong>Mengabaikan biaya token.</strong> Chunk 1024 dengan <code>k=5</code> memakai sekitar 5120 token per pertanyaan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.8</span> Limitasi</h3>
+<ul>
+<li>Nilai recall yang dihasilkan bergantung pada retriever dan korpus; modul ini tidak menjalankan perbandingan nyata.</li>
+<li>Chunking semantik (memotong saat kemiripan kalimat turun) sering lebih baik daripada ukuran tetap, dengan biaya komputasi awal.</li>
+<li>Untuk dokumen dengan banyak tabel dan rumus, pertimbangkan chunk khusus per tabel alih-alih teks mengalir.</li>
+</ul>
+<hr>
+<h2 class="sec">§15. RAG Observability (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>RAG = retrieval + generation. Monitor: retrieval (apa yang diambil), generation (apa jawab).</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Log Retrieval</h3>
+<p>Query, top-k, similarity, source. Simpan ke DB/log.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Metrics</h3>
+<p>MRR, recall@k, faithfulness, answer relevance. Dashboard: tren + alert.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Contoh</h3>
+<p>log_retrieval(query, top_k, sims, sources). Dashboard: recall@5, faithfulness avg.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Common Mistakes</h3>
+<ol>
+<li>Tanpa log (blind) 2. Metrik salah (accuracy di retrieval) 3. Alert tidak ada</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

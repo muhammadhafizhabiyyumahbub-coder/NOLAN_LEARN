@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: GENERATIVE AI</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>CONTOH PENGERJAAN: GENERATIVE AI</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; CONTOH PENGERJAAN: G</span><span>AI-05</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: GENERATIVE AI</h1>
+<p>Lima contoh berikut memakai rumus dan keluaran nyata. Contoh A, B, dan C dapat dijalankan dengan PyTorch dan NumPy; Contoh D dan E cukup dengan hitungan tangan dan NumPy. Lingkungan: Python 3.14.9, PyTorch 2.15.0+cpu, NumPy 2.5.5.</p>
+<hr>
+<h2 class="sec">Contoh A: Arsitektur dan Loss GAN</h2>
+<p><strong>Tujuan:</strong> menghitung loss discriminator dan generator, serta membaca arah gradiennya.</p>
+<p><strong>Arsitektur contoh 1D:</strong></p>
+<figure class="formula formula--data"><pre><code>Generator G:
+  z (4) -&gt; Linear(4, 16) -&gt; ReLU -&gt; Linear(16, 1) -&gt; x_fake (1)
+  parameter: 4*16 + 16 + 16*1 + 1 = 64 + 16 + 16 + 1 = 97
+
+Discriminator D:
+  x (1) -&gt; Linear(1, 16) -&gt; ReLU -&gt; Linear(16, 1) -&gt; logit (1)
+  parameter: 1*16 + 16 + 16*1 + 1 = 16 + 16 + 16 + 1 = 49
+</code></pre></figure>
+<p><strong>Langkah 1. Loss dari probabilitas.</strong></p>
+<p><code>D(x_real) = 0.9</code>, <code>D(x_fake) = 0.1</code>.</p>
+<figure class="formula formula--data"><pre><code>L_D = -[log(0.9) + log(1-0.1)]
+    = -[-0.10536 + (-0.10536)]
+    = 0.21072
+</code></pre></figure>
+<p>Generator, bentuk non-saturating:</p>
+<figure class="formula"><pre><code>L_G = -log(0.1) = 2.30259
+</code></pre></figure>
+<p>Generator, bentuk saturating:</p>
+<figure class="formula"><pre><code>L_G = log(1-0.1) = -0.10536
+</code></pre></figure>
+<p><strong>Langkah 2. Jika discriminator hampir sempurna.</strong></p>
+<p><code>D(real) = 0.99</code>, <code>D(fake) = 0.01</code>.</p>
+<figure class="formula"><pre><code>L_D = -[log(0.99) + log(0.99)] = 0.02010
+L_G = -log(0.01) = 4.60517
+</code></pre></figure>
+<p><strong>Langkah 3. Gradien dari logits.</strong></p>
+<p>Untuk BCEWithLogits, gradien loss terhadap logit adalah <code>p - y</code> (sebelum dibagi jumlah sampel oleh PyTorch). Misal logits <code>[1.2, 0.8, -0.5, 0.1]</code> dengan target <code>[1, 1, 0, 0]</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Logit</th>
+<th>p = sigmoid(logit)</th>
+<th>Target y</th>
+<th>p - y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2</td>
+<td>0.7685</td>
+<td>1</td>
+<td>-0.2315</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>0.6900</td>
+<td>1</td>
+<td>-0.3100</td>
+</tr>
+<tr>
+<td>-0.5</td>
+<td>0.3775</td>
+<td>0</td>
+<td>+0.3775</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.5250</td>
+<td>0</td>
+<td>+0.5250</td>
+</tr>
+</tbody>
+</table></div>
+<p>Loss rata-rata keempat sampel: 0.46321. Tanda gradien benar: sampel asli yang diberi skor rendah didorong naik (gradien negatif), sampel palsu yang diberi skor tinggi didorong turun (gradien positif).</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>params G 97 D 49
+grad logits [0.7685248  0.6899745  0.37754068 0.5249792]
+            [-0.23147517 -0.3100255   0.37754068 0.5249792]
+loss 0.4632141888141632
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Loss GAN tidak punya satuan dan tidak punya nilai "benar" selain titik setimbang <code>ln 4 = 1.38629</code>. Yang dibaca adalah arah dan keseimbangan, bukan angka absolut.</p>
+<hr>
+<h2 class="sec">Contoh B: Satu Latihan GAN Kecil</h2>
+<p><strong>Tujuan:</strong> melihat loss dan keluaran selama latihan, bukan hanya rumus.</p>
+<p><strong>Data:</strong> 32 sampel dari <code>N(0.75, 0.02)</code>. Generator dan discriminator seperti Contoh A. Adam <code>lr=0.01</code>, 300 langkah, batch penuh, satu langkah D lalu satu langkah G per iterasi.</p>
+<p><strong>Kode inti:</strong></p>
+<figure class="formula formula--data"><pre><code>for step in range(300):
+    z = torch.randn(32, 4)
+    fake = G(z)
+
+    opt_D.zero_grad()
+    loss_D = bce(D(real), ones) + bce(D(fake.detach()), zeros)
+    loss_D.backward()
+    opt_D.step()
+
+    opt_G.zero_grad()
+    loss_G = bce(D(fake), ones)
+    loss_G.backward()
+    opt_G.step()
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>L_D</th>
+<th>L_G</th>
+<th>Rata-rata palsu</th>
+<th>Simpangan baku palsu</th>
+<th>D(real)</th>
+<th>D(fake)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.4998</td>
+<td>0.8295</td>
+<td>0.0694</td>
+<td>0.1484</td>
+<td>0.4043</td>
+<td>0.4363</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1.3779</td>
+<td>0.7349</td>
+<td>0.5197</td>
+<td>0.0554</td>
+<td>0.4913</td>
+<td>0.4797</td>
+</tr>
+<tr>
+<td>300</td>
+<td>1.3323</td>
+<td>0.7388</td>
+<td>0.8315</td>
+<td>0.0343</td>
+<td>0.5059</td>
+<td>0.4778</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Membaca hasil.</strong></p>
+<ol>
+<li>Awal: generator menghasilkan 0.069, jauh dari 0.75. D belum bisa membedakan (kedua skor sekitar 0.4).</li>
+<li>Langkah 100: rata-rata palsu 0.520. Generator bergerak ke arah data.</li>
+<li>Langkah 300: rata-rata 0.8315, melewati 0.75 sedikit. Simpangan baku 0.0343, masih lebih lebar dari data asli.</li>
+<li><code>L_D</code> mendekati 1.33, dekat <code>ln 4</code>. Discriminator tidak lagi yakin; ini tanda keseimbangan, bukan kemenangan generator.</li>
+<li><code>L_G</code> tidak monoton turun. Jangan memakai satu angka loss untuk memutuskan model bagus.</li>
+</ol>
+<p><strong>Batas.</strong> 300 langkah dengan 32 sampel adalah demonstrasi mekanisme. Untuk menilai kualitas, perlu latihan lebih panjang, data lebih banyak, dan metrik yang sesuai.</p>
+<hr>
+<h2 class="sec">Contoh C: Jadwal Difusi dan Sampel Berisik</h2>
+<p><strong>Tujuan:</strong> menghitung <code>alpha_bar</code>, sampel <code>x_t</code>, dan loss prediksi noise.</p>
+<p><strong>Jadwal:</strong> <code>T = 1000</code>, <code>beta</code> linear dari 0.0001 ke 0.02.</p>
+<figure class="formula formula--data"><pre><code>betas = np.linspace(1e-4, 0.02, 1000)
+alphas = 1 - betas
+alpha_bar = np.cumprod(alphas)
+</code></pre></figure>
+<p><strong>Tabel terverifikasi:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>beta_t</th>
+<th>alpha_bar_t</th>
+<th>akar(alpha_bar)</th>
+<th>akar(1-alpha_bar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.000100</td>
+<td>0.999900</td>
+<td>0.9999</td>
+<td>0.0100</td>
+</tr>
+<tr>
+<td>250</td>
+<td>0.005060</td>
+<td>0.524085</td>
+<td>0.7239</td>
+<td>0.6899</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.010040</td>
+<td>0.078587</td>
+<td>0.2803</td>
+<td>0.9599</td>
+</tr>
+<tr>
+<td>750</td>
+<td>0.015020</td>
+<td>0.003351</td>
+<td>0.0579</td>
+<td>0.9983</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>0.020000</td>
+<td>0.000040</td>
+<td>0.0064</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Langkah 1. Sampel berisik.</strong></p>
+<p><code>x_0 = 0.8</code>, <code>eps = -0.6</code>, <code>t = 500</code>:</p>
+<figure class="formula formula--data"><pre><code>x_500 = akar(0.078587)*0.8 + akar(1-0.078587)*(-0.6)
+      = 0.2803*0.8 + 0.9599*(-0.6)
+      = 0.22422 - 0.57594
+      = -0.35167
+</code></pre></figure>
+<p><strong>Langkah 2. Kembalikan ke x_0 dengan noise sebenarnya.</strong></p>
+<figure class="formula formula--data"><pre><code>x0_hat = (x_500 - akar(1-alpha_bar)*eps) / akar(alpha_bar)
+       = (-0.35167 - 0.9599*(-0.6)) / 0.2803
+       = (-0.35167 + 0.57594) / 0.2803
+       = 0.80000
+</code></pre></figure>
+<p><strong>Langkah 3. Loss prediksi noise.</strong></p>
+<p>Jika model memprediksi <code>eps_hat = -0.5</code>:</p>
+<figure class="formula"><pre><code>L = (-0.6 - (-0.5))^2 = 0.01
+</code></pre></figure>
+<p>Jika memprediksi <code>-0.6</code>: <code>L = 0</code>. Loss dihitung pada ruang noise, bukan ruang gambar. Inilah sebabnya target latihan disebut <strong>noise prediction</strong>.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>diff xt -0.35167415331715957 x0hat 0.8000000000000002
+diff SNR500 0.08528994446263685
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Pada <code>t = 500</code>, rasio sinyal terhadap noise sekitar 0.085. Sinyal masih ada, tetapi noise hampir 12 kali lebih besar. Model harus memakai petunjuk samar itu untuk menebak noise. Pada <code>t</code> kecil, tugasnya mudah; pada <code>t</code> besar, tugasnya hampir mustahil, dan loss-nya memang lebih tinggi.</p>
+<div class="callout callout--catatan"><strong>Catatan.</strong> Mengembalikan <code>x_0</code> persis hanya mungkin karena noise yang dipakai diketahui. Model sungguhan tidak tahu noise itu; ia menebaknya.</div>
+<hr>
+<h2 class="sec">Contoh D: Attention dari Awal sampai Keluaran</h2>
+<p><strong>Tujuan:</strong> menghitung satu head self-attention penuh.</p>
+<p><strong>Data:</strong> tiga token, <code>d_k = 2</code>.</p>
+<figure class="formula"><pre><code>Q = K = [[1, 0], [0, 1], [1, 1]]
+V     = [[0.5, 0], [0, 0.5], [1, 1]]
+</code></pre></figure>
+<p><strong>Langkah 1. Skor.</strong></p>
+<figure class="formula formula--data"><pre><code>Q K^T =
+[[1, 0, 1],
+ [0, 1, 1],
+ [1, 1, 2]]
+</code></pre></figure>
+<p>Bagi <code>akar(2) = 1.4142</code>:</p>
+<figure class="formula formula--data"><pre><code>[[0.7071, 0.0000, 0.7071],
+ [0.0000, 0.7071, 0.7071],
+ [0.7071, 0.7071, 1.4142]]
+</code></pre></figure>
+<p><strong>Langkah 2. Softmax per baris.</strong></p>
+<p>Baris pertama: <code>exp = [2.0281, 1.0000, 2.0281]</code>, jumlah <code>5.0562</code>, bobot <code>[0.4011, 0.1978, 0.4011]</code>.</p>
+<p>Baris kedua: <code>exp = [1.0000, 2.0281, 2.0281]</code>, jumlah <code>5.0562</code>, bobot <code>[0.1978, 0.4011, 0.4011]</code>.</p>
+<p>Baris ketiga: <code>exp = [2.0281, 2.0281, 4.1133]</code>, jumlah <code>8.1695</code>, bobot <code>[0.2483, 0.2483, 0.5035]</code>.</p>
+<p>Jumlah setiap baris 1. Itu sifat softmax, dan itu cara cepat memeriksa hitungan.</p>
+<p><strong>Langkah 3. Kalikan dengan V.</strong></p>
+<figure class="formula formula--data"><pre><code>baris 1: 0.4011*[0.5,0] + 0.1978*[0,0.5] + 0.4011*[1,1]
+       = [0.2006 + 0.4011, 0.0989 + 0.4011]
+       = [0.6017, 0.5000]
+
+baris 2: [0.5000, 0.6017]
+
+baris 3: 0.2483*[0.5,0] + 0.2483*[0,0.5] + 0.5035*[1,1]
+       = [0.1242 + 0.5035, 0.1242 + 0.5035]
+       = [0.6276, 0.6276]
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>attn scores
+[[0.7071 0.     0.7071]
+ [0.     0.7071 0.7071]
+ [0.7071 0.7071 1.4142]]
+attn weights
+[[0.4011 0.1978 0.4011]
+ [0.1978 0.4011 0.4011]
+ [0.2483 0.2483 0.5035]]
+attn out
+[[0.6017 0.5   ]
+ [0.5    0.6017]
+ [0.6276 0.6276]]
+attn row sums [1. 1. 1.]
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Token 1 dan 3 memiliki query yang mirip dengan key 3, sehingga saling menaruh bobot besar. Token 2 juga menaruh bobot besar pada token 3 karena <code>Q2 = [0,1]</code> dan <code>K3 = [1,1]</code> memiliki dot product 1. Setiap keluaran adalah campuran value, dengan bobot yang mencerminkan relevansi.</p>
+<p><strong>Skala.</strong> Jika <code>d_k</code> naik, dot product cenderung membesar. Tanpa pembagian <code>akar(d_k)</code>, softmax menjadi sangat tajam dan gradien mengecil. Pembagian ini bukan kosmetik.</p>
+<hr>
+<h2 class="sec">Contoh E: Temperature, Top-p, dan Context Window</h2>
+<p><strong>Tujuan:</strong> menghitung efek parameter sampling dan batas context.</p>
+<p><strong>Logits:</strong> <code>[2.0, 1.0, 0.1]</code>.</p>
+<p><strong>Langkah 1. Temperature.</strong></p>
+<figure class="formula formula--data"><pre><code>T = 0.5 -&gt; [0.8638, 0.1169, 0.0193]
+T = 1.0 -&gt; [0.6590, 0.2424, 0.0986]
+T = 2.0 -&gt; [0.5017, 0.3043, 0.1940]
+</code></pre></figure>
+<p>Pada <code>T = 0.5</code>, token teratas menyerap 86 persen probabilitas. Pada <code>T = 2.0</code>, distribusinya hampir rata. Temperature tidak menambah pengetahuan; ia mengubah bentuk distribusi yang sudah ada.</p>
+<p><strong>Langkah 2. Top-p = 0.9 pada <code>T = 1.0</code>.</strong></p>
+<p>Urutkan probabilitas: 0.6590, lalu 0.2424.</p>
+<figure class="formula"><pre><code>kumulatif setelah token 1: 0.6590  (belum 0.9)
+kumulatif setelah token 2: 0.9014  (sudah 0.9)
+</code></pre></figure>
+<p>Token 3 dibuang. Sampling hanya dari dua token pertama. Dengan <code>p = 0.9</code>, ekor distribusi tidak pernah dipilih, sehingga keluaran lebih aman tetapi kurang beragam.</p>
+<p><strong>Langkah 3. Top-k = 1.</strong></p>
+<p>Sama dengan greedy: selalu token dengan probabilitas tertinggi. Keluaran deterministik untuk prompt yang sama (dengan asumsi model dan perangkat keras yang sama).</p>
+<p><strong>Langkah 4. Anggaran context.</strong></p>
+<p>Context window 8192 token, prompt 300 token, jawaban dicadangkan 500 token:</p>
+<figure class="formula"><pre><code>8192 - 300 - 500 = 7392 token
+</code></pre></figure>
+<p>Jika prompt berisi 1200 token, context 4096, dan jawaban dicadangkan 800:</p>
+<figure class="formula"><pre><code>4096 - 1200 - 800 = 2096 token
+</code></pre></figure>
+<p>Angka ini adalah batas atas. Tokenizer nyata dapat memecah teks menjadi lebih banyak token daripada perkiraan, jadi sisakan margin.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>temp 0.5 [0.8638 0.1169 0.0193] max 0.8637771182080067
+temp 1.0 [0.659  0.2424 0.0986] max 0.6590011388859679
+temp 2.0 [0.5017 0.3043 0.194 ] max 0.501687757090437
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Parameter sampling adalah alat kontrol risiko. Untuk ringkasan faktual, temperature rendah dan top-p ketat mengurangi variasi yang tidak diinginkan, tetapi tidak menghilangkan halusinasi. Untuk brainstorming, temperature lebih tinggi berguna, dengan konsekuensi jawaban yang lebih liar.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka yang Wajib Bisa Dihitung Ulang</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parameter G / D contoh</td>
+<td>97 / 49</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Loss D untuk 0.9 dan 0.1</td>
+<td>0.21072</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Loss G non-saturating untuk D(fake)=0.1</td>
+<td>2.30259</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Loss setimbang</td>
+<td>ln 4 = 1.38629</td>
+<td>A</td>
+</tr>
+<tr>
+<td>x_t pada t=500</td>
+<td>-0.35167</td>
+<td>C</td>
+</tr>
+<tr>
+<td>x0_hat dari noise sebenarnya</td>
+<td>0.80000</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Bobot attention baris 1</td>
+<td>[0.4011, 0.1978, 0.4011]</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Keluaran attention baris 1</td>
+<td>[0.6017, 0.5000]</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Softmax T=0.5</td>
+<td>[0.8638, 0.1169, 0.0193]</td>
+<td>E</td>
+</tr>
+<tr>
+<td>Sisa context 8192 - 300 - 500</td>
+<td>7392</td>
+<td>E</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

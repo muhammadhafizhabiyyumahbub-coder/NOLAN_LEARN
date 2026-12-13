@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-14 (BAGIAN II) - SHIP CONSTRUCTION II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 07</p>
+<h1>MODUL NAV-14 (BAGIAN II) - SHIP CONSTRUCTION II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 07 &middot; MODUL NAV-14 (BAGIAN</span><span>NAV-14</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-14 (BAGIAN II) - SHIP CONSTRUCTION II</h1>
+<p><em>Sumber utama: USNA EN400 (stabilitas dan peluncuran), aturan klasifikasi society (IACS UR/FTP, ABS, DNV, Lloyd's Register), praktik galangan (launching, sea trial), ISO 15016 (analisis uji kecepatan) dan ISO 6954 (getaran kapal). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari darat ke laut ke sertifikat</h3>
+<p>Kapal yang selesai dirakit belum siap berlayar. Ia harus turun ke air dengan aman (peluncuran), membuktikan performanya (uji laut), menyelesaikan commissioning, dan memperoleh sertifikat (klasifikasi dan statutori). Modul ini adalah rantai tahap akhir pembangunan: setiap tahap adalah bentuk <strong>verifikasi</strong>, bukan sekadar upacara.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Membaca data uji</h3>
+<p>Sebagian besar modul ini tentang membaca angka. Hasil uji laut adalah tabel kecepatan dan daya; hasil uji getaran adalah spektrum; hasil kelurusan poros adalah pembacaan sag dan gap. Pelajar belajar membandingkan angka ini dengan ambang yang berlaku dan memutuskan lulus atau tidak. Inilah keterampilan yang membedakan insinyur dari pembaca grafik.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peluncuran memanjang</td>
+<td>End-on launch</td>
+<td>Kapal meluncur buritan lebih dahulu sepanjang landasan miring</td>
+</tr>
+<tr>
+<td>Peluncuran menyamping</td>
+<td>Side launch</td>
+<td>Kapal meluncur ke samping dari landasan</td>
+</tr>
+<tr>
+<td>Fore poppet</td>
+<td>Fore poppet</td>
+<td>Penahan di depan yang menjadi poros putar saat kapal mengungkit</td>
+</tr>
+<tr>
+<td>Momen pengungkit</td>
+<td>Tipping moment</td>
+<td>Momen saat kapal mulai berputar tentang fore poppet</td>
+</tr>
+<tr>
+<td>Uji di dermaga</td>
+<td>Dock trial</td>
+<td>Uji mesin dan sistem sambil kapal masih di dok</td>
+</tr>
+<tr>
+<td>Uji laut</td>
+<td>Sea trial</td>
+<td>Uji performa di laut: kecepatan, olah gerak, sistem</td>
+</tr>
+<tr>
+<td>Uji serah terima</td>
+<td>Acceptance trial</td>
+<td>Uji resmi yang menentukan diterima/tidaknya kapal</td>
+</tr>
+<tr>
+<td>Uji kecepatan</td>
+<td>Speed trial</td>
+<td>Pengukuran kecepatan pada daya tertentu (measured mile/GPS)</td>
+</tr>
+<tr>
+<td>Koreksi kondisi uji</td>
+<td>Trial condition correction</td>
+<td>Menyesuaikan hasil uji ke kondisi acuan (displacement, cuaca)</td>
+</tr>
+<tr>
+<td>Kelurusan poros</td>
+<td>Shaft alignment</td>
+<td>Penyetelan poros agar bantalan memikul beban sesuai rencana</td>
+</tr>
+<tr>
+<td>Sag dan gap</td>
+<td>Sag and gap</td>
+<td>Metode memeriksa kelurusan poros dari celah dan offset sambungan</td>
+</tr>
+<tr>
+<td>Uji angkat bantalan</td>
+<td>Bearing jacking test</td>
+<td>Mengukur reaksi bantalan poros dengan mengangkat poros</td>
+</tr>
+<tr>
+<td>Getaran</td>
+<td>Vibration</td>
+<td>Osilasi struktur; diuji terhadap ambang kenyamanan dan umur</td>
+</tr>
+<tr>
+<td>Frekuensi lewat sudu</td>
+<td>Blade passing frequency (BPF)</td>
+<td>BPF = putaran poros × jumlah sudu baling-baling</td>
+</tr>
+<tr>
+<td>Commissioning</td>
+<td>Commissioning</td>
+<td>Pengujian dan penyetelan sistem sebelum serah terima</td>
+</tr>
+<tr>
+<td>Serah terima</td>
+<td>Delivery</td>
+<td>Penyerahan kapal dari galangan ke pemilik</td>
+</tr>
+<tr>
+<td>Society klasifikasi</td>
+<td>Classification society</td>
+<td>Badan yang menetapkan aturan, menyurvei, dan memberi sertifikat kelas</td>
+</tr>
+<tr>
+<td>IACS</td>
+<td>International Association of Classification Societies</td>
+<td>Asosiasi society klasifikasi; menyelaraskan persyaratan (UR)</td>
+</tr>
+<tr>
+<td>Survei tahunan</td>
+<td>Annual survey</td>
+<td>Survei tiap tahun untuk mempertahankan kelas dan sertifikat</td>
+</tr>
+<tr>
+<td>Survei antara</td>
+<td>Intermediate survey</td>
+<td>Survei pada tahun ke-2 atau ke-3 siklus 5 tahun</td>
+</tr>
+<tr>
+<td>Survei khusus</td>
+<td>Special survey</td>
+<td>Survei pembaruan kelas tiap 5 tahun</td>
+</tr>
+<tr>
+<td>Survei di dok</td>
+<td>Docking survey</td>
+<td>Survei bagian bawah air di dok</td>
+</tr>
+<tr>
+<td>Sertifikat kelas</td>
+<td>Class certificate</td>
+<td>Bukti kapal memenuhi aturan society</td>
+</tr>
+<tr>
+<td>Sertifikat statutori</td>
+<td>Statutory certificate</td>
+<td>Bukti kepatuhan aturan negara bendera (SOLAS, MARPOL, load line)</td>
+</tr>
+<tr>
+<td>Negara bendera</td>
+<td>Flag state</td>
+<td>Negara pendaftaran kapal; mendelegasikan sebagian survei ke society</td>
+</tr>
+<tr>
+<td>Dok kering</td>
+<td>Graving dock</td>
+<td>Dok yang dikeringkan pompa untuk mengeluarkan kapal dari air</td>
+</tr>
+<tr>
+<td>Dok apung</td>
+<td>Floating dock</td>
+<td>Dok yang mengapung dan menenggelamkan dirinya untuk mengangkat kapal</td>
+</tr>
+<tr>
+<td>Floating-out</td>
+<td>Floating-out</td>
+<td>Kapal keluar dari dok dengan mengapungkan diri</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Peluncuran (Launching)</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Mengapa perlu dihitung</h3>
+<p>Saat kapal berpindah dari landasan ke air, ia berakselerasi menuruni kemiringan, lalu berhenti di air. Dua bahaya utama: kapal bergerak terlalu cepat dan menabrak sisi lain perairan (run terlalu jauh), atau kapal tidak mengapung dengan benar saat landasan ditinggalkan (momen pengungkit yang salah waktu). Perhitungan peluncuran memastikan keduanya aman.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Cara peluncuran</h3>
+<ul>
+<li><strong>End-on launch (memanjang):</strong> paling umum. Kapal meluncur buritan lebih dahulu menuruni landasan (slipway) yang diminyaki. Dua landasan (ways) menopang lunas.</li>
+<li><strong>Side launch (menyamping):</strong> kapal meluncur ke samping. Dipakai di perairan sempit atau untuk kapal tertentu.</li>
+<li><strong>Floating-out:</strong> kapal dibangun di dok kering, lalu dok digenangi air dan kapal diapungkan keluar. Tidak ada peluncuran meluncur, sehingga lebih terkendali.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.3</span> Kecepatan peluncuran</h3>
+<p>Kecepatan di ujung landasan dihitung dari kekekalan energi: energi potensial yang hilang diubah menjadi energi kinetik dikurangi kerja gesek.</p>
+<figure class="formula"><p class="lead-in"><code>v = √( 2 × g × S × (sin θ − μ × cos θ) )
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>g</code> = 9,81 m/s², <code>S</code> = jarak tempuh di landasan (m), <code>θ</code> = sudut kemiringan landasan (derajat), <code>μ</code> = koefisien gesek antara lunas dan landasan (landasan diminyaki, μ sekitar 0,03), <code>v</code> = kecepatan (m/s). Konversi ke knot: 1 m/s = 1,944 knot.</p>
+<p class="lead-in"><strong>Asumsi:</strong> gesek dianggap tetap dan air belum memberi hambatan penuh. Nilai v ini kecepatan maksimum teoritis di ujung landasan; air memperlambat setelah kapal masuk air.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Momen pengungkit (tipping) dan kedalaman air</h3>
+<p>Saat kapal meluncur, buritan masuk air lebih dahulu, dan gaya apung mulai mengangkat buritan. Kapal berputar tentang <strong>fore poppet</strong> (penahan depan). Kapal mengungkit (tipping) saat momen gaya apung tentang fore poppet menyamai momen berat:</p>
+<figure class="formula"><p class="lead-in"><code>B × (x_B − x_fp) ≥ W × (LCG − x_fp)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>W</code> = berat peluncuran (t), <code>B</code> = gaya apung saat itu (t), <code>LCG</code> = titik berat memanjang dari ujung belakang landasan (m), <code>x_B</code> = pusat apung bagian yang terapung dari ujung belakang (m), <code>x_fp</code> = posisi fore poppet dari ujung belakang (m).</p>
+<p>Karena B tidak pernah melampaui W, syarat mengungkit terpenuhi hanya bila <code>x_B ≥ LCG</code>: artinya pusat apung harus sudah melewati titik berat. Ini terjadi setelah kapal sebagian besar terapung. Perhitungan penuh memakai <strong>kurva peluncuran</strong> (buoyancy vs posisi), yang dibuat galangan.</p>
+<p><strong>Kedalaman air</strong> harus cukup untuk sarat peluncuran (draft saat seluruh berat terangkat) ditambah margin, dan untuk sarat buritan saat pengungkit. Bila tidak, buritan atau baling-baling dapat menyentuh dasar.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Derivation: Momen Pengungkit saat Peluncuran</h3>
+<p><strong>Intuisi:</strong> Kapal meluncur buritan lebih dahulu. Saat buritan menyentuh air, gaya apung mulai mengangkat buritan. Kapal berputar tentang fore poppet, dan titik itu menjadi poros sementara. Kapal mengungkit saat momen apung tentang poros mengalahkan momen berat.</p>
+<p><strong>Derivation formal:</strong></p>
+<ol>
+<li>Ambil sumbu putar di fore poppet, posisi <code>x_fp</code> dari ujung belakang landasan (m).</li>
+<li>Berat peluncuran <code>W</code> (t) bekerja di LCG; momen berat tentang fore poppet: <code>M_W = W × (LCG − x_fp)</code>.</li>
+<li>Gaya apung <code>B</code> (t) bekerja di pusat apung bagian terapung <code>x_B</code>; momen apung: <code>M_B = B × (x_B − x_fp)</code>.</li>
+<li>Kapal mengungkit saat <code>M_B ≥ M_W</code>, yaitu <code>B(x_B − x_fp) ≥ W(LCG − x_fp)</code>.</li>
+<li>Karena pada saat itu <code>B</code> mendekati <code>W</code>, syaratnya praktis tereduksi menjadi <code>x_B ≥ LCG</code>: pusat apung harus sudah melewati titik berat.</li>
+</ol>
+<p><strong>Interpretasi:</strong>
+- Sebelum mengungkit, momen berat mendominasi dan haluan masih menekan fore poppet.
+- Setelah <code>x_B</code> melewati LCG, momen apung mengangkat haluan dari fore poppet; di titik inilah reaksi fore poppet nol.
+- Syarat ini menentukan kedalaman air minimum di ujung landasan.</p>
+<p><strong>Limitasi derivation:</strong>
+- <code>B</code> dan <code>x_B</code> berasal dari <strong>kurva peluncuran</strong> (gaya apung terhadap posisi luncur), bukan angka tunggal.
+- Gesek dan percepatan diabaikan pada tahap kesetimbangan; perhitungan jarak henti (run) memakai dinamika.
+- Berlaku bila kapal tegak; trim dan heel diabaikan pada derivation ini.</p>
+<h3 class="subsec"><span class="h3num">3.6</span> Asumsi &amp; Limitasi Modul Ini</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asumsi</th>
+<th>Valid</th>
+<th>Tidak Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaya apung statis (<code>B</code>, <code>x_B</code>)</td>
+<td>Dari kurva peluncuran galangan</td>
+<td>Bentuk lunas tidak standar/renggang</td>
+</tr>
+<tr>
+<td>Sumbu putar = fore poppet</td>
+<td>Fore poppet menjadi poros saat mengungkit</td>
+<td>Tanpa fore poppet (kapal bisa oleng)</td>
+</tr>
+<tr>
+<td>Kapal tegak (trim = 0, heel = 0)</td>
+<td>Landasan rata, muat simetris</td>
+<td>Landasan miring, muat asimetris</td>
+</tr>
+<tr>
+<td>Lambung kedap air (seaworthy)</td>
+<td>Kompartemen tertutup saat peluncuran</td>
+<td>Ada bukaan terbuka (lambung terisi air)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">4. Uji Laut (Sea Trial)</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Rangkaian uji</h3>
+<p>Uji berjalan bertahap:</p>
+<ol>
+<li><strong>Dock trial:</strong> mesin, poros, dan sistem dijalankan sambil kapal masih di dok. Memeriksa kebocoran, getaran kasar, dan fungsi dasar sebelum risiko di laut.</li>
+<li><strong>Builder's trial:</strong> uji menyeluruh oleh galangan di laut: kecepatan, olah gerak, sistem.</li>
+<li><strong>Acceptance trial (official trial):</strong> uji resmi dengan kehadiran pemilik dan surveyor, menjadi dasar penerimaan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">4.2</span> Uji yang dilakukan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kelompok</th>
+<th>Uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kecepatan &amp; daya</td>
+<td>Speed trial (RPM, daya poros, kecepatan), konsumsi bahan bakar</td>
+</tr>
+<tr>
+<td>Olah gerak</td>
+<td>Turning circle, zig-zag (manuverabilitas), crash stop, spiral</td>
+</tr>
+<tr>
+<td>Sistem &amp; keselamatan</td>
+<td>Steering gear, jangkar, emergency generator, fire pump, watertight doors</td>
+</tr>
+<tr>
+<td>Getaran &amp; kebisingan</td>
+<td>Pengukuran getaran (ISO 6954) dan tingkat kebisingan</td>
+</tr>
+<tr>
+<td>Poros &amp; mesin</td>
+<td>Kelurusan poros, uji overload mesin, suhu bantalan</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">4.3</span> Kondisi uji dan koreksinya</h3>
+<p>Hasil uji berlaku hanya untuk kondisi saat uji: displacement, sarat, cuaca, gelombang, arus, suhu dan massa jenis air, dan kedalaman air. Untuk membandingkan dengan kontrak (yang ditetapkan pada kondisi acuan), hasil diuji <strong>dikoreksi</strong>.</p>
+<p>Hubungan Admiralty (modul NAV-13) memberi koreksi cepat terhadap daya pada displacement tetap:</p>
+<figure class="formula"><pre><code>V ∝ P^(1/3)        (pada displacement dan Ca tetap)
+</code></pre></figure>
+<p>Analisis resmi memakai standar (mis. ISO 15016) yang mengoreksi displacement, angin, gelombang, arus, dan efek air dangkal secara terpisah. Modul ini memakai koreksi kubik sebagai pendekatan.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Getaran</h3>
+<p>Getaran diukur sebagai kecepatan RMS terhadap frekuensi. Sumber eksitasi utama:</p>
+<ul>
+<li><strong>Frekuensi poros</strong> = putaran poros (rps).</li>
+<li><strong>Frekuensi lewat sudu (BPF)</strong> = putaran poros × jumlah sudu baling-baling.</li>
+<li><strong>Frekuensi pembakaran mesin</strong> = putaran poros × jumlah silinder (untuk mesin dua langkah yang menyala sekali per putaran).</li>
+</ul>
+<p>Bahaya utama adalah <strong>resonansi</strong>: bila frekuensi eksitasi mendekati frekuensi alami struktur atau bantalan, getaran diperkuat. Karena itu uji getaran memeriksa apakah ada puncak yang berdekatan (dalam beberapa persen) dengan frekuensi eksitasi. Hasil dibandingkan dengan kurva ambang (ISO 6954) yang menyatakan batas kenyamanan penghuni dan umur struktur.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Kelurusan poros (shaft line-up)</h3>
+<p>Poros baling-baling harus lurus dan memikul beban yang benar di setiap bantalan. Kelurusan tidak dapat disetel sempurna lurus; bantalan sengaja diberi beban agar poros stabil. Dua cara pemeriksaan:</p>
+<ul>
+<li><strong>Sag dan gap:</strong> dua flans poros didekatkan, lalu celah (gap) diukur dengan feeler gauge di empat titik (atas, bawah, kiri, kanan). Selisih celah atas-bawah menunjukkan ketidaklurusan sudut (sag/angularitas); selisih radial menunjukkan eksentrisitas (offset). Hasil dibandingkan dengan toleransi pabrikan.</li>
+<li><strong>Uji angkat bantalan (jacking):</strong> poros diangkat sedikit di tiap bantalan, dan beban (atau tekanan jack) dicatat. Reaksi bantalan harus berada di dalam rentang yang dihitung; bantalan yang jauh lebih ringan berisiko poros tidak stabil (shaft whip), yang terlalu berat menambah beban bantalan.</li>
+</ul>
+<p><strong>Konsekuensi salah kelurusan:</strong> getaran, keausan bantalan, keretakan poros, dan kegagalan seal. Karena itu alignment diverifikasi di dok (dingin) dan di laut (panas), sebab poros memanjang saat hangat.</p>
+<hr>
+<h2 class="sec">5. Commissioning dan Serah Terima</h2>
+<p><strong>Commissioning</strong> adalah pengujian dan penyetelan seluruh sistem (mesin, listrik, pipa, HVAC, keselamatan) agar bekerja sesuai desain, sebelum kapal diserahkan. Setiap sistem melewati uji fungsi (mis. pompa mengalirkan debit yang diminta, alarm bekerja, katup menutup pada suhu tertentu). Bukti uji dicatat dalam protokol.</p>
+<p><strong>Serah terima (delivery)</strong> menutup pembangunan: kapal, gambar seperti-dibangun (as-built), sertifikat, manual, dan suku cadang diserahkan ke pemilik. Setelah itu berlaku masa garansi (biasanya 12 bulan), saat cacat yang muncul menjadi tanggung jawab galangan.</p>
+<hr>
+<h2 class="sec">6. Klasifikasi dan Sertifikasi</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Apa itu society klasifikasi</h3>
+<p><strong>Classification society</strong> adalah badan teknis yang menetapkan aturan (rules) untuk struktur dan mesin, menyurvei kapal, dan memberi <strong>sertifikat kelas</strong> bila kapal memenuhi aturan. Contoh: ABS, DNV, Lloyd's Register, Bureau Veritas, ClassNK, RINA, CCS, KR.</p>
+<p><strong>IACS (International Association of Classification Societies)</strong> menyelaraskan persyaratan antar society melalui <strong>Unified Requirements (UR)</strong> dan <strong>Unified Interpretations (UI)</strong>, sehingga aturan tidak berbeda jauh antar society. Society juga dapat diberi wewenang oleh negara bendera untuk melakukan survei statutori.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Sertifikat kelas versus statutori</h3>
+<ul>
+<li><strong>Sertifikat kelas:</strong> bukti kapal memenuhi aturan society. Berkaitan dengan struktur, mesin, dan perlengkapan.</li>
+<li><strong>Sertifikat statutori:</strong> bukti kepatuhan aturan negara bendera (umumnya lewat IMO): SOLAS (konstruksi, peralatan, radio), MARPOL (pencegahan polusi), Load Line (ICLL), Tonase (ITC 1969).</li>
+</ul>
+<p>Keduanya berjalan paralel. Kapal yang kehilangan kelas (mis. gagal survei) dapat ditahan (detained) oleh otoritas pelabuhan.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Siklus survei</h3>
+<p>Kelas dipertahankan dengan survei berkala:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Survei</th>
+<th>Siklus</th>
+<th>Cakupan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual</td>
+<td>Tiap tahun (jendela ±3 bulan dari tanggal anniversary)</td>
+<td>Pemeriksaan umum, sertifikat, dokumen</td>
+</tr>
+<tr>
+<td>Intermediate</td>
+<td>Tahun ke-2 atau ke-3 siklus 5 tahun</td>
+<td>Pemeriksaan lebih rinci pada struktur dan sistem tertentu</td>
+</tr>
+<tr>
+<td>Special (renewal)</td>
+<td>Tiap 5 tahun</td>
+<td>Pemeriksaan menyeluruh, termasuk struktur; pembaruan sertifikat kelas</td>
+</tr>
+<tr>
+<td>Docking</td>
+<td>Dua kali dalam siklus 5 tahun (atau sekali + inspeksi bawah air)</td>
+<td>Bagian bawah air, lambung, baling-baling, poros, sekat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tanggal <strong>anniversary</strong> (hari-bulan serah terima) menjadi acuan jendela survei. Keterlambatan di luar jendela membuat sertifikat gugur.</p>
+<hr>
+<h2 class="sec">7. Docking</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Jenis dok</h3>
+<ul>
+<li><strong>Dok kering (graving dock):</strong> bak besar yang dikeringkan pompa; kapal ditopang blok lunas dan blok sisi. Umum untuk kapal besar.</li>
+<li><strong>Dok apung (floating dock):</strong> struktur apung yang menenggelamkan dirinya, mengangkat kapal dari air dengan mengisi balast.</li>
+<li><strong>Slipway / ship lift:</strong> landasan miring atau lift untuk kapal lebih kecil.</li>
+<li><strong>Inspeksi bawah air (UWILD):</strong> alternatif, tanpa dok, memakai penyelam atau robot untuk memeriksa lambung; hanya untuk cakupan terbatas dan dengan izin kelas.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">7.2</span> Docking plan dan stabilitas</h3>
+<p>Setiap kapal punya <strong>docking plan</strong>: posisi blok lunas dan blok sisi. Saat kapal naik ke blok, berat berpindah dari air ke blok secara bertahap. Ada satu momen kritis ketika kapal masih sebagian ditopang air dan sebagian oleh blok; stabilitas serta distribusi beban harus diperiksa agar lambung tidak terlentur berlebihan atau blok tidak kelebihan beban. Perhitungan ini disebut <strong>docking (stability) calculation</strong>, memakai prinsip yang sama dengan peluncuran.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Pekerjaan di dok</h3>
+<p>Di dok dilakukan: pemeriksaan lambung dan pelat, inspeksi baling-baling dan poros, penggantian anoda korban, pengecatan (anti-fouling), pemeriksaan katup dasar, dan sterilisasi tangki. Docking survey adalah bagian penting siklus klasifikasi.</p>
+<hr>
+<h2 class="sec">8. Contoh Pengerjaan</h2>
+<p>Tiga contoh ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li>Menghitung kecepatan peluncuran, sarat terapung, dan memeriksa syarat momen pengungkit.</li>
+<li>Mengoreksi hasil uji kecepatan-daya ke kondisi kontrak dan menafsirkan hasil kelurusan poros (sag dan gap).</li>
+<li>Menafsirkan hasil uji getaran (frekuensi eksitasi vs puncak terukur) dan menyusun jadwal survei lima tahun.</li>
+</ol>
+<hr>
+<h2 class="sec">9. Studi Kasus: Mengapa Getaran Ditemukan di Uji Laut, Bukan di Gambar</h2>
+<p>Getaran sering muncul pertama kali di uji laut, bukan di perhitungan. Penyebabnya: frekuensi alami struktur (panel, fondasi, poros) bergantung pada detail yang sulit dihitung tepat sebelum baja terpasang (kekakuan sambungan, massa outfitting, dukungan). Ketika mesin dan baling-baling bekerja, eksitasi menghantam struktur itu. Bila sebuah panel punya frekuensi alami dekat dengan BPF, panel beresonansi dan getarannya berlipat.</p>
+<p>Cara menanganinya: pindahkan frekuensi alami struktur (menambah penegar, mengubah ketebalan) atau ubah eksitasi (ubah jumlah sudu baling-baling atau putaran). Karena perbaikan setelah serah terima mahal, galangan yang baik memeriksa risiko resonansi sejak tahap desain. Inilah alasan uji getaran menjadi bagian uji laut yang wajib, bukan tambahan.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Menganggap hasil uji laut langsung berlaku sebagai performa kontrak.</strong>
+- Penyebab: angka uji dianggap final.
+- Perbaikan: hasil uji berlaku untuk kondisi uji. Koreksi displacement, cuaca, dan arus wajib sebelum dibandingkan dengan kontrak.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Memakai kecepatan peluncuran tanpa memeriksa kedalaman air.</strong>
+- Penyebab: hanya kecepatan yang dihitung.
+- Perbaikan: periksa sarat peluncuran dan sarat buritan terhadap kedalaman air, dan jarak henti (run) setelah masuk air.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menilai getaran hanya dari besarannya, tanpa frekuensinya.</strong>
+- Penyebab: satu angka getaran dianggap cukup.
+- Perbaikan: getaran dinilai terhadap frekuensi (spektrum). Puncak yang dekat dengan frekuensi eksitasi adalah tanda resonansi.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Menyamakan sertifikat kelas dan sertifikat statutori.</strong>
+- Penyebab: keduanya disebut "sertifikat".
+- Perbaikan: kelas dari society; statutori dari negara bendera. Keduanya berbeda dan keduanya diperlukan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Melewatkan jendela survei.</strong>
+- Penyebab: tanggal anniversary diabaikan.
+- Perbaikan: jendela survei tahunan ±3 bulan dari anniversary. Lewat jendela, sertifikat gugur dan kapal berisiko ditahan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Menyetel kelurusan poros hanya dalam keadaan dingin.</strong>
+- Penyebab: alignment dianggap cukup sekali.
+- Perbaikan: poros memanjang saat panas. Verifikasi di dok (dingin) dan di laut (panas).</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Mengabaikan trim saat peluncuran.</strong>
+- Penyebab: kapal dianggap even keel.
+- Perbaikan: trim menggeser LCG dan sarat ujung, sehingga mengubah waktu pengungkit dan kedalaman air yang dibutuhkan. Hitung momen pengungkit pada kondisi trim peluncuran sebenarnya.</div>
+<div class="callout callout--hati"><strong>Kesalahan 8: Mengabaikan heel atau muat asimetris saat peluncuran.</strong>
+- Penyebab: beban dianggap simetris.
+- Perbaikan: muat asimetris atau landasan tidak rata menimbulkan heel. Heel menambah risiko lunas keluar dari landasan (ways) dan kapal menyimpang. Jaga kondisi tegak dan periksa stabilitas melintang saat peluncuran.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li>Peluncuran memindahkan kapal ke air dengan aman. Kecepatan di ujung landasan: <code>v = √(2gS(sin θ − μ cos θ))</code>. Momen pengungkit tentang fore poppet: mengungkit saat <code>B(x_B − x_fp) ≥ W(LCG − x_fp)</code>, praktisnya saat <code>x_B ≥ LCG</code>.</li>
+<li>Uji laut membuktikan performa: kecepatan-daya, olah gerak, sistem, getaran, kelurusan poros. Hasil dikoreksi ke kondisi acuan; koreksi kubik <code>V ∝ P^(1/3)</code> sebagai pendekatan.</li>
+<li>Getaran: eksitasi utama frekuensi poros, BPF (= putaran × sudu), dan frekuensi pembakaran mesin (= putaran × silinder). Bahaya utama resonansi; dibandingkan dengan kurva ISO 6954.</li>
+<li>Kelurusan poros diperiksa dengan sag dan gap serta uji angkat bantalan; diperiksa dingin dan panas.</li>
+<li>Commissioning menguji sistem; serah terima menyerahkan kapal beserta sertifikat dan dokumen.</li>
+<li>Klasifikasi: society menetapkan aturan dan memberi sertifikat kelas; IACS menyelaraskan. Siklus survei: annual (tiap tahun), intermediate (tahun 2 atau 3), special (5 tahun), docking (dua kali per siklus).</li>
+<li>Sertifikat kelas berbeda dari sertifikat statutori (SOLAS, MARPOL, load line, tonase).</li>
+<li>Docking: graving, floating, atau slipway; docking plan dan docking calculation menjamin lambung dan blok aman.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<p><em>Contoh memakai data yang sebagian diasumsikan (berat dan kemiringan peluncuran, toleransi poros, putaran dan silinder mesin, tanggal serah terima). Ambang baku (siklus survei 5 tahun, jendela survei) mengikuti praktik klasifikasi dan IACS. Ambang getaran (ISO 6954) dan toleransi poros tidak dikutip angkanya; bergantung standar, versi, dan spesifikasi mesin.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORKED EXAMPLES: MACHINE LEARNING I</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 03</p>
+<h1>WORKED EXAMPLES: MACHINE LEARNING I</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 03 &middot; WORKED EXAMPLES: MAC</span><span>AI-03</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>WORKED EXAMPLES: MACHINE LEARNING I</h1>
+<p>Semua keluaran di bawah berasal dari eksekusi nyata pada Python 3.13.7, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.0.6. Jalankan blok persiapan berikut lebih dulu; blok ini sama untuk semua contoh.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import (
+    accuracy_score, classification_report, confusion_matrix,
+    mean_absolute_error, mean_squared_error, r2_score,
+)
+from sklearn.model_selection import KFold, cross_val_score, train_test_split
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+
+def buat_data_kapal(n=140, seed=42):
+    rng = np.random.default_rng(seed)
+    loa = rng.uniform(150, 340, n)
+    b = rng.uniform(22, 50, n)
+    t = rng.uniform(8, 16, n)
+    cb = 0.96 - 0.0009 * loa + 0.0008 * b + 0.0015 * t + rng.normal(0, 0.012, n)
+    return pd.DataFrame({
+        &quot;LOA&quot;: loa.round(1), &quot;B&quot;: b.round(1), &quot;T&quot;: t.round(1), &quot;Cb&quot;: cb.round(4),
+    })
+
+
+def buat_data_tipe(n=200, seed=7):
+    rng = np.random.default_rng(seed)
+    loa = rng.uniform(150, 340, n)
+    b = rng.uniform(22, 50, n)
+    t = rng.uniform(8, 16, n)
+    tipe = rng.integers(0, 2, n)
+    cb = (0.72 - 0.0003 * loa + 0.0005 * b + 0.002 * t
+          + 0.08 * tipe + rng.normal(0, 0.015, n))
+    return pd.DataFrame({
+        &quot;LOA&quot;: loa.round(1), &quot;B&quot;: b.round(1), &quot;T&quot;: t.round(1),
+        &quot;Cb&quot;: cb.round(4), &quot;Tipe&quot;: tipe,
+    })
+
+
+df = buat_data_kapal()
+dc = buat_data_tipe()
+</code></pre></figure>
+<hr>
+<h2 class="sec">Contoh A: Train/Test Split dan Regresi Linear</h2>
+<p><strong>Diketahui:</strong> 140 kapal sintetis dengan kolom LOA, B, T, Cb.</p>
+<p><strong>Ditanya:</strong> model yang memprediksi Cb dari tiga dimensi, beserta koefisien dan skor test.</p>
+<p><strong>Langkah 1: pisahkan fitur dan target.</strong></p>
+<figure class="formula"><pre><code>X = df[[&quot;LOA&quot;, &quot;B&quot;, &quot;T&quot;]]
+y = df[&quot;Cb&quot;]
+</code></pre></figure>
+<p><strong>Langkah 2: split 80/20 dengan seed tetap.</strong></p>
+<figure class="formula formula--data"><pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+print(X_train.shape, X_test.shape)
+</code></pre></figure>
+<figure class="formula"><pre><code>(112, 3) (28, 3)
+</code></pre></figure>
+<p><strong>Langkah 3: latih model dan baca parameter.</strong></p>
+<figure class="formula formula--data"><pre><code>model = LinearRegression().fit(X_train, y_train)
+print(&quot;intercept:&quot;, round(model.intercept_, 6))
+for nama, k in zip(X.columns, model.coef_):
+    print(nama, round(k, 7))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>intercept: 0.962121
+LOA -0.0009087
+B 0.0004981
+T 0.0023189
+</code></pre></figure>
+<p><strong>Langkah 4: ukur pada train dan test.</strong></p>
+<figure class="formula formula--data"><pre><code>pred_train = model.predict(X_train)
+pred_test = model.predict(X_test)
+print(&quot;R2 train:&quot;, round(r2_score(y_train, pred_train), 4))
+print(&quot;R2 test :&quot;, round(r2_score(y_test, pred_test), 4))
+print(&quot;RMSE test:&quot;, round(np.sqrt(mean_squared_error(y_test, pred_test)), 4))
+print(&quot;MAE test :&quot;, round(mean_absolute_error(y_test, pred_test), 4))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>R2 train: 0.9358
+R2 test : 0.9524
+RMSE test: 0.0097
+MAE test : 0.0079
+</code></pre></figure>
+<p><strong>Jawaban:</strong> model <code>Cb = 0.9621 - 0.0009087*LOA + 0.0004981*B + 0.0023189*T</code>.</p>
+<p>Tafsiran:</p>
+<ul>
+<li>Koefisien LOA hampir sama dengan nilai yang ditanam (-0.0009). Koefisien B dan T lebih jauh, karena kontribusinya kecil dibanding noise.</li>
+<li>R² test 0.9524 berarti 95.24% varians Cb di test set dijelaskan model.</li>
+<li>RMSE 0.0097 berarti error tipikal sekitar 0.01 satuan Cb.</li>
+<li>R² test di atas R² train bukan tanda model ajaib. Test set hanya 28 baris, sehingga satu atau dua kapal mudah menggeser skor. Contoh C menunjukkan ukuran yang lebih stabil.</li>
+</ul>
+<div class="callout callout--hati"><strong>Kesalahan yang harus dihindari:</strong> memakai <code>y</code> di dalam <code>X</code>, atau memanggil <code>fit</code> pada seluruh data lalu <code>predict</code> pada data yang sama.</div>
+<hr>
+<h2 class="sec">Contoh B: Prediksi Satu Kapal dan Interval Kasar</h2>
+<p><strong>Diketahui:</strong> model dari Contoh A. Kapal baru dengan LOA 280 m, B 40 m, T 12 m.</p>
+<p><strong>Ditanya:</strong> prediksi Cb dan rentang kasar ketidakpastiannya.</p>
+<p><strong>Langkah 1: buat input dengan nama kolom yang sama.</strong></p>
+<figure class="formula formula--data"><pre><code>baru = pd.DataFrame({&quot;LOA&quot;: [280.0], &quot;B&quot;: [40.0], &quot;T&quot;: [12.0]})
+pred = model.predict(baru)[0]
+print(round(pred, 4))
+</code></pre></figure>
+<figure class="formula"><pre><code>0.7554
+</code></pre></figure>
+<p><strong>Langkah 2: hitung nilai tanpa noise dari koefisien yang ditanam.</strong></p>
+<figure class="formula formula--data"><pre><code>Cb = 0.96 - 0.0009*280 + 0.0008*40 + 0.0015*12
+   = 0.96 - 0.252 + 0.032 + 0.018
+   = 0.758
+</code></pre></figure>
+<p><strong>Langkah 3: susun interval kasar dari RMSE.</strong></p>
+<figure class="formula"><pre><code>0.7554 - 2*0.0097 = 0.7360   (memakai RMSE yang dibulatkan)
+0.7554 + 2*0.0097 = 0.7748
+</code></pre></figure>
+<p>Kode memakai RMSE penuh (0.009683...), sehingga batas bawah tercetak 0.7361.</p>
+<p><strong>Jawaban:</strong> prediksi 0.7554, dengan rentang kasar 0.736 sampai 0.775.</p>
+<p>Selisih terhadap nilai tanpa noise adalah <code>0.758 - 0.7554 = 0.0026</code>, masih jauh di dalam satu RMSE.</p>
+<p><strong>Batas tafsiran:</strong></p>
+<ul>
+<li>Kapal 280/40/12 berada di dalam rentang data (LOA 151-335, B 22-50, T 8-16), jadi prediksi tidak melakukan extrapolasi.</li>
+<li>Interval <code>± 2*RMSE</code> adalah aturan praktis, bukan confidence interval. Ia menganggap error kira-kira normal dan besarannya merata di seluruh rentang.</li>
+<li>Untuk kapal di luar rentang, misalnya LOA 500 m, model tetap menghasilkan angka, tetapi angka itu tidak dapat dipercaya.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C: Cross-Validation 5 Lipatan</h2>
+<p><strong>Diketahui:</strong> 140 kapal, model <code>LinearRegression</code>, metrik R².</p>
+<p><strong>Ditanya:</strong> rata-rata dan simpangan baku R² lintas lipatan.</p>
+<p><strong>Langkah 1: jalankan KFold dengan shuffle dan seed tetap.</strong></p>
+<figure class="formula formula--data"><pre><code>cv = cross_val_score(
+    LinearRegression(), X, y,
+    cv=KFold(5, shuffle=True, random_state=42),
+    scoring=&quot;r2&quot;,
+)
+print(np.round(cv, 4))
+print(&quot;mean&quot;, round(cv.mean(), 4), &quot;sd&quot;, round(cv.std(), 4))
+</code></pre></figure>
+<figure class="formula"><pre><code>[0.9524 0.9436 0.947  0.9263 0.9072]
+mean 0.9353 sd 0.0165
+</code></pre></figure>
+<p><strong>Langkah 2: bandingkan dengan satu split dari Contoh A.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sumber</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split tunggal (test 28 baris)</td>
+<td>0.9524</td>
+</tr>
+<tr>
+<td>CV lipatan 1</td>
+<td>0.9524</td>
+</tr>
+<tr>
+<td>CV lipatan 2</td>
+<td>0.9436</td>
+</tr>
+<tr>
+<td>CV lipatan 3</td>
+<td>0.9470</td>
+</tr>
+<tr>
+<td>CV lipatan 4</td>
+<td>0.9263</td>
+</tr>
+<tr>
+<td>CV lipatan 5</td>
+<td>0.9072</td>
+</tr>
+<tr>
+<td>Rata-rata CV</td>
+<td>0.9353</td>
+</tr>
+<tr>
+<td>Simpangan baku CV</td>
+<td>0.0165</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Jawaban:</strong> R² cross-validation = 0.9353 ± 0.0165.</p>
+<p>Tafsiran: model cukup stabil. Rentang 0.907 sampai 0.952 menunjukkan variasi yang wajar untuk 140 baris. Jika simpangan baku jauh lebih besar dari selisih antar-model, memilih model berdasarkan satu split adalah judi.</p>
+<div class="callout callout--catatan"><strong>Catatan:</strong> <code>cross_val_score(LinearRegression(), X, y, ...)</code> memanggil <code>fit</code> ulang pada setiap lipatan. Model <code>model</code> dari Contoh A tidak dipakai di sini, dan tidak berubah setelah fungsi ini selesai.</div>
+<hr>
+<h2 class="sec">Contoh D: Klasifikasi Tipe Kapal dengan Logistic Regression</h2>
+<p><strong>Diketahui:</strong> 200 kapal, label <code>Tipe</code> (0 = container, 1 = tanker), fitur <code>Cb</code> dan <code>LOA</code>.</p>
+<p><strong>Ditanya:</strong> akurasi, confusion matrix, precision, recall, dan F1 untuk kelas tanker.</p>
+<p><strong>Langkah 1: cek sebaran kelas dan Cb.</strong></p>
+<figure class="formula"><pre><code>print(dc.groupby(&quot;Tipe&quot;)[&quot;Cb&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;std&quot;]).round(3))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>       count   mean    std
+Tipe
+0        104  0.688  0.025
+1         96  0.769  0.024
+</code></pre></figure>
+<p><strong>Langkah 2: split dengan stratify, latih, prediksi.</strong></p>
+<figure class="formula formula--data"><pre><code>Xc = dc[[&quot;Cb&quot;, &quot;LOA&quot;]]
+yc = dc[&quot;Tipe&quot;]
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(
+    Xc, yc, test_size=0.25, random_state=42, stratify=yc
+)
+
+logreg = LogisticRegression(max_iter=1000).fit(Xc_train, yc_train)
+pred = logreg.predict(Xc_test)
+print(&quot;akurasi:&quot;, round(accuracy_score(yc_test, pred), 4))
+print(confusion_matrix(yc_test, pred))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>akurasi: 0.88
+[[26  0]
+ [ 6 18]]
+</code></pre></figure>
+<p><strong>Langkah 3: hitung metrik kelas tanker dari matriks.</strong></p>
+<figure class="formula formula--data"><pre><code>TP = 18   (tanker diprediksi tanker)
+FN = 6    (tanker diprediksi container)
+FP = 0    (container diprediksi tanker)
+TN = 26   (container diprediksi container)
+
+accuracy  = (18 + 26) / 50 = 0.88
+precision = 18 / (18 + 0) = 1.00
+recall    = 18 / (18 + 6) = 0.75
+F1        = 2 * 1.00 * 0.75 / (1.00 + 0.75) = 0.857
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>print(classification_report(
+    yc_test, pred, target_names=[&quot;container&quot;, &quot;tanker&quot;], digits=3
+))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>              precision    recall  f1-score   support
+   container      0.812     1.000     0.897        26
+      tanker      1.000     0.750     0.857        24
+    accuracy                          0.880        50
+   macro avg      0.906     0.875     0.877        50
+weighted avg      0.902     0.880     0.878        50
+</code></pre></figure>
+<p><strong>Jawaban:</strong> akurasi 0.88, precision tanker 1.00, recall tanker 0.75, F1 tanker 0.857.</p>
+<p>Tafsiran:</p>
+<ul>
+<li>Tidak ada container yang salah disebut tanker (FP = 0).</li>
+<li>Enam dari 24 tanker lolos sebagai container. Jika biaya melewatkan tanker tinggi, recall 0.75 belum cukup, dan threshold perlu diturunkan.</li>
+<li>Baseline kelas mayoritas adalah 26/50 = 0.52. Model menambah 0.36 di atas baseline.</li>
+<li>Dataset ini hampir seimbang (104 vs 96), jadi akurasi masih bisa dibaca. Untuk dataset yang sangat tidak seimbang, akurasi saja menipu; lihat precision dan recall per kelas.</li>
+</ul>
+<p><strong>Uji peluang:</strong></p>
+<figure class="formula"><pre><code>print(logreg.predict_proba(pd.DataFrame({&quot;Cb&quot;: [0.65, 0.80], &quot;LOA&quot;: [250.0, 250.0]})).round(3))
+</code></pre></figure>
+<figure class="formula"><pre><code>[[0.574 0.426]
+ [0.468 0.532]]
+</code></pre></figure>
+<p>P(tanker) = 0.426 pada Cb 0.65 dan 0.532 pada Cb 0.80. Threshold 0.5 memisahkan keduanya, tetapi Cb 0.80 hanya 0.032 di atas threshold. Margin tipis berarti keputusan mudah berubah jika threshold digeser.</p>
+<hr>
+<h2 class="sec">Contoh E: Decision Tree dan Pengaruh Kedalaman</h2>
+<p><strong>Diketahui:</strong> dataset klasifikasi yang sama dengan Contoh D.</p>
+<p><strong>Ditanya:</strong> akurasi untuk <code>max_depth</code> 1, 2, 3, dan tanpa batas; aturan pohon pada kedalaman 3.</p>
+<p><strong>Langkah 1: latih empat model pada train set yang sama.</strong></p>
+<figure class="formula formula--data"><pre><code>for d in (1, 2, 3, None):
+    tree = DecisionTreeClassifier(max_depth=d, random_state=42).fit(Xc_train, yc_train)
+    print(d, round(accuracy_score(yc_train, tree.predict(Xc_train)), 4),
+          round(accuracy_score(yc_test, tree.predict(Xc_test)), 4),
+          tree.get_n_leaves())
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>1 0.9733 0.94 2
+2 0.9733 0.94 4
+3 1.0 0.98 6
+None 1.0 0.98 6
+</code></pre></figure>
+<p><strong>Langkah 2: baca aturan pohon kedalaman 3.</strong></p>
+<figure class="formula"><pre><code>tree3 = DecisionTreeClassifier(max_depth=3, random_state=42).fit(Xc_train, yc_train)
+print(export_text(tree3, feature_names=list(Xc.columns)))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>|--- Cb &lt;= 0.73
+|   |--- Cb &lt;= 0.72
+|   |   |--- class: 0
+|   |--- Cb &gt;  0.72
+|   |   |--- LOA &lt;= 272.00
+|   |   |   |--- class: 0
+|   |   |--- LOA &gt;  272.00
+|   |   |   |--- class: 1
+|--- Cb &gt;  0.73
+|   |--- Cb &lt;= 0.74
+|   |   |--- LOA &lt;= 248.90
+|   |   |   |--- class: 0
+|   |   |--- LOA &gt;  248.90
+|   |   |   |--- class: 1
+|   |--- Cb &gt;  0.74
+|   |   |--- class: 1
+</code></pre></figure>
+<p><strong>Langkah 3: baca feature importance.</strong></p>
+<figure class="formula"><pre><code>print(dict(zip(Xc.columns, tree3.feature_importances_.round(3))))
+</code></pre></figure>
+<figure class="formula"><pre><code>{'Cb': 0.918, 'LOA': 0.082}
+</code></pre></figure>
+<p><strong>Jawaban:</strong> kedalaman 3 memberi akurasi test 0.98 dengan 6 daun. Kedalaman 1 hanya 0.94.</p>
+<p>Tafsiran:</p>
+<ul>
+<li>Pemisah pertama dan terpenting adalah Cb 0.73. Ini sesuai dengan data: Cb adalah sinyal utama tipe kapal.</li>
+<li>Di wilayah Cb 0.72-0.74, pohon memakai LOA sebagai pemisah kedua. Wilayah ini adalah tempat kedua kelas berimpit.</li>
+<li>Pohon tanpa batas berhenti sendiri di kedalaman 3, karena data hanya punya dua fitur dan 150 baris latih. Jadi kasus ini belum menunjukkan overfitting ekstrem.</li>
+<li>Pada dataset yang lebih besar dan berfitur banyak, pohon tanpa batas biasanya jauh lebih dalam dan akurasi test turun. <code>max_depth</code> adalah pengaman pertama.</li>
+</ul>
+<p><strong>Perbandingan model pada test set yang sama:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Akurasi test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic regression (Cb, LOA)</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>Decision tree depth 1</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>Decision tree depth 3</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>Baseline kelas mayoritas</td>
+<td>0.52</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tree menang karena batas keputusannya bertingkat. Jika hubungan sebenarnya linear, keunggulan ini bisa hilang atau terbalik. Satu perbandingan pada satu split bukan bukti model mana yang lebih baik secara umum; ulangi dengan cross-validation sebelum menyimpulkan.</p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Matriks Kebingungan <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="300" fill="#f8f6f0"/><rect x="80" y="60" width="120" height="120" fill="#1673b8" opacity="0.3" stroke="#1673b8" stroke-width="2"/><text x="140.0" y="112.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">TP</text><text x="140.0" y="135.0" text-anchor="middle" fill="#1673b8" font-size="18">180</text><rect x="80" y="180" width="120" height="120" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="140.0" y="232.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">FP</text><text x="140.0" y="255.0" text-anchor="middle" fill="#f08a24" font-size="18">20</text><rect x="200" y="60" width="120" height="120" fill="#c2452d" opacity="0.24" stroke="#c2452d" stroke-width="2"/><text x="260.0" y="112.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">FN</text><text x="260.0" y="135.0" text-anchor="middle" fill="#c2452d" font-size="18">15</text><rect x="200" y="180" width="120" height="120" fill="#0b2a4a" opacity="0.3" stroke="#0b2a4a" stroke-width="2"/><text x="260.0" y="232.0" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">TN</text><text x="260.0" y="255.0" text-anchor="middle" fill="#0b2a4a" font-size="18">185</text><text x="200" y="50" text-anchor="middle" fill="#0b2a4a" font-size="12">Prediksi</text><text x="70" y="180.0" text-anchor="middle" fill="#0b2a4a" font-size="12" transform="rotate(-90,70,180)">Aktual</text>
+    <rect x="400" y="40" width="270" height="180" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="410" y="60" fill="#f08a24" font-size="12" font-weight="bold">METRIK</text>
+    <text x="410" y="85" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Accuracy = (TP+TN) / Total</text>
+    <text x="410" y="110" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Precision = TP / (TP+FP)</text>
+    <text x="410" y="135" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Recall = TP / (TP+FN)</text>
+    <text x="410" y="160" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">F1 = 2×P×R / (P+R)</text>
+    <text x="410" y="195" fill="#1673b8" font-size="12">Contoh: TP=180, FP=20, FN=15, TN=185</text>
+    <text x="410" y="210" fill="#1673b8" font-size="12">Acc=0.926, F1=0.905</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Matriks Kebingungan &amp; Metrik</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

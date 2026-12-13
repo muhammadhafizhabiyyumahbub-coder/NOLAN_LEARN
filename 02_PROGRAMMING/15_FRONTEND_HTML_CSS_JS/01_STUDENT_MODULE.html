@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRONTEND HTML, CSS, JAVASCRIPT</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 15</p>
+<h1>FRONTEND HTML, CSS, JAVASCRIPT</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 15 &middot; FRONTEND HTML, CSS, </span><span>PRG-15</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>FRONTEND HTML, CSS, JAVASCRIPT</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Browser menerima tiga bahasa utama:</p>
+<ul>
+<li>HTML: struktur dan makna konten.</li>
+<li>CSS: tampilan dan layout.</li>
+<li>JavaScript: perilaku dan interaksi.</li>
+</ul>
+<p>Ketiganya dipisah agar mudah dirawat. HTML menyebut "ini label", CSS mengatur "label ini tebal", JavaScript mengatur "saat tombol ditekan, hitung nilai". Mencampur semuanya dalam satu atribut membuat kode sulit dibaca dan diuji.</p>
+<p>Analogi: HTML adalah rangka bangunan, CSS adalah cat dan tata ruang, JavaScript adalah listrik dan saklar. Rangka yang benar tetap bisa diakses meskipun cat belum sempurna. Sebaliknya, tampilan cantik tidak menolong jika tombol tidak bisa ditekan.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td>HyperText Markup Language</td>
+<td>Bahasa struktur halaman.</td>
+</tr>
+<tr>
+<td>Elemen</td>
+<td>Element</td>
+<td>Bagian halaman dari tag pembuka dan penutup.</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Tag</td>
+<td>Penanda elemen, misalnya <code>&lt;label&gt;</code>.</td>
+</tr>
+<tr>
+<td>Atribut</td>
+<td>Attribute</td>
+<td>Informasi tambahan pada elemen.</td>
+</tr>
+<tr>
+<td>DOM</td>
+<td>Document Object Model</td>
+<td>Pohon objek halaman yang dapat diubah JavaScript.</td>
+</tr>
+<tr>
+<td>Semantik</td>
+<td>Semantic HTML</td>
+<td>Tag yang menjelaskan makna, bukan hanya tampilan.</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Cascading Style Sheets</td>
+<td>Bahasa tampilan.</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>Selector</td>
+<td>Pola pemilih elemen CSS.</td>
+</tr>
+<tr>
+<td>Flexbox</td>
+<td>Flexible box layout</td>
+<td>Layout satu dimensi.</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>CSS grid layout</td>
+<td>Layout dua dimensi.</td>
+</tr>
+<tr>
+<td>Breakpoint</td>
+<td>Breakpoint</td>
+<td>Lebar layar tempat layout berubah.</td>
+</tr>
+<tr>
+<td>Responsif</td>
+<td>Responsive</td>
+<td>Menyesuaikan ukuran layar.</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>JavaScript</td>
+<td>Bahasa pemrograman browser.</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Event</td>
+<td>Kejadian seperti klik atau input.</td>
+</tr>
+<tr>
+<td>Listener</td>
+<td>Event listener</td>
+<td>Fungsi yang menunggu event.</td>
+</tr>
+<tr>
+<td>Callback</td>
+<td>Callback</td>
+<td>Fungsi yang dipanggil setelah kejadian.</td>
+</tr>
+<tr>
+<td><code>querySelector</code></td>
+<td>Query selector</td>
+<td>Mencari elemen pertama yang cocok.</td>
+</tr>
+<tr>
+<td><code>textContent</code></td>
+<td>Text content</td>
+<td>Isi teks elemen.</td>
+</tr>
+<tr>
+<td><code>dataset</code></td>
+<td>Data attribute</td>
+<td>Atribut <code>data-*</code> yang diakses JavaScript.</td>
+</tr>
+<tr>
+<td><code>FormData</code></td>
+<td>Form data</td>
+<td>Objek berisi nilai formulir.</td>
+</tr>
+<tr>
+<td>Validasi</td>
+<td>Validation</td>
+<td>Pemeriksaan input sebelum dipakai.</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Application programming interface</td>
+<td>Antarmuka layanan data.</td>
+</tr>
+<tr>
+<td><code>fetch</code></td>
+<td>Fetch API</td>
+<td>Fungsi HTTP di browser.</td>
+</tr>
+<tr>
+<td>Promise</td>
+<td>Promise</td>
+<td>Nilai yang akan tersedia nanti.</td>
+</tr>
+<tr>
+<td><code>async</code> / <code>await</code></td>
+<td>Async await</td>
+<td>Gaya penulisan kode asinkron.</td>
+</tr>
+<tr>
+<td>Status code</td>
+<td>HTTP status code</td>
+<td>Kode hasil HTTP, misalnya 200 atau 404.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Cross-origin resource sharing</td>
+<td>Aturan akses lintas domain.</td>
+</tr>
+<tr>
+<td>Aksesibilitas</td>
+<td>Accessibility</td>
+<td>Kemampuan dipakai semua orang.</td>
+</tr>
+<tr>
+<td>Kontras</td>
+<td>Contrast ratio</td>
+<td>Selisih terang teks dan latar.</td>
+</tr>
+<tr>
+<td>Fokus</td>
+<td>Focus</td>
+<td>Keadaan elemen yang dipilih keyboard.</td>
+</tr>
+<tr>
+<td>ARIA</td>
+<td>Accessible Rich Internet Applications</td>
+<td>Atribut bantu aksesibilitas.</td>
+</tr>
+<tr>
+<td><code>aria-live</code></td>
+<td>Live region</td>
+<td>Wilayah yang dibacakan saat berubah.</td>
+</tr>
+<tr>
+<td>Reduced motion</td>
+<td>Prefers reduced motion</td>
+<td>Preferensi mengurangi animasi.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. HTML Dasar</h2>
+<p>Struktur minimum:</p>
+<figure class="formula formula--data"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Kalkulator Cb&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Kalkulator Koefisien Blok&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;form id=&quot;ship-form&quot;&gt;
+      &lt;label for=&quot;loa&quot;&gt;Panjang (L, m)&lt;/label&gt;
+      &lt;input id=&quot;loa&quot; name=&quot;loa&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.1&quot; required&gt;
+      &lt;button type=&quot;submit&quot;&gt;Hitung Cb&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Contoh pembelajaran.&lt;/p&gt;
+  &lt;/footer&gt;
+  &lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></figure>
+<p>Aturan penting:</p>
+<ul>
+<li>Satu <code>h1</code> per halaman.</li>
+<li><code>label</code> dihubungkan ke <code>input</code> lewat <code>for</code> dan <code>id</code>.</li>
+<li>Tombol di dalam form memakai <code>type</code> eksplisit.</li>
+<li><code>lang</code> pada <code>&lt;html&gt;</code> membantu pembaca layar.</li>
+<li><code>viewport</code> mencegah halaman mengecil di ponsel.</li>
+<li><code>required</code>, <code>min</code>, dan <code>step</code> memberi validasi dasar browser.</li>
+</ul>
+<h3 class="subsec">Formulir yang baik</h3>
+<figure class="formula formula--data"><pre><code>&lt;div class=&quot;field&quot;&gt;
+  &lt;label for=&quot;loa&quot;&gt;Panjang (L, m)&lt;/label&gt;
+  &lt;input id=&quot;loa&quot; name=&quot;loa&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.1&quot;
+         value=&quot;192&quot; required&gt;
+&lt;/div&gt;
+</code></pre></figure>
+<p>Hindari placeholder sebagai satu-satunya label. Placeholder hilang saat pengguna mengetik, sehingga konteks hilang.</p>
+<h2 class="sec">4. CSS: Flexbox dan Grid</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Flexbox</h3>
+<p>Flexbox mengatur elemen dalam satu arah, baris atau kolom.</p>
+<figure class="formula formula--data"><pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+</code></pre></figure>
+<p>Cocok untuk deretan tombol, navigasi, dan menyelaraskan item pada satu sumbu.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Grid</h3>
+<p>Grid mengatur dua dimensi, baris dan kolom.</p>
+<figure class="formula formula--data"><pre><code>#ship-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+</code></pre></figure>
+<p><code>minmax(0, 1fr)</code> mencegah kolom melar melebihi ruang. <code>gap</code> menggantikan margin antar item.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Responsif</h3>
+<figure class="formula formula--data"><pre><code>@media (max-width: 40rem) {
+  #ship-form {
+    grid-template-columns: 1fr;
+  }
+}
+</code></pre></figure>
+<p>Pada layar sempit, dua kolom menjadi satu. Tidak ada lebar tetap yang memaksa halaman melebar.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Fokus dan kontras</h3>
+<figure class="formula formula--data"><pre><code>input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+</code></pre></figure>
+<p>Jangan memakai <code>outline: none</code> tanpa pengganti. Pengguna keyboard harus melihat elemen yang sedang aktif. Kontras teks normal minimal 4,5:1; teks besar minimal 3:1.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Mengurangi animasi</h3>
+<figure class="formula formula--data"><pre><code>@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</code></pre></figure>
+<h2 class="sec">5. JavaScript: DOM dan Event</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Memilih elemen</h3>
+<figure class="formula"><pre><code>const form = document.querySelector('#ship-form');
+const resultText = document.querySelector('#result-text');
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">5.2</span> Membaca input</h3>
+<figure class="formula"><pre><code>const data = new FormData(form);
+const L = Number(data.get('loa'));
+</code></pre></figure>
+<p><code>FormData</code> mengambil nilai berdasarkan atribut <code>name</code>. <code>Number</code> mengubah teks menjadi angka. Selalu periksa <code>Number.isFinite</code> sebelum memakai hasilnya.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Memperbarui DOM</h3>
+<figure class="formula"><pre><code>resultText.textContent = 'Cb = ' + cb.toFixed(3);
+resultText.dataset.state = 'ok';
+</code></pre></figure>
+<p><code>textContent</code> menulis teks tanpa menafsirkan HTML, sehingga lebih aman daripada <code>innerHTML</code> untuk input pengguna.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Event</h3>
+<figure class="formula formula--data"><pre><code>form.addEventListener('input', render);
+form.addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+  render();
+});
+</code></pre></figure>
+<ul>
+<li><code>input</code> berjalan setiap nilai berubah.</li>
+<li><code>submit</code> berjalan saat tombol submit ditekan.</li>
+<li><code>preventDefault</code> mencegah halaman dimuat ulang.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.5</span> Validasi dan pesan galat</h3>
+<figure class="formula formula--data"><pre><code>try {
+  const { volume, cb } = calcCb(L, B, T, displacement);
+  // tampilkan hasil
+} catch (error) {
+  resultText.textContent = error.message;
+  resultText.dataset.state = 'error';
+}
+</code></pre></figure>
+<p>Pesan galat harus menjelaskan apa yang salah dan bagaimana memperbaikinya.</p>
+<h2 class="sec">6. JavaScript: API dengan fetch</h2>
+<p>Halaman dapat mengambil data dari server.</p>
+<figure class="formula formula--data"><pre><code>async function loadShips(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('HTTP ' + response.status);
+  }
+  return response.json();
+}
+</code></pre></figure>
+<p>Pemakaian dengan status loading dan error:</p>
+<figure class="formula formula--data"><pre><code>async function tampilkanKapal(url) {
+  const status = document.querySelector('#status');
+  status.textContent = 'Memuat data...';
+  try {
+    const ships = await loadShips(url);
+    status.textContent = ships.length + ' kapal dimuat.';
+  } catch (error) {
+    status.textContent = 'Gagal memuat: ' + error.message;
+  }
+}
+</code></pre></figure>
+<p>Catatan:</p>
+<ul>
+<li><code>fetch</code> tidak melempar error untuk status 404; periksa <code>response.ok</code>.</li>
+<li><code>response.json()</code> juga bisa gagal jika isi bukan JSON.</li>
+<li>Untuk membuka halaman dari <code>file://</code>, <code>fetch</code> ke file lokal bisa diblokir. Jalankan <code>python -m http.server</code>.</li>
+<li>CORS membatasi permintaan lintas domain. Server harus mengizinkan.</li>
+</ul>
+<h2 class="sec">7. Studi Kasus: Kalkulator Cb</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> HTML</h3>
+<figure class="formula formula--data"><pre><code>&lt;form id=&quot;ship-form&quot; class=&quot;card&quot; novalidate&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;loa&quot;&gt;Panjang (L, m)&lt;/label&gt;
+    &lt;input id=&quot;loa&quot; name=&quot;loa&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.1&quot; value=&quot;192&quot; required&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;beam&quot;&gt;Lebar (B, m)&lt;/label&gt;
+    &lt;input id=&quot;beam&quot; name=&quot;beam&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.1&quot; value=&quot;32&quot; required&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;draft&quot;&gt;Sarat (T, m)&lt;/label&gt;
+    &lt;input id=&quot;draft&quot; name=&quot;draft&quot; type=&quot;number&quot; min=&quot;0.1&quot; step=&quot;0.1&quot; value=&quot;11&quot; required&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;displacement&quot;&gt;Displacement (t)&lt;/label&gt;
+    &lt;input id=&quot;displacement&quot; name=&quot;displacement&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.1&quot; value=&quot;55418.88&quot; required&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Hitung Cb&lt;/button&gt;
+    &lt;button type=&quot;reset&quot; class=&quot;secondary&quot;&gt;Atur ulang&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+&lt;section id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;p id=&quot;result-text&quot;&gt;Masukkan nilai lalu tekan Hitung Cb.&lt;/p&gt;
+&lt;/section&gt;
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.2</span> CSS inti</h3>
+<figure class="formula formula--data"><pre><code>#ship-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+  #ship-form { grid-template-columns: 1fr; }
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.3</span> JavaScript</h3>
+<figure class="formula formula--data"><pre><code>function calcCb(L, B, T, displacement, rho = 1.025) {
+  const values = [L, B, T, displacement];
+  if (!values.every(Number.isFinite)) {
+    throw new Error('Semua input harus berupa angka.');
+  }
+  if (L &lt;= 0 || B &lt;= 0 || T &lt;= 0) {
+    throw new Error('Panjang, lebar, dan sarat harus lebih dari nol.');
+  }
+  if (displacement &lt;= 0) {
+    throw new Error('Displacement harus lebih dari nol.');
+  }
+  const volume = displacement / rho;
+  const cb = volume / (L * B * T);
+  if (cb &lt;= 0 || cb &gt; 1.2) {
+    throw new Error('Cb di luar rentang wajar (0 sampai 1,2).');
+  }
+  return { volume, cb };
+}
+
+const form = document.querySelector('#ship-form');
+const resultText = document.querySelector('#result-text');
+
+function render() {
+  try {
+    const data = new FormData(form);
+    const L = Number(data.get('loa'));
+    const B = Number(data.get('beam'));
+    const T = Number(data.get('draft'));
+    const displacement = Number(data.get('displacement'));
+    const { volume, cb } = calcCb(L, B, T, displacement);
+    resultText.textContent = 'Cb = ' + cb.toFixed(3) +
+      ' | volume = ' + volume.toFixed(1) + ' m3';
+    resultText.dataset.state = 'ok';
+  } catch (error) {
+    resultText.textContent = error.message;
+    resultText.dataset.state = 'error';
+  }
+}
+
+form.addEventListener('input', render);
+form.addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+  render();
+});
+
+render();
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">7.4</span> Hasil terverifikasi</h3>
+<p>Dengan <code>L=192</code>, <code>B=32</code>, <code>T=11</code>, displacement <code>55418,88 t</code>, dan <code>rho=1,025 t/m3</code>:</p>
+<ul>
+<li>Volume = <code>55418,88 / 1,025 = 54067,2 m3</code>.</li>
+<li><code>Cb = 54067,2 / (192 * 32 * 11) = 0,800</code>.</li>
+</ul>
+<p>Node 26.12.1 mengembalikan <code>{"volume":54067.200000000004,"cb":0.8}</code>. Selisih digit terakhir adalah sifat float, bukan kesalahan logika.</p>
+<h2 class="sec">8. Aksesibilitas dan Performa</h2>
+<ul>
+<li>Semua input punya <code>label</code> yang terhubung.</li>
+<li>Tombol memakai <code>type</code> eksplisit.</li>
+<li>Fokus terlihat dengan <code>:focus-visible</code>.</li>
+<li>Kontras teks memenuhi WCAG AA.</li>
+<li><code>aria-live="polite"</code> membacakan hasil saat berubah.</li>
+<li>Gambar, jika ada, memakai <code>alt</code> dan <code>width</code>/<code>height</code>.</li>
+<li>Tidak ada script pihak ketiga yang memblokir render.</li>
+<li>Halaman berjalan tanpa framework, sehingga muatan kecil.</li>
+</ul>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<ul>
+<li>
+<p>Kesalahan: memakai <code>div</code> sebagai tombol.
+  Penyebab: mudah ditata.
+  Perbaikan: pakai <code>&lt;button&gt;</code> agar keyboard dan pembaca layar bekerja.</p>
+</li>
+<li>
+<p>Kesalahan: <code>outline: none</code> tanpa pengganti.
+  Penyebab: ingin tampilan bersih.
+  Perbaikan: pertahankan fokus atau buat indikator fokus sendiri.</p>
+</li>
+<li>
+<p>Kesalahan: lebar tetap <code>width: 1200px</code>.
+  Penyebab: mengira layar selalu lebar.
+  Perbaikan: pakai <code>max-width</code>, <code>minmax</code>, dan media query.</p>
+</li>
+<li>
+<p>Kesalahan: memakai <code>innerHTML</code> untuk input pengguna.
+  Penyebab: ingin menyisipkan markup.
+  Perbaikan: pakai <code>textContent</code> kecuali markup memang tepercaya.</p>
+</li>
+<li>
+<p>Kesalahan: menganggap <code>fetch</code> gagal hanya karena status 404.
+  Penyebab: tidak memeriksa <code>response.ok</code>.
+  Perbaikan: periksa status dan tangani.</p>
+</li>
+<li>
+<p>Kesalahan: menyimpan data sensitif di JavaScript.
+  Penyebab: mengira kode browser tersembunyi.
+  Perbaikan: jangan pernah menaruh kunci rahasia di frontend.</p>
+</li>
+<li>
+<p>Kesalahan: menguji halaman hanya dengan melihat tampilan.
+  Penyebab: tidak mencoba keyboard dan ponsel.
+  Perbaikan: uji Tab, Enter, Escape, dan lebar layar.</p>
+</li>
+</ul>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>HTML memberi struktur dan makna.</li>
+<li>CSS grid dan flexbox menata layout; media query membuat responsif.</li>
+<li>JavaScript membaca input, menangani event, dan memperbarui DOM.</li>
+<li><code>fetch</code> mengambil data; periksa <code>response.ok</code> dan tangani error.</li>
+<li>Aksesibilitas: label, fokus, kontras, <code>aria-live</code>.</li>
+<li>Halaman contoh menghitung <code>Cb</code> dari <code>L</code>, <code>B</code>, <code>T</code>, dan displacement.</li>
+</ul>
+<h2 class="sec">11. Latihan</h2>
+<h2 class="sec">Lihat <code>04_PRACTICE_QUESTIONS.md</code>. Kunci ada di <code>05_ANSWER_KEY.md</code>.</h2>
+<h2 class="sec">§12. React &amp; State Management (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">12.1</span> Intuisi</h3>
+<p>React = UI sebagai function of state. <code>UI = f(props, state)</code>. State berubah → React re-render component yang terpengaruh.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> Component (JSX)</h3>
+<figure class="formula formula--data"><pre><code>function ShipCard({ name, dwt, speed }) {
+  return (
+    &lt;div className=&quot;card&quot;&gt;
+      &lt;h3&gt;{name}&lt;/h3&gt;
+      &lt;p&gt;DWT: {dwt} t | Speed: {speed} kn&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">12.3</span> Props + State</h3>
+<figure class="formula formula--data"><pre><code>import { useState } from 'react';
+
+function Calculator() {
+  const [L, setL] = useState(100);     // state local
+  const [B, setB] = useState(18);
+  const [T, setT] = useState(6);
+  const volume = 0.7 * L * B * T;      // derivasi dari state
+  return (
+    &lt;div&gt;
+      &lt;label&gt;L: &lt;input value={L} onChange={e =&gt; setL(+e.target.value)} /&gt;&lt;/label&gt;
+      &lt;label&gt;B: &lt;input value={B} onChange={e =&gt; setB(+e.target.value)} /&gt;&lt;/label&gt;
+      &lt;label&gt;T: &lt;input value={T} onChange={e =&gt; setT(+e.target.value)} /&gt;&lt;/label&gt;
+      &lt;p&gt;Volume ≈ {volume.toFixed(1)} m³&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">12.4</span> Hooks</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useState</code></td>
+<td>state local</td>
+</tr>
+<tr>
+<td><code>useEffect</code></td>
+<td>side effect (fetch, timer)</td>
+</tr>
+<tr>
+<td><code>useContext</code></td>
+<td>access context global</td>
+</tr>
+<tr>
+<td><code>useRef</code></td>
+<td>DOM ref / value non-reactive</td>
+</tr>
+<tr>
+<td><code>useMemo</code> / <code>useCallback</code></td>
+<td>optimasi (cache)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">12.5</span> State Management</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Skala</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local (1 component)</td>
+<td><code>useState</code></td>
+</tr>
+<tr>
+<td>Share antar component (parent → children)</td>
+<td><code>props</code></td>
+</tr>
+<tr>
+<td>Share global (banyak component)</td>
+<td><code>Context API</code> atau <code>Redux</code></td>
+</tr>
+<tr>
+<td>Data server</td>
+<td><code>React Query</code> / <code>SWR</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>// Context API
+import { createContext, useContext } from 'react';
+const ShipContext = createContext();
+
+function ShipProvider({ children }) {
+  const [ship, setShip] = useState({ L:100, B:18, T:6 });
+  return &lt;ShipContext.Provider value={{ship, setShip}}&gt;{children}&lt;/ShipContext.Provider&gt;;
+}
+
+function ShipDisplay() {
+  const { ship } = useContext(ShipContext);
+  return &lt;p&gt;DWT ≈ {ship.L * ship.B * ship.T * 0.7 * 1.025}.toFixed(0)} t&lt;/p&gt;;
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">12.6</span> Common Mistakes</h3>
+<ol>
+<li><strong>State di component salah</strong> → state harus di tempat tertinggi yang butuh</li>
+<li><strong>Fetch di render</strong> → pakai <code>useEffect</code></li>
+<li><strong>Prop drilling</strong> → pakai Context / store</li>
+<li><strong>Re-render berlebihan</strong> → memoize component (React.memo)</li>
+</ol>
+<hr>
+<h2 class="sec">§13. TypeScript: Tipe, Interface, Generics</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>JavaScript baru tahu bentuk data saat baris itu berjalan: <code>ship.loa.toFixed(1)</code> gagal hanya ketika <code>loa</code> ternyata string. TypeScript memindahkan pemeriksaan itu ke saat kompilasi. Ongkosnya satu langkah build; manfaatnya salah nama field dan salah tipe tertangkap sebelum halaman dibuka.</p>
+<p>Analogi: TypeScript adalah gambar kerja sebelum kapal dibangun. Galat di gambar jauh lebih murah daripada galat di galangan.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Tipe dasar</h3>
+<figure class="formula formula--data"><pre><code>const name: string = 'MT Nusantara';
+const loa: number = 192.5;          // m
+const isActive: boolean = true;
+const ports: string[] = ['Tanjung Priok', 'Surabaya'];
+const crew: { role: string; count: number } = { role: 'engineer', count: 12 };
+</code></pre></figure>
+<p><code>number</code> mencakup integer dan float. Untuk uang dan presisi ketat, TypeScript tidak menolong; itu urusan tipe data dan pembulatan.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Interface</h3>
+<p>Interface mendeskripsikan bentuk objek dan dipakai ulang di banyak fungsi.</p>
+<figure class="formula formula--data"><pre><code>interface Ship {
+  id: number;
+  name: string;
+  loa: number;        // m
+  dwt: number;        // t
+  iceClass?: 1 | 2 | 3;
+}
+
+function shipLabel(ship: Ship): string {
+  return `${ship.name} (${ship.loa} m)`;
+}
+
+const s: Ship = { id: 1, name: 'MT Nusantara', loa: 192.5, dwt: 50000 };
+console.log(shipLabel(s));   // &quot;MT Nusantara (192.5 m)&quot;
+</code></pre></figure>
+<p>Field tanpa <code>?</code> wajib; menghilangkannya adalah galat kompilasi. <code>iceClass?: 1 | 2 | 3</code> adalah union literal: hanya tiga nilai itu yang diterima.</p>
+<p><code>interface</code> bisa digabung lewat declaration merging; <code>type</code> tidak. Untuk objek biasa keduanya setara, jadi pilih satu gaya per proyek dan taati.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Generics</h3>
+<p>Generic membuat tipe ikut parameter, bukan diulang per kasus.</p>
+<figure class="formula formula--data"><pre><code>interface Page&lt;T&gt; {
+  items: T[];
+  total: number;
+  page: number;
+}
+
+function firstOrNull&lt;T&gt;(items: T[]): T | null {
+  return items.length &gt; 0 ? items[0] : null;
+}
+
+const ships: Page&lt;Ship&gt; = { items: [s], total: 1, page: 1 };
+const maybeShip = firstOrNull(ships.items);   // Ship | null
+</code></pre></figure>
+<p><code>Page&lt;Ship&gt;</code> dan <code>Page&lt;Port&gt;</code> berbagi satu definisi. <code>firstOrNull</code> bekerja untuk tipe apa pun tanpa <code>any</code>.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Utility types</h3>
+<p>TypeScript membawa utility bawaan yang menurunkan interface baru tanpa menulis ulang.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Utility</th>
+<th>Efek</th>
+<th>Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Partial&lt;T&gt;</code></td>
+<td>semua field opsional</td>
+<td>body <code>PATCH</code>, draf form</td>
+</tr>
+<tr>
+<td><code>Pick&lt;T, K&gt;</code></td>
+<td>ambil sebagian field</td>
+<td>kolom tabel, ringkasan</td>
+</tr>
+<tr>
+<td><code>Omit&lt;T, K&gt;</code></td>
+<td>buang sebagian field</td>
+<td>body <code>POST</code> (tanpa <code>id</code> dari server)</td>
+</tr>
+<tr>
+<td><code>Required&lt;T&gt;</code></td>
+<td>semua field wajib</td>
+<td>konfigurasi lengkap</td>
+</tr>
+<tr>
+<td><code>Record&lt;K, V&gt;</code></td>
+<td>peta kunci ke nilai</td>
+<td>lookup per id</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>type ShipCreate = Omit&lt;Ship, 'id'&gt;;                 // id diberikan server
+type ShipPatch  = Partial&lt;Omit&lt;Ship, 'id'&gt;&gt;;        // semua opsional
+type ShipRow    = Pick&lt;Ship, 'id' | 'name' | 'dwt'&gt;;
+type ShipIndex  = Record&lt;number, Ship&gt;;
+
+const payload: ShipCreate = { name: 'MT Nusantara', loa: 192.5, dwt: 50000 };
+const patch: ShipPatch = { dwt: 52000 };
+</code></pre></figure>
+<p><code>Partial</code> di body <code>POST</code> adalah jebakan: <code>const bad: Partial&lt;ShipCreate&gt; = {}</code> lolos kompilasi padahal server menolaknya. Pakai <code>Partial</code> hanya untuk <code>PATCH</code>.</p>
+<h3 class="subsec"><span class="h3num">13.6</span> Contoh: satu tipe, tiga pemakaian</h3>
+<figure class="formula formula--data"><pre><code>interface Ship {
+  id: number; name: string; loa: number; dwt: number;
+}
+
+function validate(payload: Omit&lt;Ship, 'id'&gt;): string[] {
+  const errors: string[] = [];
+  if (!payload.name.trim()) errors.push('Nama kapal wajib diisi.');
+  if (!(payload.loa &gt;= 1 &amp;&amp; payload.loa &lt;= 400)) errors.push('LOA harus 1 sampai 400 m.');
+  if (!(payload.dwt &gt; 0)) errors.push('DWT harus lebih dari nol.');
+  return errors;
+}
+
+const errors = validate({ name: 'MT Nusantara', loa: 192.5, dwt: 50000 });
+console.log(errors.length === 0 ? 'valid' : errors.join(' | '));   // &quot;valid&quot;
+</code></pre></figure>
+<p>Perhatikan batasnya: tipe menjamin <code>loa</code> berupa <code>number</code>, tetapi <strong>tidak</strong> menjamin nilainya masuk rentang. Pemeriksaan rentang tetap harus ditulis. Hasil <code>"valid"</code> di atas mengikuti aturan pada kode, bukan keluaran proses yang dijalankan di modul ini.</p>
+<h3 class="subsec"><span class="h3num">13.7</span> Common mistakes</h3>
+<ol>
+<li><strong><code>any</code> untuk membungkam galat.</strong> Gejala: tipe hilang, galat pindah ke runtime. Perbaikan: <code>unknown</code> lalu persempit dengan type guard.</li>
+<li><strong><code>as</code> dianggap validasi.</strong> <code>res.json() as Ship</code> hanya klaim; isi server tetap bisa salah bentuk. Perbaikan: validasi runtime di server, dan pemeriksaan bentuk di klien bila perlu.</li>
+<li><strong><code>Partial</code> di <code>POST</code>.</strong> Lihat §13.5.</li>
+<li><strong>Interface digandakan di banyak file.</strong> Gejala: satu field berubah, file lain tidak. Perbaikan: satu <code>types.ts</code>.</li>
+<li><strong><code>??</code> disamakan dengan <code>||</code>.</strong> <code>ship.iceClass ?? 1</code> hanya jatuh pada <code>null</code>/<code>undefined</code>; <code>||</code> juga jatuh pada <code>0</code> dan <code>''</code>.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">13.8</span> Limitasi</h3>
+<ul>
+<li>Tipe dihapus saat build. Server tetap wajib memvalidasi; jangan percaya input klien.</li>
+<li>Generic berlebihan menghasilkan tipe yang sulit dibaca. Tiga parameter pada satu fungsi sudah tanda desain perlu disederhanakan.</li>
+<li><code>strict: true</code> menangkap paling banyak, tetapi menyalakannya pada basis kode lama adalah pekerjaan bertahap, bukan satu commit.</li>
+</ul>
+<hr>
+<h2 class="sec">§14. React Architecture</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>React = pohon component. Satu component = satu potong UI bernama. Data turun lewat props; kejadian naik lewat callback. Ketika dua saudara butuh data yang sama, data dinaikkan ke induk terdekat. Itu seluruh aturan besarnya.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Component tree</h3>
+<figure class="formula formula--data"><pre><code>App
+└── ShipDashboard            (punya state: query, selectedId, data)
+    ├── ShipFilter           (props: query, onQueryChange)
+    ├── ShipTable            (props: ships, selectedId, onSelect)
+    │   └── ShipRow          (props: ship, selected, onSelect)
+    └── ShipDetail           (props: shipId)
+</code></pre></figure>
+<p>Aturan yang membuat pohon ini sehat:</p>
+<ul>
+<li>Induk tidak tahu isi dalam anak; ia hanya tahu kontrak props.</li>
+<li>Anak tidak mengubah props. Ia memanggil callback dan membiarkan induk memutuskan.</li>
+<li>Satu component = satu alasan untuk berubah.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">14.3</span> Lifting state</h3>
+<p>Kasus: filter teks dipakai <code>ShipTable</code>, tetapi <code>ShipDashboard</code> perlu tahu jumlah hasil untuk judul. State tidak bisa tinggal di tabel; ia naik ke induk.</p>
+<figure class="formula formula--data"><pre><code>function ShipDashboard({ ships }) {
+  const [query, setQuery] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
+
+  const visible = ships.filter((s) =&gt;
+    s.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{visible.length} kapal&lt;/h2&gt;
+      &lt;ShipFilter query={query} onQueryChange={setQuery} /&gt;
+      &lt;ShipTable ships={visible} selectedId={selectedId} onSelect={setSelectedId} /&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ShipFilter({ query, onQueryChange }) {
+  return (
+    &lt;label&gt;
+      Cari kapal
+      &lt;input value={query} onChange={(e) =&gt; onQueryChange(e.target.value)} /&gt;
+    &lt;/label&gt;
+  );
+}
+
+function ShipTable({ ships, selectedId, onSelect }) {
+  if (ships.length === 0) return &lt;p&gt;Tidak ada kapal yang cocok.&lt;/p&gt;;
+  return (
+    &lt;table&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Nama&lt;/th&gt;&lt;th&gt;LOA (m)&lt;/th&gt;&lt;th&gt;DWT (t)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        {ships.map((s) =&gt; (
+          &lt;ShipRow key={s.id} ship={s}
+                   selected={s.id === selectedId}
+                   onSelect={onSelect} /&gt;
+        ))}
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  );
+}
+
+function ShipRow({ ship, selected, onSelect }) {
+  return (
+    &lt;tr aria-selected={selected} onClick={() =&gt; onSelect(ship.id)}&gt;
+      &lt;td&gt;{ship.name}&lt;/td&gt;&lt;td&gt;{ship.loa}&lt;/td&gt;&lt;td&gt;{ship.dwt}&lt;/td&gt;
+    &lt;/tr&gt;
+  );
+}
+</code></pre></figure>
+<p>Aturan penempatan state: taruh di component terendah yang <strong>memakainya bersama</strong>. State yang hanya dipakai satu component tidak perlu naik; menaikkannya hanya menambah props.</p>
+<p>Nilai turunan jangan dijadikan state. <code>visible</code> di atas dihitung dari <code>ships</code> dan <code>query</code>. Menyimpannya di <code>useState</code> berarti dua sumber kebenaran yang bisa berbeda.</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Composition vs inheritance</h3>
+<p>React tidak memakai inheritance untuk berbagi UI. Ia memakai komposisi: induk menerima <code>children</code> atau slot props.</p>
+<figure class="formula formula--data"><pre><code>function Panel({ title, children, footer }) {
+  return (
+    &lt;section className=&quot;panel&quot;&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;div className=&quot;panel-body&quot;&gt;{children}&lt;/div&gt;
+      {footer &amp;&amp; &lt;div className=&quot;panel-foot&quot;&gt;{footer}&lt;/div&gt;}
+    &lt;/section&gt;
+  );
+}
+
+&lt;Panel title=&quot;Kapal baru&quot; footer={&lt;button type=&quot;submit&quot;&gt;Simpan&lt;/button&gt;}&gt;
+  &lt;ShipForm /&gt;
+&lt;/Panel&gt;
+</code></pre></figure>
+<p>Spesialisasi dilakukan dengan props, bukan <code>extends</code>:</p>
+<figure class="formula formula--data"><pre><code>function ShipTable(props) {
+  return &lt;DataTable columns={shipColumns} emptyText=&quot;Tidak ada kapal.&quot; {...props} /&gt;;
+}
+</code></pre></figure>
+<p>Warisan class component sudah usang untuk UI baru. Satu-satunya warisan yang masih lazim adalah <code>extends React.Component</code> pada kode lama.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Hooks rules</h3>
+<p>Empat aturan yang tidak bisa dilanggar:</p>
+<ol>
+<li>Panggil hook di <strong>top-level</strong> component atau custom hook. Jangan di dalam <code>if</code>, <code>for</code>, <code>while</code>, atau fungsi bersarang.</li>
+<li>Urutan hook harus sama pada setiap render. React mencocokkan state berdasarkan urutan pemanggilan, bukan nama variabel.</li>
+<li>Custom hook diawali <code>use</code> agar aturan di atas ikut diperiksa linter.</li>
+<li>Dependency <code>useEffect</code> harus lengkap. Isi effect yang berubah harus muncul di daftar dependency.</li>
+</ol>
+<figure class="formula formula--data"><pre><code>// SALAH: urutan hook berubah antar render
+function Bad({ ready }) {
+  if (ready) {
+    const [x, setX] = useState(0);   // hook bersyarat
+  }
+  const [y, setY] = useState(0);
+}
+
+// BENAR
+function Good({ ready }) {
+  const [x, setX] = useState(0);
+  const [y, setY] = useState(0);
+  return ready ? &lt;p&gt;{x}&lt;/p&gt; : &lt;p&gt;{y}&lt;/p&gt;;
+}
+</code></pre></figure>
+<p>Custom hook yang membungkus fetch:</p>
+<figure class="formula formula--data"><pre><code>function useShips(url) {
+  const [state, setState] = useState({ status: 'loading', data: [], error: null });
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    setState({ status: 'loading', data: [], error: null });
+
+    fetch(url, { signal: controller.signal })
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) =&gt; setState({ status: 'ready', data, error: null }))
+      .catch((error) =&gt; {
+        if (error.name !== 'AbortError') {
+          setState({ status: 'error', data: [], error });
+        }
+      });
+
+    return () =&gt; controller.abort();
+  }, [url]);
+
+  return state;
+}
+</code></pre></figure>
+<p><code>controller.abort()</code> pada cleanup mencegah <code>setState</code> setelah unmount dan mencegah hasil permintaan lama menimpa hasil baru.</p>
+<h3 class="subsec"><span class="h3num">14.6</span> Contoh utuh: ShipDashboard</h3>
+<figure class="formula formula--data"><pre><code>function ShipDashboard({ url }) {
+  const { status, data, error } = useShips(url);
+
+  if (status === 'loading') return &lt;p aria-live=&quot;polite&quot;&gt;Memuat data kapal...&lt;/p&gt;;
+  if (status === 'error') {
+    return &lt;p role=&quot;alert&quot;&gt;Gagal memuat: {error.message}&lt;/p&gt;;
+  }
+  if (data.length === 0) return &lt;p&gt;Belum ada kapal terdaftar.&lt;/p&gt;;
+
+  return &lt;ShipList ships={data} /&gt;;
+}
+</code></pre></figure>
+<p>Empat keadaan tampil eksplisit: <code>loading</code>, <code>error</code>, kosong, dan siap. UI yang hanya menangani keadaan siap akan rusak pada tiga keadaan lain.</p>
+<h3 class="subsec"><span class="h3num">14.7</span> Common mistakes</h3>
+<ol>
+<li><strong>State disimpan di anak padahal induk butuh.</strong> Gejala: data tidak sinkron antar panel. Perbaikan: naikkan ke induk terdekat (§14.3).</li>
+<li><strong>Menyalin props ke state.</strong> <code>useState(props.loa)</code> membuat nilai basi saat props berubah. Perbaikan: pakai props langsung, atau kunci ulang component dengan <code>key</code>.</li>
+<li><strong><code>useEffect</code> untuk nilai turunan.</strong> Menghitung total di effect lalu menyimpannya di state menambah render dan sumber kebenaran kedua. Perbaikan: hitung saat render.</li>
+<li><strong>Hook di dalam kondisi.</strong> Lihat §14.5.</li>
+<li><strong><code>key={index}</code> pada daftar yang bisa berubah urutan.</strong> Gejala: input fokus berpindah baris. Perbaikan: pakai id stabil.</li>
+<li><strong>Fetch tanpa cleanup.</strong> Gejala: peringatan setState setelah unmount, data lama menimpa data baru. Perbaikan: <code>AbortController</code>.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">14.8</span> Limitasi</h3>
+<ul>
+<li><code>useMemo</code>/<code>memo</code> bukan jaminan cepat. Ukur dulu; optimasi tanpa ukuran sering memperlambat karena biaya pembandingan.</li>
+<li>Context yang menampung seluruh state aplikasi membuat semua konsumen re-render. Pecah per domain.</li>
+<li><code>StrictMode</code> menjalankan effect dua kali di mode pengembangan. Itu sengaja; jangan matikan untuk menyembunyikan bug cleanup.</li>
+</ul>
+<hr>
+<h2 class="sec">§15. Forms dan Validasi</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Form = state + aturan. Setiap field punya nilai, setiap nilai punya syarat, dan setiap pelanggaran syarat punya pesan. Form yang baik menjawab tiga hal: apa yang salah, di field mana, dan bagaimana memperbaikinya.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Controlled input</h3>
+<p>Input terkendali berarti React memegang nilainya.</p>
+<figure class="formula"><pre><code>const [loa, setLoa] = useState('192');
+&lt;input value={loa} onChange={(e) =&gt; setLoa(e.target.value)} /&gt;
+</code></pre></figure>
+<p>Nilai input selalu string. Konversi ke angka dilakukan saat validasi dan saat kirim, bukan di <code>onChange</code>. Mengonversi di <code>onChange</code> membuat pengguna tidak bisa mengetik <code>19.</code> karena titik langsung hilang.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Form state</h3>
+<p>Satu objek untuk nilai, satu objek untuk galat. Jangan satu <code>useState</code> per field jika jumlah field lebih dari tiga.</p>
+<figure class="formula formula--data"><pre><code>const [form, setForm] = useState({ name: '', loa: '192.5', dwt: '50000', imo: '' });
+const [errors, setErrors] = useState({});
+const [submitted, setSubmitted] = useState(false);
+
+function update(field, value) {
+  setForm((prev) =&gt; ({ ...prev, [field]: value }));
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">15.4</span> Aturan validasi: required, range, pattern</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Contoh aturan</th>
+<th>Pesan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td><code>name</code> tidak kosong setelah trim</td>
+<td>"Nama kapal wajib diisi."</td>
+</tr>
+<tr>
+<td>range</td>
+<td><code>1 &lt;= loa &lt;= 400</code></td>
+<td>"LOA harus 1 sampai 400 m."</td>
+</tr>
+<tr>
+<td>range</td>
+<td><code>dwt &gt; 0</code></td>
+<td>"DWT harus lebih dari nol."</td>
+</tr>
+<tr>
+<td>pattern</td>
+<td><code>/^\d{7}$/</code> untuk IMO</td>
+<td>"IMO harus 7 digit angka."</td>
+</tr>
+<tr>
+<td>cross-field</td>
+<td><code>dwt</code> tidak melebihi batas desain</td>
+<td>"DWT di luar rentang desain kapal ini."</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>function validateShip(form) {
+  const errors = {};
+  const loa = Number(form.loa);
+  const dwt = Number(form.dwt);
+
+  if (!form.name.trim()) errors.name = 'Nama kapal wajib diisi.';
+  if (!Number.isFinite(loa) || loa &lt; 1 || loa &gt; 400) {
+    errors.loa = 'LOA harus 1 sampai 400 m.';
+  }
+  if (!Number.isFinite(dwt) || dwt &lt;= 0) {
+    errors.dwt = 'DWT harus lebih dari nol.';
+  }
+  if (!/^\d{7}$/.test(form.imo)) {
+    errors.imo = 'IMO harus 7 digit angka.';
+  } else if (!imoChecksumOk(form.imo)) {
+    errors.imo = 'Digit terakhir IMO tidak cocok dengan checksum.';
+  }
+  return errors;
+}
+
+// Digit ke-7 IMO adalah checksum: digit 1..6 dikali 7..2, jumlah, mod 10.
+function imoChecksumOk(imo) {
+  const d = imo.split('').map(Number);
+  const sum = d.slice(0, 6).reduce((acc, v, i) =&gt; acc + v * (7 - i), 0);
+  return sum % 10 === d[6];
+}
+</code></pre></figure>
+<p>Periksa checksum dengan tangan untuk <code>9074729</code>: <code>9*7 + 0*6 + 7*5 + 4*4 + 7*3 + 2*2 = 63 + 0 + 35 + 16 + 21 + 4 = 139</code>; <code>139 mod 10 = 9</code> sama dengan digit terakhir. Regex saja hanya memeriksa panjang dan digit, bukan keabsahan nomor.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Error display</h3>
+<ul>
+<li>Pesan diletakkan dekat field, bukan hanya di ringkasan atas.</li>
+<li>Ringkasan galat muncul saat submit, dengan tautan ke field pertama yang salah.</li>
+<li><code>aria-invalid="true"</code> pada field yang salah, <code>aria-describedby</code> menunjuk id pesan.</li>
+<li>Wadah ringkasan memakai <code>role="alert"</code> agar dibacakan pembaca layar.</li>
+<li>Fokus dipindahkan ke field pertama yang salah setelah submit.</li>
+<li>Jangan membedakan galat hanya dengan warna; sertakan teks.</li>
+</ul>
+<figure class="formula formula--data"><pre><code>&lt;div className=&quot;field&quot;&gt;
+  &lt;label htmlFor=&quot;loa&quot;&gt;Panjang (LOA, m)&lt;/label&gt;
+  &lt;input id=&quot;loa&quot; inputMode=&quot;decimal&quot;
+         value={form.loa}
+         aria-invalid={Boolean(errors.loa)}
+         aria-describedby={errors.loa ? 'loa-error' : undefined}
+         onChange={(e) =&gt; update('loa', e.target.value)} /&gt;
+  {errors.loa &amp;&amp; &lt;p id=&quot;loa-error&quot; className=&quot;error&quot;&gt;{errors.loa}&lt;/p&gt;}
+&lt;/div&gt;
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">15.6</span> Contoh: ShipForm</h3>
+<figure class="formula formula--data"><pre><code>function ShipForm({ onSubmit }) {
+  const [form, setForm] = useState({ name: '', loa: '', dwt: '', imo: '' });
+  const [errors, setErrors] = useState({});
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const found = validateShip(form);
+    setErrors(found);
+    const firstBad = Object.keys(found)[0];
+    if (firstBad) {
+      document.getElementById(firstBad)?.focus();
+      return;
+    }
+    onSubmit({
+      name: form.name.trim(),
+      loa: Number(form.loa),
+      dwt: Number(form.dwt),
+      imo: form.imo,
+    });
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit} noValidate&gt;
+      {Object.keys(errors).length &gt; 0 &amp;&amp; (
+        &lt;div role=&quot;alert&quot;&gt;Periksa {Object.keys(errors).length} isian.&lt;/div&gt;
+      )}
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;name&quot;&gt;Nama kapal&lt;/label&gt;
+        &lt;input id=&quot;name&quot; value={form.name}
+               aria-invalid={Boolean(errors.name)}
+               aria-describedby={errors.name ? 'name-error' : undefined}
+               onChange={(e) =&gt; update('name', e.target.value)} /&gt;
+        {errors.name &amp;&amp; &lt;p id=&quot;name-error&quot; className=&quot;error&quot;&gt;{errors.name}&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;loa&quot;&gt;Panjang (LOA, m)&lt;/label&gt;
+        &lt;input id=&quot;loa&quot; inputMode=&quot;decimal&quot; value={form.loa}
+               aria-invalid={Boolean(errors.loa)}
+               aria-describedby={errors.loa ? 'loa-error' : undefined}
+               onChange={(e) =&gt; update('loa', e.target.value)} /&gt;
+        {errors.loa &amp;&amp; &lt;p id=&quot;loa-error&quot; className=&quot;error&quot;&gt;{errors.loa}&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;dwt&quot;&gt;DWT (t)&lt;/label&gt;
+        &lt;input id=&quot;dwt&quot; inputMode=&quot;decimal&quot; value={form.dwt}
+               aria-invalid={Boolean(errors.dwt)}
+               aria-describedby={errors.dwt ? 'dwt-error' : undefined}
+               onChange={(e) =&gt; update('dwt', e.target.value)} /&gt;
+        {errors.dwt &amp;&amp; &lt;p id=&quot;dwt-error&quot; className=&quot;error&quot;&gt;{errors.dwt}&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;imo&quot;&gt;Nomor IMO&lt;/label&gt;
+        &lt;input id=&quot;imo&quot; inputMode=&quot;numeric&quot; maxLength={7} value={form.imo}
+               aria-invalid={Boolean(errors.imo)}
+               aria-describedby={errors.imo ? 'imo-error' : undefined}
+               onChange={(e) =&gt; update('imo', e.target.value)} /&gt;
+        {errors.imo &amp;&amp; &lt;p id=&quot;imo-error&quot; className=&quot;error&quot;&gt;{errors.imo}&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;button type=&quot;submit&quot;&gt;Simpan kapal&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre></figure>
+<p><code>noValidate</code> mematikan validasi bawaan browser agar pesan seragam; validasi tetap berjalan di kode dan di server.</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Validasi hanya di klien.</strong> Gejala: data rusak masuk lewat <code>curl</code>. Perbaikan: server memvalidasi ulang dengan model yang sama logikanya.</li>
+<li><strong>Validasi pada setiap ketukan.</strong> Gejala: galat muncul sebelum pengguna selesai mengetik. Perbaikan: validasi saat blur, saat submit, atau setelah field disentuh.</li>
+<li><strong>Pesan galat tidak diumumkan.</strong> Gejala: pengguna pembaca layar tidak tahu ada galat. Perbaikan: <code>role="alert"</code> dan <code>aria-describedby</code>.</li>
+<li><strong><code>type="number"</code> dengan nilai state string.</strong> <code>Number('') === 0</code> menipu. Perbaikan: periksa <code>Number.isFinite</code> dan kosong secara terpisah.</li>
+<li><strong>Lupa <code>event.preventDefault()</code>.</strong> Gejala: halaman dimuat ulang, state hilang.</li>
+<li><strong>Menonaktifkan tombol submit tanpa penjelasan.</strong> Gejala: pengguna tidak tahu apa yang kurang. Perbaikan: biarkan tombol aktif, tampilkan galat saat ditekan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.8</span> Limitasi</h3>
+<ul>
+<li>Validasi klien untuk pengalaman pengguna, bukan keamanan. Server tetap wajib.</li>
+<li><code>type="number"</code> menerima <code>e</code>, <code>+</code>, dan <code>-</code> di beberapa browser; validasi ulang nilai hasil konversi.</li>
+<li>Unggah berkas, mata uang, dan rentang tanggal butuh aturan sendiri; pola di atas tidak cukup.</li>
+<li>Pesan galat yang terlalu umum ("input tidak valid") tidak membantu. Sebut field, batas, dan nilai yang diterima.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. Integrasi API</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Halaman butuh data dari server. Ada empat keadaan yang wajib ditangani: memuat, gagal, kosong, dan siap. Klien API yang baik menyatukan empat keadaan itu di satu tempat, sehingga component tidak menulis ulang logika yang sama.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> <code>fetch</code></h3>
+<p><code>fetch</code> adalah API bawaan browser. Ia tidak melempar galat untuk status 4xx/5xx; <code>response.ok</code> harus diperiksa sendiri.</p>
+<figure class="formula formula--data"><pre><code>const BASE = '/api/v1';
+
+async function getShipData(id, { signal } = {}) {
+  const res = await fetch(`${BASE}/ships/${encodeURIComponent(id)}`, {
+    headers: { Accept: 'application/json' },
+    signal: signal ?? AbortSignal.timeout(8000),
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() =&gt; null);
+    throw new Error(body?.detail ?? `HTTP ${res.status}`);
+  }
+
+  return res.json();
+}
+</code></pre></figure>
+<p>Catatan:</p>
+<ul>
+<li><code>AbortSignal.timeout(ms)</code> melempar <code>DOMException</code> bernama <code>TimeoutError</code>. Tangani terpisah dari galat jaringan.</li>
+<li><code>res.json()</code> gagal pada body kosong, misalnya <code>204 No Content</code>. Periksa <code>res.status === 204</code> lebih dulu.</li>
+<li><code>encodeURIComponent</code> mencegah id aneh merusak URL.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">16.3</span> <code>axios</code></h3>
+<p><code>axios</code> membungkus <code>XMLHttpRequest</code> dan memberi perilaku berbeda yang harus diketahui: ia <strong>melempar</strong> galat untuk status 4xx/5xx.</p>
+<figure class="formula formula--data"><pre><code>import axios from 'axios';
+
+const api = axios.create({
+  baseURL: '/api/v1',
+  timeout: 8000,
+  headers: { Accept: 'application/json' },
+});
+
+async function getShipData(id) {
+  try {
+    const { data } = await api.get(`/ships/${id}`);
+    return data;
+  } catch (error) {
+    if (error.response) {
+      throw new Error(error.response.data?.detail ?? `HTTP ${error.response.status}`);
+    }
+    if (error.code === 'ECONNABORTED') throw new Error('Permintaan melebihi batas waktu.');
+    throw new Error('Jaringan tidak tersedia.');
+  }
+}
+</code></pre></figure>
+<p>Bandingkan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Hal</th>
+<th><code>fetch</code></th>
+<th><code>axios</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status 4xx/5xx</td>
+<td>resolve, harus diperiksa</td>
+<td>reject otomatis</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>lewat <code>AbortSignal</code></td>
+<td>opsi <code>timeout</code></td>
+</tr>
+<tr>
+<td>Ukuran</td>
+<td>bawaan, 0 KB</td>
+<td>sekitar 30 KB terkompresi</td>
+</tr>
+<tr>
+<td>Interceptor</td>
+<td>tidak ada</td>
+<td>ada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk aplikasi kecil, <code>fetch</code> cukup. <code>axios</code> masuk akal bila butuh interceptor auth dan penanganan galat seragam.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Loading, error, dan empty state</h3>
+<p>Satukan dalam satu hook yang mengembalikan status eksplisit.</p>
+<figure class="formula formula--data"><pre><code>function useShip(id) {
+  const [state, setState] = useState({ status: 'loading', ship: null, error: null });
+
+  useEffect(() =&gt; {
+    if (!id) {
+      setState({ status: 'empty', ship: null, error: null });
+      return;
+    }
+    const controller = new AbortController();
+    setState({ status: 'loading', ship: null, error: null });
+
+    getShipData(id, { signal: controller.signal })
+      .then((ship) =&gt; setState({ status: 'ready', ship, error: null }))
+      .catch((error) =&gt; {
+        if (error.name === 'AbortError') return;
+        setState({ status: 'error', ship: null, error });
+      });
+
+    return () =&gt; controller.abort();
+  }, [id]);
+
+  return state;
+}
+</code></pre></figure>
+<p>Status bernilai <code>loading</code>, <code>error</code>, <code>empty</code>, atau <code>ready</code>. Component hanya membaca satu field, bukan menebak dari <code>ship === null</code>.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> REST client terpusat</h3>
+<p>Satu modul klien menyimpan base URL, header, dan penanganan galat. Jangan menyebar <code>fetch</code> ke banyak component.</p>
+<figure class="formula formula--data"><pre><code>// apiClient.js
+const BASE = '/api/v1';
+
+export async function request(path, { method = 'GET', body, token, signal } = {}) {
+  const res = await fetch(`${BASE}${path}`, {
+    method,
+    signal: signal ?? AbortSignal.timeout(8000),
+    headers: {
+      Accept: 'application/json',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (res.status === 204) return null;
+  const payload = await res.json().catch(() =&gt; null);
+  if (!res.ok) throw new Error(payload?.detail ?? `HTTP ${res.status}`);
+  return payload;
+}
+</code></pre></figure>
+<p>Kunci rahasia tidak pernah masuk modul ini. Token yang tersimpan di browser adalah token milik pengguna, bukan kunci server.</p>
+<h3 class="subsec"><span class="h3num">16.6</span> Contoh lengkap</h3>
+<figure class="formula formula--data"><pre><code>function ShipDetail({ id, token }) {
+  const [state, setState] = useState({ status: 'loading' });
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    request(`/ships/${id}`, { token, signal: controller.signal })
+      .then((ship) =&gt; setState({ status: 'ready', ship }))
+      .catch((error) =&gt; {
+        if (error.name !== 'AbortError') setState({ status: 'error', error });
+      });
+    return () =&gt; controller.abort();
+  }, [id, token]);
+
+  if (state.status === 'loading') return &lt;p aria-live=&quot;polite&quot;&gt;Memuat...&lt;/p&gt;;
+  if (state.status === 'error') return &lt;p role=&quot;alert&quot;&gt;Gagal: {state.error.message}&lt;/p&gt;;
+  if (!state.ship) return &lt;p&gt;Kapal tidak ditemukan.&lt;/p&gt;;
+
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{state.ship.name}&lt;/h2&gt;
+      &lt;dl&gt;
+        &lt;dt&gt;LOA&lt;/dt&gt;&lt;dd&gt;{state.ship.loa} m&lt;/dd&gt;
+        &lt;dt&gt;DWT&lt;/dt&gt;&lt;dd&gt;{state.ship.dwt} t&lt;/dd&gt;
+      &lt;/dl&gt;
+    &lt;/article&gt;
+  );
+}
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">16.7</span> Common mistakes</h3>
+<ol>
+<li><strong><code>response.ok</code> tidak diperiksa.</strong> Gejala: body galat 500 dirender sebagai data. Perbaikan: periksa status sebelum parse.</li>
+<li><strong><code>res.json()</code> pada <code>204</code>.</strong> Gejala: galat parse pada operasi hapus yang berhasil. Perbaikan: tangani <code>204</code> sebagai <code>null</code>.</li>
+<li><strong>Retry tanpa jeda.</strong> Gejala: server yang sedang sakit dibanjiri permintaan. Perbaikan: backoff eksponensial dengan batas percobaan.</li>
+<li><strong>Tidak abort saat unmount.</strong> Gejala: peringatan dan data lama menimpa data baru.</li>
+<li><strong>Menaruh kunci API di frontend.</strong> Kode browser bisa dibaca siapa pun. Perbaikan: panggil server sendiri, simpan kunci di sana.</li>
+<li><strong>Menyimpan token di <code>localStorage</code> tanpa mempertimbangkan XSS.</strong> Cookie <code>HttpOnly; Secure; SameSite</code> lebih tahan terhadap pencurian lewat skrip.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.8</span> Limitasi</h3>
+<ul>
+<li><code>fetch</code> tidak punya timeout bawaan; tanpa <code>AbortSignal</code> permintaan bisa menggantung.</li>
+<li>CORS adalah keputusan server. Klien tidak bisa memaksa akses lintas domain.</li>
+<li>Mode offline butuh cache dan service worker; contoh di atas tidak menanganinya.</li>
+<li><code>AbortSignal.timeout</code> tidak tersedia di peramban sangat lama; sediakan fallback <code>setTimeout</code> + <code>controller.abort()</code> bila perlu.</li>
+</ul>
+<hr>
+<h2 class="sec">§17. Next.js, Routing &amp; SSR (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Next.js = React + routing + SSR + API routes di satu framework. File-based routing: nama file = URL.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> File-Based Routing</h3>
+<p>app/page.tsx → /, app/ships/[id].tsx → /ships/{id}, app/ships/[id]/page.tsx → /ships/{id}.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> SSR vs SSG</h3>
+<p>SSR = tiap request render di server (data fresh), SSG = build time (cepat, cache). PDP ship = SSG, dashboard live = SSR.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> API Routes</h3>
+<p>app/api/ship/route.ts: export async function GET() { return Response.json({ship}); }</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Common Mistakes</h3>
+<ol>
+<li>Client component untuk semua (hilang benefit SSR) 2. Fetch di client tanpa loading state</li>
+</ol>
+<hr>
+<h2 class="sec">§18. Frontend Testing (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>Testing = pastikan component render benar + interaksi jalan. Jest + React Testing Library.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> React Testing Library</h3>
+<p>import { render, screen, fireEvent } from '@testing-library/react';
+function ShipCard({ name, dwt }) { return <div><h3 class="subsec">{name}</h3><p>DWT: {dwt} t</p></div>; }
+function Test() {
+  render(<ShipCard name="TEMAS MAS" dwt={6000} />);
+  expect(screen.getByText('TEMAS MAS')).toBeInTheDocument();
+  expect(screen.getByText('DWT: 6000 t')).toBeInTheDocument();
+}</p>
+<h3 class="subsec"><span class="h3num">18.3</span> Mock API</h3>
+<p>fetch mock (jest.mock('node-fetch')), atau respx untuk Python backend.</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Common Mistakes</h3>
+<ol>
+<li>Test implementation detail (bukan behavior) 2. Mock berlebihan (hilang deteksi bug)</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

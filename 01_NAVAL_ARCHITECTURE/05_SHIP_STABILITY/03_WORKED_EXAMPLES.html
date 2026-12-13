@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP STABILITY (STATIC & DYNAMIC)</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>CONTOH PENGERJAAN - SHIP STABILITY (STATIC & DYNAMIC)</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; CONTOH PENGERJAAN - </span><span>NAV-12</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP STABILITY (STATIC &amp; DYNAMIC)</h1>
+<p>Tiga contoh berikut dikerjakan langkah demi langkah. Format setiap langkah: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>. Setiap langkah diakhiri pemeriksaan (cek) sederhana.</p>
+<p>Kerjakan setelah membaca §3 sampai §9 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: USNA EN400 Ch 4 (stabilitas), MIT OCW 2.700 (L6-L9), OpenNAOE Hydrostatics &amp; Stability, IMO IS Code 2008. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> kapal contoh sama di ketiga contoh (Δ = 14.792,8 t, KG = 7,00 m). Tabel KN dan kurva GZ diberi label "diasumsikan wajar" dan bukan hasil olahan kapal sungguhan. Sudut dalam derajat, lengan dalam meter.</p></blockquote>
+<p><strong>Tabel KN kapal contoh (diasumsikan):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (derajat)</th>
+<th>0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>75</th>
+<th>90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KN (m)</td>
+<td>0</td>
+<td>2,20</td>
+<td>4,30</td>
+<td>6,10</td>
+<td>7,40</td>
+<td>8,10</td>
+<td>8,30</td>
+<td>7,90</td>
+<td>6,90</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">Contoh A - Menyusun Kurva GZ dari Tabel KN dan KG</h2>
+<p><strong>Melatih:</strong> §3 (GZ = KN − KG·sin θ) dan §4 (bentuk kurva).</p>
+<h3 class="subsec">Soal</h3>
+<p>Kapal contoh dengan KG = 7,00 m dan tabel KN di atas.</p>
+<p><strong>Ditanya:</strong> nilai GZ pada setiap sudut, lalu gambarkan kurva GZ (deskripsi).</p>
+<h3 class="subsec">Langkah 1: Hitung GZ pada dua sudut sebagai contoh</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>GZ = KN − KG × sin θ</code></p>
+<p><strong>Substitusi (θ = 20°, sin 20° = 0,3420):</strong></p>
+<figure class="formula"><pre><code>KG × sin 20° = 7,00 × 0,3420 = 2,394 m
+GZ(20°) = 4,30 − 2,394
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>GZ(20°) = 1,906 m</code></p>
+<p><strong>Substitusi (θ = 40°, sin 40° = 0,6428):</strong></p>
+<figure class="formula"><pre><code>KG × sin 40° = 7,00 × 0,6428 = 4,500 m
+GZ(40°) = 7,40 − 4,500
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>GZ(40°) = 2,900 m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> kedua nilai positif, jadi kapal punya momen penegak pada sudut itu. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Sudut pada dua ujung</h3>
+<p><strong>θ = 0°:</strong> <code>GZ(0°) = 0 − 7,00 × 0 = 0 m</code>. (Kapal tegak, GZ harus nol. Ini cek wajib.)</p>
+<p><strong>θ = 90°:</strong> <code>sin 90° = 1,000</code>; <code>GZ(90°) = 6,90 − 7,00 × 1,000 = −0,10 m</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> GZ negatif di 90°, berarti kapal sudah melewati sudut hilangnya stabilitas sebelum 90°. Wajar bila kurva menyentuh nol di sekitar 88°.</p></blockquote>
+<h3 class="subsec">Langkah 3: Tabel GZ lengkap</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (derajat)</th>
+<th>0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>75</th>
+<th>90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sin θ</td>
+<td>0,0000</td>
+<td>0,1736</td>
+<td>0,3420</td>
+<td>0,5000</td>
+<td>0,6428</td>
+<td>0,7660</td>
+<td>0,8660</td>
+<td>0,9659</td>
+<td>1,0000</td>
+</tr>
+<tr>
+<td>KG·sin θ (m)</td>
+<td>0,000</td>
+<td>1,215</td>
+<td>2,394</td>
+<td>3,500</td>
+<td>4,500</td>
+<td>5,362</td>
+<td>6,062</td>
+<td>6,761</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td><strong>GZ (m)</strong></td>
+<td><strong>0,000</strong></td>
+<td><strong>0,984</strong></td>
+<td><strong>1,906</strong></td>
+<td><strong>2,600</strong></td>
+<td><strong>2,900</strong></td>
+<td><strong>2,738</strong></td>
+<td><strong>2,238</strong></td>
+<td><strong>1,139</strong></td>
+<td><strong>−0,100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="quote"><p><strong>Cek:</strong> KN pada 0° = 0 dan sin 0° = 0, jadi GZ(0°) = 0. GZ naik lalu turun, memotong nol antara 75° dan 90°. Bentuk kurva benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Deskripsi kurva</h3>
+<ul>
+<li>Kurva mulai di nol, naik ke maksimum GZ = 2,900 m di θ = 40°.</li>
+<li>Turun setelah 40°, memotong nol (sudut hilangnya stabilitas) sekitar 88°.</li>
+<li>Lewat 88°, GZ negatif: kapal akan mengguling.</li>
+</ul>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Bentuk kurva (maksimum sekitar 40°, hilang stabilitas sekitar 88°) wajar untuk kapal kargo dengan GM 1,32 m.</li>
+<li>KG muncul di setiap baris sebagai pengurang. Menaikkan KG (muat berat di atas) akan menggeser seluruh kolom GZ ke bawah, memperkecil area, dan menurunkan sudut hilangnya stabilitas.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Momen Penegak, GZ Maksimum, dan Stabilitas Dinamis</h2>
+<p><strong>Melatih:</strong> §5 (momen penegak), §4.2 (sudut penting), §6 (area dan stabilitas dinamis).</p>
+<h3 class="subsec">Soal</h3>
+<p>Memakai kurva GZ Contoh A (Δ = 14.792,8 t).</p>
+<p><strong>Ditanya:</strong> momen penegak pada 30°, momen penegak maksimum, sudut hilangnya stabilitas, luas area 0-40° (Simpson), dan stabilitas dinamis.</p>
+<h3 class="subsec">Langkah 1: Momen penegak pada 30°</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>RM = Δ × GZ</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>RM(30°) = 14.792,8 × 2,600
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>RM(30°) = 38.461 t·m</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> t × m = t·m. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Momen penegak maksimum</h3>
+<p>GZ maksimum = 2,900 m pada θ = 40°.</p>
+<figure class="formula"><pre><code>RM_maks = 14.792,8 × 2,900 = 42.899 t·m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>RM_maks = 42.899 t·m</code> pada θ = 40°</p>
+<h3 class="subsec">Langkah 3: Sudut hilangnya stabilitas (interpolasi antara 75° dan 90°)</h3>
+<p>GZ(75°) = 1,139 m (positif), GZ(90°) = −0,100 m (negatif). Titik nol di antaranya:</p>
+<figure class="formula"><pre><code>θ_hilang = 75 + (0 − 1,139) / (−0,100 − 1,139) × (90 − 75)
+θ_hilang = 75 + (−1,139) / (−1,239) × 15
+θ_hilang = 75 + 0,9193 × 15
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>θ_hilang ≈ 88,8°</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> 88,8° berada antara 75° dan 90°, dan GZ berubah tanda di sana. Benar. (Interpolasi linear hanya perkiraan; nilai eksak butuh titik GZ tambahan.)</p></blockquote>
+<h3 class="subsec">Langkah 4: Luas area 0-40° dengan aturan Simpson</h3>
+<p>Jarak ordinat <code>h = 10° = 10 × π/180 = 0,1745 rad</code>. Lima ordinat (0, 10, 20, 30, 40) memakai aturan Simpson pertama:</p>
+<p class="lead-in"><strong>Rumus:</strong> <code>Luas = (h/3) × [GZ₀ + 4(GZ₁ + GZ₃) + 2(GZ₂) + GZ₄]</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Luas = (0,1745/3) × [0 + 4(0,984 + 2,600) + 2(1,906) + 2,900]
+Luas = (0,1745/3) × [0 + 4(3,584) + 3,812 + 2,900]
+Luas = 0,05818 × [0 + 14,336 + 3,812 + 2,900]
+Luas = 0,05818 × 21,048
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Luas(0-40°) = 1,225 m·rad</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> GZ (m) × sudut (rad) = m·rad. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 5: Stabilitas dinamis</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Stabilitas dinamis = Δ × Luas</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Stabilitas dinamis = 14.792,8 × 1,225
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Stabilitas dinamis = 18.116 t·m·rad</code></p>
+<h3 class="subsec">Langkah 6: Luas parsial untuk kriteria IMO</h3>
+<p><strong>Luas 0-30°</strong> (aturan Simpson kedua 3-8, <code>h = 0,1745</code>):</p>
+<figure class="formula"><pre><code>Luas(0-30°) = (3h/8) × [GZ₀ + 3GZ₁ + 3GZ₂ + GZ₃]
+            = (0,06545) × [0 + 3(0,984) + 3(1,906) + 2,600]
+            = 0,06545 × 11,271
+Luas(0-30°) = 0,738 m·rad
+</code></pre></figure>
+<p><strong>Luas 30-40°</strong> (trapezoid, dua ordinat):</p>
+<figure class="formula"><pre><code>Luas(30-40°) = (h/2) × (GZ₃ + GZ₄) = (0,08727) × (2,600 + 2,900)
+Luas(30-40°) = 0,480 m·rad
+</code></pre></figure>
+<blockquote class="quote"><p><strong>Cek silang:</strong> Luas(0-30°) + Luas(30-40°) = 0,738 + 0,480 = 1,218 m·rad, dekat dengan Luas(0-40°) = 1,225 m·rad. Selisih 0,007 berasal dari perbedaan aturan integrasi. Wajar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Momen penegak terbesar 42.899 t·m pada 40°. Setelah itu menurun karena GZ menyusut.</li>
+<li>Sudut hilangnya stabilitas 88,8°: rentang stabilitas lebar, kapal punya cadangan besar.</li>
+<li>Stabilitas dinamis 18.116 t·m·rad adalah energi penegak sampai 40°. Makin besar area, makin sanggup kapal menyerap guling tanpa terbalik.</li>
+<li>Luas 0-30° (0,738) dan 30-40° (0,480) jauh di atas ambang IMO; ini diperiksa di Contoh C.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Pemeriksaan Kriteria IMO dan Kriteria Cuaca</h2>
+<p><strong>Melatih:</strong> §7 (kriteria IMO) dan §8 (kriteria cuaca).</p>
+<h3 class="subsec">Soal</h3>
+<p>Memakai kurva GZ Contoh A (Δ = 14.792,8 t, GM = 1,32 m).</p>
+<p><strong>Ditanya (1):</strong> apakah kurva lulus enam kriteria IMO (IS Code 2008)?</p>
+<p><strong>Ditanya (2):</strong> untuk ilustrasi kriteria cuaca, hitung rasio area b/a dengan sudut yang diberikan.</p>
+<h3 class="subsec">Langkah 1: Tabel pemeriksaan kriteria IMO</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Ambang</th>
+<th>Nilai kapal</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luas 0-30°</td>
+<td>≥ 0,055 m·rad</td>
+<td>0,738 m·rad</td>
+<td>LULUS</td>
+</tr>
+<tr>
+<td>Luas 0-40°</td>
+<td>≥ 0,090 m·rad</td>
+<td>1,225 m·rad</td>
+<td>LULUS</td>
+</tr>
+<tr>
+<td>Luas 30-40°</td>
+<td>≥ 0,030 m·rad</td>
+<td>0,480 m·rad</td>
+<td>LULUS</td>
+</tr>
+<tr>
+<td>GZ pada 30°</td>
+<td>≥ 0,20 m</td>
+<td>2,600 m</td>
+<td>LULUS</td>
+</tr>
+<tr>
+<td>GZ maksimum</td>
+<td>≥ 0,20 m (pada θ ≥ 25°)</td>
+<td>2,900 m pada 40°</td>
+<td>LULUS</td>
+</tr>
+<tr>
+<td>GM awal</td>
+<td>≥ 0,15 m</td>
+<td>1,32 m</td>
+<td>LULUS</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="quote"><p><strong>Cek:</strong> keenam kriteria terlampaui dengan selisih besar. Ini wajar untuk kapal contoh dengan GM 1,32 m dan kurva GZ yang lebar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Kriteria cuaca (ilustrasi)</h3>
+<p>Kriteria cuaca menuntut <code>b ≥ a</code>, yaitu area hembusan (b) minimal sama dengan area guling balik (a). Agar contoh dapat dikerjakan, sudut diambil:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>θ0 (sudut kemiringan tetap karena angin)</td>
+<td>10°</td>
+</tr>
+<tr>
+<td>θ1 (sudut guling balik)</td>
+<td>20°</td>
+</tr>
+<tr>
+<td>θ2 (batas atas, contoh)</td>
+<td>40°</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Area a (dari θ0 = 10° ke θ1 = 20°):</strong> trapesium, <code>h = 0,1745 rad</code></p>
+<figure class="formula"><pre><code>a = (h/2) × (GZ₁ + GZ₂) = (0,08727) × (0,984 + 1,906) = 0,08727 × 2,890
+a = 0,252 m·rad
+</code></pre></figure>
+<p><strong>Area b (dari θ1 = 20° ke θ2 = 40°):</strong> aturan Simpson pertama atas GZ(20°), GZ(30°), GZ(40°)</p>
+<figure class="formula"><pre><code>b = (h/3) × (GZ₂ + 4·GZ₃ + GZ₄)
+b = (0,05818) × (1,906 + 4×2,600 + 2,900)
+b = 0,05818 × (1,906 + 10,400 + 2,900) = 0,05818 × 15,206
+b = 0,885 m·rad
+</code></pre></figure>
+<p><strong>Rasio:</strong></p>
+<figure class="formula"><pre><code>b / a = 0,885 / 0,252 = 3,51
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>b/a = 3,51</code> (jauh di atas syarat b/a ≥ 1)</p>
+<div class="callout callout--catatan"><div class="callout callout--catatan"><strong>Catatan kejujuran:</strong> ini ilustrasi <strong>sederhana</strong>, bukan perhitungan IS Code lengkap. Perhitungan penuh menuntut dua lengan angin (lw1 dari tekanan angin 504 N/m² dan lw2 = 1,5·lw1), sudut guling balik yang dihitung dari karakteristik guling kapal, dan area diukur antara kurva GZ dan garis lengan angin, bukan luas di bawah kurva saja. Contoh ini hanya menunjukkan mekanisme rasio area.</div></div>
+<h3 class="subsec">Langkah 3: Kesimpulan contoh</h3>
+<ul>
+<li>Kurva GZ lulus keenam kriteria IMO dengan selisih besar.</li>
+<li>Rasio area kriteria cuaca 3,51, menunjukkan cadangan area yang besar pada sudut menengah.</li>
+<li><strong>Peringatan:</strong> lulus kriteria IMO bukan bukti bahwa kapal "aman" untuk semua operasi. Penilaian akhir memakai data kapal lengkap (kurva silang nyata, kondisi pemuatan operasional), dan tetap menjadi tanggung jawab perancang. Modul ini melatih cara membaca kriteria, bukan menyatakan kelayakan kapal.</li>
+</ul>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Pemeriksaan IMO mengubah stabilitas dari "kelihatan stabil" menjadi angka yang bisa lulus atau tidak. Kurva GZ diuji terhadap ambang, bukan dinilai dari perasaan.</li>
+<li>Kriteria cuaca menambahkan dimensi dinamis: kapal harus punya cadangan area di sudut menengah untuk melawan hembusan angin setelah guling.</li>
+<li>Supaya penilaian utuh, dua-duanya dipakai: kriteria statis (area dan GZ) dan kriteria dinamis (cuaca).</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Rumus kunci</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Kurva GZ</td>
+<td><code>GZ = KN − KG·sin θ</code></td>
+<td>GZ maks 2,900 m pada 40°; GZ(0°)=0; GZ(90°)=−0,10 m</td>
+</tr>
+<tr>
+<td>B. Momen dan area</td>
+<td><code>RM=Δ·GZ</code>, <code>Luas=(h/3)[...]</code></td>
+<td>RM(30°)=38.461 t·m; RM_maks=42.899 t·m; θ_hilang≈88,8°; Luas(0-40°)=1,225 m·rad; stabilitas dinamis=18.116 t·m·rad</td>
+</tr>
+<tr>
+<td>C. Kriteria</td>
+<td>6 ambang IMO, <code>b/a</code></td>
+<td>6/6 kriteria IMO LULUS; b/a = 3,51</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Sudut diubah ke radian sebelum integrasi. Tabel KN adalah asumsi wajar; nilai eksak butuh kurva silang kapal sungguhan.</em></p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva GZ & Stabilitas <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="340" fill="#f8f6f0"/>
+    <line x1="80.0" y1="300.0" x2="328.8888888888889" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="242.22222222222223" x2="328.8888888888889" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="184.44444444444446" x2="328.8888888888889" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="126.66666666666666" x2="328.8888888888889" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="80.0" y1="68.88888888888889" x2="328.8888888888889" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="300.0" x2="391.1111111111111" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="242.22222222222223" x2="391.1111111111111" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="184.44444444444446" x2="391.1111111111111" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="126.66666666666666" x2="391.1111111111111" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="142.22222222222223" y1="68.88888888888889" x2="391.1111111111111" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="300.0" x2="453.33333333333337" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="242.22222222222223" x2="453.33333333333337" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="184.44444444444446" x2="453.33333333333337" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="126.66666666666666" x2="453.33333333333337" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="204.44444444444446" y1="68.88888888888889" x2="453.33333333333337" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="300.0" x2="515.5555555555555" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="242.22222222222223" x2="515.5555555555555" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="184.44444444444446" x2="515.5555555555555" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="126.66666666666666" x2="515.5555555555555" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="266.66666666666663" y1="68.88888888888889" x2="515.5555555555555" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="300.0" x2="577.7777777777778" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="242.22222222222223" x2="577.7777777777778" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="184.44444444444446" x2="577.7777777777778" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="126.66666666666666" x2="577.7777777777778" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="328.8888888888889" y1="68.88888888888889" x2="577.7777777777778" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="300.0" x2="640.0" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="242.22222222222223" x2="640.0" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="184.44444444444446" x2="640.0" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="126.66666666666666" x2="640.0" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="391.11111111111114" y1="68.88888888888889" x2="640.0" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="300.0" x2="702.2222222222222" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="242.22222222222223" x2="702.2222222222222" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="184.44444444444446" x2="702.2222222222222" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="126.66666666666666" x2="702.2222222222222" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="453.3333333333333" y1="68.88888888888889" x2="702.2222222222222" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="300.0" x2="795.5555555555557" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="242.22222222222223" x2="795.5555555555557" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="184.44444444444446" x2="795.5555555555557" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="126.66666666666666" x2="795.5555555555557" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="546.6666666666667" y1="68.88888888888889" x2="795.5555555555557" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="300.0" x2="888.8888888888889" y2="300.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="242.22222222222223" x2="888.8888888888889" y2="242.22222222222223" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="184.44444444444446" x2="888.8888888888889" y2="184.44444444444446" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="126.66666666666666" x2="888.8888888888889" y2="126.66666666666666" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><line x1="640.0" y1="68.88888888888889" x2="888.8888888888889" y2="68.88888888888889" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <polyline points="80.0,300.0 142.22222222222223,236.44444444444443 204.44444444444446,175.77777777777777 266.66666666666663,123.77777777777777 328.8888888888889,86.2222222222222 391.11111111111114,66.0 453.3333333333333,60.2222222222222 546.6666666666667,71.77777777777777 640.0,300.0" fill="none" stroke="#f08a24" stroke-width="3"/>
+    <circle cx="453.3333333333333" cy="60.2222222222222" r="4" fill="#c2452d"/><text x="461.3333333333333" y="55.2222222222222" fill="#c2452d" font-size="11">maks 8.3 m</text>
+    <text x="80.0" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">0°</text><text x="142.22222222222223" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">10°</text><text x="204.44444444444446" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">20°</text><text x="266.66666666666663" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">30°</text><text x="328.8888888888889" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">40°</text><text x="391.11111111111114" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">50°</text><text x="453.3333333333333" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">60°</text><text x="546.6666666666667" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">75°</text><text x="640.0" y="318" text-anchor="middle" fill="#0b2a4a" font-size="11">90°</text><text x="70" y="304.0" text-anchor="end" fill="#1673b8" font-size="10">0</text><text x="70" y="246.22222222222223" text-anchor="end" fill="#1673b8" font-size="10">2</text><text x="70" y="188.44444444444446" text-anchor="end" fill="#1673b8" font-size="10">4</text><text x="70" y="130.66666666666666" text-anchor="end" fill="#1673b8" font-size="10">6</text><text x="70" y="72.88888888888889" text-anchor="end" fill="#1673b8" font-size="10">8</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva Lengan Penegak GZ vs Sudut Miring</text>
+    <text x="30" y="170" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,170)">GZ / KN (m)</text>
+    <text x="360" y="325" text-anchor="middle" fill="#0b2a4a" font-size="12">Sudut miring θ (derajat)</text>
+    <rect x="490" y="180" width="190" height="120" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="200" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="222" fill="#0b2a4a" font-size="14" font-family="'Calibri Light','Calibri','Segoe UI',cursive">GZ = KM − KG</text>
+    <text x="500" y="245" fill="#1673b8" font-size="12">KGM = KB + BM − KG</text>
+    <text x="500" y="268" fill="#1673b8" font-size="12">Area GZ ≥ 0.020 m·rad</text>
+    <text x="500" y="291" fill="#1673b8" font-size="12">(HMK 2008)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

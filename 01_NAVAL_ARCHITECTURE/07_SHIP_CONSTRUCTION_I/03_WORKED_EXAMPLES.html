@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP CONSTRUCTION I</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 07</p>
+<h1>CONTOH PENGERJAAN - SHIP CONSTRUCTION I</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 07 &middot; CONTOH PENGERJAAN - </span><span>NAV-14</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP CONSTRUCTION I</h1>
+<p>Tiga contoh berikut dikerjakan langkah demi langkah. Format setiap langkah: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>. Setiap langkah diakhiri pemeriksaan (cek) sederhana.</p>
+<p>Kerjakan setelah membaca §3 sampai §7 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: nilai material dari aturan klasifikasi society dan IACS; teori pelat dan stiffener dari prinsip mekanika (USNA EN400 struktur dasar, OpenNAOE). Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Kapal latar: L 169 m, B 26 m, T 10 m (rancangan hipotetis NAV-13). Nilai yang diasumsikan diberi label. Ini latihan logika scantling, bukan pengganti rumus aturan society.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Memilih Grade Baja dan Menghitung Tegangan Izin</h2>
+<p><strong>Melatih:</strong> §3 (grade baja, ReH, Rm, σ_allow).</p>
+<h3 class="subsec">Soal</h3>
+<p>Dua kandidat baja untuk pelat dasar lambung:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kandidat</th>
+<th>Grade</th>
+<th>ReH (MPa)</th>
+<th>Rm (MPa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A (kekuatan normal)</td>
+<td>235</td>
+<td>400-520</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AH36 (kekuatan tinggi)</td>
+<td>355</td>
+<td>490-620</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong> tegangan izin tiap kandidat, faktor keamanan terhadap Rm, dan perbandingan ketebalan pelat yang dibutuhkan.</p>
+<h3 class="subsec">Langkah 1: Tegangan izin</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>σ_allow = 0,68 × ReH</code></p>
+<p><strong>Kandidat 1 (mild steel):</strong></p>
+<figure class="formula"><pre><code>σ_allow = 0,68 × 235 = 159,8 MPa ≈ 160 MPa
+</code></pre></figure>
+<p><strong>Kandidat 2 (AH36):</strong></p>
+<figure class="formula"><pre><code>σ_allow = 0,68 × 355 = 241,4 MPa ≈ 241 MPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>σ_allow(mild) = 160 MPa</code>, <code>σ_allow(AH36) = 241 MPa</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> ReH dalam MPa = N/mm²; σ_allow sama. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Faktor keamanan terhadap kekuatan tarik</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>SF = Rm_minimum / ReH</code></p>
+<p><strong>Kandidat 1:</strong></p>
+<figure class="formula"><pre><code>SF = 400 / 235 = 1,70
+</code></pre></figure>
+<p><strong>Kandidat 2:</strong></p>
+<figure class="formula"><pre><code>SF = 490 / 355 = 1,38
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>SF(mild) = 1,70</code>, <code>SF(AH36) = 1,38</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> baja kekuatan normal punya cadangan tarik relatif lebih besar (1,70); baja kekuatan tinggi cadangannya lebih kecil (1,38), walaupun mutlaknya masih cukup ulet.</p></blockquote>
+<h3 class="subsec">Langkah 3: Perbandingan ketebalan pelat</h3>
+<p>Untuk tekanan p dan jarak stiffener s yang sama, dari §7.2: <code>t ∝ √(1/σ_allow)</code>. Maka:</p>
+<figure class="formula"><pre><code>t_AH36 / t_mild = √( σ_allow(mild) / σ_allow(AH36) ) = √(160 / 241)
+t_AH36 / t_mild = √0,6639 = 0,8148
+</code></pre></figure>
+<p><strong>Hasil:</strong> pelat AH36 dapat ≈ 18,5% lebih tipis dari pelat mild untuk beban lentur yang sama.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> karena pelat melentur, tebal sebanding akar dari kebalikan tegangan izin. 1 − 0,8148 = 0,185. Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Baja kekuatan tinggi menghemat berat: pelat 18,5% lebih tipis berarti berat pelat turun sekitar 18,5% untuk daerah yang dikendalikan tegangan. Displacement bisa turun, atau DWT naik.</li>
+<li>Tetapi ada biaya: AH36 lebih mahal, lebih sulit dilas (butuh prosedur dan preheat lebih ketat), lebih rentan terhadap masalah kelelahan dan patah getas (SF lebih kecil), dan biasanya dikenakan aturan grade minimum yang lebih tinggi. Karena itu baja kekuatan tinggi dipakai secara selektif (mis. geladak atas, sisi atas tangki), bukan menyeluruh.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Ketebalan Pelat di Tiga Lokasi</h2>
+<p><strong>Melatih:</strong> §7.1 dan §7.2 (tekanan air, tebal pelat).</p>
+<h3 class="subsec">Soal</h3>
+<p>Kapal latar (T = 10,0 m). Model pelat terjepit. Data yang dipakai:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Massa jenis air laut (ρ)</td>
+<td>1.025</td>
+<td>kg/m³</td>
+</tr>
+<tr>
+<td>Gravitasi (g)</td>
+<td>9,81</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td>Jarak stiffener (s)</td>
+<td>0,70</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Baja</td>
+<td>grade A (σ_allow = 160 MPa)</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Penambahan korosi (tk)</td>
+<td>1,5</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>Tambahan gelombang di dasar</td>
+<td>1,0</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong> ketebalan netto dan bruto di dasar, sisi (pada 0,5·T), dan geladak cuaca.</p>
+<h3 class="subsec">Langkah 1: Kenapa satuan diperhatikan</h3>
+<p><code>ρ·g = 1.025 × 9,81 = 10.055,25 N/m³</code>. Tekanan p = ρ·g·h (dalam Pa). Karena 1 MPa = 1 N/mm² = 10⁶ Pa, tekanan dalam N/mm² = p(Pa)/10⁶.</p>
+<h3 class="subsec">Langkah 2: Pelat dasar lambung</h3>
+<p>Kedalaman rancangan = T + gelombang = 10,0 + 1,0 = 11,0 m.</p>
+<figure class="formula"><pre><code>p = 10.055,25 × 11,0 = 110.607,75 Pa = 0,1106 N/mm²
+t_net = s × √(p/(2×σ_allow)) = 700 × √(0,1106/320)
+t_net = 700 × √(0,0003456) = 700 × 0,018592 = 13,01 mm
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>t_net = 13,0 mm</code></p>
+<figure class="formula"><pre><code>t_gross = 13,0 + 1,5 = 14,5 mm → dipilih 15 mm
+</code></pre></figure>
+<p><strong>Hasil:</strong> pelat dasar <code>t = 15 mm</code> (bruto)</p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> s dalam mm, p dan σ dalam N/mm², hasil t dalam mm. 700 × 0,018592 = 13,01. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Pelat sisi pada 0,5·T</h3>
+<p>Pada titik 5,0 m di bawah garis air, tambahan gelombang tetap untuk sisi diambil setengah dari dasar (1,0 m) secara sederhana, jadi kedalaman rancangan = 5,0 + 1,0 = 6,0 m.</p>
+<figure class="formula"><pre><code>p = 10.055,25 × 6,0 = 60.331,5 Pa = 0,0603 N/mm²
+t_net = 700 × √(0,0603/320) = 700 × √(0,00018844) = 700 × 0,013727 = 9,61 mm
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>t_net = 9,6 mm</code>; <code>t_gross = 9,6 + 1,5 = 11,1 mm → dipilih 12 mm</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> tekanan sisi (0,0603) lebih kecil dari dasar (0,1106), jadi tebal lebih tipis. Rasio tebal ≈ √(0,0603/0,1106) = 0,739. 13,0 × 0,739 = 9,6. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Pelat geladak cuaca</h3>
+<p>Geladak cuaca menerima beban laut hijau (green sea), diambil p = 15 kPa = 0,015 N/mm² (asumsi).</p>
+<figure class="formula"><pre><code>t_net = 700 × √(0,015/320) = 700 × √(0,000046875) = 700 × 0,0068465 = 4,79 mm
+t_gross = 4,79 + 1,5 = 6,29 mm
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>t_net = 4,79 mm</code></p>
+<p>Ketebalan ini di bawah batas minimum aturan untuk geladak cuaca. Aturan menetapkan ketebalan minimum (bergantung panjang kapal), jadi yang mengontrol bukan tegangan melainkan aturan minimum. Untuk contoh ini, geladak diambil 8 mm (asumsi nilai minimum).</p>
+<blockquote class="quote"><p><strong>Cek:</strong> di daerah bertekanan rendah, aturan minimum mengikat, bukan tegangan lentur. Inilah alasan ketebalan tidak linear mengikuti tekanan.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Ketebalan pelat turun dari dasar (15 mm) ke sisi (12 mm) ke geladak (8 mm), mengikuti tekanan yang mengecil.</li>
+<li>Penambahan korosi menambah semua ketebalan; pada pelat tipis (geladak), porsi korosi relatif besar, sehingga aturan minimum lebih sering mengontrol.</li>
+<li>Angka ini hasil model sederhana. Scantling sebenarnya memakai rumus aturan society dengan faktor gelombang dan kondisi batas yang lebih rinci.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Memilih Framing dan Menghitung Modulus Stiffener</h2>
+<p><strong>Melatih:</strong> §5 (framing) dan §7.3 (modulus penampang stiffener).</p>
+<h3 class="subsec">Soal</h3>
+<p>Kapal latar panjang 169 m. Stiffener dasar memanjang (longitudinal) dengan data:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tekanan rancangan dasar (p)</td>
+<td>110,6</td>
+<td>kPa</td>
+</tr>
+<tr>
+<td>Jarak stiffener (s)</td>
+<td>0,70</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Jarak web frame / floor (l)</td>
+<td>3,0</td>
+<td>m</td>
+</tr>
+<tr>
+<td>σ_allow (grade A)</td>
+<td>160</td>
+<td>MPa</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong> pilihan arah framing, beban garis, momen maksimum, dan Z_req.</p>
+<h3 class="subsec">Langkah 1: Pilih arah framing</h3>
+<p>Panjang 169 m &gt; ambang praktis (sekitar 120-150 m). Kapal besar menuntut kekuatan memanjang yang baik dan pemakaian material efisien, jadi dasar, geladak, dan sisi memakai <strong>framing memanjang</strong> (longitudinal). Haluan dan buritan tetap memakai framing melintang karena bentuk menyempit.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> keputusan mengikuti aturan praktis §5.2. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Beban garis pada stiffener</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>q = p × s</code></p>
+<p><strong>Substitusi (p = 110,6 kPa = 110,6 kN/m²):</strong></p>
+<figure class="formula"><pre><code>q = 110,6 × 0,70 = 77,42 kN/m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>q = 77,42 kN/m</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> (kN/m²) × m = kN/m. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Momen lentur maksimum</h3>
+<p class="lead-in"><strong>Rumus (terjepit di ujung):</strong> <code>M_maks = q × l² / 12</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>M_maks = 77,42 × 3,0² / 12 = 77,42 × 9,0 / 12 = 696,78 / 12
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>M_maks = 58,07 kN·m</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> memakai koefisien 1/12 (terjepit) mengasumsikan ujung ditahan penuh oleh web frame. Bila dianggap sendi (1/8), momen menjadi 87,10 kN·m. Model terjepit lebih ringan dan sesuai bila web frame kaku. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Modulus penampang yang dibutuhkan</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Z_req = M_maks / σ_allow</code></p>
+<p><strong>Substitusi (samakan satuan: M dalam N·m, σ dalam N/m²):</strong></p>
+<figure class="formula"><pre><code>σ_allow = 160 MPa = 160 × 10⁶ N/m²
+Z_req = 58.070 / (160 × 10⁶) = 3,629 × 10⁻⁴ m³
+Z_req = 3,629 × 10⁻⁴ × 10⁶ cm³ = 363 cm³
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Z_req = 363 cm³</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> (N·m)/(N/m²) = m³. 1 m³ = 10⁶ cm³. 3,629 × 10⁻⁴ × 10⁶ = 362,9. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 5: Pilih profil</h3>
+<p>Dari tabel aturan, dipilih profil (mis. bulb flat / angle) yang bersama pelat yang menempel (attached plate, lebar efektif ≈ s) memberikan <code>Z_profil ≥ 363 cm³</code>. Pelat yang menempel menyumbang sebagian besar modulus penampang, sehingga profil bisa relatif ramping. Ukuran akhir diambil dari tabel society (bukan dihitung penuh di sini).</p>
+<blockquote class="quote"><p><strong>Cek:</strong> Z_req 363 cm³ adalah syarat minimum. Profil dipilih dengan margin kecil di atasnya.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Framing memanjang dipilih karena kapal panjang. Stiffener dasar memikul beban garis 77,42 kN/m dan membutuhkan Z ≥ 363 cm³.</li>
+<li>Bila jarak web frame (l) diperbesar, momen naik kuadratik: l dari 3,0 ke 4,0 m menaikkan M dari 58,07 ke 103,2 kN·m dan Z_req ke 645 cm³. Ini memperlihatkan mengapa jarak web frame dan jarak stiffener adalah keputusan berat yang saling terkait.</li>
+<li>Angka ini model sederhana. Scantling akhir memakai rumus aturan society yang mengikat.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Rumus kunci</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Grade &amp; tegangan izin</td>
+<td><code>σ_allow=0,68·ReH</code>, <code>t∝1/√σ_allow</code></td>
+<td>σ_allow: 160 MPa (mild), 241 MPa (AH36); pelat AH36 ≈ 18,5% lebih tipis</td>
+</tr>
+<tr>
+<td>B. Ketebalan pelat</td>
+<td><code>p=ρgh</code>, <code>t_net=s√(p/(2σ_allow))</code>, <code>t_gross=t_net+tk</code></td>
+<td>Dasar 13,0→15 mm; sisi 9,6→12 mm; geladak 4,79 mm (minimum 8 mm)</td>
+</tr>
+<tr>
+<td>C. Framing &amp; stiffener</td>
+<td><code>q=p·s</code>, <code>M=q·l²/12</code>, <code>Z_req=M/σ_allow</code></td>
+<td>Framing memanjang; q=77,42 kN/m; M=58,07 kN·m; Z_req=363 cm³</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Nilai σ_allow (0,68·ReH), tk (1,5 mm), jarak stiffener (0,70 m), jarak web frame (3,0 m), dan tekanan geladak (15 kPa) adalah asumsi untuk latihan, bukan keluaran rumus aturan society yang mengikat.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

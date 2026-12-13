@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: ASISTEN NAVAL BERBASIS RAG</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>CONTOH PENGERJAAN: ASISTEN NAVAL BERBASIS RAG</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; CONTOH PENGERJAAN: A</span><span>IP-04</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: ASISTEN NAVAL BERBASIS RAG</h1>
+<p>Enam contoh berikut memakai korpus delapan chunk (§3 <code>01_STUDENT_MODULE.md</code>). Semua angka berasal dari eksekusi nyata skrip Python 3.13 dengan pustaka standar. Skrip dan keluarannya dapat diulang; kode ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>.</p>
+<p>Korpus nyata:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Isi ringkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Fn = V/akar(g L), Cb dipilih setelah Fn</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Tabel Fn dan rentang Cb</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>nabla = Cb L B T</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Konsekuensi Cb besar dan kecil</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Cb tipikal: tanker 0,82, container 0,65</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>GM = KB + BM - KG, ambang 0,15 m</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Puncak hambatan gelombang di Fn 0,4-0,5</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>LOA, LBP, B, T</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">Contoh A: Chunking 1.149 Karakter</h2>
+<p><strong>Tujuan:</strong> menghitung jumlah chunk dan membuktikan overlap.</p>
+<p><strong>Data:</strong> gabungan delapan chunk, panjang <strong>1.149 karakter</strong>.</p>
+<p><strong>Aturan:</strong> <code>step = size - overlap</code>.</p>
+<p><strong>Langkah 1. Size 300, overlap 60.</strong></p>
+<figure class="formula formula--data"><pre><code>step = 240
+awal = 0, 240, 480, 720, 960
+chunk ke-5 mulai 960 dan berakhir 1.149, panjang 189
+jumlah = 5, ukuran = [300, 300, 300, 300, 189]
+</code></pre></figure>
+<p><strong>Langkah 2. Periksa overlap.</strong></p>
+<figure class="formula"><pre><code>parts[0][-60:] == parts[1][:60]   # True
+</code></pre></figure>
+<p><strong>Langkah 3. Variasi.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Overlap</th>
+<th>Step</th>
+<th>Jumlah</th>
+<th>Ukuran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>50</td>
+<td>150</td>
+<td>8</td>
+<td>200 x 7, 99</td>
+</tr>
+<tr>
+<td>300</td>
+<td>60</td>
+<td>240</td>
+<td>5</td>
+<td>300 x 4, 189</td>
+</tr>
+<tr>
+<td>400</td>
+<td>80</td>
+<td>320</td>
+<td>4</td>
+<td>400 x 3, 189</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>corpus chars 1149
+chunk 300 60 n 5 sizes [300, 300, 300, 300, 189]
+chunk 200 50 n 8 sizes [200, 200, 200, 200, 200, 200, 200, 99]
+chunk 400 80 n 4 sizes [400, 400, 400, 189]
+overlap ok True
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Size 200 memberi delapan chunk, dua kali lebih banyak daripada size 400. Setiap chunk tambahan adalah satu vektor tambahan dan satu kandidat tambahan saat retrieval. Overlap 50 dari 200 dan 60 dari 300 sama-sama 25 dan 20 persen, keduanya di rentang wajar.</p>
+<p><strong>Batas.</strong> Pemotongan per karakter dapat memutus kata. Contoh: chunk S2 berakhir di tengah angka bila batasnya jatuh di sana. Produksi memotong di batas kalimat.</p>
+<hr>
+<h2 class="sec">Contoh B: Cosine Manual untuk "Apa itu GM?"</h2>
+<p><strong>Tujuan:</strong> menghitung skor retrieval dengan tangan dan mencocokkannya dengan program.</p>
+<p><strong>Query:</strong> <code>"Apa itu GM?"</code> -&gt; token <code>apa</code>, <code>itu</code>, <code>gm</code>. Panjang 3 token.</p>
+<p><strong>Data korpus:</strong> <code>N = 8</code> chunk, 116 istilah unik, 203 token.</p>
+<h3 class="subsec">Langkah 1. Statistik kata</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kata</th>
+<th>df</th>
+<th>tf(query)</th>
+<th>idf = ln(9/(1+df)) + 1</th>
+<th>bobot = tf x idf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>apa</td>
+<td>0</td>
+<td>1/3</td>
+<td>ln(9/1) + 1 = 3,1972</td>
+<td>1,0657</td>
+</tr>
+<tr>
+<td>itu</td>
+<td>1</td>
+<td>1/3</td>
+<td>ln(9/2) + 1 = 2,5041</td>
+<td>0,8347</td>
+</tr>
+<tr>
+<td>gm</td>
+<td>1</td>
+<td>1/3</td>
+<td>ln(9/2) + 1 = 2,5041</td>
+<td>0,8347</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>df = 0</code> berarti kata tidak muncul di korpus mana pun, sehingga idf-nya tertinggi. Itu masuk akal: "apa" tidak membantu membedakan chunk.</p>
+<h3 class="subsec">Langkah 2. Norma dan vektor satuan query</h3>
+<figure class="formula formula--data"><pre><code>||q|| = akar(1,0657^2 + 0,8347^2 + 0,8347^2)
+      = akar(1,1357 + 0,6967 + 0,6967)
+      = akar(2,5291) = 1,5904
+
+v(q) = apa 0,6701 ; itu 0,5248 ; gm 0,5248
+</code></pre></figure>
+<h3 class="subsec">Langkah 3. Chunk S6</h3>
+<p>S6 punya 22 token, memuat "gm" 3 kali.</p>
+<figure class="formula formula--data"><pre><code>tf(gm, S6) = 3/22 = 0,1364
+w(gm, S6)  = 0,1364 x 2,5041 = 0,3415
+||w(S6)||  = 0,5784
+v(S6) gm   = 0,3415 / 0,5784 = 0,5903
+</code></pre></figure>
+<p>"apa" dan "itu" tidak ada di S6, jadi komponennya 0.</p>
+<h3 class="subsec">Langkah 4. Dot product</h3>
+<figure class="formula"><pre><code>skor = 0,6701 x 0 + 0,5248 x 0 + 0,5248 x 0,5903
+     = 0,3098
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>query tokens ['apa', 'itu', 'gm'] len 3
+norm q 1.5904 unit {'apa': 0.6701, 'itu': 0.5248, 'gm': 0.5248}
+S6 len 22 norm 0.5784
+dot unit 0.3098
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Seluruh skor berasal dari satu kata: "gm". Dua kata lain tidak beririsan. Skor 0,3098 di atas ambang 0,20 hanya karena "gm" adalah istilah langka (df 1) dan muncul tiga kali di S6. Bila S6 memuat "gm" sekali saja, bobotnya turun menjadi sekitar 0,1967 dan skor total menjadi sekitar 0,1033, di bawah ambang.</p>
+<p><strong>Pelajaran.</strong> Skor TF-IDF sangat peka terhadap jumlah kemunculan. Satu kata langka dapat menentukan hasil. Itu kekuatan sekaligus kelemahan: istilah teknis unik tertangkap, parafrase tidak.</p>
+<hr>
+<h2 class="sec">Contoh C: Retrieval Lima Query</h2>
+<p><strong>Tujuan:</strong> membaca tabel skor dan mengenali false positive.</p>
+<p><strong>Kode inti:</strong></p>
+<figure class="formula formula--data"><pre><code>def retrieve(query, k=3, threshold=0.20):
+    q = vectorize(query)
+    skor = [(cosine(q, chunk_vec[cid]), cid) for cid in corpus]
+    skor.sort(reverse=True)
+    return [(cid, round(s, 4)) for s, cid in skor[:k] if s &gt;= threshold]
+</code></pre></figure>
+<p><strong>Hasil nyata:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Peringkat 1</th>
+<th>Peringkat 2</th>
+<th>Peringkat 3</th>
+<th>Lolos ambang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berapa Cb tipikal tanker dengan Fn di bawah 0,20?</td>
+<td>S2 0,4076</td>
+<td>S7 0,3278</td>
+<td>S5 0,1830</td>
+<td>S2, S7</td>
+</tr>
+<tr>
+<td>Rumus volume dari Cb</td>
+<td>S3 0,4084</td>
+<td>S1 0,1605</td>
+<td>S4 0,0532</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>Apa itu GM</td>
+<td>S6 0,3098</td>
+<td>S7 0,1120</td>
+<td>-</td>
+<td>S6</td>
+</tr>
+<tr>
+<td>Bagaimana cara membuat kue</td>
+<td>0,0000 semua</td>
+<td>-</td>
+<td>-</td>
+<td>tidak ada</td>
+</tr>
+<tr>
+<td>Berapa harga cat lambung</td>
+<td>S4 0,0677</td>
+<td>S5 0,0629</td>
+<td>-</td>
+<td>tidak ada</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Membaca hasil.</strong></p>
+<ol>
+<li>Query 1: S7 masuk karena kata "Fn" dan "0,2". Topik S7 hambatan gelombang, bukan pemilihan Cb. Ini false positive yang tetap lolos ambang.</li>
+<li>Query 2: S1 masuk karena kata "Cb" dan "dari". Skor 0,1605 di bawah ambang, jadi tersaring.</li>
+<li>Query 3: S7 masuk dengan 0,1120 karena satu kata umum, "itu", muncul di S7 ("puncak itu"). Satu kata, bobot kecil, tersaring ambang.</li>
+<li>Query 4 dan 5: nol dan 0,0677. Keduanya ditolak dengan benar.</li>
+</ol>
+<p><strong>Kesimpulan.</strong> Ambang 0,20 membuang noise ringan (S1, S7 pada query 3, S4, S5) tetapi tidak membuang false positive berat (S7 pada query 1, 0,3278). Menutup kasus itu membutuhkan rerank atau embedding densitas, bukan ambang yang lebih tinggi: ambang 0,35 akan ikut membuang S5 (0,1830) yang relevan.</p>
+<hr>
+<h2 class="sec">Contoh D: Jawaban Bersitasi dan Penolakan</h2>
+<p><strong>Tujuan:</strong> menyusun jawaban yang setiap kalimatnya dapat dilacak.</p>
+<p><strong>Pertanyaan:</strong> "Tanker 6,5 m/s, L 169 m, Cb berapa dan displacement berapa?"</p>
+<p><strong>Langkah 1. Retrieval.</strong> Pertanyaan alami 12 token hanya memberi skor 0,1143, di bawah ambang. Setelah ditulis ulang menjadi "Cb tanker Fn 0,20", hasilnya S2 (0,5920), S5 (0,3007), S7 (0,2833).</p>
+<p><strong>Langkah 2. Hitung Fn.</strong></p>
+<figure class="formula formula--data"><pre><code>Fn = 6,5 / akar(9,81 x 169)
+   = 6,5 / akar(1657,89)
+   = 6,5 / 40,7174
+   = 0,1596
+</code></pre></figure>
+<p><strong>Langkah 3. Susun jawaban per klaim.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Klaim</th>
+<th>Sumber</th>
+<th>Bukti di chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fn = 0,1596</td>
+<td>hitungan</td>
+<td>6,5 / akar(9,81 x 169)</td>
+</tr>
+<tr>
+<td>Fn &lt; 0,20 memakai Cb 0,80-0,87</td>
+<td>S2</td>
+<td>tabel rentang Cb</td>
+</tr>
+<tr>
+<td>Tanker sekitar 0,82</td>
+<td>S5</td>
+<td>"Tanker memakai Cb sekitar 0,82"</td>
+</tr>
+<tr>
+<td>nabla = Cb L B T</td>
+<td>S3</td>
+<td>rumus di awal chunk</td>
+</tr>
+<tr>
+<td>nabla = 35.152 m3</td>
+<td>hitungan</td>
+<td>0,80 x 169 x 26 x 10</td>
+</tr>
+<tr>
+<td>Delta = 36.030,8 t</td>
+<td>hitungan</td>
+<td>35.152 x 1,025</td>
+</tr>
+</tbody>
+</table></div>
+<p>S3 tidak masuk top-3 query awal. Ia diambil pada langkah kedua, saat jawaban membutuhkan rumus volume. Ini pola retrieval bertahap: pertanyaan pertama mencari rentang, pertanyaan kedua mencari rumus.</p>
+<p><strong>Langkah 4. Jawaban akhir.</strong></p>
+<blockquote class="quote"><p>Fn = 0,1596, di bawah 0,20. Menurut [S2], tanker dan bulk carrier besar pada Fn di bawah 0,20 memakai Cb 0,80 sampai 0,87; [S5] menyebut tanker sekitar 0,82. Volume displacement dari [S3] adalah nabla = Cb L B T. Dengan Cb 0,80, B 26 m, T 10 m: nabla = 35.152 m3 dan Delta = 36.030,8 t pada rho = 1,025 t/m3. Rentang Cb ini titik awal desain, bukan hasil final.</p></blockquote>
+<p><strong>Langkah 5. Penolakan.</strong></p>
+<p>Pertanyaan "Berapa harga cat lambung?" memberi skor tertinggi 0,0677, di bawah ambang 0,20. Keluaran sistem:</p>
+<figure class="formula formula--data"><pre><code>answer: &quot;Tidak ditemukan di sumber.&quot;
+sources: []
+abstained: true
+</code></pre></figure>
+<p>Sistem yang menjawab "sekitar Rp 45.000 per liter" tanpa sumber lebih berbahaya daripada sistem yang menolak. Untuk pekerjaan teknik, angka tanpa sumber hampir tidak berguna.</p>
+<hr>
+<h2 class="sec">Contoh E: Menghitung Tiga Metrik Evaluasi</h2>
+<p><strong>Tujuan:</strong> menghitung context precision, context recall, dan faithfulness dari data terlabel.</p>
+<p><strong>Label penyusun:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Chunk relevan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 Cb tanker</td>
+<td>S2, S1, S5</td>
+</tr>
+<tr>
+<td>Q2 volume</td>
+<td>S3, S5</td>
+</tr>
+<tr>
+<td>Q3 GM</td>
+<td>S6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Perhitungan presisi dan recall.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Terambil (skor &gt; 0)</th>
+<th>Cocok</th>
+<th>Precision = cocok/3</th>
+<th>Recall = cocok/relevan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>S2, S7, S5</td>
+<td>S2, S5</td>
+<td>2/3 = 0,6667</td>
+<td>2/3 = 0,6667</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>S3, S1, S4</td>
+<td>S3</td>
+<td>1/3 = 0,3333</td>
+<td>1/2 = 0,5000</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>S6, S7</td>
+<td>S6</td>
+<td>1/3 = 0,3333</td>
+<td>1/1 = 1,0000</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>context_precision@3 = (0,6667 + 0,3333 + 0,3333) / 3 = 0,4444
+context_recall@3    = (0,6667 + 0,5000 + 1,0000) / 3 = 0,7222
+</code></pre></figure>
+<p><strong>Faithfulness.</strong> Jawaban Contoh D memuat lima klaim angka dan tiga klaim rujukan. Di notebook, satu klaim diuji otomatis: "Cb 0,80-0,87 untuk Fn &lt; 0,20" harus memuat string "0,80" dan "0,87" pada S2. Hasilnya didukung, sehingga faithfulness 1/1 = 1,0.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>cp 0.4444 cr 0.7222
+</code></pre></figure>
+<p><strong>Membaca angka.</strong></p>
+<ul>
+<li>Presisi 0,44: lebih dari separuh slot top-3 tidak relevan. Penyebab utamanya S7, chunk yang berbagi istilah "Fn" dan "kapal".</li>
+<li>Recall 0,72: sebagian besar chunk relevan berhasil diambil. Untuk RAG, recall lebih penting daripada presisi karena chunk berlebih dapat disaring, chunk hilang tidak.</li>
+<li>Faithfulness 1,0 dengan satu klaim bukan bukti. Laporkan penyebutnya.</li>
+</ul>
+<div class="callout callout--hati"><strong>Peringatan metodologis.</strong> Tiga query dan satu klaim terlalu kecil untuk menyimpulkan apa pun tentang mutu sistem. Angka ini contoh perhitungan, bukan penilaian.</div>
+<hr>
+<h2 class="sec">Contoh F: Streaming dan Anggaran Token</h2>
+<p><strong>Tujuan:</strong> memotong jawaban menjadi frame dan memperkirakan biaya prompt.</p>
+<p><strong>Jawaban:</strong> <code>"Fn 0,1413. Cb 0,80-0,87 [S2]. Rentang orientasi awal, bukan desain final."</code> (73 karakter).</p>
+<p><strong>Pemotongan per empat kata:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Frame</th>
+<th><code>event</code></th>
+<th><code>data</code></th>
+<th>Panjang teks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>start</td>
+<td><code>{"sources": ["S2"]}</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>delta</td>
+<td><code>Fn 0,1413. Cb 0,80-0,87</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td>3</td>
+<td>delta</td>
+<td><code>[S2]. Rentang orientasi awal,</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td>4</td>
+<td>delta</td>
+<td><code>bukan desain final.</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>done</td>
+<td><code>{"abstained": false}</code></td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Panjang teks ketiga frame: 23 + 30 + 18 = 71. Jawaban asli 73 karakter, selisih 2 karena spasi di batas frame tidak masuk hitungan.</p>
+<p><strong>Anggaran token prompt.</strong> Prompt dengan tiga chunk (S1, S2, S5), instruksi, dan pertanyaan berukuran <strong>596 karakter</strong>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Perkiraan</th>
+<th>Karakter per token</th>
+<th>Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kasar</td>
+<td>4,0</td>
+<td>149</td>
+</tr>
+<tr>
+<td>Konservatif</td>
+<td>3,5</td>
+<td>170</td>
+</tr>
+</tbody>
+</table></div>
+<p>Selisih 21 token (14 persen). Tokenizer sungguhan dapat berbeda lebih jauh untuk teks Indonesia dan angka desimal. Aturan: anggarkan dengan pembagi 3,5, bukan 4, agar tidak meleset ke bawah.</p>
+<p><strong>Kapan streaming tidak dipakai.</strong></p>
+<ul>
+<li>Jawaban di bawah 100 karakter: satu respons lebih murah.</li>
+<li>Klien di balik proxy yang membuffer seluruh body.</li>
+<li>Jawaban wajib lolos verifikasi sitasi penuh sebelum tampil.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Angka yang Dapat Diulang</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Angka</th>
+<th>Nilai</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang korpus</td>
+<td>1.149 karakter</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Chunk 300/60</td>
+<td>5 chunk</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Norma query "Apa itu GM?"</td>
+<td>1,5904</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Skor S6 untuk query GM</td>
+<td>0,3098</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Top query Cb tanker</td>
+<td>S2 0,4076</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Top query volume</td>
+<td>S3 0,4084</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Skor off-topic tertinggi</td>
+<td>0,0677</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Fn 6,5 m/s L 169 m</td>
+<td>0,1596</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>nabla dan Delta</td>
+<td>35.152 m3, 36.030,8 t</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Context precision@3</td>
+<td>0,4444</td>
+<td>Contoh E</td>
+</tr>
+<tr>
+<td>Context recall@3</td>
+<td>0,7222</td>
+<td>Contoh E</td>
+</tr>
+<tr>
+<td>Prompt tiga chunk</td>
+<td>596 karakter, 149-170 token</td>
+<td>Contoh F</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

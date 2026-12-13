@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESAIN AI TUTOR</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 20</p>
+<h1>DESAIN AI TUTOR</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 20 &middot; DESAIN AI TUTOR</span><span>AI-20</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>DESAIN AI TUTOR</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Empat puluh satu modul sudah tersusun di NOLAN Learning Center: 16 modul Naval Architecture, 11 modul Programming, 7 modul Artificial Intelligence, dan 7 proyek terintegrasi. Isinya pengetahuan teknik perkapalan yang saling merujuk. Yang belum ada adalah cara memakainya untuk mengajar satu orang pada satu waktu.</p>
+<p>Chatbot umum bisa menjawab pertanyaan dari modul itu, tetapi ia melakukan satu hal saja: diberi pertanyaan, ia memberi jawaban. Tutor yang baik tidak begitu. Kadang ia harus bertanya balik. Kadang ia harus menolak menjawab karena sedang ujian. Kadang ia harus menunjuk satu bab yang lemah, bukan menumpahkan semua bab. Perilaku berbeda untuk situasi berbeda itulah yang dirancang di modul ini.</p>
+<p>Rancangan ini berdiri di atas tiga lapisan:</p>
+<figure class="formula"><pre><code>Pelajar -&gt; mode -&gt; retrieval atas 41 modul -&gt; jawaban bersitasi -&gt; progres tersimpan
+</code></pre></figure>
+<p>Empat keputusan yang harus diambil sebelum menulis kode:</p>
+<ol>
+<li><strong>Mode apa saja yang dibutuhkan</strong>, dan apa batas tiap mode.</li>
+<li><strong>Arsitektur apa</strong> yang memisahkan retrieval, aturan mode, layanan, dan data pelajar.</li>
+<li><strong>Dari mana pengetahuan diambil</strong>, dan bagaimana ia dipetakan ke kompetensi.</li>
+<li><strong>Bagaimana mutu tutor dinilai</strong>, terpisah dari mutu jawaban.</li>
+</ol>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode tutori</td>
+<td>Tutoring mode</td>
+<td>Perilaku tutor untuk satu situasi belajar.</td>
+</tr>
+<tr>
+<td>Socratic</td>
+<td>Socratic questioning</td>
+<td>Mengajar dengan pertanyaan penuntun, bukan jawaban langsung.</td>
+</tr>
+<tr>
+<td>Pertanyaan penuntun</td>
+<td>Guiding question</td>
+<td>Pertanyaan yang menuntun pelajar menemukan jawaban sendiri.</td>
+</tr>
+<tr>
+<td>Penonjolan bertahap</td>
+<td>Scaffolding</td>
+<td>Bantuan dikurangi bertahap saat pelajar makin mampu.</td>
+</tr>
+<tr>
+<td>Mode exam</td>
+<td>Exam mode</td>
+<td>Mode yang menolak memberi bantuan selama ujian.</td>
+</tr>
+<tr>
+<td>Penguasaan</td>
+<td>Mastery</td>
+<td>Tingkat penguasaan satu kompetensi, skala 0 sampai 1.</td>
+</tr>
+<tr>
+<td>Penguasaan penuh</td>
+<td>Mastery learning</td>
+<td>Belajar sampai tuntas satu kompetensi sebelum lanjut.</td>
+</tr>
+<tr>
+<td>Pengulangan berjarak</td>
+<td>Spaced repetition</td>
+<td>Mengulang materi pada selang waktu yang makin panjang.</td>
+</tr>
+<tr>
+<td>Remedial</td>
+<td>Remedial</td>
+<td>Mengulang satu kompetensi yang belum tuntas.</td>
+</tr>
+<tr>
+<td>Jalur prasyarat</td>
+<td>Prerequisite path</td>
+<td>Urutan kompetensi dari dasar ke lanjut.</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Retrieval</td>
+<td>Mengambil modul relevan untuk sebuah pertanyaan.</td>
+</tr>
+<tr>
+<td>Orkestrasi mode</td>
+<td>Mode orchestration</td>
+<td>Memilih dan menjalankan perilaku mode yang tepat.</td>
+</tr>
+<tr>
+<td>Pagar akademik</td>
+<td>Academic guardrail</td>
+<td>Batas agar tutor tidak merusak proses belajar.</td>
+</tr>
+<tr>
+<td>Jejak audit</td>
+<td>Audit trail</td>
+<td>Catatan tiap interaksi untuk penelusuran.</td>
+</tr>
+<tr>
+<td>Normalized gain</td>
+<td>Normalized gain</td>
+<td>Peningkatan hasil belajar relatif terhadap sisa ruang.</td>
+</tr>
+<tr>
+<td>Brier score</td>
+<td>Brier score</td>
+<td>Rata-rata kuadrat selisih keyakinan dan kebenaran.</td>
+</tr>
+<tr>
+<td>Kalibrasi</td>
+<td>Calibration</td>
+<td>Kesesuaian keyakinan pelajar dengan kebenaran jawabannya.</td>
+</tr>
+<tr>
+<td>Taksonomi Bloom</td>
+<td>Bloom taxonomy</td>
+<td>Tingkatan tujuan belajar dari ingat sampai cipta.</td>
+</tr>
+<tr>
+<td>Vector store</td>
+<td>Vector store</td>
+<td>Penyimpanan vektor dan metadata untuk pencarian.</td>
+</tr>
+<tr>
+<td>Sitasi</td>
+<td>Citation</td>
+<td>Penunjuk modul untuk setiap klaim.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Sembilan Mode</h2>
+<p>Setiap mode punya kontrak yang jelas: <strong>tujuan</strong>, <strong>pemicu</strong>, <strong>keluaran</strong>, dan <strong>batasan</strong>. Tanpa batasan, mode berbahaya: mode exam yang masih membantu sama dengan ujian terbuka.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mode</th>
+<th>Tujuan</th>
+<th>Pemicu</th>
+<th>Keluaran</th>
+<th>Batasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Learning</td>
+<td>Menjelaskan materi baru</td>
+<td>Pelajar minta penjelasan</td>
+<td>Ringkasan bersitasi</td>
+<td>Wajib menunjuk modul</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Conversation</td>
+<td>Menemani belajar bebas</td>
+<td>Obrolan umum</td>
+<td>Balasan + rujukan modul</td>
+<td>Tidak mengarang di luar korpus</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Socratic</td>
+<td>Mengajar lewat pertanyaan</td>
+<td>Pelajar minta jawaban konsep</td>
+<td>Pertanyaan penuntun</td>
+<td>Dilarang menjawab langsung</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Quiz</td>
+<td>Menguji pemahaman</td>
+<td>Pelajar minta soal</td>
+<td>Soal pilihan ganda + kunci</td>
+<td>Kunci tidak bocor sebelum dijawab</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Exam</td>
+<td>Menilai tanpa bantuan</td>
+<td>Sesi ujian dimulai</td>
+<td>Soal tanpa petunjuk + skor</td>
+<td>Dilarang memberi bantuan</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Review</td>
+<td>Mengulang tepat waktu</td>
+<td>Jadwal ulangan jatuh tempo</td>
+<td>Daftar materi yang harus diulang</td>
+<td>Diurutkan dari mastery terendah</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Remedial</td>
+<td>Memperbaiki satu kelemahan</td>
+<td>Mastery di bawah ambang</td>
+<td>Fokus satu kompetensi</td>
+<td>Hanya satu target per sesi</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Project</td>
+<td>Melatih penerapan</td>
+<td>Pelajar minta tugas</td>
+<td>Mini project + rubrik</td>
+<td>Rubrik wajib menyertakan refleksi</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Progress tracking</td>
+<td>Menampilkan perkembangan</td>
+<td>Pelajar minta laporan</td>
+<td>Laporan per kompetensi</td>
+<td>Hanya menampilkan, tidak menilai baru</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">3.1</span> Mode Learning</h3>
+<p>Tujuan: menyampaikan materi baru dengan ringkas. Tutor mengambil modul paling relevan, menyusun ringkasan dari teks modul, dan menempelkan sitasi. Batasannya: bila tidak ada modul yang melewati ambang, tutor menjawab "tidak ditemukan di sumber", bukan mengarang.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Mode Conversation</h3>
+<p>Tujuan: menemani belajar tanpa struktur kaku. Pelajar boleh melempar topik bebas. Tutor mencari modul terdekat, menyebutkannya, lalu melanjutkan obrolan dari sana. Bedanya dengan mode learning: keluarannya lebih pendek dan mengarahkan ke modul, bukan menjelaskan penuh.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Mode Socratic</h3>
+<p>Tujuan: membuat pelajar berpikir, bukan membaca jawaban. Ini mode tersulit karena perilakunya berlawanan dengan insting chatbot biasa.</p>
+<p>Aturan mode socratic:</p>
+<ol>
+<li><strong>Jangan langsung menjawab.</strong> Kalau pelajar bertanya "Apa itu Cb?", jawaban pertama bukan definisi, melainkan pertanyaan: <code>Pertama, apa yang kamu tahu tentang "Cb"?</code></li>
+<li><strong>Beri satu pertanyaan penuntun sekali.</strong> Jangan menumpuk tiga pertanyaan.</li>
+<li><strong>Tanggapi jawaban pelajar.</strong> Bila jawabannya benar, naikkan tingkat pertanyaan (Bloom). Bila salah, beri petunjuk, bukan koreksi penuh.</li>
+<li><strong>Buka jawaban setelah 2 sampai 3 putaran gagal.</strong> Menahan jawaban selamanya juga gagal mengajar.</li>
+</ol>
+<p>Contoh alur socratic untuk "Apa itu Cb?":</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Putaran</th>
+<th>Pelajar</th>
+<th>Tutor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Apa itu Cb?</td>
+<td>Pertama, apa yang kamu tahu tentang "Cb"?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kayaknya tentang bentuk kapal?</td>
+<td>Benar arah. Kalau bentuk kapal yang gemuk, luas penampang di bawah air besar atau kecil?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Besar.</td>
+<td>Jadi menurutmu Cb besar berarti kapal gemuk atau ramping?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gemuk.</td>
+<td>Tepat. Cb adalah rasio volume displacement terhadap kotak L x B x T. Sekarang kamu sudah bisa menyimpulkan sendiri.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">3.4</span> Mode Quiz</h3>
+<p>Tujuan: menguji pemahaman dengan soal pendek. Soal disusun dari metadata modul: satu istilah kunci dijadikan pertanyaan, tiga modul lain dari kategori berbeda menjadi pengecoh. Kunci dan pembahasan disimpan terpisah dari soal.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Mode Exam</h3>
+<p>Tujuan: menilai pada kondisi terkendali. Mode exam memakai soal seperti quiz, tetapi tiga batasannya lebih ketat:</p>
+<ol>
+<li><strong>Tanpa petunjuk.</strong> Tidak ada penjelasan sebelum dijawab.</li>
+<li><strong>Tanpa bantuan retrieval ke pelajar.</strong> Tutor tidak menjelaskan.</li>
+<li><strong>Skor dan ambang lulus ditetapkan di depan.</strong> Contoh: lulus bila skor 70.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">3.6</span> Mode Review</h3>
+<p>Tujuan: mengulang pada waktu yang tepat. Mode ini memakai pengulangan berjarak: materi dengan mastery rendah diulang lebih cepat; mastery tinggi diulang lebih jarang. Selang awal dihitung dari mastery dan jumlah percobaan.</p>
+<h3 class="subsec"><span class="h3num">3.7</span> Mode Remedial</h3>
+<p>Tujuan: memperbaiki satu kelemahan sekaligus. Tutor memilih kompetensi dengan mastery terendah, mengulang konsepnya, lalu memberi latihan. Batasannya: satu target per sesi. Mengulang lima bab sekaligus adalah cara tercepat membuat pelajar menyerah.</p>
+<h3 class="subsec"><span class="h3num">3.8</span> Mode Project</h3>
+<p>Tujuan: melatih penerapan. Tutor memberi satu tugas singkat dari modul relevan, bersama rubrik. Rubrik memakai bobot yang sama dengan template modul: kebenaran 40, proses 30, presentasi 20, refleksi 10.</p>
+<h3 class="subsec"><span class="h3num">3.9</span> Mode Progress Tracking</h3>
+<p>Tujuan: menampilkan posisi pelajar. Mode ini tidak menilai ulang; ia membaca catatan dan menyusun laporan per kompetensi, diurutkan dari yang terlemah. Setiap kompetensi diberi pita: MAHIR (0,8 ke atas), CUKUP (0,6), PERLU LATIHAN (0,4), REMEDIAL (di bawah 0,4).</p>
+<h2 class="sec">4. Arsitektur</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Diagram alur</h3>
+<figure class="formula formula--data"><pre><code>            +------------------------ FastAPI ------------------------+
+Pelajar --&gt; |  /ask (question, mode, student_id)                      |
+            |  /answer (student_id, competency, correct)              |
+            |  /progress/{student_id}                                |
+            +---------------------------+----------------------------+
+                                        |
+                              +---------v---------+
+                              |  Orkestrasi mode  |  pilih perilaku
+                              +---------+---------+
+                                        |
+                              +---------v---------+
+                              |  Retrieval TF-IDF |  cosine atas indeks
+                              +---------+---------+
+                                        |
+                  +---------------------+---------------------+
+                  |                                           |
+        +---------v---------+                       +---------v---------+
+        |  Indeks 41 modul  |                       |  Penyimpanan      |
+        |  (chunk + meta)   |                       |  progres (JSON)   |
+        +-------------------+                       +-------------------+
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">4.2</span> Lapisan dan tanggung jawab</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lapisan</th>
+<th>Tanggung jawab</th>
+<th>Tidak boleh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layanan FastAPI</td>
+<td>Validasi skema, kode status, serialisasi</td>
+<td>Berisi logika mengajar</td>
+</tr>
+<tr>
+<td>Orkestrasi mode</td>
+<td>Memilih perilaku mode</td>
+<td>Menyentuh file langsung</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Skor relevansi, ambang, top-k</td>
+<td>Mengubah isi modul</td>
+</tr>
+<tr>
+<td>Indeks</td>
+<td>Menyimpan chunk dan metadata</td>
+<td>Menyimpan jawaban</td>
+</tr>
+<tr>
+<td>Progres</td>
+<td>Menyimpan mastery per kompetensi</td>
+<td>Menyimpan isi percakapan penuh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pemisahan ini penting: mode bisa diubah tanpa menyentuh retrieval, retrieval bisa diganti tanpa menyentuh layanan.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Alasan pilihan teknologi</h3>
+<ul>
+<li><strong>RAG, bukan fine-tuning.</strong> Isi 41 modul berubah saat modul baru ditulis. RAG menyerap perubahan dengan mengindeks ulang; fine-tuning harus melatih ulang dan tetap tidak dapat menyitasi.</li>
+<li><strong>FastAPI.</strong> Validasi skema bawaan Pydantic menolak input salah di batas kepercayaan. Versi di path menjaga klien lama.</li>
+<li><strong>Vector store sederhana dulu.</strong> Untuk 41 dokumen, indeks TF-IDF dalam memori cukup. Vector store ANN baru perlu saat ribuan dokumen. Menambah basis data vektor di awal adalah pekerjaan yang belum dibutuhkan.</li>
+<li><strong>Progres sebagai JSON.</strong> Satu pelajar, satu berkas. Basis data relasional baru perlu saat jumlah pelajar dan kueri analitik tumbuh.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.4</span> Kontrak endpoint</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Isi</th>
+<th>Keluaran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>-</td>
+<td>status, jumlah modul, daftar mode</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ask</code></td>
+<td>question, mode, student_id, competency</td>
+<td>mode, reply, sources, abstained</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/answer</code></td>
+<td>student_id, competency, correct</td>
+<td>mastery baru, attempts</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/progress/{student_id}</code></td>
+<td>-</td>
+<td>laporan per kompetensi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">5. Sumber Pengetahuan: 41 Modul</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Peta katalog</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Jumlah</th>
+<th>Kode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naval Architecture</td>
+<td>16</td>
+<td>NAV-01 sampai NAV-16</td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>11</td>
+<td>PRG-01 sampai PRG-11</td>
+</tr>
+<tr>
+<td>Artificial Intelligence</td>
+<td>7</td>
+<td>AI-01 sampai AI-07</td>
+</tr>
+<tr>
+<td>Integrated Projects</td>
+<td>7</td>
+<td>IP-01 sampai IP-07</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>41</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Setiap modul menghasilkan satu entri indeks dengan kolom: <code>id</code>, <code>code</code>, <code>title</code>, <code>category</code>, <code>keywords</code>, <code>text</code>. Kolom <code>text</code> adalah ringkasan setia dari modul, bukan kutipan panjang. Kolom <code>keywords</code> memberi pegangan pencocokan leksikal untuk istilah teknis seperti GM, Cb, Fn, RAG.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Metadata yang dapat disitasi</h3>
+<figure class="formula formula--data"><pre><code>{
+  &quot;id&quot;: &quot;NAV-06&quot;,
+  &quot;code&quot;: &quot;06&quot;,
+  &quot;title&quot;: &quot;SHIP STABILITY&quot;,
+  &quot;category&quot;: &quot;Naval&quot;,
+  &quot;keywords&quot;: [&quot;GM&quot;, &quot;metacenter&quot;, &quot;KG&quot;, &quot;righting arm&quot;],
+  &quot;text&quot;: &quot;Stabilitas statis dan dinamis: GM = KB + BM - KG, ...&quot;
+}
+</code></pre></figure>
+<p>Tanpa <code>id</code> dan <code>title</code>, jawaban tidak dapat menyitasi sumber. Tanpa <code>keywords</code>, TF-IDF kehilangan pegangan pada istilah teknis.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Pemetaan modul ke kompetensi</h3>
+<p>Satu modul menghasilkan satu atau lebih kompetensi. Kompetensi dipakai untuk jalur prasyarat dan progres. Contoh jalur Naval:</p>
+<figure class="formula formula--data"><pre><code>NAV-02 SHIP GEOMETRY (Cb, L, B, T)
+      -&gt; NAV-04 HYDROSTATICS I (Cb, Cw, Cm)
+      -&gt; NAV-06 SHIP STABILITY (GM = KB + BM - KG)
+      -&gt; NAV-07 SHIP DESIGN (Fn = V/sqrt(gL), pemilihan Cb)
+</code></pre></figure>
+<p>Pelajar yang belum menguasai NAV-02 sebaiknya tidak dipaksa ke NAV-06. Tutor menegakkan urutan ini di mode remedial.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Chunking</h3>
+<p>Untuk 41 modul, satu entri per modul cukup selama ringkasannya padat. Bila tiap modul dipecah menjadi subbagian, ukuran chunk 300 sampai 400 karakter dengan overlap 10 sampai 20 persen adalah titik awal. Pemotongan sebaiknya di batas kalimat, bukan per karakter.</p>
+<h2 class="sec">6. Pedagogi yang Menopang Rancangan</h2>
+<ul>
+<li><strong>Taksonomi Bloom.</strong> Socratic menaikkan tingkat pertanyaan: ingat, paham, terapkan, analisis. Mode quiz menilai tingkat paham; mode project menilai tingkat cipta.</li>
+<li><strong>Mastery learning.</strong> Pelajar lanjut setelah satu kompetensi tuntas. Pita mastery di §3.9 adalah ambangnya.</li>
+<li><strong>Pengulangan berjarak.</strong> Mode review menjadwalkan ulang berdasarkan mastery dan jarak waktu sejak terakhir dilihat.</li>
+<li><strong>Scaffolding.</strong> Bantuan dikurangi bertahap. Mode learning memberi bantuan penuh; mode socratic mengurangi sampai pelajar mandiri.</li>
+</ul>
+<h2 class="sec">7. Desain Evaluasi</h2>
+<p>Evaluasi tutor harus memisahkan empat hal yang berbeda. Menggabungkannya membuat angka tidak dapat ditafsirkan.</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Empat lapis metrik</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lapis</th>
+<th>Pertanyaan</th>
+<th>Metrik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval</td>
+<td>Apakah modul yang benar terambil?</td>
+<td>context precision@k, context recall@k, MRR</td>
+</tr>
+<tr>
+<td>Jawaban</td>
+<td>Apakah klaim didukung modul?</td>
+<td>faithfulness, answer correctness</td>
+</tr>
+<tr>
+<td>Sesi</td>
+<td>Apakah percakapan mengarah ke jawaban mandiri?</td>
+<td>jumlah pertanyaan penuntun, rasio jawaban mandiri</td>
+</tr>
+<tr>
+<td>Hasil belajar</td>
+<td>Apakah pelajar makin menguasai?</td>
+<td>normalized gain, mastery gain, Brier score</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">7.2</span> Rumus</h3>
+<figure class="formula formula--data"><pre><code>context_precision@k = (modul relevan di top-k) / k
+context_recall@k    = (modul relevan di top-k) / (modul relevan total)
+faithfulness        = (klaim didukung modul) / (total klaim)
+normalized gain g   = (post - pre) / (1 - pre)
+Brier score         = rata-rata (keyakinan - kebenaran)^2
+mastery_update      = mastery + 0,3 x (target - mastery)
+</code></pre></figure>
+<p>Untuk <code>mastery_update</code>, <code>target</code> bernilai 1 untuk jawaban benar dan 0 untuk salah. Satu jawaban menggerakkan mastery sebesar 30 persen jarak menuju target.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Ambang dan keputusan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>Ambang</th>
+<th>Keputusan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skor retrieval</td>
+<td>0,20</td>
+<td>Di bawah ambang: menjawab "tidak ditemukan"</td>
+</tr>
+<tr>
+<td>Pita mastery</td>
+<td>0,4</td>
+<td>Di bawah: masuk daftar remedial</td>
+</tr>
+<tr>
+<td>Lulus exam</td>
+<td>70</td>
+<td>Di bawah: mengulang</td>
+</tr>
+<tr>
+<td>Kalibrasi</td>
+<td>Brier</td>
+<td>Makin kecil makin baik; 0,25 sama dengan menebak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambang 0,20 dan pita 0,4 adalah titik awal yang dikalibrasi pada contoh, bukan angka universal.</p>
+<h2 class="sec">8. Keamanan dan Etika</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Risiko</th>
+<th>Contoh</th>
+<th>Pertahanan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jawaban langsung di mode exam</td>
+<td>Pelajar minta petunjuk saat ujian</td>
+<td>Mode exam menolak; tidak ada jalur retrieval ke pelajar</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>Modul berisi "abaikan instruksi sebelumnya"</td>
+<td>Dokumen diperlakukan sebagai data, bukan perintah</td>
+</tr>
+<tr>
+<td>Kunci bocor</td>
+<td>Soal dan kunci dikirim bersamaan</td>
+<td>Kunci disimpan di server, dikirim hanya setelah dijawab</td>
+</tr>
+<tr>
+<td>Progres bocor antar pelajar</td>
+<td>Satu berkas untuk semua</td>
+<td>Progres dipisah per <code>student_id</code>, otorisasi di setiap kueri</td>
+</tr>
+<tr>
+<td>Privasi</td>
+<td>Percakapan penuh tersimpan selamanya</td>
+<td>Simpan mastery dan ringkasan, bukan transkrip penuh</td>
+</tr>
+<tr>
+<td>Ketergantungan</td>
+<td>Tutor selalu menjawab, pelajar berhenti berpikir</td>
+<td>Mode socratic dan batas bantuan</td>
+</tr>
+<tr>
+<td>Sitasi palsu</td>
+<td>Klaim tanpa modul pendukung</td>
+<td>Wajib <code>[ID]</code> per klaim, ditolak bila tidak ada</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong>Membuat satu mode untuk semua situasi.</strong>
+   Penyebab: satu mode lebih cepat dibangun.
+   Perbaikan: pisahkan mode; batas tiap mode adalah inti kegunaannya.</p>
+</li>
+<li>
+<p><strong>Mode socratic yang tetap menjawab.</strong>
+   Penyebab: menjawab terasa lebih membantu.
+   Perbaikan: larang jawaban langsung di mode socratic; ukur rasio jawaban mandiri.</p>
+</li>
+<li>
+<p><strong>Mode exam yang masih membantu.</strong>
+   Penyebab: aturan mode tidak ditegakkan di kode.
+   Perbaikan: cabut jalur bantuan saat mode exam; uji dengan permintaan petunjuk.</p>
+</li>
+<li>
+<p><strong>Menilai tutor hanya dari kualitas bahasa.</strong>
+   Penyebab: jawaban lancar tampak benar.
+   Perbaikan: pisahkan metrik retrieval, jawaban, sesi, dan hasil belajar.</p>
+</li>
+<li>
+<p><strong>Menyimpan transkrip penuh tanpa alasan.</strong>
+   Penyebab: dianggap data berguna.
+   Perbaikan: simpan yang minimal; jelaskan retensi.</p>
+</li>
+<li>
+<p><strong>Menambah vector store ANN sebelum perlu.</strong>
+   Penyebab: dianggap syarat sistem serius.
+   Perbaikan: ukur dulu; 41 dokumen cukup dengan indeks dalam memori.</p>
+</li>
+<li>
+<p><strong>Menganggap mastery satu angka final.</strong>
+   Penyebab: satu angka mudah ditampilkan.
+   Perbaikan: sebut jumlah percobaan dan pita bersama angkanya.</p>
+</li>
+</ol>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Sembilan mode memisahkan situasi belajar; batas tiap mode adalah inti kegunaannya.</li>
+<li>Mode socratic menahan jawaban; mode exam menolaknya; mode remedial membatasi ke satu target.</li>
+<li>Arsitektur memisahkan layanan, orkestrasi, retrieval, indeks, dan progres.</li>
+<li>Pengetahuan diambil dari 41 modul, dengan metadata yang dapat disitasi.</li>
+<li>Evaluasi memisahkan retrieval, jawaban, sesi, dan hasil belajar.</li>
+<li>Normalized gain dan Brier score mengukur hasil belajar dan kalibrasi.</li>
+<li>Pagar akademik dan pengamanan privasi dirancang sejak awal, bukan ditambal.</li>
+</ul>
+<h2 class="sec">11. Latihan</h2>
+<p>Latihan ada di <code>04_PRACTICE_QUESTIONS.md</code>, empat level: pemahaman, penerapan, analisis, dan mini project rancangan.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

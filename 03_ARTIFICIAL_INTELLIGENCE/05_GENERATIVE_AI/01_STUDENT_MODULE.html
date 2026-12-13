@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GENERATIVE AI</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>GENERATIVE AI</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; GENERATIVE AI</span><span>AI-05</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GENERATIVE AI</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Model diskriminatif menjawab pertanyaan "ini apa?". Model generatif menjawab pertanyaan "buatkan yang seperti ini". Perbedaannya bukan sekadar arah, tetapi seluruh cara melatih dan mengevaluasi.</p>
+<p>Contoh konkret:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>Model diskriminatif</th>
+<th>Model generatif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gambar kapal</td>
+<td>Klasifikasi tanker/container</td>
+<td>Menghasilkan gambar kapal baru</td>
+</tr>
+<tr>
+<td>Suara mesin</td>
+<td>Deteksi anomali</td>
+<td>Menghasilkan suara mesin normal</td>
+</tr>
+<tr>
+<td>Teks</td>
+<td>Klasifikasi sentimen</td>
+<td>Menulis paragraf laporan</td>
+</tr>
+<tr>
+<td>Desain</td>
+<td>Prediksi Cb dari dimensi</td>
+<td>Mengusulkan bentuk lambung baru</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model generatif lebih sulit dilatih karena tidak ada satu jawaban benar. Untuk satu gambar kapal, ada tak terhingga gambar lain yang sama-sama wajar. Loss harus mengukur "seberapa wajar", dan itu lebih kabur daripada mengukur selisih angka.</p>
+<p>Tiga keluarga yang dibahas:</p>
+<ol>
+<li><strong>GAN:</strong> dua jaringan berlawanan, satu membuat, satu menilai.</li>
+<li><strong>Difusi:</strong> merusak data bertahap, lalu belajar membalik prosesnya.</li>
+<li><strong>LLM:</strong> transformer yang dilatih memprediksi token berikutnya pada teks berskala besar.</li>
+</ol>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model generatif</td>
+<td>Generative model</td>
+<td>Model yang mempelajari distribusi data untuk menghasilkan sampel baru.</td>
+</tr>
+<tr>
+<td>Model diskriminatif</td>
+<td>Discriminative model</td>
+<td>Model yang mempelajari batas antar kelas.</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>Generator</td>
+<td>Jaringan yang mengubah noise menjadi sampel.</td>
+</tr>
+<tr>
+<td>Discriminator</td>
+<td>Discriminator</td>
+<td>Jaringan yang menilai sampel asli atau palsu.</td>
+</tr>
+<tr>
+<td>Ruang laten</td>
+<td>Latent space</td>
+<td>Ruang vektor noise atau representasi ringkas.</td>
+</tr>
+<tr>
+<td>Loss minimax</td>
+<td>Minimax loss</td>
+<td>Tujuan GAN: generator melawan discriminator.</td>
+</tr>
+<tr>
+<td>Mode collapse</td>
+<td>Mode collapse</td>
+<td>Generator menghasilkan variasi sangat sedikit.</td>
+</tr>
+<tr>
+<td>Difusi</td>
+<td>Diffusion model</td>
+<td>Model yang membalik proses penambahan noise.</td>
+</tr>
+<tr>
+<td>Jadwal noise</td>
+<td>Noise schedule</td>
+<td>Urutan nilai <code>beta</code> pada proses difusi.</td>
+</tr>
+<tr>
+<td>Denoising</td>
+<td>Denoising</td>
+<td>Menghapus noise sedikit demi sedikit.</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Token</td>
+<td>Potongan teks yang menjadi satuan masukan LLM.</td>
+</tr>
+<tr>
+<td>Tokenizer</td>
+<td>Tokenizer</td>
+<td>Aturan memecah teks menjadi token.</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Embedding</td>
+<td>Vektor yang mewakili token.</td>
+</tr>
+<tr>
+<td>Self-attention</td>
+<td>Self-attention</td>
+<td>Mekanisme yang menimbang hubungan antar token.</td>
+</tr>
+<tr>
+<td>Multi-head</td>
+<td>Multi-head attention</td>
+<td>Beberapa attention paralel dengan proyeksi berbeda.</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>Context window</td>
+<td>Jumlah token maksimum yang dapat diproses model.</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Prompt</td>
+<td>Teks masukan yang mengarahkan keluaran.</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>Sampling temperature</td>
+<td>Pengatur keragaman sampling.</td>
+</tr>
+<tr>
+<td>Top-k</td>
+<td>Top-k sampling</td>
+<td>Sampling hanya dari k token teratas.</td>
+</tr>
+<tr>
+<td>Top-p</td>
+<td>Nucleus sampling</td>
+<td>Sampling dari token sampai probabilitas kumulatif p.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. GAN: Generator dan Discriminator</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Arsitektur</h3>
+<figure class="formula formula--data"><pre><code>z ~ N(0, I)  -&gt;  Generator G  -&gt;  sampel palsu x_fake
+x_real (data) ------------------&gt;  Discriminator D  -&gt;  skor 0..1
+x_fake -------------------------&gt;  Discriminator D  -&gt;  skor 0..1
+</code></pre></figure>
+<p>Generator tidak pernah melihat data asli secara langsung. Ia belajar dari sinyal discriminator. Discriminator belajar membedakan data asli dan palsu. Keduanya dilatih bergantian.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Fungsi tujuan</h3>
+<p>Bentuk minimax:</p>
+<figure class="formula"><pre><code>min_G max_D  E_{x~p_data}[log D(x)] + E_{z~p_z}[log(1 - D(G(z)))]
+</code></pre></figure>
+<p>Discriminator ingin memaksimalkan kedua suku: memberi skor tinggi untuk data asli dan skor rendah untuk data palsu. Generator ingin meminimalkan suku kedua, yaitu membuat <code>D(G(z))</code> tinggi.</p>
+<p>Dalam praktik, generator memakai bentuk <strong>non-saturating</strong>:</p>
+<figure class="formula"><pre><code>max_G E[log D(G(z))]     setara     min_G -log D(G(z))
+</code></pre></figure>
+<p>Alasannya: pada awal latihan, <code>D(G(z))</code> hampir 0 dan discriminator sangat yakin sampel itu palsu, sehingga gradien yang sampai ke generator mengecil. Bentuk non-saturating memberi gradien besar justru saat generator paling buruk.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Angka loss</h3>
+<p>Ambil <code>D(x_real) = 0.9</code> dan <code>D(x_fake) = 0.1</code>, satu sampel per suku:</p>
+<figure class="formula formula--data"><pre><code>L_D = -[log(0.9) + log(1 - 0.1)]
+    = -[-0.10536 + (-0.10536)]
+    = 0.21072
+
+L_G non-saturating = -log(0.1) = 2.30259
+L_G saturating     =  log(0.9) = -0.10536
+</code></pre></figure>
+<p>Loss generator saturating bernilai negatif. Itu bukan kesalahan hitung: bentuk itu adalah <code>log(1-D(G(z)))</code>, dan nilainya negatif selama <code>D(G(z))</code> berada di antara 0 dan 1. Yang penting adalah arah gradien, bukan tanda absolutnya.</p>
+<p>Jika discriminator hampir sempurna (<code>0.99</code> dan <code>0.01</code>):</p>
+<figure class="formula"><pre><code>L_D = -[log(0.99) + log(0.99)] = 0.02010
+L_G non-saturating = -log(0.01) = 4.60517
+</code></pre></figure>
+<p>Discriminator bahagia, generator mendapat hukuman besar. Latihan GAN yang sehat menjaga keduanya di tengah, bukan membiarkan salah satu menang telak.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Titik setimbang</h3>
+<p>Solusi teoretis: jika generator meniru distribusi data, discriminator optimal memberi skor 0.5 untuk semua sampel, dan loss minimax bernilai <code>ln 4 = 1.38629</code>. Nilai ini sering dipakai sebagai patokan: loss discriminator yang terus turun ke nol berarti discriminator menang dan generator tidak belajar.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Latihan bergantian</h3>
+<p>Pseudocode satu langkah:</p>
+<figure class="formula formula--data"><pre><code>for real_batch in loader:
+    z = torch.randn(batch_size, latent_dim)
+    fake = G(z)
+
+    # langkah discriminator
+    opt_D.zero_grad()
+    loss_D = bce(D(real_batch), ones) + bce(D(fake.detach()), zeros)
+    loss_D.backward()
+    opt_D.step()
+
+    # langkah generator
+    opt_G.zero_grad()
+    loss_G = bce(D(fake), ones)
+    loss_G.backward()
+    opt_G.step()
+</code></pre></figure>
+<p><code>fake.detach()</code> penting saat melatih discriminator: gradien tidak boleh mengalir ke generator pada langkah itu. Jika lupa, generator ikut berubah saat seharusnya hanya discriminator yang berubah.</p>
+<h3 class="subsec"><span class="h3num">3.6</span> Kegagalan lazim</h3>
+<ul>
+<li><strong>Mode collapse.</strong> Generator menemukan satu sampel yang menipu discriminator, lalu menghasilkan sampel itu terus. Gejala: variasi keluaran hampir nol meskipun loss terlihat stabil. Penanganan: arsitektur lebih baik, minibatch discrimination, atau ganti ke loss Wasserstein.</li>
+<li><strong>Discriminator terlalu kuat.</strong> Loss generator naik terus, gradien menghilang. Penanganan: kurangi langkah discriminator, turunkan learning rate D, atau tambahkan noise pada label.</li>
+<li><strong>Oscillation.</strong> Kedua loss naik-turun tanpa konvergensi. GAN memang tidak punya jaminan konvergensi pada praktiknya.</li>
+<li><strong>Evaluasi menipu.</strong> Loss rendah tidak berarti gambar bagus. Metrik gambar lazim seperti FID membandingkan distribusi fitur; angka FID hanya bermakna jika dihitung dengan prosedur yang sama. Untuk tugas kelas, evaluasi visual dan variasi sampel lebih jujur daripada satu angka.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">3.7</span> Kapan GAN dipakai</h3>
+<p>GAN unggul untuk generasi cepat karena satu kali forward pass menghasilkan sampel. Kelemahannya: latihan tidak stabil dan mode collapse. Untuk kualitas gambar tinggi, model difusi biasanya lebih mudah dilatih, dengan biaya inferensi lebih lambat karena butuh banyak langkah denoising.</p>
+<h2 class="sec">4. Model Difusi</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Gagasan</h3>
+<p>Difusi membalik proses perusakan:</p>
+<figure class="formula"><pre><code>x_0 (data bersih)  -&gt;  x_1  -&gt;  x_2  -&gt; ... -&gt; x_T (noise murni)
+x_T (noise murni)  -&gt;  ...  -&gt;  x_1  -&gt;  x_0 (data baru)
+</code></pre></figure>
+<p>Proses maju (forward) ditetapkan oleh rumus, bukan dipelajari. Proses mundur (reverse) dipelajari oleh jaringan.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Forward process</h3>
+<p>Satu langkah menambahkan noise Gaussian:</p>
+<figure class="formula"><pre><code>q(x_t | x_{t-1}) = N( x_t ; akar(1 - beta_t) * x_{t-1},  beta_t * I )
+</code></pre></figure>
+<p><code>beta_t</code> kecil, misalnya 0.0001 sampai 0.02. Karena penambahan noise Gaussian bersifat komposisi, ada bentuk langsung dari <code>x_0</code>:</p>
+<figure class="formula formula--data"><pre><code>q(x_t | x_0) = N( x_t ; akar(alpha_bar_t) * x_0,  (1 - alpha_bar_t) * I )
+
+alpha_t     = 1 - beta_t
+alpha_bar_t = prod_{s=1..t} alpha_s
+</code></pre></figure>
+<p>Sampel:</p>
+<figure class="formula"><pre><code>x_t = akar(alpha_bar_t) * x_0 + akar(1 - alpha_bar_t) * eps,   eps ~ N(0, I)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">4.3</span> Jadwal noise</h3>
+<p>Contoh <code>T = 1000</code>, <code>beta</code> linear dari 0.0001 ke 0.02:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>beta_t</th>
+<th>alpha_bar_t</th>
+<th>akar(alpha_bar)</th>
+<th>akar(1-alpha_bar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.000100</td>
+<td>0.999900</td>
+<td>0.9999</td>
+<td>0.0100</td>
+</tr>
+<tr>
+<td>250</td>
+<td>0.005060</td>
+<td>0.524085</td>
+<td>0.7239</td>
+<td>0.6899</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.010040</td>
+<td>0.078587</td>
+<td>0.2803</td>
+<td>0.9599</td>
+</tr>
+<tr>
+<td>750</td>
+<td>0.015020</td>
+<td>0.003351</td>
+<td>0.0579</td>
+<td>0.9983</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>0.020000</td>
+<td>0.000040</td>
+<td>0.0064</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pada <code>t = 500</code>, sinyal asli tinggal 28 persen amplitudo; pada <code>t = 1000</code>, sinyal praktis hilang. Jadwal ini menentukan seberapa cepat informasi hilang. Jadwal cosine dipakai sebagian model karena penurunan informasinya lebih merata.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Target latihan</h3>
+<p>Jaringan <code>eps_theta(x_t, t)</code> dilatih menebak noise yang ditambahkan:</p>
+<figure class="formula"><pre><code>L = E_{t, x_0, eps} [ || eps - eps_theta(x_t, t) ||^2 ]
+</code></pre></figure>
+<p><code>t</code> diambil acak setiap langkah. Jaringan tidak perlu memprediksi seluruh distribusi; cukup memprediksi noise. Ini yang membuat latihan difusi jauh lebih stabil daripada GAN: targetnya jelas dan loss-nya sederhana.</p>
+<p>Contoh: <code>x_0 = 0.8</code>, <code>eps = -0.6</code>, <code>t = 500</code>. Dengan tabel di atas:</p>
+<figure class="formula"><pre><code>x_t = 0.2803*0.8 + 0.9599*(-0.6) = -0.35167
+</code></pre></figure>
+<p>Jika model memprediksi <code>eps_hat = -0.5</code>, loss satu sampel <code>(-0.6 - (-0.5))^2 = 0.01</code>. Jika memprediksi tepat <code>-0.6</code>, loss 0.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Sampling</h3>
+<p>Setelah model terlatih, sampel dibuat dengan membalik proses dari <code>x_T ~ N(0, I)</code>. Satu bentuk langkah mundur:</p>
+<figure class="formula"><pre><code>x_{t-1} = 1/akar(alpha_t) * ( x_t - beta_t/akar(1-alpha_bar_t) * eps_theta(x_t, t) ) + sigma_t * z
+</code></pre></figure>
+<p><code>sigma_t</code> mengatur noise yang ditambahkan kembali; pada varian deterministik (DDIM), <code>sigma_t = 0</code>. Model produksi sering memakai 20 sampai 50 langkah, bukan 1000, dengan penjadwalan ulang.</p>
+<p><strong>Hubungan dengan Contoh C.</strong> Jika noise yang dipakai adalah noise sebenarnya, rumus yang sama mengembalikan <code>x_0</code> persis:</p>
+<figure class="formula"><pre><code>x0_hat = (x_t - akar(1-alpha_bar)*eps) / akar(alpha_bar) = 0.8
+</code></pre></figure>
+<p>Itu bukan bukti model bekerja. Itu hanya verifikasi aljabar. Model yang sebenarnya harus <strong>menebak</strong> <code>eps</code>, dan kesalahan tebakan itulah yang membuat hasilnya tidak sempurna.</p>
+<h3 class="subsec"><span class="h3num">4.6</span> Guidance</h3>
+<p>Untuk generasi bersyarat (misalnya "gambar tanker"), model diberi kondisi <code>c</code>. Classifier-free guidance mencampur prediksi dengan dan tanpa kondisi:</p>
+<figure class="formula"><pre><code>eps_guided = eps_uncond + s * (eps_cond - eps_uncond)
+</code></pre></figure>
+<p><code>s</code> besar membuat hasil lebih patuh pada prompt, tetapi kurang beragam dan bisa jenuh. Ini parameter trade-off, bukan tombol kualitas.</p>
+<h3 class="subsec"><span class="h3num">4.7</span> Kapan difusi dipakai</h3>
+<p>Difusi unggul untuk kualitas dan stabilitas latihan. Kelemahannya: sampling lambat karena puluhan langkah, dan biaya komputasi lebih tinggi. Untuk gambar, audio, dan video modern, difusi adalah pilihan dominan.</p>
+<h2 class="sec">5. LLM: Transformer dan Attention</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Dari teks ke token</h3>
+<p>LLM tidak membaca huruf atau kata. Ia membaca <strong>token</strong>, yaitu potongan teks menurut tokenizer. Satu kata bisa menjadi satu token, beberapa token, atau bergabung dengan spasi.</p>
+<figure class="formula"><pre><code>&quot;kapal tanker&quot;  -&gt;  [&quot;kapal&quot;, &quot; tank&quot;, &quot;er&quot;]   (contoh ilustrasi, bukan tokenizer nyata)
+</code></pre></figure>
+<p>Jumlah token tidak sama dengan jumlah kata. Ini penting saat menghitung context window dan biaya API.</p>
+<p>Setelah tokenisasi:</p>
+<ol>
+<li>Setiap token menjadi ID bilangan bulat.</li>
+<li>ID dipetakan ke vektor embedding berdimensi <code>d_model</code>.</li>
+<li>Posisi token ditambahkan lewat positional encoding atau mekanisme posisi lain.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">5.2</span> Self-attention</h3>
+<p>Setiap token menghasilkan tiga vektor: query <code>Q</code>, key <code>K</code>, dan value <code>V</code>.</p>
+<figure class="formula"><pre><code>Attention(Q, K, V) = softmax( Q K^T / akar(d_k) ) V
+</code></pre></figure>
+<ul>
+<li><code>Q K^T</code> mengukur kemiripan setiap query dengan setiap key.</li>
+<li>Dibagi <code>akar(d_k)</code> agar skor tidak membesar saat dimensi naik.</li>
+<li>Softmax mengubah skor menjadi bobot yang berjumlah 1.</li>
+<li>Bobot dipakai untuk mencampur <code>V</code>.</li>
+</ul>
+<p>Contoh dengan tiga token, <code>d_k = 2</code>:</p>
+<figure class="formula formula--data"><pre><code>Q = K = [[1, 0], [0, 1], [1, 1]]
+V = [[0.5, 0], [0, 0.5], [1, 1]]
+
+Q K^T / akar(2) =
+[[0.7071, 0.0000, 0.7071],
+ [0.0000, 0.7071, 0.7071],
+ [0.7071, 0.7071, 1.4142]]
+</code></pre></figure>
+<p>Setelah softmax per baris:</p>
+<figure class="formula formula--data"><pre><code>[[0.4011, 0.1978, 0.4011],
+ [0.1978, 0.4011, 0.4011],
+ [0.2483, 0.2483, 0.5035]]
+</code></pre></figure>
+<p>Keluaran <code>W V</code>:</p>
+<figure class="formula formula--data"><pre><code>[[0.6017, 0.5000],
+ [0.5000, 0.6017],
+ [0.6276, 0.6276]]
+</code></pre></figure>
+<p>Token pertama dan ketiga mirip, sehingga saling memberi bobot besar. Token kedua juga memberi bobot ke token ketiga karena key <code>[1,1]</code> cocok dengan query-nya. Inilah "perhatian": setiap token mengumpulkan informasi dari token yang relevan.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Multi-head</h3>
+<p>Satu attention hanya menangkap satu jenis hubungan. Multi-head menjalankan beberapa attention paralel dengan proyeksi berbeda, lalu menggabungkan hasilnya:</p>
+<figure class="formula"><pre><code>MultiHead(X) = Concat(head_1, ..., head_h) W_O
+head_i = Attention(X W_Q^i, X W_K^i, X W_V^i)
+</code></pre></figure>
+<p>Jika <code>d_model = 512</code> dan <code>h = 8</code>, setiap head memakai <code>d_k = 64</code>. Jumlah parameter satu blok transformer dengan <code>d_ff = 2048</code> sekitar 3.15 juta:</p>
+<figure class="formula formula--data"><pre><code>QKV     : 3 * 512 * 512 + 3 * 512 = 787,968
+Proyeksi: 512 * 512 + 512         = 262,656
+FFN     : 2 * (512*2048 + 2048)   = 2,101,248
+Total   : 3,151,872
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">5.4</span> Blok transformer</h3>
+<p>Satu blok decoder-only:</p>
+<figure class="formula"><pre><code>x = x + MultiHeadAttention(LayerNorm(x))
+x = x + FeedForward(LayerNorm(x))
+</code></pre></figure>
+<p>Residual connection menjaga gradien tetap mengalir. LayerNorm menstabilkan skala. FeedForward adalah dua layer linear dengan aktivasi di antaranya, diterapkan per posisi.</p>
+<p>Decoder memakai <strong>causal mask</strong>: token hanya boleh melihat token sebelumnya. Tanpa mask, model bisa "membaca jawaban" saat latihan dan gagal saat inferensi.</p>
+<h3 class="subsec"><span class="h3num">5.5</span> Tujuan latihan</h3>
+<p>LLM dilatih memprediksi token berikutnya:</p>
+<figure class="formula"><pre><code>L = -sum_t log P(token_t | token_1, ..., token_{t-1})
+</code></pre></figure>
+<p>Tidak ada label manual. Teks itu sendiri menjadi label. Inilah sebabnya data teks berskala besar dapat dipakai, dan juga sebabnya model menyerap bias yang ada di data.</p>
+<p>Setelah pretraining, model biasanya melewati supervised fine-tuning (contoh instruksi dan jawaban) dan preference optimization (memilih jawaban yang lebih disukai). Modul ini tidak membahas detailnya; yang perlu diketahui: perilaku model siap pakai bukan hanya hasil pretraining.</p>
+<h3 class="subsec"><span class="h3num">5.6</span> Context window</h3>
+<p>Context window adalah jumlah token maksimum yang dapat dilihat model dalam satu permintaan, termasuk prompt dan jawaban. Jika prompt 300 token, context 8192 token, dan jawaban dicadangkan 500 token, ruang tersisa:</p>
+<figure class="formula"><pre><code>8192 - 300 - 500 = 7392 token
+</code></pre></figure>
+<p>Token di luar jendela tidak terlihat. Ini penyebab model "lupa" isi dokumen panjang yang dipotong. Solusi praktis: ringkas, potong per bagian, atau pakai retrieval (modul LLM &amp; RAG).</p>
+<p>Context window besar bukan jaminan model memakai semua isi secara efektif. Perhatian pada posisi tengah sering lebih lemah daripada awal dan akhir. Jangan mengandalkan satu fakta yang diletakkan di tengah dokumen panjang.</p>
+<h3 class="subsec"><span class="h3num">5.7</span> Prompt</h3>
+<p>Prompt adalah program dalam bahasa natural. Unsur yang membantu:</p>
+<ol>
+<li><strong>Tugas:</strong> apa yang harus dilakukan, dengan kata kerja jelas.</li>
+<li><strong>Konteks:</strong> data atau aturan yang relevan.</li>
+<li><strong>Format:</strong> bentuk keluaran, misalnya tabel atau JSON.</li>
+<li><strong>Batasan:</strong> apa yang tidak boleh dilakukan.</li>
+<li><strong>Contoh:</strong> satu atau dua contoh format (few-shot).</li>
+</ol>
+<p>Prompt bukan jaminan. Model dapat mengabaikan instruksi, mengarang sumber, atau salah menyalin angka. Selalu periksa keluaran yang dipakai untuk keputusan.</p>
+<p><strong>Prompt injection.</strong> Jika prompt memuat teks dari sumber luar (halaman web, dokumen), teks itu dapat berisi instruksi yang membajak tujuan awal. Perlakukan isi dokumen sebagai data, bukan perintah, dan batasi alat yang tersedia untuk model.</p>
+<h3 class="subsec"><span class="h3num">5.8</span> Sampling</h3>
+<p>Model menghasilkan distribusi probabilitas token berikutnya. Cara memilih token:</p>
+<ul>
+<li><strong>Greedy:</strong> ambil probabilitas tertinggi. Deterministik, cenderung berulang.</li>
+<li><strong>Temperature:</strong> bagi logits dengan <code>T</code> sebelum softmax. <code>T &lt; 1</code> mempertajam, <code>T &gt; 1</code> meratakan.</li>
+</ul>
+<figure class="formula formula--data"><pre><code>logits = [2.0, 1.0, 0.1]
+T = 0.5  -&gt;  [0.8638, 0.1169, 0.0193]
+T = 1.0  -&gt;  [0.6590, 0.2424, 0.0986]
+T = 2.0  -&gt;  [0.5017, 0.3043, 0.1940]
+</code></pre></figure>
+<ul>
+<li><strong>Top-k:</strong> hanya <code>k</code> token teratas yang dipertimbangkan.</li>
+<li><strong>Top-p (nucleus):</strong> token diurutkan, lalu diambil sampai jumlah probabilitasnya mencapai <code>p</code>. Ekor distribusi dibuang.</li>
+</ul>
+<p>Temperature tinggi tidak menambah pengetahuan. Ia hanya membuat pilihan yang kurang mungkin lebih sering muncul. Untuk tugas faktual, temperature rendah lebih aman. Untuk ide kreatif, temperature lebih tinggi masuk akal, dengan konsekuensi lebih banyak hal yang tidak masuk akal.</p>
+<h2 class="sec">6. Menghubungkan Ketiga Keluarga</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>GAN</th>
+<th>Difusi</th>
+<th>LLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objek</td>
+<td>Gambar, audio, data</td>
+<td>Gambar, audio, video</td>
+<td>Teks, kode</td>
+</tr>
+<tr>
+<td>Latihan</td>
+<td>Dua jaringan berlawanan</td>
+<td>Prediksi noise</td>
+<td>Prediksi token</td>
+</tr>
+<tr>
+<td>Stabilitas</td>
+<td>Rendah</td>
+<td>Tinggi</td>
+<td>Tinggi pada skala besar</td>
+</tr>
+<tr>
+<td>Sampling</td>
+<td>Satu forward pass</td>
+<td>Puluhan langkah</td>
+<td>Satu token per langkah</td>
+</tr>
+<tr>
+<td>Evaluasi</td>
+<td>Visual, FID</td>
+<td>Visual, FID</td>
+<td>Perplexity, evaluasi tugas</td>
+</tr>
+<tr>
+<td>Kelemahan utama</td>
+<td>Mode collapse</td>
+<td>Lambat</td>
+<td>Halusinasi, context terbatas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ketiganya memakai blok bangunan yang sama dari Deep Learning: layer, aktivasi, loss, backprop, optimizer. Yang berubah adalah tujuan dan data.</p>
+<h2 class="sec">7. Studi Kasus: GAN 1D untuk Cb</h2>
+<p><strong>Tujuan:</strong> melihat perilaku loss GAN pada masalah kecil yang dapat dijalankan.</p>
+<p><strong>Data:</strong> 32 sampel 1D dari <code>N(0.75, 0.02)</code>, meniru sebaran Cb pada satu tipe kapal. Generator: noise 4 dimensi -&gt; 16 ReLU -&gt; 1. Discriminator: 1 -&gt; 16 ReLU -&gt; 1. Adam <code>lr=0.01</code>, 300 langkah, batch penuh.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>L_D</th>
+<th>L_G</th>
+<th>Rata-rata sampel palsu</th>
+<th>Simpangan baku</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.4998</td>
+<td>0.8295</td>
+<td>0.0694</td>
+<td>0.1484</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1.3779</td>
+<td>0.7349</td>
+<td>0.5197</td>
+<td>0.0554</td>
+</tr>
+<tr>
+<td>300</td>
+<td>1.3323</td>
+<td>0.7388</td>
+<td>0.8315</td>
+<td>0.0343</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpretasi.</strong></p>
+<ol>
+<li>Pada langkah 0, generator menghasilkan angka sekitar 0.07, jauh dari 0.75.</li>
+<li>Pada langkah 300, rata-rata sampel 0.8315, mendekati 0.75 tetapi belum tepat. Simpangan baku 0.0343, lebih lebar dari data asli 0.02.</li>
+<li><code>L_D</code> turun dari 1.50 ke 1.33, mendekati <code>ln 4 = 1.386</code>. Ini tanda discriminator mulai kewalahan, bukan tanda hasil sudah sempurna.</li>
+<li><code>L_G</code> tidak monoton. GAN memang tidak memiliki kurva loss yang turun rapi seperti regresi.</li>
+</ol>
+<p><strong>Batas:</strong> 300 langkah pada 32 sampel tidak cukup untuk menilai kualitas. Contoh ini hanya menunjukkan mekanisme dan cara membaca angka.</p>
+<h2 class="sec">8. Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong>Menganggap loss GAN rendah berarti hasil bagus.</strong>
+   Penyebab: loss mengukur permainan dua jaringan, bukan kualitas sampel.
+   Perbaikan: periksa variasi sampel, bandingkan statistik dengan data asli, dan pakai metrik yang disepakati.</p>
+</li>
+<li>
+<p><strong>Tidak memakai <code>detach()</code> saat melatih discriminator.</strong>
+   Penyebab: gradien mengalir ke generator pada langkah yang salah.
+   Perbaikan: <code>D(fake.detach())</code> pada langkah D, dan latih G terpisah.</p>
+</li>
+<li>
+<p><strong>Menyeimbangkan GAN dengan mengubah satu learning rate tanpa mengukur.</strong>
+   Penyebab: GAN sensitif terhadap rasio kekuatan G dan D.
+   Perbaikan: catat loss dan statistik keluaran tiap beberapa langkah, ubah satu variabel.</p>
+</li>
+<li>
+<p><strong>Mengira <code>alpha_bar</code> adalah <code>alpha</code>.</strong>
+   Penyebab: <code>alpha_t = 1 - beta_t</code>, sedangkan <code>alpha_bar_t</code> adalah hasil kali semua <code>alpha</code> sampai <code>t</code>.
+   Perbaikan: hitung dengan <code>cumprod</code>, seperti Contoh C.</p>
+</li>
+<li>
+<p><strong>Menganggap prediksi noise sama dengan prediksi gambar.</strong>
+   Penyebab: jaringan memprediksi <code>eps</code>, bukan <code>x_0</code>.
+   Perbaikan: pahami target latihan dan rumus sampling. Varian lain memprediksi <code>x_0</code> atau <code>v</code>; baca konfigurasi model.</p>
+</li>
+<li>
+<p><strong>Menghitung token dengan jumlah kata.</strong>
+   Penyebab: tokenizer memecah teks dengan aturan sendiri.
+   Perbaikan: pakai tokenizer model yang bersangkutan atau API penghitung token.</p>
+</li>
+<li>
+<p><strong>Memberi temperature tinggi untuk tugas faktual.</strong>
+   Penyebab: token yang salah menjadi lebih mungkin dipilih.
+   Perbaikan: temperature rendah untuk fakta, lebih tinggi untuk eksplorasi.</p>
+</li>
+<li>
+<p><strong>Mempercayai jawaban LLM tanpa sumber.</strong>
+   Penyebab: model menghasilkan teks yang tampak benar, bukan mengambil kebenaran dari basis data.
+   Perbaikan: minta sumber, periksa sumbernya, dan batasi klaim.</p>
+</li>
+</ol>
+<h2 class="sec">9. Ringkasan</h2>
+<ul>
+<li>Model generatif mempelajari distribusi data; evaluasinya lebih kabur daripada klasifikasi.</li>
+<li>GAN memakai generator dan discriminator yang dilatih bergantian. Loss seimbang di sekitar <code>ln 4</code>, tetapi loss bukan ukuran kualitas.</li>
+<li>Bentuk non-saturating dipakai generator karena memberi gradien lebih kuat saat awal latihan.</li>
+<li>Difusi merusak data dengan noise menurut jadwal tetap, lalu belajar memprediksi noise itu. Latihannya stabil karena targetnya jelas.</li>
+<li>Sampling difusi butuh banyak langkah, karena itu lebih lambat daripada GAN.</li>
+<li>LLM adalah transformer decoder-only yang dilatih memprediksi token berikutnya.</li>
+<li>Self-attention menimbang token lain lewat <code>softmax(QK^T/akar(d_k))V</code>. Multi-head menjalankan beberapa attention paralel.</li>
+<li>Context window membatasi jumlah token yang terlihat. Token bukan kata.</li>
+<li>Temperature, top-k, dan top-p mengubah cara token dipilih, bukan pengetahuan model.</li>
+<li>Semua keluarga ini memakai blok Deep Learning yang sama: layer, aktivasi, loss, autograd.</li>
+</ul>
+<h2 class="sec">10. Latihan</h2>
+<ol>
+<li>Hitung ulang loss GAN untuk <code>D(real) = 0.7</code> dan <code>D(fake) = 0.3</code>. Bandingkan dengan Contoh A.</li>
+<li>Hitung <code>x_t</code> untuk <code>x_0 = 1.0</code>, <code>eps = 0.5</code>, pada <code>t = 250</code> dan <code>t = 750</code>. Kapan sinyal masih dominan?</li>
+<li>Hitung attention untuk <code>Q = K = [[1,0],[0,2]]</code> dan <code>V = [[1,1],[2,0]]</code>. Periksa jumlah bobot tiap baris.</li>
+<li>Jelaskan mengapa <code>T = 0.5</code> membuat distribusi lebih tajam, memakai angka Contoh E.</li>
+<li>Sebuah prompt berisi 1200 token, context window 4096, dan jawaban dicadangkan 800 token. Berapa token konteks yang masih bisa ditambahkan?</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

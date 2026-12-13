@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - OPTIMIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>CONTOH PENGERJAAN - OPTIMIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; CONTOH PENGERJAAN - </span><span>NAV-17</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - OPTIMIZATION</h1>
+<p>Contoh berikut dikerjakan langkah demi langkah. Format: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>, diakhiri pemeriksaan (cek).</p>
+<p>Kerjakan setelah membaca §3 sampai §8 <code>01_STUDENT_MODULE.md</code>.</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Kapal acuan optimasi: B 32 m, T 11 m, Vs 15 knot, rho 1.025 kg/m³, nu 1,19e-6 m²/s, eta 0,60. Model hambatan dan seluruh asumsi mengikuti §7. Model ini disederhanakan untuk latihan, bukan rumus desain.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Evaluasi Satu Titik Desain</h2>
+<p><strong>Melatih:</strong> §7 (model hambatan), §3.2 (objective).</p>
+<h3 class="subsec">Soal</h3>
+<p>Titik desain awal: <code>Cb = 0,80</code>, <code>L/B = 6,0</code> sehingga <code>L = 192 m</code>, dengan <code>B = 32 m</code> dan <code>T = 11 m</code>. Hitung volume, displacement, deadweight, tahanan total, dan daya poros.</p>
+<p><strong>Ditanya:</strong> <code>nabla</code>, <code>Delta</code>, <code>LWT</code>, <code>DWT</code>, <code>S</code>, <code>Fn</code>, <code>Rn</code>, <code>Cf</code>, <code>Cw</code>, <code>Rt</code>, <code>EHP</code>, <code>Psh</code>, dan apakah <code>DWT &gt;= 40.000</code>.</p>
+<h3 class="subsec">Langkah 1: Volume dan berat</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>nabla = Cb * L * B * T</code>, <code>Delta = rho * nabla</code>, <code>LWT = 0,15*Delta</code>, <code>DWT = Delta - LWT</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula formula--data"><pre><code>nabla = 0,80 * 192 * 32 * 11 = 54.067,2 m³
+Delta = 1,025 * 54.067,2 = 55.418,88 t
+LWT   = 0,15 * 55.418,88 = 8.312,83 t
+DWT   = 55.418,88 - 8.312,83 = 47.106,05 t
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>nabla = 54.067,2 m³</code>; <code>Delta = 55.418,9 t</code>; <code>DWT = 47.106,0 t</code> (memenuhi <code>&gt;= 40.000</code>).</p>
+<h3 class="subsec">Langkah 2: Luas basah dan bilangan tak berdimensi</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>S = L*(1,7*T + Cb*B)</code>, <code>Fn = Vs/sqrt(g*L)</code>, <code>Rn = Vs*L/nu</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>S  = 192 * (1,7*11 + 0,80*32)
+   = 192 * (18,7 + 25,6)
+   = 192 * 44,3 = 8.505,6 m²
+Fn = 7,716 / sqrt(9,81*192)
+   = 7,716 / 43,400 = 0,17781
+Rn = 7,716 * 192 / 1,19e-6
+   = 1.481,472 / 1,19e-6 = 1,2450e9
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>S = 8.505,6 m²</code>; <code>Fn = 0,1778</code>; <code>Rn = 1,245e9</code>.</p>
+<h3 class="subsec">Langkah 3: Koefisien tahanan</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Cf = 0,075/(log10(Rn)-2)^2</code>, <code>Cw = Fn^4</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula formula--data"><pre><code>log10(1,2450e9) = 9,0952
+Cf = 0,075 / (9,0952 - 2)^2
+   = 0,075 / 50,342 = 0,0014898
+Cw = 0,17781^4
+   = (0,031617)^2 = 0,0009996
+Cf + Cw = 0,0014898 + 0,0009996 = 0,0024894
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cf = 0,001490</code>; <code>Cw = 0,001000</code>; <code>Cf + Cw = 0,002489</code>.</p>
+<h3 class="subsec">Langkah 4: Tahanan total dan daya</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Rt = 0,5*rho*Vs^2*S*(Cf+Cw)</code>, <code>EHP = Rt*Vs</code>, <code>Psh = EHP/eta</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula formula--data"><pre><code>Rt  = 0,5 * 1.025 * 7,716^2 * 8.505,6 * 0,0024894
+    = 0,5 * 1.025 * 59,537 * 8.505,6 * 0,0024894
+    = 646.154 N = 646,15 kN
+EHP = 646.154 * 7,716 = 4,986e6 W = 4,986 MW
+Psh = 4,986 / 0,60 = 8,310 MW
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Rt = 646,15 kN</code>; <code>EHP = 4,986 MW</code>; <code>Psh = 8,310 MW</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> DWT 47.106 t lebih besar dari syarat 40.000 t, jadi titik ini layak tetapi tidak optimal. Daya 8,310 MW menjadi acuan perbaikan. Benar.</p></blockquote>
+<h3 class="subsec">Ringkasan Contoh A</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nabla</code></td>
+<td>54.067,2 m³</td>
+</tr>
+<tr>
+<td><code>Delta</code></td>
+<td>55.418,9 t</td>
+</tr>
+<tr>
+<td><code>DWT</code></td>
+<td>47.106,0 t (layak)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>8.505,6 m²</td>
+</tr>
+<tr>
+<td><code>Fn</code></td>
+<td>0,1778</td>
+</tr>
+<tr>
+<td><code>Rn</code></td>
+<td>1,245e9</td>
+</tr>
+<tr>
+<td><code>Cf</code> / <code>Cw</code></td>
+<td>0,001490 / 0,001000</td>
+</tr>
+<tr>
+<td><code>Rt</code></td>
+<td>646,15 kN</td>
+</tr>
+<tr>
+<td><code>EHP</code></td>
+<td>4,986 MW</td>
+</tr>
+<tr>
+<td><code>Psh</code></td>
+<td>8,310 MW</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">Contoh B - Pencarian Grid dan Batas Constraint</h2>
+<p><strong>Melatih:</strong> §3.3 (constraint), §4.3 (optimum di batas), §5 (pencarian).</p>
+<h3 class="subsec">Soal</h3>
+<p>Dengan <code>B = 32 m</code> dan <code>T = 11 m</code>, evaluasi lima titik desain dan cari titik layak dengan Psh terkecil. Batas: <code>0,70 &lt;= Cb &lt;= 0,85</code>, <code>5,5 &lt;= L/B &lt;= 6,5</code>, <code>DWT &gt;= 40.000</code>.</p>
+<p><strong>Ditanya:</strong> titik layak terbaik di antara lima titik, lalu tentukan batas <code>r</code> saat <code>Cb = 0,70</code>.</p>
+<h3 class="subsec">Langkah 1: Evaluasi lima titik</h3>
+<p><strong>Substitusi (ringkas, memakai rumus Contoh A):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>Cb</code></th>
+<th><code>r = L/B</code></th>
+<th><code>L</code> (m)</th>
+<th><code>Psh</code> (MW)</th>
+<th><code>DWT</code> (t)</th>
+<th>Layak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,75</td>
+<td>6,0</td>
+<td>192</td>
+<td>8,010</td>
+<td>44.162</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>0,80</td>
+<td>6,0</td>
+<td>192</td>
+<td>8,310</td>
+<td>47.106</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>0,70</td>
+<td>5,5</td>
+<td>176</td>
+<td>7,652</td>
+<td>37.783</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>0,70</td>
+<td>6,5</td>
+<td>208</td>
+<td>7,808</td>
+<td>44.653</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>0,85</td>
+<td>6,0</td>
+<td>192</td>
+<td>8,610</td>
+<td>50.050</td>
+<td>ya</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil:</strong> titik <code>(0,70; 5,5)</code> punya Psh terkecil (7,652 MW) tetapi <strong>tidak layak</strong> karena DWT 37.783 t di bawah 40.000 t. Titik layak terbaik di tabel adalah <code>(0,70; 6,5)</code> dengan 7,808 MW.</p>
+<h3 class="subsec">Langkah 2: Batas DWT saat Cb = 0,70</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>DWT = 0,85*rho*Cb*(r*B)*B*T</code> (dengan <code>L = r*B</code>).</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula formula--data"><pre><code>DWT = 0,85 * 1,025 * Cb * r * B^2 * T
+    = 0,87125 * Cb * r * 32^2 * 11
+    = 0,87125 * Cb * r * 11.264
+    = 9.813,6 * Cb * r
+Pada Cb = 0,70:
+DWT = 6.869,5 * r
+Syarat DWT &gt;= 40.000  -&gt;  r &gt;= 40.000 / 6.869,5 = 5,823
+</code></pre></figure>
+<p><strong>Hasil:</strong> pada <code>Cb = 0,70</code>, syarat DWT terpenuhi mulai <code>r = 5,823</code> (<code>L = 186,3 m</code>).</p>
+<h3 class="subsec">Langkah 3: Optimum di batas</h3>
+<p>Pada <code>Cb = 0,70</code>, Psh naik seiring <code>r</code> (kapal makin panjang, luas basah makin besar), sehingga Psh terkecil layak terjadi tepat di <code>r = 5,823</code>. Evaluasi titik itu:</p>
+<figure class="formula"><pre><code>r   = 5,823  -&gt;  L = 186,34 m
+nabla = 0,70 * 186,34 * 32 * 11 = 45.913,2 m³
+Delta = 1,025 * 45.913,2 = 47.061,0 t
+DWT   = 0,85 * 47.061,0 = 40.001,9 t   (layak, tepat di batas)
+S     = 186,34 * (18,7 + 0,70*32) = 7.658,4 m²
+Fn    = 7,716 / sqrt(9,81*186,34) = 0,18049
+Rt    = 597,49 kN
+Psh   = (597,49*7,716/0,60)/1000 = 7,684 MW
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cb = 0,70</code>, <code>r = 5,823</code>, <code>L = 186,3 m</code>, <code>Psh = 7,684 MW</code>, <code>DWT = 40.002 t</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> DWT 40.002 t memenuhi syarat (dalam pembulatan). Psh 7,684 MW lebih rendah dari 8,310 MW (Contoh A), turun <code>(8,310-7,684)/8,310 = 7,5%</code>. Batas <code>Cb = 0,70</code> aktif: menurunkan Cb lebih jauh akan menurunkan Psh tetapi melanggar bound desain. Benar.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh C - Tiga Metode Gradient-Free</h2>
+<p><strong>Melatih:</strong> §5 (Nelder-Mead, PSO, GA), §6 (penanganan constraint).</p>
+<h3 class="subsec">Soal</h3>
+<p>Selesaikan masalah Contoh B dengan tiga metode: Nelder-Mead, PSO, dan GA. Bandingkan <code>Cb</code>, <code>r</code>, <code>Psh</code>, dan jumlah evaluasi.</p>
+<p><strong>Ditanya:</strong> hasil tiap metode dan kesimpulan pemilihan metode.</p>
+<h3 class="subsec">Langkah 1: Model dan objective berpenalty</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+RHO, NU, G, ETA, VS = 1025.0, 1.19e-6, 9.81, 0.60, 15 * 0.514444
+B0, T0 = 32.0, 11.0
+
+def power(L, B, T, Cb):
+    nabla = Cb * L * B * T
+    delta = RHO * nabla / 1000.0
+    dwt = 0.85 * delta
+    S = L * (1.7 * T + Cb * B)
+    Fn = VS / np.sqrt(G * L)
+    Rn = VS * L / NU
+    Cf = 0.075 / (np.log10(Rn) - 2) ** 2
+    Rt = 0.5 * RHO * VS**2 * S * (Cf + Fn**4)
+    return dwt, Rt * VS / ETA
+
+def objective(Cb, r):
+    dwt, psh = power(r * B0, B0, T0, Cb)
+    pen = max(0.0, 40000.0 - dwt) ** 2 * 1e-3
+    pen += 1e5 * max(0.0, 0.70 - Cb) ** 2 + 1e5 * max(0.0, Cb - 0.85) ** 2
+    pen += 1e5 * max(0.0, 5.5 - r) ** 2 + 1e5 * max(0.0, r - 6.5) ** 2
+    return psh / 1e6 + pen
+</code></pre></figure>
+<h3 class="subsec">Langkah 2: Nelder-Mead</h3>
+<figure class="formula formula--data"><pre><code>from scipy.optimize import minimize
+res = minimize(lambda z: objective(*z), [0.80, 6.0],
+               method=&quot;Nelder-Mead&quot;,
+               options={&quot;xatol&quot;: 1e-9, &quot;fatol&quot;: 1e-9, &quot;maxiter&quot;: 5000})
+print(res.x, res.fun, res.nit, res.nfev)
+# [0.69998 5.82293] 7.68424 107 204
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cb = 0,700</code>, <code>r = 5,823</code>, <code>Psh = 7,684 MW</code>, 107 iterasi, 204 evaluasi.</p>
+<h3 class="subsec">Langkah 3: PSO (ringkas)</h3>
+<figure class="formula formula--data"><pre><code>def pso(f, bounds, n=40, it=300, seed=11):
+    rng = np.random.default_rng(seed)
+    lo, hi = np.array([b[0] for b in bounds]), np.array([b[1] for b in bounds])
+    X = rng.uniform(lo, hi, (n, len(bounds)))
+    V = np.zeros_like(X)
+    P, Pf = X.copy(), np.array([f(*p) for p in X])
+    g = P[np.argmin(Pf)].copy()
+    for _ in range(it):
+        R1, R2 = rng.random(X.shape), rng.random(X.shape)
+        V = 0.72*V + 1.49*R1*(P - X) + 1.49*R2*(g - X)
+        X = np.clip(X + V, lo, hi)
+        fx = np.array([f(*p) for p in X])
+        better = fx &lt; Pf
+        P[better], Pf[better] = X[better], fx[better]
+        if Pf.min() &lt; f(*g):
+            g = P[np.argmin(Pf)].copy()
+    return g, f(*g)
+
+print(pso(objective, [(0.70, 0.85), (5.5, 6.5)]))
+# [0.70000 5.82273] 7.68436
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cb = 0,700</code>, <code>r = 5,823</code>, <code>Psh = 7,684 MW</code>.</p>
+<h3 class="subsec">Langkah 4: GA (ringkas)</h3>
+<figure class="formula formula--data"><pre><code>def ga(f, bounds, n=60, gens=250, mut=0.15, seed=7):
+    rng = np.random.default_rng(seed)
+    lo, hi = np.array([b[0] for b in bounds]), np.array([b[1] for b in bounds])
+    P = rng.uniform(lo, hi, (n, len(bounds)))
+    fit = np.array([f(*p) for p in P])
+    for _ in range(gens):
+        order = np.argsort(fit)
+        P, fit = P[order], fit[order]
+        kids = [P[0].copy(), P[1].copy()]
+        while len(kids) &lt; n:
+            i, j = rng.integers(0, 10, 2)
+            t = rng.random(len(bounds))
+            child = t * P[i] + (1 - t) * P[j]
+            mask = rng.random(len(bounds)) &lt; mut
+            child[mask] = rng.uniform(lo[mask], hi[mask], mask.sum())
+            kids.append(np.clip(child, lo, hi))
+        P, fit = np.array(kids), np.array([f(*p) for p in kids])
+    i = int(np.argmin(fit))
+    return P[i], fit[i]
+
+print(ga(objective, [(0.70, 0.85), (5.5, 6.5)]))
+# [0.70040 5.81946] 7.68632
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cb = 0,700</code>, <code>r = 5,819</code>, <code>Psh = 7,686 MW</code>.</p>
+<h3 class="subsec">Langkah 5: Perbandingan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th><code>Cb</code></th>
+<th><code>r</code></th>
+<th><code>L</code> (m)</th>
+<th><code>Psh</code> (MW)</th>
+<th>Evaluasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nelder-Mead</td>
+<td>0,7000</td>
+<td>5,8229</td>
+<td>186,33</td>
+<td>7,6842</td>
+<td>204</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td>0,7000</td>
+<td>5,8227</td>
+<td>186,33</td>
+<td>7,6844</td>
+<td>sekitar 12.000</td>
+</tr>
+<tr>
+<td>GA</td>
+<td>0,7004</td>
+<td>5,8195</td>
+<td>186,22</td>
+<td>7,6863</td>
+<td>sekitar 15.000</td>
+</tr>
+<tr>
+<td>Grid halus</td>
+<td>0,7000</td>
+<td>5,8250</td>
+<td>186,40</td>
+<td>7,6847</td>
+<td>240.000</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="quote"><p><strong>Cek:</strong> ketiga metode mencapai Psh dalam 0,03% satu sama lain. Perbedaan kecil berasal dari toleransi dan sifat stokastik PSO/GA. Nilai grid halus menjadi acuan: 7,6847 MW. Semua sepakat optimum di <code>Cb = 0,70</code> dan <code>r</code> sekitar 5,82. Benar.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Untuk masalah halus dua variabel ini, Nelder-Mead memberi jawaban terbaik dengan evaluasi paling sedikit. Ini pilihan yang hemat.</li>
+<li>PSO dan GA memberi jawaban setara dengan biaya evaluasi puluhan kali lebih besar. Biaya itu baru sepadan bila permukaan objective kasar atau punya banyak lembah.</li>
+<li>Optimum berada di <code>Cb = 0,70</code> (batas bawah) dan <code>DWT = 40.000</code> (constraint aktif). Artinya, daya minimum dicapai dengan kapal sekurus mungkin yang masih bisa membawa muatan wajib.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Topik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Evaluasi titik</td>
+<td>Model hambatan</td>
+<td><code>Delta = 55.418,9 t</code>; <code>DWT = 47.106,0 t</code>; <code>Psh = 8,310 MW</code></td>
+</tr>
+<tr>
+<td>B. Grid + batas</td>
+<td>Constraint aktif</td>
+<td>Optimum <code>Cb = 0,70</code>, <code>r = 5,823</code>, <code>L = 186,3 m</code>; <code>Psh = 7,684 MW</code>; <code>DWT = 40.002 t</code></td>
+</tr>
+<tr>
+<td>C. Tiga metode</td>
+<td>NM, PSO, GA</td>
+<td>Semua ke <code>Cb = 0,70</code>, <code>r</code> sekitar 5,82; <code>Psh</code> 7,684 sampai 7,686 MW; NM paling hemat (204 evaluasi)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Model hambatan dan seluruh asumsi (<code>LWT = 0,15*Delta</code>, <code>Cw = Fn^4</code>, <code>eta = 0,60</code>) adalah penyederhanaan untuk latihan. Keluaran kode berasal dari eksekusi nyata (Python 3.13.7, SciPy 1.18.1, NumPy 2.5.5) dan dapat berbeda sedikit pada versi lain atau seed berbeda. Angka bukan sertifikat desain.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

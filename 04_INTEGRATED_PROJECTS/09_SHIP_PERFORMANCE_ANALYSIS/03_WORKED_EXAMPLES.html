@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN — SHIP PERFORMANCE ANALYSIS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 09</p>
+<h1>CONTOH PENGERJAAN — SHIP PERFORMANCE ANALYSIS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 09 &middot; CONTOH PENGERJAAN — </span><span>IP-10</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN — SHIP PERFORMANCE ANALYSIS</h1>
+<p>Empat contoh memakai kapal acuan <code>L = 180 m</code>, <code>B = 28 m</code>, <code>T = 14 m</code>, <code>Cb = 0,70</code>, <code>V = 14 kn</code>. Semua kode dijalankan di Python 3.13, NumPy 2.5.5, scikit-learn 1.9.1.</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma desimal, titik ribuan. Angka <code>Psh</code> Admiralty dalam shp; <code>P_kW</code> dalam kW; <code>Psh</code> model tahanan dalam kW. Jangan mencampur satuan.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A — <code>Cb</code> vs Daya dan <code>GM</code></h2>
+<p><strong>Melatih:</strong> sensitivitas, elastisitas, dan regresi lokal.</p>
+<h3 class="subsec">Soal</h3>
+<p><code>L</code>, <code>B</code>, <code>T</code> tetap. <code>Cb</code> divariasikan 0,60-0,85. Hitung <code>Δ</code>, <code>Psh</code> Admiralty, <code>P_kW</code>, <code>GM</code>, dan <code>MCT</code>. Ukur kemiringan lokal.</p>
+<h3 class="subsec">Langkah rumus</h3>
+<figure class="formula"><pre><code>Δ = ρ·Cb·L·B·T
+P_shp = Δ^(2/3)·V³/Ca
+GM = KB + BM − KG
+</code></pre></figure>
+<p>Karena <code>Δ ∝ Cb</code>, maka <code>P ∝ Cb^(2/3)</code>. Elastisitas daya terhadap <code>Cb</code> adalah <code>2/3</code>.</p>
+<h3 class="subsec">Hasil</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>Cb</code></th>
+<th><code>Δ</code> (t)</th>
+<th><code>Psh</code> (shp)</th>
+<th><code>P_kW</code></th>
+<th><code>GM</code> (m)</th>
+<th><code>MCT</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,60</td>
+<td>43.394</td>
+<td>7.530</td>
+<td>5.538</td>
+<td>2,86</td>
+<td>544,8</td>
+</tr>
+<tr>
+<td>0,65</td>
+<td>47.011</td>
+<td>7.943</td>
+<td>5.842</td>
+<td>2,61</td>
+<td>574,2</td>
+</tr>
+<tr>
+<td>0,70</td>
+<td>50.627</td>
+<td>8.345</td>
+<td>6.138</td>
+<td>2,38</td>
+<td>602,8</td>
+</tr>
+<tr>
+<td>0,75</td>
+<td>54.243</td>
+<td>8.738</td>
+<td>6.427</td>
+<td>2,16</td>
+<td>630,7</td>
+</tr>
+<tr>
+<td>0,80</td>
+<td>57.859</td>
+<td>9.122</td>
+<td>6.709</td>
+<td>1,96</td>
+<td>657,9</td>
+</tr>
+<tr>
+<td>0,85</td>
+<td>61.475</td>
+<td>9.498</td>
+<td>6.986</td>
+<td>1,77</td>
+<td>684,6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Verifikasi dan regresi</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+
+RHO, G = 1.025, 9.81
+
+def hydro(L, B, T, Cb, KG=None):
+    vol = Cb*L*B*T; disp = RHO*vol
+    Cw = Cb**(2/3)
+    kb = (T/3)*(2.5 - Cb/Cw)
+    bm = (Cw*L*B**3/12)/vol
+    kg = 0.6*T + 2.0 if KG is None else KG
+    gm = kb + bm - kg
+    bml = (Cw*B*L**3/12)/vol
+    mct = disp*(kb + bml - kg)/(100*L)
+    return dict(vol=vol, disp=disp, GM=gm, MCT=mct, KB=kb, BM=bm)
+
+def psh_adm(disp, V=14.0, Ca=450.0):
+    return disp**(2/3)*V**3/Ca
+
+cbs = np.arange(0.60, 0.86, 0.05)
+rows = []
+for cb in cbs:
+    h = hydro(180, 28, 14, cb)
+    rows.append((cb, h[&quot;disp&quot;], psh_adm(h[&quot;disp&quot;]), h[&quot;GM&quot;], h[&quot;MCT&quot;]))
+
+X = cbs.reshape(-1, 1)
+p = np.array([r[2] for r in rows])
+g = np.array([r[3] for r in rows])
+mp, mg = LinearRegression().fit(X, p), LinearRegression().fit(X, g)
+
+print(f&quot;slope Psh = {mp.coef_[0]:.0f} shp per 1,0 Cb &quot;
+      f&quot;({mp.coef_[0]/100:.1f} per 0,01), R2={mp.score(X,p):.4f}&quot;)
+print(f&quot;slope GM  = {mg.coef_[0]:.3f} m per 1,0 Cb &quot;
+      f&quot;({mg.coef_[0]/100:.4f} per 0,01), R2={mg.score(X,g):.4f}&quot;)
+
+assert abs(rows[2][2] - 8344.98) &lt; 0.1
+assert abs(rows[2][3] - 2.3789) &lt; 1e-3
+assert mp.coef_[0] &gt; 0 and mg.coef_[0] &lt; 0
+assert mp.score(X, p) &gt; 0.99
+print(&quot;Contoh A: tabel dan dua regresi konsisten&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>slope Psh = 7869 shp per 1,0 Cb (78.7 per 0,01), R2=0.9997
+slope GM  = -4.355 m per 1,0 Cb (-0.0435 per 0,01), R2=0.9972
+Contoh A: tabel dan dua regresi konsisten
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li><code>Cb</code> 0,60 -&gt; 0,85 menaikkan displacement 41,7 persen dan daya 26,1 persen. Elastisitas 2/3 menjelaskan mengapa daya tidak naik sebesar displacement.</li>
+<li><code>GM</code> turun 1,09 m. Pada <code>Cb</code> 0,85, <code>GM</code> 1,77 m masih positif, tetapi margin terhadap ambang 0,15 m menyusut.</li>
+<li>Regresi linier hanya ringkasan lokal. Kurva sebenarnya <code>Cb^(2/3)</code>, bukan garis lurus.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B — <code>L/B</code> vs Tahanan pada Displacement Tetap</h2>
+<p><strong>Melatih:</strong> kendala displacement, luas basah, dan batas model.</p>
+<h3 class="subsec">Soal</h3>
+<p><code>∇ = 49.392 m³</code>, <code>Cb = 0,70</code>, <code>T = 14 m</code>, <code>V = 14 kn</code>. Variasikan <code>L/B</code> 5,5-8,5 dengan:</p>
+<figure class="formula"><pre><code>L·B = 5.040 m²
+L = √(r·5.040),  B = √(5.040/r)
+</code></pre></figure>
+<h3 class="subsec">Hasil</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>L/B</code></th>
+<th><code>L</code></th>
+<th><code>B</code></th>
+<th><code>S</code></th>
+<th><code>Fn</code></th>
+<th><code>Rf</code></th>
+<th><code>Rw</code></th>
+<th><code>RT</code></th>
+<th><code>Psh</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5,5</td>
+<td>166,5</td>
+<td>30,27</td>
+<td>7.491</td>
+<td>0,1782</td>
+<td>304,5</td>
+<td>119,5</td>
+<td>484,9</td>
+<td>5.373</td>
+</tr>
+<tr>
+<td>6,0</td>
+<td>173,9</td>
+<td>28,98</td>
+<td>7.667</td>
+<td>0,1744</td>
+<td>310,0</td>
+<td>122,3</td>
+<td>494,3</td>
+<td>5.477</td>
+</tr>
+<tr>
+<td>6,5</td>
+<td>181,0</td>
+<td>27,85</td>
+<td>7.836</td>
+<td>0,1709</td>
+<td>315,3</td>
+<td>125,0</td>
+<td>503,3</td>
+<td>5.577</td>
+</tr>
+<tr>
+<td>7,0</td>
+<td>187,8</td>
+<td>26,83</td>
+<td>7.998</td>
+<td>0,1678</td>
+<td>320,3</td>
+<td>127,6</td>
+<td>512,0</td>
+<td>5.673</td>
+</tr>
+<tr>
+<td>7,5</td>
+<td>194,4</td>
+<td>25,92</td>
+<td>8.155</td>
+<td>0,1649</td>
+<td>325,2</td>
+<td>130,1</td>
+<td>520,4</td>
+<td>5.766</td>
+</tr>
+<tr>
+<td>8,0</td>
+<td>200,8</td>
+<td>25,10</td>
+<td>8.307</td>
+<td>0,1623</td>
+<td>330,0</td>
+<td>132,5</td>
+<td>528,5</td>
+<td>5.856</td>
+</tr>
+<tr>
+<td>8,5</td>
+<td>207,0</td>
+<td>24,35</td>
+<td>8.454</td>
+<td>0,1598</td>
+<td>334,6</td>
+<td>134,8</td>
+<td>536,3</td>
+<td>5.943</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>import math
+
+RHO_KG, NU = 1025.0, 1.19e-6
+
+def resistance(L, B, T, Cb, V_kn=14.0):
+    V = V_kn*0.514444
+    S = 1.7*L*T + (Cb*L*B*T)/T
+    Rn = V*L/NU
+    Cf = 0.075/(math.log10(Rn)-2)**2
+    Fn = V/math.sqrt(9.81*L)
+    Cw = 0.0006 + 0.035*max(0.0, Fn-0.19)**2
+    q = 0.5*RHO_KG*S*V**2
+    Rf, Rform, Rw = q*Cf, 0.2*q*Cf, q*Cw
+    Rt = Rf+Rform+Rw
+    return dict(S=S, Fn=Fn, Rf=Rf, Rw=Rw, Rt=Rt, Psh=Rt*V/1000/0.65)
+
+base = 5040.0
+out = []
+for r in [5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5]:
+    L, B = math.sqrt(r*base), math.sqrt(base/r)
+    o = resistance(L, B, 14, 0.70)
+    out.append((r, L, B, o[&quot;S&quot;], o[&quot;Fn&quot;], o[&quot;Rf&quot;]/1e3, o[&quot;Rw&quot;]/1e3, o[&quot;Rt&quot;]/1e3, o[&quot;Psh&quot;]))
+    print(f&quot;{r:3.1f} L={L:6.1f} B={B:5.2f} S={o['S']:6.0f} &quot;
+          f&quot;Fn={o['Fn']:.4f} Rt={o['Rt']/1e3:7.2f} Psh={o['Psh']:7.0f}&quot;)
+
+assert abs(out[0][7] - 484.88) &lt; 0.01
+assert abs(out[-1][7] - 536.34) &lt; 0.01
+assert out[-1][7] &gt; out[0][7]
+print(&quot;Contoh B: tahanan naik 10,6 persen saat L/B 5,5 -&gt; 8,5&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>5.5 L= 166.5 B=30.27 S=  7491 Fn=0.1782 Rt= 484.88 Psh=   5373
+6.0 L= 173.9 B=28.98 S=  7667 Fn=0.1744 Rt= 494.28 Psh=   5477
+6.5 L= 181.0 B=27.85 S=  7836 Fn=0.1709 Rt= 503.30 Psh=   5577
+7.0 L= 187.8 B=26.83 S=  7998 Fn=0.1678 Rt= 511.99 Psh=   5673
+7.5 L= 194.4 B=25.92 S=  8155 Fn=0.1649 Rt= 520.37 Psh=   5766
+8.0 L= 200.8 B=25.10 S=  8307 Fn=0.1623 Rt= 528.48 Psh=   5856
+8.5 L= 207.0 B=24.35 S=  8454 Fn=0.1598 Rt= 536.34 Psh=   5943
+Contoh B: tahanan naik 10,6 persen saat L/B 5,5 -&gt; 8,5
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li><code>S</code> naik 12,9 persen; <code>RT</code> naik 10,6 persen. Hampir seluruh kenaikan berasal dari luas basah, karena <code>Cw</code> model dianggap konstan pada <code>Fn &lt; 0,19</code>.</li>
+<li>Model ini tidak menangkap penurunan tahanan gelombang saat kapal lebih panjang. Karena itu, hasil ini <strong>bukan</strong> bukti bahwa <code>L/B</code> kecil lebih baik.</li>
+<li>Kesimpulan yang sah: pada <code>Fn</code> rendah dan model ini, memperpanjang kapal menambah gesekan lebih cepat daripada penghematan gelombang yang tidak dimodelkan.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C — <code>GZ</code>, Luas, dan Sensitivitas <code>KG</code></h2>
+<p><strong>Melatih:</strong> integrasi trapesium dan evaluasi kriteria.</p>
+<h3 class="subsec">Soal</h3>
+<p>Tabel <code>GZ</code> contoh. Hitung luas, lalu geser kurva dengan <code>ΔKG</code> 0; 0,5; 1,0; 1,5 m memakai <code>GZ' = GZ − ΔKG·sin θ</code>.</p>
+<h3 class="subsec">Hasil</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>ΔKG</code></th>
+<th><code>GM</code></th>
+<th><code>GZ30</code></th>
+<th><code>GZmax</code></th>
+<th><code>A(0-30)</code></th>
+<th><code>A(0-40)</code></th>
+<th><code>A(30-40)</code></th>
+<th>Sudut hilang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,0</td>
+<td>2,379</td>
+<td>1,100</td>
+<td>1,200</td>
+<td>0,314</td>
+<td>0,515</td>
+<td>0,201</td>
+<td>85,0°</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>1,879</td>
+<td>0,850</td>
+<td>0,879</td>
+<td>0,247</td>
+<td>0,398</td>
+<td>0,151</td>
+<td>72,7°</td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>1,379</td>
+<td>0,600</td>
+<td>0,600</td>
+<td>0,181</td>
+<td>0,282</td>
+<td>0,101</td>
+<td>60,9°</td>
+</tr>
+<tr>
+<td>1,5</td>
+<td>0,879</td>
+<td>0,350</td>
+<td>0,350</td>
+<td>0,114</td>
+<td>0,165</td>
+<td>0,051</td>
+<td>48,9°</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+TAB = [(0,0.00),(10,0.42),(20,0.83),(30,1.10),(40,1.20),
+       (50,1.12),(60,0.90),(70,0.58),(80,0.20),(85,0.00)]
+ang = np.array([a for a,_ in TAB], float)
+gz0 = np.array([g for _,g in TAB], float)
+
+def area(g, a, b):
+    m = (ang &gt;= a) &amp; (ang &lt;= b)
+    return float(np.trapezoid(g[m], np.radians(ang[m])))
+
+def vanish(g):
+    for i in range(1, len(ang)):
+        if g[i] &lt;= 0 &lt; g[i-1]:
+            return ang[i-1] + (ang[i]-ang[i-1])*g[i-1]/(g[i-1]-g[i])
+    return ang[-1]
+
+for dkg in [0.0, 0.5, 1.0, 1.5]:
+    g = gz0 - dkg*np.sin(np.radians(ang))
+    print(f&quot;dKG={dkg:.1f} GM={2.3789-dkg:.3f} GZ30={np.interp(30,ang,g):.3f} &quot;
+          f&quot;A030={area(g,0,30):.4f} A040={area(g,0,40):.4f} &quot;
+          f&quot;A3040={area(g,30,40):.4f} vanish={vanish(g):.1f}&quot;)
+
+g = gz0 - 1.5*np.sin(np.radians(ang))
+assert abs(area(g,0,30) - 0.1137) &lt; 1e-3
+assert vanish(g) &lt; 60
+assert 0.35 - 1e-6 &lt;= np.interp(30,ang,g) &lt;= 0.35 + 1e-6
+print(&quot;Contoh C: dKG 1,5 m gagal sudut hilang 60 derajat&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>dKG=0.0 GM=2.379 GZ30=1.100 A030=0.3142 A040=0.5149 A3040=0.2007 vanish=85.0
+dKG=0.5 GM=1.879 GZ30=0.850 A030=0.2473 A040=0.3982 A3040=0.1508 vanish=72.7
+dKG=1.0 GM=1.379 GZ30=0.600 A030=0.1805 A040=0.2815 A3040=0.1010 vanish=60.9
+dKG=1.5 GM=0.879 GZ30=0.350 A030=0.1137 A040=0.1648 A3040=0.0511 vanish=48.9
+Contoh C: dKG 1,5 m gagal sudut hilang 60 derajat
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li><code>GZ30</code> masih 0,35 m pada <code>ΔKG = 1,5 m</code>, di atas ambang 0,20 m. Tetapi sudut hilang turun ke 48,9°, gagal ambang 60°.</li>
+<li>Satu kriteria lulus tidak berarti semua lulus. Evaluasi harus memeriksa seluruh tabel.</li>
+<li>Pergeseran <code>GZ</code> menganggap <code>KB</code> dan <code>BM</code> tetap. Untuk perubahan besar, kurva silang harus dihitung ulang.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh D — Matriks Keputusan dan Sensitivitas Bobot</h2>
+<p><strong>Melatih:</strong> memilih kandidat dengan bobot yang diumumkan dan menguji apakah keputusan berubah.</p>
+<h3 class="subsec">Soal</h3>
+<p>Tiga kandidat <code>Cb</code> 0,65; 0,70; 0,75. Kriteria dan bobot:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Bobot awal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tahanan</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Daya</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Stabilitas</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Kapasitas</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Struktur</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Skor 1-5. Hitung total, lalu ubah bobot menjadi tahanan 5, daya 15, stabilitas 15, kapasitas 60, struktur 5 (total tetap 100).</p>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+criteria = [&quot;tahanan&quot;, &quot;daya&quot;, &quot;stabilitas&quot;, &quot;kapasitas&quot;, &quot;struktur&quot;]
+w1 = np.array([25, 20, 25, 20, 10]) / 100
+w2 = np.array([5, 15, 15, 60, 5]) / 100
+
+scores = {
+    &quot;Cb 0.65&quot;: np.array([5, 4, 4, 2, 4]),
+    &quot;Cb 0.70&quot;: np.array([4, 3, 3, 4, 3]),
+    &quot;Cb 0.75&quot;: np.array([2, 2, 2, 5, 2]),
+}
+
+for name, s in scores.items():
+    print(f&quot;{name}: bobot awal={s@w1:.2f}  bobot kapasitas tinggi={s@w2:.2f}&quot;)
+
+assert abs(scores[&quot;Cb 0.65&quot;] @ w1 - 3.85) &lt; 1e-9
+assert (scores[&quot;Cb 0.75&quot;] @ w2) &gt; (scores[&quot;Cb 0.65&quot;] @ w2)
+print(&quot;Contoh D: pemenang berubah saat bobot berubah&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>Cb 0.65: bobot awal=3.85  bobot kapasitas tinggi=2.85
+Cb 0.70: bobot awal=3.45  bobot kapasitas tinggi=3.65
+Cb 0.75: bobot awal=2.60  bobot kapasitas tinggi=3.80
+Contoh D: pemenang berubah saat bobot berubah
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<p>Bobot awal memilih <code>Cb 0,65</code>; bobot kapasitas tinggi memilih <code>Cb 0,75</code>. Tidak ada yang salah dengan kedua hasil. Yang salah adalah menyembunyikan bobot atau mengubahnya setelah melihat pemenang.</p>
+<p>Aturan:</p>
+<ol>
+<li>Tetapkan bobot sebelum menghitung.</li>
+<li>Tunjukkan total dan skor per kriteria, bukan hanya pemenang.</li>
+<li>Uji minimal dua set bobot.</li>
+<li>Sebut bahwa bobot adalah kebijakan, bukan kebenaran teknis.</li>
+</ol>
+<hr>
+<h2 class="sec">Ringkasan Angka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Analisis</th>
+<th>Hasil kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cb</code> 0,60 -&gt; 0,85</td>
+<td><code>Δ</code> +41,7 persen; <code>Psh</code> +26,1 persen; <code>GM</code> −1,09 m</td>
+</tr>
+<tr>
+<td>Regresi <code>Psh</code></td>
+<td>+7.869 shp per 1,0 <code>Cb</code>; <code>R²=0,9997</code></td>
+</tr>
+<tr>
+<td>Regresi <code>GM</code></td>
+<td>−4,355 m per 1,0 <code>Cb</code>; <code>R²=0,9972</code></td>
+</tr>
+<tr>
+<td><code>L/B</code> 5,5 -&gt; 8,5</td>
+<td><code>S</code> +12,9 persen; <code>RT</code> +10,6 persen</td>
+</tr>
+<tr>
+<td>Luas <code>GZ</code> baseline</td>
+<td>0,314; 0,515; 0,201 m·rad</td>
+</tr>
+<tr>
+<td><code>ΔKG=1,5 m</code></td>
+<td>sudut hilang 48,9°, gagal 60°</td>
+</tr>
+<tr>
+<td>Matriks awal</td>
+<td><code>Cb 0,65</code> menang (3,85)</td>
+</tr>
+<tr>
+<td>Matriks kapasitas tinggi</td>
+<td><code>Cb 0,75</code> menang (4,05)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Hambatan vs Kecepatan <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><line x1="80.0" y1="280" x2="80.0" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="80.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">3 kn</text><line x1="141.11111111111111" y1="280" x2="141.11111111111111" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="141.11111111111111" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">4 kn</text><line x1="202.22222222222223" y1="280" x2="202.22222222222223" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="202.22222222222223" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">5 kn</text><line x1="263.33333333333337" y1="280" x2="263.33333333333337" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="263.33333333333337" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">6 kn</text><line x1="324.44444444444446" y1="280" x2="324.44444444444446" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="324.44444444444446" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">7 kn</text><line x1="385.55555555555554" y1="280" x2="385.55555555555554" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="385.55555555555554" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">8 kn</text><line x1="446.6666666666667" y1="280" x2="446.6666666666667" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="446.6666666666667" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">9 kn</text><polyline points="80.0,259.45782625365774 141.11111111111111,243.4805800065026 202.22222222222223,222.93840626016032 263.33333333333337,197.83130501463086 324.44444444444446,168.15927626991424 385.55555555555554,133.9223200260104 446.6666666666667,95.12043628291943" fill="none" stroke="#1673b8" stroke-width="2.5"/><polyline points="80.0,269.3920670914023 141.11111111111111,263.668018879135 202.22222222222223,257.17536250406414 263.33333333333337,249.99623482383447 324.44444444444446,242.19093459504057 385.55555555555554,233.8061815969027 446.6666666666667,224.87956371708054" fill="none" stroke="#f08a24" stroke-width="2.5"/><polyline points="80.0,248.84989334506 141.11111111111111,227.14859888563757 202.22222222222223,200.11376876422446 263.33333333333337,167.82753983846533 324.44444444444446,130.35021086495485 385.55555555555554,87.72850162291309 446.6666666666667,40.0" fill="none" stroke="#0b2a4a" stroke-width="3" stroke-dasharray="8,4"/>
+    <rect x="500" y="20" width="180" height="80" rx="4" fill="#fff" stroke="#d0d5dd"/>
+    <text x="510" y="40" fill="#1673b8" font-size="11">— Rf (gesek)</text>
+    <text x="510" y="60" fill="#f08a24" font-size="11">— Rw (gelombang)</text>
+    <text x="510" y="80" fill="#0b2a4a" font-size="11">- - Rt (total)</text>
+    
+    <rect x="500" y="120" width="180" height="60" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="510" y="140" fill="#f08a24" font-size="11" font-weight="bold">RUMUS</text>
+    <text x="510" y="160" fill="#0b2a4a" font-size="11" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Fn = V/√(gL) = 0.178</text>
+    <text x="510" y="172" fill="#1673b8" font-size="10">L=166.5m, V=5kn</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Hambatan vs Kecepatan</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">Gaya (kN)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

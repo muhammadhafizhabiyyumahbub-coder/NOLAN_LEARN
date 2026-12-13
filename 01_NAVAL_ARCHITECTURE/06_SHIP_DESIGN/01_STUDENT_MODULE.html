@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-13 - SHIP DESIGN PROCESS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>MODUL NAV-13 - SHIP DESIGN PROCESS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; MODUL NAV-13 - SHIP </span><span>NAV-13</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-13 - SHIP DESIGN PROCESS</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance (design spiral, hidrostatika, stabilitas), MIT OCW 2.700 Principles of Naval Architecture (design project), OpenNAOE (dimensi utama dan koefisien bentuk), Watson, Practical Ship Design (metode preliminer). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari analisis ke sintesis</h3>
+<p>Sampai modul ini, setiap soal sudah punya kapal: diketahui L, B, T, dan displacement, lalu dihitung sesuatu. Dunia nyata bekerja sebaliknya. Yang diketahui hanyalah <strong>kebutuhan</strong>: berapa ton muatan, kecepatan berapa, melayani rute apa. Tugas perancang adalah menemukan kapal yang memenuhi kebutuhan itu sekaligus syarat keselamatan dan ekonomi.</p>
+<p>Perancangan kapal bukan urutan satu arah. Ia melingkar. Menetapkan mesin menambah berat, yang menambah displacement, yang mengubah sarat, yang mengubah daya yang dibutuhkan, yang mengubah mesin, dan seterusnya. Lingkaran umpan balik ini disebut <strong>design spiral</strong> (spiral perancangan). Modul ini mengajarkan satu putaran spiral yang cukup untuk menghasilkan rancangan awal yang konsisten.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Mengapa modul ini penting</h3>
+<p>Semua modul sebelumnya adalah alat. Modul ini memakai alat itu bersamaan. Hasilnya bukan sekadar angka, melainkan sebuah <strong>rancangan awal (preliminary design)</strong> yang lulus pemeriksaan dasar: mengapung, cukup stabil, cukup cepat, dan mampu mengangkut muatan yang diminta. Tanpa langkah ini, angka hydrostatics dan stabilitas tidak punya kapal untuk dipasangkan.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spiral perancangan</td>
+<td>Design spiral</td>
+<td>Proses iteratif desain: tiap parameter bergantung pada parameter lain</td>
+</tr>
+<tr>
+<td>Desain konsep</td>
+<td>Concept design</td>
+<td>Tahap awal: kelayakan mission requirement, dimensi dan daya kasar, biaya</td>
+</tr>
+<tr>
+<td>Desain preliminer</td>
+<td>Preliminary design</td>
+<td>Penyempurnaan dimensi, general arrangement, pemeriksaan stabilitas dan kekuatan</td>
+</tr>
+<tr>
+<td>Desain detail</td>
+<td>Detailed design</td>
+<td>Gambar produksi, scantling akhir, gambar sistem</td>
+</tr>
+<tr>
+<td>Requirement pemilik</td>
+<td>Owner's requirement</td>
+<td>Kebutuhan operator: DWT, kecepatan, jangkauan, jenis muatan</td>
+</tr>
+<tr>
+<td>Requirement regulator</td>
+<td>Regulatory requirement</td>
+<td>Aturan wajib: SOLAS, MARPOL, ICLL, tonase, aturan kelas (IACS)</td>
+</tr>
+<tr>
+<td>Koefisien blok</td>
+<td>Block coefficient (Cb)</td>
+<td>Cb = ∇/(L·B·T); ukuran kepenuhan lambung</td>
+</tr>
+<tr>
+<td>Angka Froude</td>
+<td>Froude number (Fn)</td>
+<td>Fn = V/√(g·L); ukuran rezim kecepatan relatif panjang</td>
+</tr>
+<tr>
+<td>Rasio dimensi</td>
+<td>Dimensional ratios (L/B, B/T, D/T)</td>
+<td>Pedoman kewajaran proporsi kapal per jenis</td>
+</tr>
+<tr>
+<td>Koefisien Admiralty</td>
+<td>Admiralty coefficient (Ca)</td>
+<td>Ca = Δ^(2/3)·V³/P; untuk estimasi daya preliminer</td>
+</tr>
+<tr>
+<td>Daya servis</td>
+<td>Service power</td>
+<td>Daya yang dipakai berlayar pada kecepatan dinas</td>
+</tr>
+<tr>
+<td>Cadangan laut</td>
+<td>Sea margin</td>
+<td>Tambahan daya (mis. 15%) untuk cuaca dan fouling</td>
+</tr>
+<tr>
+<td>Cadangan mesin</td>
+<td>Engine margin</td>
+<td>Tambahan daya (mis. 10%) antara NCR dan MCR mesin</td>
+</tr>
+<tr>
+<td>Stabilitas awal</td>
+<td>Initial stability</td>
+<td>Kemampuan kembali tegak pada sudut kecil, diukur oleh GM</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Proses Desain Kapal</h2>
+<p>Perancangan kapal berjalan dalam beberapa tahap. Setiap tahap memperhalus keluaran tahap sebelumnya dan menambah rincian, tetapi tidak menambah kekakuan: keputusan di tahap akhir boleh memaksa revisi tahap awal.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Pertanyaan kunci</th>
+<th>Keluaran tipikal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concept design</td>
+<td>Bisakah kebutuhan dipenuhi? Berapa besar dan mahal?</td>
+<td>Dimensi utama kasar, daya kasar, berat kasar, biaya indikatif, layout konsep</td>
+</tr>
+<tr>
+<td>Preliminary design</td>
+<td>Apakah rancangan konsisten dan patuh aturan?</td>
+<td>General arrangement awal, lines plan awal, tabel hidrostatik, pemeriksaan stabilitas dan kekuatan, spesifikasi mesin</td>
+</tr>
+<tr>
+<td>Contract design</td>
+<td>Apakah cukup rinci untuk dikontrakkan?</td>
+<td>Spesifikasi lengkap, dipertanggungjawabkan ke galangan</td>
+</tr>
+<tr>
+<td>Detailed design</td>
+<td>Bagaimana membangunnya?</td>
+<td>Gambar produksi, nesting pelat, scantling akhir, gambar sistem</td>
+</tr>
+<tr>
+<td>Construction</td>
+<td>Membangun</td>
+<td>Pelat dipotong dan dirakit menjadi blok, outfitting, peluncuran</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modul ini fokus pada <strong>concept</strong> dan <strong>preliminary</strong>: itulah tahap tempat dimensi utama, daya, dan stabilitas awal ditentukan dengan metode tangan.</p>
+<p><strong>Design spiral.</strong> Setiap putaran menetapkan atau memperbaiki: (1) displacement, (2) dimensi utama (L, B, T), (3) koefisien bentuk (Cb), (4) daya mesin, (5) berat dan titik berat, lalu kembali ke (1) untuk memeriksa apakah displacement masih wajar. Putaran berhenti saat perubahan antar putaran cukup kecil dan semua syarat terpenuhi. Pada modul ini satu putaran nyaris konvergen bila nilai-nilai tipikal dipakai, yang memang tujuannya: menghasilkan titik awal yang baik.</p>
+<hr>
+<h2 class="sec">4. Requirement (Syarat Perancangan)</h2>
+<p>Requirement datang dari tiga arah dan semuanya harus dipenuhi bersamaan.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Requirement pemilik (owner)</h3>
+<p>Parameter kunci yang biasanya diminta:</p>
+<ul>
+<li><strong>Kapasitas muatan (deadweight, DWT):</strong> berapa ton yang harus diangkut. Ini mengikat displacement.</li>
+<li><strong>Jenis muatan:</strong> curah (bulk), peti kemas (container), cair (tanker), penumpang. Menentukan bentuk lambung dan Cb.</li>
+<li><strong>Kecepatan dinas (service speed, V):</strong> pada daya berapa, dalam kondisi apa (sarat, cuaca).</li>
+<li><strong>Jangkauan (range) atau daya tahan (endurance):</strong> jarak atau hari berlayar sebelum mengisi bahan bakar. Menentukan kapasitas tanki.</li>
+<li><strong>Kendala operasi:</strong> dimensi terusan (Panamax, Suezmax, Malaccamax), sarat pelabuhan, air draft (jembatan), dimensi dok.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.2</span> Requirement regulator (wajib)</h3>
+<ul>
+<li><strong>Load line (ICLL):</strong> sarat maksimum dan freeboard minimum, bergantung panjang dan tipe kapal.</li>
+<li><strong>SOLAS:</strong> keselamatan konstruksi, peralatan, radio, kebakaran, stabilitas utuh dan rusak.</li>
+<li><strong>MARPOL:</strong> pencegahan polusi (minyak, udara, air balast).</li>
+<li><strong>Tonase (ITC 1969):</strong> GT dan NT untuk pelabuhan dan pendaftaran.</li>
+<li><strong>Aturan kelas (classification rules):</strong> bila kapal minta klasifikasi, IACS dan society menetapkan scantling dan survei.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.3</span> Requirement teknis turunan</h3>
+<p>Dari requirement di atas, perancang menyusun target teknis: displacement target, sarat target, Cb sasaran, daya target, dan rentang GM yang dikehendaki. Inilah masukan untuk langkah-langkah berikutnya.</p>
+<hr>
+<h2 class="sec">5. Pemilihan Koefisien Blok (Cb)</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Cb mengendalikan banyak hal</h3>
+<p>Cb mengukur seberapa "penuh" lambung terhadap balok L·B·T. Nilainya menentukan:</p>
+<ul>
+<li><strong>Volume displacement</strong> untuk panjang dan sarat tertentu: ∇ = Cb·L·B·T.</li>
+<li><strong>Hambatan gelombang</strong> dan bentuk aliran: kapal penuh (Cb besar) hemat untuk lambat, boros untuk cepat.</li>
+<li><strong>Stabilitas bentuk (BM):</strong> umumnya Cb besar memberi bidang garis air penuh, tetapi distribusi volume berubah.</li>
+<li><strong>Kapasitas ruang:</strong> kapal penuh mengangkut lebih banyak muatan per meter panjang.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.2</span> Memilih Cb dari jenis kapal dan Froude</h3>
+<p>Langkah pertama adalah menghitung <strong>angka Froude</strong>, ukuran kecepatan relatif terhadap panjang:</p>
+<figure class="formula"><p class="lead-in"><code>Fn = V / √(g × L)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>V</code> = kecepatan (m/s), <code>g</code> = percepatan gravitasi (9,81 m/s²), <code>L</code> = panjang antara tegak (m). Fn tanpa satuan. Konversi: 1 knot = 0,514444 m/s.</p>
+<p>Setelah Fn diketahui, Cb dipilih dari rentang jenis kapal (nilai indikatif, konsisten dengan tabel nilai tipikal NAV-02):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fn</th>
+<th>Jenis kapal tipikal</th>
+<th>Cb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 0,20</td>
+<td>Tanker, bulk carrier besar (VLCC, Capesize)</td>
+<td>0,80-0,87</td>
+</tr>
+<tr>
+<td>0,20-0,25</td>
+<td>Bulk carrier sedang, general cargo</td>
+<td>0,72-0,80</td>
+</tr>
+<tr>
+<td>0,25-0,30</td>
+<td>Container, feri cepat</td>
+<td>0,60-0,72</td>
+</tr>
+<tr>
+<td>&gt; 0,30</td>
+<td>Kapal cepat, penumpang cepat</td>
+<td>0,45-0,60</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead-in"><strong>Asumsi:</strong> rentang ini orientasi awal. Bila memakai nilai di luar rentang, periksa dulu identitas Cb = Cp·Cm dan Cb = Cwp·Cvp (lihat NAV-02).</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Cb dan konsekuensinya</h3>
+<p>Cb besar berarti lambung kotak: banyak muatan, hemat daya pada kecepatan rendah, tetapi stabilitas awal dan perilaku di gelombang harus diperiksa. Cb kecil berarti lambung ramping: cukup untuk kapal cepat, tetapi ruang muatan sedikit dan struktur lebih rumit. Karena itu Cb tidak dipilih demi satu sifat saja, melainkan untuk menyeimbangkan kapasitas dan hambatan. Modul Ship Resistance akan menjelaskan sisi hambatannya secara kuantitatif.</p>
+<hr>
+<h2 class="sec">6. Dimensi Utama</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Dari displacement ke volume</h3>
+<p>Displacement massa berasal dari berat total kapal. Berat total = muatan (DWT) + berat kosong (lightweight).</p>
+<figure class="formula"><p class="lead-in"><code>Δ = DWT + LW
+∇ = Δ / ρ
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Δ</code> = displacement massa (t), <code>LW</code> = lightweight (t), <code>∇</code> = volume displacement (m³), <code>ρ</code> = massa jenis air laut (1,025 t/m³).</p>
+<p><strong>Estimasi lightweight.</strong> Sebelum rancangan ada, lightweight diperkirakan dari koefisien berat kosong, yaitu fraksi terhadap DWT yang khas per jenis kapal. Untuk bulk carrier, rasio LW/DWT berkisar 0,18-0,25; tanker lebih rendah; kapal penumpang jauh lebih tinggi. Nilai ini <strong>diasumsikan</strong> pada tahap konsep dan diganti angka hasil hitung saat rancangan mengeras.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Dari volume ke dimensi</h3>
+<p>Hubungan Cb memberi satu persamaan untuk tiga bilangan (L, B, T):</p>
+<figure class="formula"><pre><code>L × B × T = ∇ / Cb
+</code></pre></figure>
+<p>Dua informasi tambahan datang dari <strong>rasio dimensi</strong> tipikal (nilai indikatif):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis kapal</th>
+<th>L/B</th>
+<th>B/T</th>
+<th>D/T</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tanker</td>
+<td>5,5-6,5</td>
+<td>2,3-2,6</td>
+<td>1,4-1,6</td>
+</tr>
+<tr>
+<td>Bulk carrier</td>
+<td>6,0-7,0</td>
+<td>2,3-2,8</td>
+<td>1,3-1,5</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>6,5-8,0</td>
+<td>2,5-3,0</td>
+<td>1,4-1,6</td>
+</tr>
+<tr>
+<td>General cargo</td>
+<td>6,0-7,0</td>
+<td>2,3-2,6</td>
+<td>1,4-1,6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prosedur: tetapkan T dari kendala sarat (pelabuhan atau load line), pilih L/B, lalu selesaikan L dan B dari persamaan tunggal. Sarat T dan tinggi D dipisahkan oleh freeboard: D = T + freeboard, dengan freeboard minimum diatur ICLL.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Dimensi dari load line (opsional)</h3>
+<p>Bila sarat dibatasi load line, urutannya berbalik: freeboard minimum dari ICLL menetapkan T, lalu L·B ditentukan dari persamaan volume. Kedua arah sah; yang menentukan adalah syarat mana yang lebih mengikat.</p>
+<hr>
+<h2 class="sec">7. Estimasi Daya (Admiralty Coefficient)</h2>
+<p>Pada tahap preliminer, hambatan belum dihitung dari bentuk lambung (itu modul Ship Resistance). Daya diperkirakan dengan <strong>Admiralty coefficient</strong>, yang memanfaatkan kenyataan bahwa pada satu keluarga kapal, daya berubah mengikuti displacement dan kecepatan:</p>
+<figure class="formula"><p class="lead-in"><code>Ca = (Δ^(2/3) × V³) / P        atau        P = (Δ^(2/3) × V³) / Ca
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Δ</code> = displacement massa (t), <code>V</code> = kecepatan (knots), <code>P</code> = daya poros (shaft power, dalam horsepower/shp), <code>Ca</code> = koefisien Admiralty (tanpa satuan, tetapi bergantung sistem satuan). Nilai tipikal Ca untuk kapal kargo lambat-menengah: 400-600. Kapal yang lebih halus (maju) punya Ca lebih besar; kapal penuh punya Ca lebih kecil untuk kecepatan yang sama.</p>
+<p><strong>Alasan bentuk pangkat.</strong> Hambatan gesek kira-kira sebanding luas permukaan basah, yang tumbuh seperti Δ^(2/3). Hambatan gelombang pada Froude tetap tumbuh seperti V³. Maka daya pada satu keluarga kapal mengikuti Δ^(2/3)·V³ dibagi sebuah konstanta.</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Margin daya</h3>
+<p>Daya servis dari rumus Admiralty adalah daya untuk berlayar pada kecepatan dinas di air tenang tanpa degradasi. Daya mesin terpasang harus lebih besar:</p>
+<figure class="formula"><pre><code>P_MCR = P_servis × (1 + sea margin) × (1 + engine margin)
+</code></pre></figure>
+<ul>
+<li><strong>sea margin</strong> (cadangan laut), biasanya 15%, menutup cuaca buruk, arus, dan fouling lambung/baling-baling yang tumbuh antar dok.</li>
+<li><strong>engine margin</strong> (cadangan mesin), biasanya 10%, menjaga mesin bekerja di bawah titik NCR (normal continuous rating) dan MCR (maximum continuous rating).</li>
+</ul>
+<p>Hasil P_MCR dibulatkan ke atas ke daya mesin yang tersedia di pasar.</p>
+<p><strong>Konversi satuan:</strong> 1 metric horsepower (shp) = 0,7355 kW. Periksa konsisten: Ca di atas memakai P dalam shp, jadi hasil shp dikonversi ke kW.</p>
+<hr>
+<h2 class="sec">8. Pemeriksaan Berat dan Stabilitas</h2>
+<p>Rancangan belum selesai sampai ia mengapung pada sarat yang benar, dalam trim wajar, dan cukup stabil.</p>
+<h3 class="subsec"><span class="h3num">8.1</span> Keseimbangan berat</h3>
+<p>Dua syarat keseimbangan:</p>
+<ol>
+<li><strong>Berat sama dengan displacement:</strong> Σw_i = Δ. Selisih berarti sarat menyimpang dari target.</li>
+<li><strong>LCG sama dengan LCB:</strong> bila LCG tidak sama dengan LCB, kapal trim. Besar trim dihitung dari MCT1cm.</li>
+</ol>
+<p>Berat dan posisi tiap komponen disusun dalam <strong>tabel berat (weight schedule)</strong>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>w (t)</th>
+<th>VCG (m)</th>
+<th>LCG (m dari AP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lightship</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>Muatan</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>Bahan bakar, air, bekal</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>Ballast</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table></div>
+<p>KG gabungan dari prinsip momen:</p>
+<figure class="formula"><pre><code>KG = (Σ w_i × VCG_i) / Δ
+LCG = (Σ w_i × LCG_i) / Δ
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">8.2</span> Stabilitas awal</h3>
+<p>Setelah KG diketahui, stabilitas awal dihitung seperti Hydrostatics II:</p>
+<figure class="formula"><p class="lead-in"><code>KB ≈ (T/3) × (2,5 − Cb/Cw)        (Morrish)
+BM = IT / ∇ = (Cw × L × B³ / 12) / ∇
+GM = KB + BM − KG
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Cw</code> = koefisien bidang garis air, <code>IT</code> = momen inersia melintang bidang garis air (m⁴), semua lain seperti sebelumnya. GM &gt; 0 berarti stabil pada sudut kecil; ambang praktis dan IMO adalah GM ≥ 0,15 m.</p>
+<h3 class="subsec"><span class="h3num">8.3</span> Lengan penegak (GZ) pada sudut menengah</h3>
+<p>Untuk kapal bersisi tegak di sekitar garis air (wall-sided), lengan penegak dapat diperkirakan tanpa kurva silang:</p>
+<figure class="formula"><p class="lead-in"><code>GZ ≈ sin θ × (GM + ½ × BM × tan² θ)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> θ = sudut kemiringan (derajat), GM dan BM dalam meter, GZ dalam meter. <strong>Asumsi:</strong> berlaku selama sisi kapal masih tegak di sekitar garis air (sampai geladak mulai tercelup). Untuk sudut besar dan kapal bersisi miring (flare), GZ eksak harus dibaca dari kurva GZ (NAV-12).</p>
+<p>Rumus ini memakai GM dan BM dari perhitungan preliminary, sehingga satu angka GZ dapat diperiksa terhadap ambang IMO (mis. GZ pada 30° ≥ 0,20 m: IS Code 2008) sebelum kurva GZ penuh dibuat.</p>
+<h3 class="subsec"><span class="h3num">8.4</span> Trim</h3>
+<p>Bila LCG berbeda dari LCB sebesar δ, momen trim adalah Δ·δ, dan trim:</p>
+<figure class="formula"><pre><code>Trim (cm) = (Δ × δ) / MCT1cm
+</code></pre></figure>
+<p>MCT1cm dari Hydrostatics I dan II:</p>
+<figure class="formula"><pre><code>MCT1cm = (Δ × GML) / (100 × L),   GML = KB + BML − KG,   BML = IL / ∇
+</code></pre></figure>
+<p>Trim kecil (orde sentimeter sampai belasan sentimeter) menandakan rancangan hampir even keel, sesuai tujuan.</p>
+<hr>
+<h2 class="sec">9. Contoh Pengerjaan</h2>
+<p>Tiga contoh langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li>Dari requirement (DWT, kecepatan, sarat) memilih Cb, lalu menghitung L, B, T.</li>
+<li>Mengestimasi daya mesin dengan Admiralty coefficient, dengan sea margin dan engine margin.</li>
+<li>Menyusun tabel berat, menghitung KG, GM, GZ(30°), dan trim.</li>
+</ol>
+<hr>
+<h2 class="sec">10. Studi Kasus: Mengapa Dimensi Berubah Ulang</h2>
+<p>Seorang perancang menetapkan L = 169 m, B = 26 m, lalu memilih mesin yang lebih besar dari perkiraan awal karena pertimbangan cadangan. Mesin lebih besar berarti lebih berat dan lebih tinggi. Akibatnya:</p>
+<ol>
+<li><strong>KG naik</strong> (mesin berat di bawah, tetapi pipa, tangki, dan fondasi menambah berat tinggi). Untuk mesin yang lebih tinggi, penambahan beratnya sebagian di atas, sebagian di bawah, jadi KG berubah sedikit.</li>
+<li><strong>Lightweight naik</strong>, sehingga displacement target naik bila DWT harus tetap. Displacement naik berarti ∇ naik, dan bila L, B tetap, sarat naik.</li>
+<li><strong>Sarat naik</strong> mengubah freeboard, yang menyentuh syarat load line. Bila sarat terbatas, L atau B harus tumbuh, yang mengubah hambatan, yang mengubah daya, yang mengubah mesin lagi.</li>
+</ol>
+<p>Inilah spiral itu bekerja. Perancang berpengalaman memilih mesin sedikit lebih besar dari perkiraan sejak awal, sehingga putaran konvergensi lebih sedikit. Pada tahap preliminer, <strong>pemilihan margin yang bijak</strong> lebih berharga daripada presisi berlebih pada satu putaran.</p>
+<hr>
+<h2 class="sec">11. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Memilih Cb sebelum menghitung Fn.</strong>
+- Penyebab: Cb dianggap milik jenis kapal saja.
+- Perbaikan: Fn menyesuaikan Cb terhadap kecepatan relatif. Dua bulk carrier dengan kecepatan berbeda boleh punya Cb berbeda.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Memakai rasio dimensi di luar rentang tanpa memeriksa.</strong>
+- Penyebab: rasio dipilih agar hitungan mudah.
+- Perbaikan: rasio tipikal menjaga kewajaran hidrodinamik dan struktur. Bila keluar rentang, jelaskan alasannya dan periksa konsekuensinya.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menukar displacement massa dan volume.</strong>
+- Penyebab: keduanya disingkat "displacement".
+- Perbaikan: Δ dalam ton (massa), ∇ dalam m³. Hubungannya Δ = ρ·∇ dengan ρ = 1,025 t/m³.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Lupa margin daya.</strong>
+- Penyebab: P dari Admiralty dianggap daya mesin.
+- Perbaikan: P dari Admiralty adalah daya servis air tenang. Mesin terpasang harus lebih besar (sea margin + engine margin), biasanya sekitar 1,25-1,30 kali.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Memakai satuan daya yang salah pada Admiralty.</strong>
+- Penyebab: Ca bercampur antara shp dan kW.
+- Perbaikan: tetapkan satuan sejak awal. Bila Ca diambil untuk shp, hasilnya shp, lalu konversi ke kW (× 0,7355).</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Menganggap GM besar selalu baik.</strong>
+- Penyebab: GM dikaitkan hanya dengan "aman".
+- Perbaikan: GM besar berarti oleng cepat dan beban struktur tinggi. Perancang menargetkan rentang, bukan maksimum. Untuk kapal curah sarat penuh, GM sekitar 1-2 m biasanya memadai.</div>
+<hr>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li>Perancangan berjalan melingkar (design spiral): displacement, dimensi, Cb, daya, berat, lalu diulang.</li>
+<li>Requirement datang dari pemilik (DWT, kecepatan, jangkauan, kendala operasi) dan regulator (ICLL, SOLAS, MARPOL, tonase, kelas).</li>
+<li>Cb dipilih dari jenis kapal dan angka Froude: <code>Fn = V/√(g·L)</code>.</li>
+<li>Dimensi utama dari volume: <code>L·B·T = ∇/Cb = Δ/(ρ·Cb)</code>, dengan rasio L/B, B/T, D/T tipikal.</li>
+<li>Daya preliminer: <code>P = Δ^(2/3)·V³/Ca</code>, dengan Ca tipikal 400-600 (untuk P dalam shp). Daya terpasang MCR = P × (1+sea margin) × (1+engine margin), 1 shp = 0,7355 kW.</li>
+<li>Berat: Σw = Δ, KG = Σ(w·VCG)/Δ, LCG = Σ(w·LCG)/Δ; LCG = LCB berarti even keel.</li>
+<li>Stabilitas awal: <code>KB ≈ (T/3)(2,5 − Cb/Cw)</code>, <code>BM = IT/∇</code>, <code>GM = KB + BM − KG</code>, target GM ≥ 0,15 m.</li>
+<li>GZ sudut menengah (wall-sided): <code>GZ ≈ sin θ×(GM + ½BM tan²θ)</code>; GZ(30°) ≥ 0,20 m (ambang IMO).</li>
+<li>Trim: <code>Trim = Δ·δ/MCT1cm</code>, dengan <code>MCT1cm = Δ·GML/(100L)</code>.</li>
+</ul>
+<hr>
+<h2 class="sec">13. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<p><em>Kapal contoh di modul ini (bulk carrier hipotetis: L 169 m, B 26 m, T 10 m, Cb 0,80, Δ ≈ 36.000 t) dihasilkan oleh metode preliminer modul ini, bukan spesifikasi kapal nyata. Lightweight, Cw, Admiralty coefficient, dan VCG komponen diberi label "diasumsikan wajar". Untuk desain sebenarnya, setiap angka diganti hasil integrasi bentuk lambung, kurva hambatan (NAV-08), dan tabel hidrostatik kapal sungguhan.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

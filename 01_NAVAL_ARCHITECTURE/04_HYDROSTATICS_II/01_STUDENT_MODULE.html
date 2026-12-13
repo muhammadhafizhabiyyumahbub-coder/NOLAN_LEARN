@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-11 (BAGIAN II) - HYDROSTATICS II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>MODUL NAV-11 (BAGIAN II) - HYDROSTATICS II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; MODUL NAV-11 (BAGIAN</span><span>NAV-11</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-11 (BAGIAN II) - HYDROSTATICS II</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance (Ch 3-4), MIT OCW 2.700 Principles of Naval Architecture (L6-L9), OpenNAOE Hydrostatics &amp; Stability, ITTC Dictionary. Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dua titik yang menentukan kesetimbangan</h3>
+<p>Kapal mengapung karena gaya apung mengimbangi berat. Tetapi "mengapung" bukan hanya soal besar gaya, melainkan juga di mana gaya itu bekerja. Ada dua titik:</p>
+<ul>
+<li><strong>G (center of gravity, titik berat)</strong>: titik tangkap seluruh berat kapal, disusun dari berat baja, mesin, muatan, bahan bakar, dan seterusnya.</li>
+<li><strong>B (center of buoyancy, titik apung)</strong>: titik tangkap resultan gaya apung, yaitu titik berat volume bagian lambung yang tercelup.</li>
+</ul>
+<p>Saat kapal tegak, G dan B berada pada satu garis vertikal. Saat kapal miring sedikit, bentuk bagian yang tercelup berubah, sehingga B bergeser ke samping. Geseran B inilah yang menciptakan momen yang mengembalikan kapal ke tegak. Besar momen itu ditentukan oleh jarak antara garis kerja berat dan gaya apung, dan jarak itu dirangkum oleh satu angka: <strong>GM</strong>.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Kapal contoh</h3>
+<p>Modul ini memakai kapal contoh Hydrostatics I:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Simbol</th>
+<th>Nilai</th>
+<th>Satuan</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang antara tegak</td>
+<td>L (LBP)</td>
+<td>120</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Lebar moulded</td>
+<td>B</td>
+<td>20</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Sarat acuan</td>
+<td>T</td>
+<td>8</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Massa jenis air laut</td>
+<td>ρ</td>
+<td>1,025</td>
+<td>t/m³</td>
+<td>standar</td>
+</tr>
+<tr>
+<td>Volume displacement</td>
+<td>∇</td>
+<td>14.432</td>
+<td>m³</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Displacement massa</td>
+<td>Δ</td>
+<td>14.792,8</td>
+<td>t</td>
+<td>Δ = ρ·∇</td>
+</tr>
+<tr>
+<td>Cb</td>
+<td>Cb</td>
+<td>0,752</td>
+<td>-</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Cw</td>
+<td>Cw</td>
+<td>0,80</td>
+<td>-</td>
+<td>diasumsikan</td>
+</tr>
+<tr>
+<td>Momen inersia melintang</td>
+<td>IT</td>
+<td>60.000</td>
+<td>m⁴</td>
+<td>diasumsikan</td>
+</tr>
+<tr>
+<td>Momen inersia memanjang</td>
+<td>IL</td>
+<td>2.160.000</td>
+<td>m⁴</td>
+<td>diasumsikan</td>
+</tr>
+<tr>
+<td>Titik berat</td>
+<td>KG</td>
+<td>7,00</td>
+<td>m</td>
+<td>diasumsikan</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titik berat</td>
+<td>Center of gravity (G, KG)</td>
+<td>Titik tangkap seluruh berat kapal; KG posisi vertikalnya dari keel</td>
+</tr>
+<tr>
+<td>Titik apung</td>
+<td>Center of buoyancy (B, KB)</td>
+<td>Titik tangkap resultan gaya apung; KB posisi vertikalnya</td>
+</tr>
+<tr>
+<td>Metasentra</td>
+<td>Metacentre (M)</td>
+<td>Titik potong garis apung setelah kemiringan kecil dengan garis tengah</td>
+</tr>
+<tr>
+<td>Tinggi metasentrik</td>
+<td>Metacentric height (GM)</td>
+<td>Jarak G ke M; ukuran stabilitas awal</td>
+</tr>
+<tr>
+<td>Jari-jari metasentrik</td>
+<td>Metacentric radius (BM)</td>
+<td>Jarak B ke M; BM = IT/∇</td>
+</tr>
+<tr>
+<td>Momen</td>
+<td>Moment</td>
+<td>Hasil kali gaya (atau berat) dengan jarak tegak lurusnya</td>
+</tr>
+<tr>
+<td>Efek permukaan bebas</td>
+<td>Free surface effect</td>
+<td>Hilangnya stabilitas akibat cairan yang bergerak bebas di tangki</td>
+</tr>
+<tr>
+<td>Uji kemiringan</td>
+<td>Inclining experiment</td>
+<td>Percobaan menggeser berat untuk menentukan KG kapal</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Momen dan Titik Berat (KG, LCG)</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Prinsip momen</h3>
+<p><strong>Momen</strong> sebuah berat terhadap sebuah garis acuan adalah berat kali jarak tegak lurus titik itu ke garis acuan.</p>
+<figure class="formula"><pre><code>Momen (t·m) = w × jarak
+</code></pre></figure>
+<p>Jika beberapa berat digabung, titik beraynya (pusat berat gabungan) diperoleh dengan membagi jumlah momen dengan jumlah berat:</p>
+<figure class="formula"><p class="lead-in"><code>z_gabungan = (Σ w_i × z_i) / Σ w_i
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>w_i</code> = berat komponen (t), <code>z_i</code> = jarak vertikal komponen dari garis dasar (m), <code>z_gabungan</code> = posisi vertikal gabungan (m).</p>
+<h3 class="subsec"><span class="h3num">3.2</span> KG dan LCG</h3>
+<ul>
+<li><strong>KG (vertical center of gravity):</strong> posisi vertikal titik berat dari garis dasar (keel). KG naik jika berat ditambah tinggi, turun jika ditambah rendah.</li>
+<li><strong>LCG (longitudinal center of gravity):</strong> posisi memanjang titik berat dari acuan (midship atau AP). LCG dibandingkan dengan LCB untuk menentukan arah dan besar trim.</li>
+</ul>
+<p>Semua rumus di modul ini memakai prinsip momen yang sama. Menambah berat, memindah berat, atau membuang berat, semuanya hanya menjumlahkan momen terhadap garis acuan.</p>
+<hr>
+<h2 class="sec">4. Titik Apung B dan Metasentra M</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Titik apung vertikal (KB)</h3>
+<p><strong>KB</strong> adalah posisi vertikal titik apung dari garis dasar. Definisi eksaknya lewat integrasi bentuk lambung; nilai pendekatan diberikan oleh rumus Morrish:</p>
+<figure class="formula"><p class="lead-in"><code>KB ≈ (T/3) × (2,5 − Cb/Cw)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> T = sarat (m), Cb dan Cw = koefisien bentuk (dimensionless), KB dalam meter (m). <strong>Asumsi:</strong> hanya perkiraan; untuk desain profesional, pakai tabel hidrostatik hasil integrasi.</p>
+<p>Untuk kapal contoh: KB = (8/3) × (2,5 − 0,752/0,80) = (8/3) × 1,56 = <strong>4,16 m</strong>.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Metasentra dan jari-jari metasentrik (BM)</h3>
+<p>Saat kapal miring sudut kecil, titik apung B bergeser ke sisi yang tercelup. Garis vertikal melalui B yang baru memotong garis tengah kapal di sebuah titik yang disebut <strong>metasentra M</strong>. Untuk sudut kecil, M boleh dianggap tetap.</p>
+<p>Jarak dari B ke M disebut <strong>jari-jari metasentrik (BM)</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>BM = IT / ∇
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>IT</code> = momen inersia luas bidang garis air terhadap sumbu memanjang (m⁴).
+- <code>∇</code> = volume displacement (m³).
+- <code>BM</code> dalam meter (m). BM tidak bergantung berat; ia murni bentuk bidang garis air.</p>
+<p>Untuk kapal contoh: BM = 60.000 / 14.432 = <strong>4,16 m</strong>.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Tinggi metasentra (KM)</h3>
+<figure class="formula"><pre><code>KM = KB + BM
+</code></pre></figure>
+<p>Untuk kapal contoh: KM = 4,16 + 4,16 = <strong>8,32 m</strong>. KM adalah tinggi metasentra di atas garis dasar. Karena KB dan BM keduanya bergantung sarat, KM juga fungsi sarat dan ditabulasi di lembar hidrostatik.</p>
+<hr>
+<h2 class="sec">5. Tinggi Metasentrik (GM) - Stabilitas Awal</h2>
+<p><strong>GM</strong> adalah jarak dari titik berat G ke metasentra M:</p>
+<figure class="formula"><p class="lead-in"><code>GM = KM − KG = KB + BM − KG
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> semua dalam meter (m).</p>
+<p><strong>Interpretasi tanda GM:</strong></p>
+<ul>
+<li><strong>GM &gt; 0 (G di bawah M):</strong> kapal stabil. Saat miring, momen penegak mengembalikannya ke tegak. Makin besar GM, makin besar stabilitas awal.</li>
+<li><strong>GM = 0 (G tepat di M):</strong> kesetimbangan netral; kapal tetap pada kemiringan yang diberikan.</li>
+<li><strong>GM &lt; 0 (G di atas M):</strong> kapal labil; kapal akan terus miring sampai mencapai posisi stabil baru atau terbalik.</li>
+</ul>
+<p>Untuk kapal contoh: GM = 8,32 − 7,00 = <strong>1,32 m</strong>. Nilai positif, jadi kapal stabil. GM 1,32 m wajar untuk angkutan kargo (kapal penumpang biasanya dijaga lebih kecil agar guncangan tidak kasar, tetapi tidak boleh di bawah ambang keselamatan).</p>
+<p><strong>GM terlalu besar.</strong> GM besar berarti stabilitas awal kuat, tetapi kapal mengayun cepat dan kasar (mastig, tidak nyaman). Karena itu GM bukan "makin besar makin baik"; perancang menargetkan rentang, bukan maksimum.</p>
+<p><strong>Hubungan ke list.</strong> Hydrostatics I memakai <code>tan θ = M_heeling/(Δ·GM)</code>. Sekarang GM bisa dihitung, bukan lagi diberikan. Saat M dihitung pada §4, list baru bisa diperkirakan penuh dari data kapal.</p>
+<blockquote class="quote"><p class="lead-in"><strong>Asumsi GM awal:</strong> <code>GM = KB + BM − KG</code> berlaku untuk sudut kecil (kurang dari sekitar 10 derajat), saat M boleh dianggap tetap. Untuk sudut besar, dipakai kurva GZ (modul Ship Stability).</p></blockquote>
+<h3 class="subsec"><span class="h3num">5.1</span> Derivation: GM dari KB, BM, dan KG</h3>
+<p><strong>Intuisi:</strong> Kapal stabil bila, saat miring sedikit, gaya apung dan gaya berat membentuk pasangan yang menegakkannya kembali. Pasangan itu ada bila titik berat G berada di bawah metasentra M. Jarak G ke M itulah GM.</p>
+<p><strong>Derivation formal:</strong></p>
+<ol>
+<li>Saat kapal miring sudut kecil θ, gaya apung tetap <code>Δ</code> dan bekerja vertikal melalui titik apung baru; garis kerjanya memotong garis tengah di metasentra M.</li>
+<li>Untuk sudut kecil, lengan penegak mendekati linear: <code>GZ ≈ GM × sin θ</code>, sehingga momen penegak <code>RM = Δ × GM × sin θ</code>.</li>
+<li>Tinggi M dari baseline: <code>KM = KB + BM</code>, dengan jari-jari metasentrik melintang <code>BM = IT/∇</code>.</li>
+<li>Karena G dan M keduanya diukur dari baseline yang sama: <code>GM = KM − KG = KB + BM − KG</code>.</li>
+<li>Tanda GM menentukan arah momen: <code>GM &gt; 0</code> memberi <code>GZ &gt; 0</code> di θ kecil (momen menegakkan); <code>GM &lt; 0</code> memberi momen yang justru menambah kemiringan.</li>
+</ol>
+<p><strong>Bukti batas kecil:</strong> kemiringan kurva GZ di titik asal sama dengan GM, karena <code>GZ ≈ GM × sin θ ≈ GM × θ</code> untuk θ dalam radian. Inilah jembatan ke kurva GZ di modul Ship Stability.</p>
+<p><strong>Interpretasi:</strong>
+- GM ditentukan oleh bentuk (KB, BM) dan berat (KG). Bentuk menaikkan GM lewat BM; memuat tinggi (KG naik) menurunkan GM.
+- <code>BM = IT/∇</code> tidak bergantung berat; ia tumbuh cepat dengan lebar garis air karena <code>IT ∝ B³</code>.
+- GM mengukur stabilitas awal saja; ia bukan pengganti kurva GZ.</p>
+<p><strong>Limitasi derivation:</strong>
+- Hanya sah untuk sudut kecil (θ kurang dari sekitar 10 derajat), saat M boleh dianggap tetap.
+- Mengasumsikan trim = 0 dan tanpa permukaan bebas; tangki setengah penuh menambah koreksi FSC (§7.3).
+- KB dari rumus Morrish hanya pendekatan orientasi (§4.1).</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Asumsi &amp; Limitasi Modul Ini</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asumsi</th>
+<th>Valid</th>
+<th>Tidak Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sudut kecil (M tetap)</td>
+<td>Kemiringan θ &lt; sekitar 10 derajat</td>
+<td>Sudut besar (pakai kurva GZ)</td>
+</tr>
+<tr>
+<td>Trim = 0</td>
+<td>Kapal even keel</td>
+<td>Ada trim (B bergeser memanjang)</td>
+</tr>
+<tr>
+<td>Tanpa permukaan bebas</td>
+<td>Semua tangki penuh atau kosong</td>
+<td>Ada tangki setengah penuh (kurangi FSC)</td>
+</tr>
+<tr>
+<td>KB dari Morrish</td>
+<td>Bentuk lambung umum (preliminer)</td>
+<td>Desain final (pakai tabel hidrostatik)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">6. Stabilitas Memanjang (BML, GML)</h2>
+<p>Arah memanjang memakai set konstruksi yang sama, tetapi dengan momen inersia memanjang.</p>
+<figure class="formula"><p class="lead-in"><code>BML = IL / ∇        (jari-jari metasentrik memanjang)
+GML = KB + BML − KG (tinggi metasentrik memanjang)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>IL</code> = momen inersia luas bidang garis air terhadap sumbu melintang (m⁴). BML dan GML dalam meter (m).</p>
+<p>Untuk kapal contoh: BML = 2.160.000 / 14.432 = <strong>149,7 m</strong>; GML = 4,16 + 149,7 − 7,00 = <strong>146,8 m</strong>.</p>
+<p>BML jauh lebih besar dari BM karena kapal jauh lebih panjang dari pada lebarnya (IL tumbuh kubik terhadap L, IT terhadap B). Karena itu GML selalu besar dan kapal sangat stabil dalam arah memanjang. GML dipakai pada Hydrostatics I untuk menghitung MCT1cm:</p>
+<figure class="formula"><pre><code>MCT1cm = (Δ × GML) / (100 × L)
+</code></pre></figure>
+<p>Stabilitas melintang (GM) biasanya jauh lebih kecil dari stabilitas memanjang (GML), itulah sebabnya kapal lebih mudah oleng ke samping daripada menungging ke depan atau belakang.</p>
+<hr>
+<h2 class="sec">7. Pengaruh Beban pada KG dan GM</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Menambah berat</h3>
+<p>Menambah berat <code>w</code> pada ketinggian <code>kg</code> dari garis dasar mengubah KG sesuai prinsip momen:</p>
+<figure class="formula"><pre><code>KG_baru = (Δ × KG_awal + w × kg) / (Δ + w)
+</code></pre></figure>
+<p>Sarat rata-rata naik sebesar <code>w / TPC</code> (dari Hydrostatics I). Karena KG dan ∇ berubah, GM juga berubah: biasanya naik bila berat ditaruh tinggi, turun bila ditaruh rendah.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Memindah berat</h3>
+<p>Memindah berat <code>w</code> secara vertikal sejauh <code>d</code> mengubah KG tanpa mengubah displacement:</p>
+<figure class="formula"><pre><code>KG_baru = KG_awal + (w × d) / Δ
+</code></pre></figure>
+<p>Memindah berat ke atas menaikkan KG (mengurangi GM); ke bawah menurunkan KG (menambah GM). Memindah secara memanjang mengubah LCG (dan trim), tetapi tidak mengubah KG.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Efek permukaan bebas (free surface effect)</h3>
+<p>Cairan yang tidak memenuhi tangki penuh dapat bergerak bebas saat kapal miring. Perpindahan cairan itu memindahkan titik berat cairan ke sisi yang lebih rendah, sehingga titik berat kapal efektif naik. Akibatnya GM berkurang, seolah ada berat tambahan di atas.</p>
+<p>Koreksi permukaan bebas (free surface correction):</p>
+<figure class="formula"><p class="lead-in"><code>FSM = i × ρ_cairan       (free surface moment, t·m)
+FSC = FSM / Δ            (free surface correction, m)
+GM_efektif = GM − FSC
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>i</code> = momen inersia luas permukaan cairan pada tangki terhadap sumbu memanjang tangki (m⁴). Untuk tangki persegi panjang: <code>i = l × b³ / 12</code> (l = panjang tangki, b = lebar tangki).
+- <code>ρ_cairan</code> = massa jenis cairan dalam tangki (t/m³).
+- <code>FSC</code> dalam meter (m).</p>
+<p class="lead-in"><strong>Asumsi:</strong> tangki dianggap persegi panjang dan permukaannya cukup datar (sudut kecil). Tangki dengan sekat membagi (subdivision) memperkecil <code>b</code> secara drastis, dan itu sebabnya tangki selalu diberi sekat: memperkecil FSC.</p>
+<blockquote class="quote"><p><strong>FSC mengurangi GM tanpa memandang apakah kapal miring ke kiri atau ke kanan.</strong> Karena itu tangki ballast yang penuh atau kosong sama sekali (bukan setengah penuh) adalah cara menjaga FSC minimum. Perhitungan FSC dengan semua tangki terisi sebagian adalah tugas uji stabilitas di akhir pembangunan kapal.</p></blockquote>
+<h3 class="subsec"><span class="h3num">7.4</span> Uji kemiringan (inclining experiment)</h3>
+<p>Untuk mengetahui KG kapal sebenarnya, dilakukan uji kemiringan: berat <code>w</code> digeser melintang sejauh <code>d</code>, lalu sudut list <code>θ</code> yang timbul diukur.</p>
+<figure class="formula"><pre><code>GM = (w × d) / (Δ × tan θ)
+KG = KM − GM          (dengan KM dari tabel hidrostatik pada sarat uji)
+</code></pre></figure>
+<p>Uji ini mengungkap KG mesin, baja, dan perlengkapan tetap yang tidak dapat dihitung saja, sehingga kapal punya catatan KG terverifikasi (lightweight survey). Alat ini penting karena seluruh perhitungan stabilitas operasional bertumpu pada KG yang benar.</p>
+<hr>
+<h2 class="sec">8. Contoh Pengerjaan</h2>
+<p>Tiga contoh langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li>Menghitung KB, BM, KM, dan GM kapal contoh dari T, ∇, Cb, Cw, IT, dan KG.</li>
+<li>Menghitung KG baru saat berat ditambahkan tinggi, lalu GM baru dan perubahan sarat.</li>
+<li>Menghitung koreksi permukaan bebas (FSC) dan GM efektif.</li>
+</ol>
+<hr>
+<h2 class="sec">9. Studi Kasus: Mengapa Tangki Harus Bersekat</h2>
+<p>Bayangkan sebuah tangki dasar ganda berukuran panjang 12 m, lebar 10 m, sedang terisi sebagian air laut. Permukaan air di dalamnya bebas bergerak. Untuk tangki ini, i = 12 × 10³/12 = 1.000 m⁴, sehingga FSC sekitar 0,07 m pada kapal contoh. Jumlahnya kecil, tetapi bila ada beberapa tangki lebar sekaligus setengah penuh, FSC-nya bertambah, dan GM bisa turun di bawah ambang aman.</p>
+<p>Cara insinyur menanganinya: memberi sekat melintang pada tangki. Satu sekat membagi lebar 10 m menjadi dua sel 5 m. Karena i tumbuh dengan pangkat tiga lebar (b³), membagi dua lebar menurunkan i tiap sel menjadi seperdelapan dari nilai asal, dan total FSC turun tajam. Inilah alasan aturan pemuatan melarang banyak tangki lebar dalam kondisi setengah penuh secara bersamaan.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Menukar GM melintang dan GML memanjang.</strong>
+- Penyebab: keduanya disingkat "GM".
+- Perbaikan: selalu sebut arahnya. GM melintang (dari BM = IT/∇) mengatur list; GML memanjang (dari BML = IL/∇) mengatur trim.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Lupa bahwa BM bergantung ∇, bukan berat.</strong>
+- Penyebab: menganggap BM milik kapal tetap.
+- Perbaikan: BM = IT/∇. Saat kapal memuat dan ∇ berubah, BM ikut berubah.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Mengabaikan efek permukaan bebas.</strong>
+- Penyebab: GM dihitung dari tangki kosong, lalu dipakai saat ada tangki setengah penuh.
+- Perbaikan: kurangi GM dengan FSC; makin lebar permukaan bebas, makin besar koreksinya.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Menganggap GM besar selalu lebih baik.</strong>
+- Penyebab: GM dikaitkan hanya dengan "aman".
+- Perbaikan: GM besar memberi stabilitas kuat, tetapi guncangan kasar dan beban struktur lebih tinggi. Ada rentang target, bukan maksimum.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Memakai KB dari rumus Morrish untuk desain final.</strong>
+- Penyebab: Morrish dianggap eksak.
+- Perbaikan: Morrish hanya pendekatan orientasi. Untuk hasil akhir, pakai KB dari tabel hidrostatik (integrasi bentuk lambung).</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Menukar KG dan KB.</strong>
+- Penyebab: keduanya posisi titik dari baseline.
+- Perbaikan: KG berasal dari berat (<code>KG = Σw·z/Σw</code>); KB berasal dari bentuk bagian tercelup (integrasi lambung). Keduanya berbeda asal, jangan memakai satu untuk yang lain. Memuat berat tinggi menaikkan KG tetapi tidak mengubah KB.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Menukar GM dan GZ.</strong>
+- Penyebab: keduanya ukuran stabilitas dalam meter.
+- Perbaikan: GM = jarak G ke M, ukuran stabilitas awal (sudut kecil). GZ = lengan penegak pada sudut θ, ukuran stabilitas sudut besar. Hubungan: <code>GZ = KN − KG·sin θ</code>, sedangkan <code>GZ ≈ GM·sin θ</code> hanya dekat θ = 0.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li>Titik berat G (KG) dari prinsip momen: KG = Σ(w·z)/Σw. Titik apung B (KB) dari bentuk lambung.</li>
+<li>Metasentra M: KM = KB + BM, dengan BM = IT/∇ (melintang) dan BML = IL/∇ (memanjang).</li>
+<li>GM = KM − KG = KB + BM − KG. GM &gt; 0 stabil, GM &lt; 0 labil. GM besar berarti oleng kasar.</li>
+<li>Stabilitas memanjang: BML, GML jauh lebih besar dari nilai melintang; GML dipakai pada MCT1cm.</li>
+<li>Menambah berat mengubah KG lewat momen: KG_baru = (Δ·KG + w·kg)/(Δ+w); sarat naik w/TPC.</li>
+<li>Memindah berat mengubah KG bila ke atas/bawah, mengubah LCG (trim) bila memanjang.</li>
+<li>Efek permukaan bebas: FSC = i·ρ/Δ, mengurangi GM. Sekat tangki memperkecil FSC karena i ∝ b³.</li>
+<li>Uji kemiringan menetapkan KG terverifikasi: GM = w·d/(Δ·tan θ), lalu KG = KM − GM.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">13. Core: Pembangkitan Kurva Hidrostatik</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>Satu sarat draft T hanya memberi satu set angka: satu ∇, satu KB, satu KM, dan seterusnya. Namun kapal beroperasi pada sarat yang berubah dari ringan sampai penuh, dan stabilitas harus diketahui pada tiap sarat itu. Cara menjawabnya sederhana: ulangi seluruh proses integrasi untuk banyak draft, susun hasilnya sebagai tabel fungsi sarat, lalu gambar. Grafik inilah yang disebut <strong>kurva hidrostatik</strong> (hydrostatic curves), dan di atas kapal kurva ini dibaca perwira untuk memperkirakan displacement dari sarat yang tertera pada marka draft.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Teori: apa yang dihitung pada tiap sarat</h3>
+<p>Untuk setiap sarat T, tabel offset menjadi bahan mentah. Setiap besaran hidrostatik adalah hasil integrasi numerik (Y1) atas tabel itu:</p>
+<ul>
+<li>Luas bidang garis air <code>A_W</code> dari integrasi lebar pada garis air tersebut.</li>
+<li>Volume displacement <code>∇</code> dari integrasi <code>A_W</code> terhadap sarat.</li>
+<li>Pusat apung <code>KB</code> (vertikal) dan <code>LCB</code>, <code>LCF</code> (memanjang) dari prinsip momen.</li>
+<li>Jari-jari metasentrik <code>BM_T = IT/∇</code> dan <code>BM_L = IL/∇</code>.</li>
+<li>Tinggi metasentrik <code>KM = KB + BM_T</code> (dan <code>GM = KM − KG</code> setelah KG diketahui).</li>
+<li>Besaran operasional <code>TPC</code> dan <code>MCT1cm</code>.</li>
+</ul>
+<p>Dengan menghitung semuanya pada, misalnya, sepuluh sarat dari 2 m sampai 10 m, terbentuk sepuluh baris tabel hidrostatik. Grafiknya digambar dengan sarat T sebagai sumbu tegak (ordinat), sehingga juru mudi membacanya dari sarat ke displacement, bukan sebaliknya.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>A_W    = ∫ y(x) dx  ≈ 2 × ∫ y(x) dx     (integrasi setengah lebar, dua sisi)
+∇      = ∫ A_W(T) dT                     (integrasi terhadap sarat)
+TPC    = ρ × A_W / 100                    (ton per sentimeter sarat)
+MCT1cm = (Δ × GM_L) / (100 × L)
+BM_T   = IT / ∇ ;   KM = KB + BM_T
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Simbol</th>
+<th>Arti</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A_W</code></td>
+<td>luas bidang garis air pada sarat T</td>
+<td>m²</td>
+</tr>
+<tr>
+<td><code>∇</code></td>
+<td>volume displacement pada sarat T</td>
+<td>m³</td>
+</tr>
+<tr>
+<td><code>TPC</code></td>
+<td>ton per centimeter immersion</td>
+<td>t/cm</td>
+</tr>
+<tr>
+<td><code>MCT1cm</code></td>
+<td>momen untuk mengubah trim 1 cm</td>
+<td>t·m/cm</td>
+</tr>
+<tr>
+<td><code>GM_L</code></td>
+<td>tinggi metasentrik memanjang</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>panjang untuk perhitungan momen trim, pakai LBP</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>ρ</code></td>
+<td>massa jenis air</td>
+<td>t/m³</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pembagian dengan 100 pada TPC dan MCT adalah konversi dari meter ke sentimeter. Karena itu TPC selalu berangka "per cm", sedangkan A_W berangka per meter.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Contoh hitung (kapal contoh)</h3>
+<p>Ambil sarat acuan T = 8 m, kapal contoh Hydrostatics I.</p>
+<p><strong>Langkah 1, luas bidang garis air.</strong> Dengan <code>Cw = 0,80</code>:</p>
+<figure class="formula"><pre><code>A_W = Cw × L × B = 0,80 × 120 × 20 = 1.920 m²
+</code></pre></figure>
+<p><strong>Langkah 2, TPC.</strong></p>
+<figure class="formula"><pre><code>TPC = ρ × A_W / 100 = 1,025 × 1.920 / 100 = 19,68 t/cm
+</code></pre></figure>
+<p>Artinya menambah 19,68 ton muatan menaikkan sarat rata-rata 1 cm (selama bentuk garis air tidak berubah banyak).</p>
+<p><strong>Langkah 3, MCT1cm.</strong> Dari §6, <code>GM_L = 146,8 m</code>:</p>
+<figure class="formula"><pre><code>MCT1cm = (Δ × GM_L) / (100 × L) = (14.792,8 × 146,8) / (100 × 120)
+       = 2.171.583,1 / 12.000
+       = 180,97 t·m/cm
+</code></pre></figure>
+<p>Artinya satu momen sebesar 180,97 t·m mengubah trim kapal 1 cm.</p>
+<p><strong>Langkah 4, mengulang untuk sarat lain.</strong> Bila A_W berubah dari 1.820 m² pada T = 7 m menjadi 1.920 m² pada T = 8 m, maka TPC naik dari 18,66 menjadi 19,68 t/cm. Perubahan inilah yang tampak sebagai kemiringan kurva TPC pada grafik: kurva hidrostatik bukan garis lurus, melainkan fungsi melengkung yang harus dibaca dari tabel, bukan dari satu titik.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai LOA sebagai L pada MCT1cm.</strong> Momen trim memakai panjang yang memberi jari-jari metasentrik memanjang, yaitu LBP. Memakai LOA melebihkan panjang dan mengecilkan MCT.</li>
+<li><strong>Lupa konversi cm pada TPC/MCT.</strong> Hasil A_W dalam m² langsung dipakai tanpa dibagi 100 menghasilkan angka seratus kali lipat, satuan t/m bukan t/cm.</li>
+<li><strong>Menginterpolasi tabel offset mentah tanpa menghaluskan.</strong> Titik offset hasil penggambaran sering bergerigi; mengintegrasikan langsung menyebarkan galat ke seluruh kurva.</li>
+<li><strong>Menggambar kurva dari dua titik.</strong> Kurva hidrostatik melengkung; menarik garis lurus dari sarat ringan ke sarat penuh menyalahi bentuk lambung di antaranya.</li>
+<li><strong>Mencampur air tawar dan air laut.</strong> ρ berubah dari 1,000 ke 1,025 t/m³, dan TPC mengikuti. Tabel dan kurva harus menyebut ρ acuannya.</li>
+<li><strong>Membaca kurva tanpa mencocokkan KG.</strong> KM bisa langsung diplot, tetapi GM hanya berlaku untuk KG pada kondisi bongkar muat tertentu. GM bukan besaran kurva, melainkan KM dikurangi KG saat itu.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">13.6</span> Limitasi</h3>
+<ul>
+<li>Kurva dibangun untuk kondisi <strong>even keel</strong> (tanpa trim). Untuk kapal yang sudah menongging, sarat ujung depan dan belakang berbeda dan pembacaan harus dikoreksi (mean of means).</li>
+<li><code>IT</code> dan <code>IL</code> di modul ini dipakai konstan dari satu sarat acuan. Pada kapal nyata keduanya berubah terhadap sarat karena bentuk garis air berubah; kurva yang benar mengambil IT, IL per sarat dari integrasi garis air masing-masing.</li>
+<li>Integrasi numerik membawa galat pembulatan yang dibahas pada Y1; jumlah stasiun dan jarak ordinat menentukan ketelitian seluruh kurva.</li>
+<li>Kurva hidrostatik adalah perhitungan <strong>statis</strong>. Efek permukaan bebas, trim, dan list operasional diperhitungkan terpisah.</li>
+<li>Angka di modul ini memakai <code>Cw</code>, <code>IT</code>, dan <code>IL</code> berlabel "diasumsikan", sehingga nilainya adalah nilai contoh, bukan nilai kapal nyata. Untuk kapal sesungguhnya kurva dihasilkan oleh perangkat lunak hidrostatik (NAPA, Maxsurf, GHS) dari tabel offset penuh.</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (LBP 120 m, B 20 m, T 8 m, ∇ 14.432 m³, KG 7,00 m) sama dengan Hydrostatics I. Nilai Cw, IT, dan IL diberi label "diasumsikan" dan dipakai konsisten. Kapal ini bukan spesifikasi kapal nyata.</em></p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva GZ & TPC <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<line x1="136.66666666666669" y1="280" x2="136.66666666666669" y2="225.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="203.33333333333334" y1="280" x2="203.33333333333334" y2="172.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="270.0" y1="280" x2="270.0" y2="127.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="336.6666666666667" y1="280" x2="336.6666666666667" y2="95.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="403.33333333333337" y1="280" x2="403.33333333333337" y2="77.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="470.0" y1="280" x2="470.0" y2="72.49999999999997" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/><line x1="570.0" y1="280" x2="570.0" y2="82.5" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="2,2"/>
+    <rect x="430" y="20" width="250" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="440" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="440" y="62" fill="#0b2a4a" font-size="16" font-family="'Calibri Light','Calibri','Segoe UI',cursive">TPC = A_wp × ρ / 100</text>
+    <text x="440" y="85" fill="#1673b8" font-size="13">= 1,968 × 1,025 / 100</text>
+    <text x="440" y="95" fill="#1673b8" font-size="13">≈ 1,920 t/cm</text>
+    
+    <polyline points="70.0,280.0 136.66666666666669,225.0 203.33333333333334,172.5 270.0,127.5 336.6666666666667,95.0 403.33333333333337,77.5 470.0,72.49999999999997 570.0,82.5 670.0,280.0" fill="none" stroke="#f08a24" stroke-width="3"/>
+    <text x="70.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">0°</text><text x="136.66666666666669" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">10°</text><text x="203.33333333333334" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">20°</text><text x="270.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">30°</text><text x="336.6666666666667" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">40°</text><text x="403.33333333333337" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">50°</text><text x="470.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">60°</text><text x="570.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">75°</text><text x="670.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="11">90°</text><text x="62" y="284.0" text-anchor="end" fill="#1673b8" font-size="10">0.0</text><text x="62" y="234.0" text-anchor="end" fill="#1673b8" font-size="10">2.0</text><text x="62" y="184.0" text-anchor="end" fill="#1673b8" font-size="10">4.0</text><text x="62" y="134.0" text-anchor="end" fill="#1673b8" font-size="10">6.0</text><text x="62" y="84.0" text-anchor="end" fill="#1673b8" font-size="10">8.0</text>
+    <text x="ox + 300" y="30" text-anchor="middle" fill="#0b2a4a" font-size="13" font-weight="bold">Kurva GZ vs Sudut Miring (θ)</text>
+    <text x="35" y="150" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,35,150)">KN (m)</text>
+    <text x="520" y="310" text-anchor="middle" fill="#0b2a4a" font-size="12">Sudut miring θ</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

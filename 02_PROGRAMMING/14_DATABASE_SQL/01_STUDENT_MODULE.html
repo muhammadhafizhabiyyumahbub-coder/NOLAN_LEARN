@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DATABASE & SQL</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 14</p>
+<h1>DATABASE & SQL</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 14 &middot; DATABASE & SQL</span><span>PRG-14</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>DATABASE &amp; SQL</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Data kapal tidak cukup disimpan di satu spreadsheet. Pemilik, kapal, dan voyage saling berhubungan. Jika informasi pemilik disalin di setiap baris kapal, perubahan alamat pemilik harus diperbarui di banyak tempat. Satu baris terlewat, data menjadi tidak konsisten.</p>
+<p>Database relasional menyimpan data dalam tabel yang dihubungkan oleh kunci. SQL dipakai untuk bertanya, menggabungkan, dan merangkum. PostgreSQL adalah salah satu database relasional open source yang kuat dan banyak dipakai di industri.</p>
+<p>Analogi: tabel <code>owners</code> adalah buku alamat, tabel <code>ships</code> adalah daftar armada. Kunci <code>owner_id</code> menghubungkan kapal ke pemiliknya. <code>JOIN</code> membaca kedua buku dan mencocokkan halaman yang tepat.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basis data</td>
+<td>Database</td>
+<td>Kumpulan data terorganisasi.</td>
+</tr>
+<tr>
+<td>Tabel</td>
+<td>Table</td>
+<td>Kumpulan baris dengan kolom tetap.</td>
+</tr>
+<tr>
+<td>Baris</td>
+<td>Row / record</td>
+<td>Satu entri data.</td>
+</tr>
+<tr>
+<td>Kolom</td>
+<td>Column / field</td>
+<td>Atribut pada tabel.</td>
+</tr>
+<tr>
+<td>Kunci utama</td>
+<td>Primary key</td>
+<td>Kolom unik penanda baris.</td>
+</tr>
+<tr>
+<td>Kunci asing</td>
+<td>Foreign key</td>
+<td>Kolom yang merujuk kunci utama tabel lain.</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Structured Query Language</td>
+<td>Bahasa query relasional.</td>
+</tr>
+<tr>
+<td><code>SELECT</code></td>
+<td>Select</td>
+<td>Mengambil kolom dan baris.</td>
+</tr>
+<tr>
+<td><code>WHERE</code></td>
+<td>Where</td>
+<td>Menyaring baris.</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code></td>
+<td>Order by</td>
+<td>Mengurutkan hasil.</td>
+</tr>
+<tr>
+<td><code>LIMIT</code></td>
+<td>Limit</td>
+<td>Membatasi jumlah baris.</td>
+</tr>
+<tr>
+<td><code>JOIN</code></td>
+<td>Join</td>
+<td>Menggabungkan tabel berdasarkan relasi.</td>
+</tr>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Inner join</td>
+<td>Hanya baris yang cocok di kedua tabel.</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN</code></td>
+<td>Left join</td>
+<td>Semua baris kiri, cocok atau tidak.</td>
+</tr>
+<tr>
+<td><code>GROUP BY</code></td>
+<td>Group by</td>
+<td>Mengelompokkan baris untuk agregat.</td>
+</tr>
+<tr>
+<td><code>HAVING</code></td>
+<td>Having</td>
+<td>Menyaring hasil agregat.</td>
+</tr>
+<tr>
+<td>Agregat</td>
+<td>Aggregate</td>
+<td><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</td>
+</tr>
+<tr>
+<td>Subquery</td>
+<td>Subquery</td>
+<td>Query di dalam query.</td>
+</tr>
+<tr>
+<td>Normalisasi</td>
+<td>Normalization</td>
+<td>Penguraian tabel untuk mengurangi duplikasi.</td>
+</tr>
+<tr>
+<td>1NF</td>
+<td>First normal form</td>
+<td>Nilai atomik, tanpa grup berulang.</td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>Second normal form</td>
+<td>Bebas ketergantungan parsial.</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>Third normal form</td>
+<td>Bebas ketergantungan transitif.</td>
+</tr>
+<tr>
+<td>Anomali update</td>
+<td>Update anomaly</td>
+<td>Perubahan harus diulang di banyak baris.</td>
+</tr>
+<tr>
+<td>Anomali insert</td>
+<td>Insert anomaly</td>
+<td>Tidak bisa menambah data tanpa data lain.</td>
+</tr>
+<tr>
+<td>Anomali delete</td>
+<td>Delete anomaly</td>
+<td>Menghapus data ikut menghapus data lain.</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Index</td>
+<td>Struktur bantu mempercepat pencarian.</td>
+</tr>
+<tr>
+<td>B-tree</td>
+<td>B-tree</td>
+<td>Jenis index default PostgreSQL.</td>
+</tr>
+<tr>
+<td><code>EXPLAIN</code></td>
+<td>Explain plan</td>
+<td>Rencana eksekusi query.</td>
+</tr>
+<tr>
+<td>Seq scan</td>
+<td>Sequential scan</td>
+<td>Membaca seluruh tabel.</td>
+</tr>
+<tr>
+<td>Index scan</td>
+<td>Index scan</td>
+<td>Membaca lewat index.</td>
+</tr>
+<tr>
+<td>Transaction</td>
+<td>Transaction</td>
+<td>Rangkaian operasi sebagai satu unit.</td>
+</tr>
+<tr>
+<td><code>BEGIN</code></td>
+<td>Begin</td>
+<td>Memulai transaction.</td>
+</tr>
+<tr>
+<td><code>COMMIT</code></td>
+<td>Commit</td>
+<td>Menyimpan perubahan.</td>
+</tr>
+<tr>
+<td><code>ROLLBACK</code></td>
+<td>Rollback</td>
+<td>Membatalkan perubahan.</td>
+</tr>
+<tr>
+<td>ACID</td>
+<td>Atomicity, consistency, isolation, durability</td>
+<td>Sifat transaction.</td>
+</tr>
+<tr>
+<td>Isolasi</td>
+<td>Isolation</td>
+<td>Pemisahan transaction yang berjalan bersamaan.</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>Constraint</td>
+<td>Aturan pada kolom, misalnya <code>NOT NULL</code>.</td>
+</tr>
+<tr>
+<td><code>SERIAL</code></td>
+<td>Serial</td>
+<td>Tipe auto-increment lama PostgreSQL.</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Identity column</td>
+<td>Cara modern membuat kolom auto-increment.</td>
+</tr>
+<tr>
+<td><code>RETURNING</code></td>
+<td>Returning</td>
+<td>Mengembalikan nilai setelah insert atau update.</td>
+</tr>
+<tr>
+<td><code>ON CONFLICT</code></td>
+<td>Upsert</td>
+<td>Menangani konflik kunci unik.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. SELECT Dasar</h2>
+<figure class="formula formula--data"><pre><code>SELECT ship_name, ship_type, dwt_t
+FROM ships
+WHERE dwt_t &gt; 40000
+ORDER BY dwt_t DESC
+LIMIT 5;
+</code></pre></figure>
+<p>Urutan logis: <code>FROM</code>, <code>WHERE</code>, <code>SELECT</code>, <code>ORDER BY</code>, <code>LIMIT</code>. <code>SELECT</code> menentukan kolom, <code>WHERE</code> menyaring baris sebelum dikelompokkan, <code>ORDER BY</code> mengurutkan hasil akhir.</p>
+<p>Operator umum:</p>
+<figure class="formula formula--data"><pre><code>WHERE dwt_t BETWEEN 20000 AND 40000
+WHERE ship_type IN ('Tanker', 'Bulk Carrier')
+WHERE ship_name ILIKE '%star%'
+WHERE draft_m &gt; 10 AND loa_m &lt; 200
+</code></pre></figure>
+<p><code>ILIKE</code> adalah <code>LIKE</code> yang tidak membedakan huruf besar-kecil, khas PostgreSQL.</p>
+<h2 class="sec">4. JOIN</h2>
+<p>Tabel <code>ships</code> menyimpan <code>owner_id</code>, bukan nama pemilik. Untuk menampilkan nama pemilik, gabungkan dengan <code>owners</code>.</p>
+<figure class="formula formula--data"><pre><code>SELECT s.ship_name, o.owner_name, o.country, s.dwt_t
+FROM ships s
+JOIN owners o ON o.owner_id = s.owner_id
+WHERE o.country = 'Netherlands'
+ORDER BY s.dwt_t DESC;
+</code></pre></figure>
+<p><code>JOIN</code> tanpa kata <code>INNER</code> sama dengan <code>INNER JOIN</code>: hanya baris yang punya pasangan di kedua tabel. <code>LEFT JOIN</code> mempertahankan semua baris kiri, dan kolom kanan menjadi <code>NULL</code> bila tidak ada pasangan.</p>
+<figure class="formula formula--data"><pre><code>SELECT o.owner_name, COUNT(s.ship_id) AS ships
+FROM owners o
+LEFT JOIN ships s ON s.owner_id = o.owner_id
+GROUP BY o.owner_name
+ORDER BY ships DESC;
+</code></pre></figure>
+<p><code>LEFT JOIN</code> berguna untuk mencari pemilik yang belum punya kapal. <code>COUNT(s.ship_id)</code> menghasilkan 0 untuk pemilik tanpa kapal; <code>COUNT(*)</code> akan menghasilkan 1 karena baris <code>NULL</code> tetap dihitung.</p>
+<h2 class="sec">5. GROUP BY dan HAVING</h2>
+<figure class="formula formula--data"><pre><code>SELECT o.country, COUNT(*) AS ships, ROUND(AVG(s.dwt_t)) AS avg_dwt
+FROM ships s
+JOIN owners o ON o.owner_id = s.owner_id
+GROUP BY o.country
+HAVING COUNT(*) &gt;= 3
+ORDER BY ships DESC, o.country;
+</code></pre></figure>
+<p>Hasil terverifikasi:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>country</th>
+<th>ships</th>
+<th>avg_dwt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denmark</td>
+<td>7</td>
+<td>32926</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>6</td>
+<td>26848</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>6</td>
+<td>29484</td>
+</tr>
+<tr>
+<td>United Arab Emirates</td>
+<td>6</td>
+<td>41144</td>
+</tr>
+<tr>
+<td>Chile</td>
+<td>5</td>
+<td>36748</td>
+</tr>
+<tr>
+<td>Egypt</td>
+<td>5</td>
+<td>31919</td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>5</td>
+<td>24191</td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>4</td>
+<td>42191</td>
+</tr>
+<tr>
+<td>Norway</td>
+<td>4</td>
+<td>20367</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan penting:</p>
+<ul>
+<li>Setiap kolom di <code>SELECT</code> yang bukan agregat harus ada di <code>GROUP BY</code>.</li>
+<li><code>WHERE</code> menyaring baris sebelum agregasi; <code>HAVING</code> menyaring setelah agregasi.</li>
+<li><code>COUNT(*)</code> menghitung baris; <code>COUNT(kolom)</code> tidak menghitung <code>NULL</code>.</li>
+</ul>
+<h2 class="sec">6. Subquery</h2>
+<p>Subquery mengambil nilai yang dipakai query luar.</p>
+<figure class="formula formula--data"><pre><code>SELECT ship_name, dwt_t
+FROM ships
+WHERE dwt_t &gt; (SELECT AVG(dwt_t) FROM ships)
+ORDER BY dwt_t DESC
+LIMIT 5;
+</code></pre></figure>
+<p>Hasil terverifikasi:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ship_name</th>
+<th>dwt_t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MV Tank Pioneer 07</td>
+<td>59486</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 41</td>
+<td>55441</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 08</td>
+<td>54529</td>
+</tr>
+<tr>
+<td>MV Bulk Star 12</td>
+<td>53556</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 44</td>
+<td>53408</td>
+</tr>
+</tbody>
+</table></div>
+<p>Subquery juga bisa dipakai di <code>FROM</code> sebagai tabel turunan, atau dengan <code>EXISTS</code> untuk menguji keberadaan baris.</p>
+<h2 class="sec">7. Normalisasi</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Tabel belum ternormalisasi</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>shipment_id</th>
+<th>ship_name</th>
+<th>ship_type</th>
+<th>owner_name</th>
+<th>owner_country</th>
+<th>port</th>
+<th>cargo_t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MV Bulk Star 01</td>
+<td>Bulk Carrier</td>
+<td>North Sea Shipping</td>
+<td>Netherlands</td>
+<td>Rotterdam</td>
+<td>40000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MV Bulk Star 01</td>
+<td>Bulk Carrier</td>
+<td>North Sea Shipping</td>
+<td>Netherlands</td>
+<td>Hamburg</td>
+<td>38000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MV Box Runner 02</td>
+<td>Container</td>
+<td>Pacific Bulk</td>
+<td>Singapore</td>
+<td>Shanghai</td>
+<td>25000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Masalah:</p>
+<ul>
+<li><code>owner_country</code> diulang di setiap baris. Jika alamat berubah, banyak baris harus diperbarui (update anomaly).</li>
+<li>Tidak bisa menambah pemilik baru tanpa menambah shipment (insert anomaly).</li>
+<li>Menghapus shipment terakhir bisa menghilangkan informasi pemilik (delete anomaly).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">7.2</span> 1NF</h3>
+<p>1NF: setiap sel berisi nilai atomik, tidak ada grup berulang. Tabel di atas sudah atomik, tetapi masih menyimpan data berulang.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> 2NF</h3>
+<p>2NF: semua kolom bukan kunci bergantung penuh pada seluruh kunci utama. Jika kunci utama adalah <code>(shipment_id, port)</code>, maka <code>ship_name</code> hanya bergantung pada <code>shipment_id</code>, sehingga terjadi ketergantungan parsial.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> 3NF</h3>
+<p>3NF: tidak ada ketergantungan transitif. <code>owner_country</code> bergantung pada <code>owner_name</code>, yang bergantung pada <code>owner_id</code>. Jadi <code>owner_country</code> transitif terhadap kunci shipment.</p>
+<h3 class="subsec"><span class="h3num">7.5</span> Hasil dekomposisi</h3>
+<figure class="formula formula--data"><pre><code>CREATE TABLE owners (
+    owner_id   INTEGER PRIMARY KEY,
+    owner_name TEXT NOT NULL UNIQUE,
+    country    TEXT NOT NULL
+);
+
+CREATE TABLE ships (
+    ship_id   INTEGER PRIMARY KEY,
+    ship_name TEXT NOT NULL UNIQUE,
+    owner_id  INTEGER NOT NULL REFERENCES owners(owner_id),
+    ship_type TEXT NOT NULL
+);
+
+CREATE TABLE shipments (
+    shipment_id INTEGER PRIMARY KEY,
+    ship_id     INTEGER NOT NULL REFERENCES ships(ship_id),
+    port        TEXT NOT NULL,
+    cargo_t     INTEGER NOT NULL
+);
+</code></pre></figure>
+<p>Setiap fakta disimpan sekali. Perubahan alamat pemilik cukup satu baris. Konsistensi dijaga oleh foreign key.</p>
+<h2 class="sec">8. Index</h2>
+<p>Index mempercepat pencarian dengan biaya memori dan waktu tulis.</p>
+<figure class="formula"><pre><code>CREATE INDEX idx_ships_owner ON ships(owner_id);
+CREATE INDEX idx_ships_type_dwt ON ships(ship_type, dwt_t);
+</code></pre></figure>
+<p>Urutan kolom pada index komposit penting. Index <code>(ship_type, dwt_t)</code> membantu query yang memfilter <code>ship_type</code> lalu mengurutkan <code>dwt_t</code>, tetapi tidak membantu query yang hanya memfilter <code>dwt_t</code>.</p>
+<figure class="formula"><pre><code>EXPLAIN ANALYZE
+SELECT * FROM ships WHERE owner_id = 3;
+</code></pre></figure>
+<p>Pada tabel 50 baris, PostgreSQL mungkin tetap memilih <code>Seq Scan</code> karena membaca seluruh tabel lebih murah daripada membuka index. Index baru terasa pada tabel besar. Karena itu rencana harus dibaca pada data yang mewakili produksi, bukan pada tabel contoh kecil.</p>
+<h2 class="sec">9. Transaction dan ACID</h2>
+<p>Transaction mengelompokkan beberapa operasi menjadi satu unit.</p>
+<figure class="formula formula--data"><pre><code>BEGIN;
+UPDATE ships SET dwt_t = dwt_t + 100 WHERE ship_id = 1;
+UPDATE ships SET dwt_t = dwt_t - 100 WHERE ship_id = 2;
+COMMIT;
+</code></pre></figure>
+<p>Jika salah satu gagal, <code>ROLLBACK</code> membatalkan semuanya.</p>
+<p>ACID:</p>
+<ul>
+<li>Atomicity: semua operasi berhasil atau tidak sama sekali.</li>
+<li>Consistency: data berpindah dari satu keadaan sah ke keadaan sah lain.</li>
+<li>Isolation: transaction yang berjalan bersamaan tidak saling mengganggu.</li>
+<li>Durability: perubahan yang sudah commit bertahan meski server mati.</li>
+</ul>
+<p>Contoh rollback terverifikasi: nilai <code>100</code> diubah menjadi <code>200</code>, lalu <code>ROLLBACK</code>, nilai kembali <code>100</code>. Setelah <code>UPDATE</code> dan <code>COMMIT</code>, nilai menjadi <code>200</code>.</p>
+<h2 class="sec">10. Contoh Query Data Kapal</h2>
+<h3 class="subsec"><span class="h3num">10.1</span> Lima kapal dengan DWT terbesar</h3>
+<figure class="formula formula--data"><pre><code>SELECT s.ship_name, o.owner_name, s.ship_type, s.dwt_t
+FROM ships s
+JOIN owners o ON o.owner_id = s.owner_id
+ORDER BY s.dwt_t DESC
+LIMIT 5;
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ship_name</th>
+<th>owner_name</th>
+<th>ship_type</th>
+<th>dwt_t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MV Tank Pioneer 07</td>
+<td>Gulf Carriers</td>
+<td>Tanker</td>
+<td>59486</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 41</td>
+<td>North Sea Shipping</td>
+<td>Tanker</td>
+<td>55441</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 08</td>
+<td>Baltic Fleet</td>
+<td>Tanker</td>
+<td>54529</td>
+</tr>
+<tr>
+<td>MV Bulk Star 12</td>
+<td>Gulf Carriers</td>
+<td>Bulk Carrier</td>
+<td>53556</td>
+</tr>
+<tr>
+<td>MV Tank Pioneer 44</td>
+<td>Gulf Carriers</td>
+<td>Tanker</td>
+<td>53408</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">10.2</span> Ringkasan per tipe</h3>
+<figure class="formula formula--data"><pre><code>SELECT ship_type, COUNT(*) AS ships, ROUND(AVG(dwt_t)) AS avg_dwt,
+       MIN(dwt_t) AS min_dwt, MAX(dwt_t) AS max_dwt
+FROM ships
+GROUP BY ship_type
+ORDER BY avg_dwt DESC;
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ship_type</th>
+<th>ships</th>
+<th>avg_dwt</th>
+<th>min_dwt</th>
+<th>max_dwt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tanker</td>
+<td>10</td>
+<td>51666</td>
+<td>46085</td>
+<td>59486</td>
+</tr>
+<tr>
+<td>Bulk Carrier</td>
+<td>12</td>
+<td>42986</td>
+<td>36320</td>
+<td>53556</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>10</td>
+<td>32624</td>
+<td>21702</td>
+<td>41978</td>
+</tr>
+<tr>
+<td>Ro-Ro</td>
+<td>9</td>
+<td>15156</td>
+<td>11321</td>
+<td>21209</td>
+</tr>
+<tr>
+<td>General Cargo</td>
+<td>9</td>
+<td>12110</td>
+<td>9174</td>
+<td>14962</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">10.3</span> Voyage per negara</h3>
+<figure class="formula formula--data"><pre><code>SELECT o.country, COUNT(DISTINCT v.voyage_id) AS voyages,
+       SUM(v.cargo_t) AS total_cargo
+FROM voyages v
+JOIN ships s ON s.ship_id = v.ship_id
+JOIN owners o ON o.owner_id = s.owner_id
+GROUP BY o.country
+ORDER BY voyages DESC, o.country
+LIMIT 5;
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>country</th>
+<th>voyages</th>
+<th>total_cargo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denmark</td>
+<td>14</td>
+<td>321009</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>12</td>
+<td>219759</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>12</td>
+<td>229308</td>
+</tr>
+<tr>
+<td>United Arab Emirates</td>
+<td>12</td>
+<td>346047</td>
+</tr>
+<tr>
+<td>Chile</td>
+<td>10</td>
+<td>260149</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">11. Kesalahan Umum</h2>
+<ul>
+<li>
+<p>Kesalahan: memakai <code>SELECT *</code> di kode produksi.
+  Penyebab: nyaman, tetapi mengambil kolom yang tidak perlu.
+  Perbaikan: sebut kolom yang dipakai.</p>
+</li>
+<li>
+<p>Kesalahan: lupa <code>GROUP BY</code> untuk kolom non-agregat.
+  Penyebab: query berjalan di MySQL lama, tetapi gagal di PostgreSQL.
+  Perbaikan: masukkan semua kolom non-agregat ke <code>GROUP BY</code>.</p>
+</li>
+<li>
+<p>Kesalahan: menyaring agregat dengan <code>WHERE</code>.
+  Penyebab: mengira <code>WHERE</code> bisa memakai <code>COUNT</code>.
+  Perbaikan: pakai <code>HAVING</code>.</p>
+</li>
+<li>
+<p>Kesalahan: menyimpan data berulang tanpa normalisasi.
+  Penyebab: malas membuat tabel relasi.
+  Perbaikan: pisahkan entitas dan pakai foreign key.</p>
+</li>
+<li>
+<p>Kesalahan: menganggap index selalu mempercepat.
+  Penyebab: index menambah biaya tulis dan memori.
+  Perbaikan: ukur dengan <code>EXPLAIN ANALYZE</code> pada data wakil.</p>
+</li>
+<li>
+<p>Kesalahan: tidak memakai transaction untuk operasi berpasangan.
+  Penyebab: dua update dianggap terpisah.
+  Perbaikan: bungkus dengan <code>BEGIN</code> dan <code>COMMIT</code>.</p>
+</li>
+<li>
+<p>Kesalahan: menyimpan password di kode.
+  Penyebab: kenyamanan pengembangan.
+  Perbaikan: pakai variabel lingkungan atau secret manager.</p>
+</li>
+</ul>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li>Tabel dihubungkan oleh primary key dan foreign key.</li>
+<li><code>SELECT</code> mengambil, <code>WHERE</code> menyaring, <code>ORDER BY</code> mengurutkan.</li>
+<li><code>JOIN</code> menggabungkan tabel; <code>LEFT JOIN</code> mempertahankan baris tanpa pasangan.</li>
+<li><code>GROUP BY</code> dan <code>HAVING</code> meringkas data.</li>
+<li>Normalisasi mengurangi duplikasi dan anomali.</li>
+<li>Index mempercepat baca dengan biaya tulis.</li>
+<li>Transaction menjaga atomisitas; ACID menjelaskan jaminannya.</li>
+<li>PostgreSQL menyediakan <code>RETURNING</code>, <code>ON CONFLICT</code>, <code>ILIKE</code>, dan <code>EXPLAIN ANALYZE</code>.</li>
+</ul>
+<h2 class="sec">13. Latihan</h2>
+<h2 class="sec">Lihat <code>04_PRACTICE_QUESTIONS.md</code>. Kunci ada di <code>05_ANSWER_KEY.md</code>.</h2>
+<h2 class="sec">§9. Database Migrations (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">9.1</span> Intuisi</h3>
+<p>Schema database berubah seiring waktu (tambah kolom, ubah type, hapus tabel). <strong>Migrations</strong> = cara versioning perubahan schema, seperti Git untuk database.</p>
+<h3 class="subsec"><span class="h3num">9.2</span> Konsep</h3>
+<ul>
+<li><strong>Up migration</strong>: apply perubahan (tambah kolom, buat index)</li>
+<li><strong>Down migration</strong>: rollback (hapus kolom, hapus index)</li>
+<li><strong>Version number</strong>: urutan perubahan (001, 002, ...)</li>
+</ul>
+<figure class="formula formula--data"><pre><code>001_create_ships.sql      (CREATE TABLE ships)
+002_add_column_dwt.sql    (ALTER TABLE ships ADD dwt FLOAT)
+003_create_voyages.sql    (CREATE TABLE voyages)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">9.3</span> ALTER TABLE (PostgreSQL)</h3>
+<figure class="formula formula--data"><pre><code>-- Tambah kolom
+ALTER TABLE ships ADD COLUMN dwt FLOAT;
+-- Ubah type
+ALTER TABLE ships ALTER COLUMN dwt TYPE DOUBLE PRECISION;
+-- Hapus kolom
+ALTER TABLE ships DROP COLUMN dwt;
+-- Tambah index
+CREATE INDEX idx_ships_type ON ships(type);
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">9.4</span> Alembic (Concept)</h3>
+<figure class="formula formula--data"><pre><code># alembic/versions/002_add_dwt.py
+def upgrade():
+    op.add_column('ships', sa.Column('dwt', sa.Float(), nullable=True))
+
+def downgrade():
+    op.drop_column('ships', 'dwt')
+</code></pre></figure>
+<p>Jalankan: <code>alembic upgrade head</code> (apply semua), <code>alembic downgrade -1</code> (rollback 1)</p>
+<h3 class="subsec"><span class="h3num">9.5</span> Best Practices</h3>
+<ol>
+<li><strong>Sudah pernah apply?</strong> Jangan re-apply. Alembic track version di tabel <code>alembic_version</code></li>
+<li><strong>Data loss?</strong> Down migration tidak bisa kembalikan data yang dihapus</li>
+<li><strong>Proses tanpa downtime?</strong> Tambah kolom nullable dulu, populate, lalu tambah constraint</li>
+<li><strong>Test di staging</strong> sebelum apply di production</li>
+</ol>
+<h3 class="subsec"><span class="h3num">9.6</span> Common Mistakes</h3>
+<ol>
+<li><strong>Tanpa migration</strong> → schema berubah manual di production, tidak reproducible</li>
+<li><strong>Down migration salah</strong> → tidak bisa rollback</li>
+<li><strong>Tambah constraint ke kolom ada data</strong> → gagal (data tidak valid)</li>
+<li><strong>Lupa index</strong> → query lambat setelah data bertambah</li>
+</ol>
+<hr>
+<h2 class="sec">§10. Transaction dan ACID (Lanjutan)</h2>
+<h3 class="subsec"><span class="h3num">10.1</span> Intuisi</h3>
+<p>Transaction adalah bungkus "semua atau tidak sama sekali". Bila satu langkah gagal di tengah, seluruh belokan dibatalkan. Tanpa itu, pemindahan muatan bisa membuat muatan hilang dari satu kompartemen tanpa pernah masuk ke kompartemen lain.</p>
+<p>Analogi: transaction adalah satu lembar berita acara. Selama belum ditandatangani (<code>COMMIT</code>), coretan bisa dibatalkan dan dianggap tidak pernah terjadi.</p>
+<h3 class="subsec"><span class="h3num">10.2</span> Empat sifat ACID</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sifat</th>
+<th>Arti</th>
+<th>Dilanggar berarti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong></td>
+<td>semua langkah atau tidak satu pun</td>
+<td>muatan hilang di tengah</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>constraint tetap benar setelah commit</td>
+<td>total muatan tidak cocok dengan kompartemen</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>transaksi bersamaan tidak saling merusak</td>
+<td>dua petugas menulis angka yang sama</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>commit bertahan meski server mati</td>
+<td>data hilang setelah listrik putus</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">10.3</span> BEGIN / COMMIT / ROLLBACK</h3>
+<figure class="formula formula--data"><pre><code>BEGIN;
+
+UPDATE compartments SET cargo_t = cargo_t - 250 WHERE id = 'C1';
+UPDATE compartments SET cargo_t = cargo_t + 250 WHERE id = 'C2';
+
+-- constraint: cargo_t &gt;= 0 dan total = kapasitas
+COMMIT;
+</code></pre></figure>
+<p>Bila <code>UPDATE</code> kedua gagal, jalankan:</p>
+<figure class="formula"><pre><code>ROLLBACK;
+</code></pre></figure>
+<p><code>cargo_t</code> di <code>C1</code> kembali seperti sebelum <code>BEGIN</code>.</p>
+<p>Pola aman di aplikasi:</p>
+<figure class="formula formula--data"><pre><code>import psycopg
+
+def transfer(conn, src: str, dst: str, amount_t: float) -&gt; None:
+    if amount_t &lt;= 0:
+        raise ValueError(&quot;Jumlah harus lebih dari nol&quot;)
+    with conn:                      # commit bila tidak ada exception, rollback bila ada
+        with conn.cursor() as cur:
+            cur.execute(
+                &quot;UPDATE compartments SET cargo_t = cargo_t - %s &quot;
+                &quot;WHERE id = %s AND cargo_t &gt;= %s RETURNING cargo_t&quot;,
+                (amount_t, src, amount_t),
+            )
+            if cur.fetchone() is None:
+                raise ValueError(f&quot;Muatan di {src} tidak cukup&quot;)
+            cur.execute(
+                &quot;UPDATE compartments SET cargo_t = cargo_t + %s WHERE id = %s&quot;,
+                (amount_t, dst),
+            )
+</code></pre></figure>
+<p><code>with conn</code> melakukan commit saat blok selesai tanpa galat dan rollback saat ada exception. Syarat <code>cargo_t &gt;= %s</code> di dalam <code>UPDATE</code> adalah kunci: pemeriksaan baca-lalu-tulis terpisah (<code>SELECT</code> lalu <code>UPDATE</code>) membuka celah balapan.</p>
+<h3 class="subsec"><span class="h3num">10.4</span> Isolation level</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Dirty read</th>
+<th>Non-repeatable read</th>
+<th>Phantom read</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>READ UNCOMMITTED</td>
+<td>mungkin</td>
+<td>mungkin</td>
+<td>mungkin</td>
+<td>PostgreSQL memperlakukannya seperti READ COMMITTED</td>
+</tr>
+<tr>
+<td>READ COMMITTED</td>
+<td>tidak</td>
+<td>mungkin</td>
+<td>mungkin</td>
+<td><strong>default PostgreSQL</strong></td>
+</tr>
+<tr>
+<td>REPEATABLE READ</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>mungkin (di PostgreSQL tidak)</td>
+<td>snapshot tetap selama transaksi</td>
+</tr>
+<tr>
+<td>SERIALIZABLE</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>tidak</td>
+<td>bisa gagal dengan <code>40001</code>, harus diulang</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>BEGIN ISOLATION LEVEL SERIALIZABLE;
+-- baca saldo kedua kompartemen
+COMMIT;
+</code></pre></figure>
+<p><code>SERIALIZABLE</code> aman tetapi mahal: transaksi bersamaan bisa dibatalkan server dan harus dicoba ulang. READ COMMITTED cukup untuk sebagian besar kasus; naikkan hanya bila ada bukti anomali.</p>
+<h3 class="subsec"><span class="h3num">10.5</span> Contoh: pemindahan muatan antar kompartemen</h3>
+<p>Data awal: <code>C1 = 800 t</code>, <code>C2 = 400 t</code>. Pindahkan <code>250 t</code>.</p>
+<figure class="formula formula--data"><pre><code>BEGIN;
+UPDATE compartments SET cargo_t = cargo_t - 250 WHERE id = 'C1';  -- 800 -&gt; 550
+UPDATE compartments SET cargo_t = cargo_t + 250 WHERE id = 'C2';  -- 400 -&gt; 650
+COMMIT;
+</code></pre></figure>
+<p>Hasil: <code>C1 = 550 t</code>, <code>C2 = 650 t</code>. Total tetap <code>1200 t</code>, sesuai hukum kekekalan massa di dalam kapal.</p>
+<p>Kasus gagal: <code>C2</code> memiliki constraint <code>cargo_t &lt;= 600</code>.</p>
+<figure class="formula formula--data"><pre><code>BEGIN;
+UPDATE compartments SET cargo_t = cargo_t - 250 WHERE id = 'C1';  -- 550
+UPDATE compartments SET cargo_t = cargo_t + 250 WHERE id = 'C2';  -- 650 &gt; 600 -&gt; galat
+ROLLBACK;
+</code></pre></figure>
+<p>Setelah rollback: <code>C1 = 800 t</code>, <code>C2 = 400 t</code>. Tidak ada muatan yang hilang. Angka di atas adalah hasil perhitungan tangan atas aturan pada contoh, bukan keluaran basis data yang dijalankan di modul ini.</p>
+<h3 class="subsec"><span class="h3num">10.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Autocommit dianggap transaksi.</strong> Dua <code>UPDATE</code> terpisah adalah dua transaksi; kegagalan di antaranya meninggalkan keadaan setengah jadi.</li>
+<li><strong><code>SELECT</code> lalu <code>UPDATE</code> tanpa syarat.</strong> Dua transaksi bersamaan sama-sama lolos pemeriksaan. Perbaiki dengan <code>UPDATE ... WHERE ... RETURNING</code> atau <code>SELECT ... FOR UPDATE</code>.</li>
+<li><strong>Transaction terlalu panjang.</strong> Menahan lock selama panggilan jaringan memblokir pengguna lain. Perbaiki: lakukan I/O di luar transaksi.</li>
+<li><strong>Transaksi bersarang tanpa savepoint.</strong> <code>BEGIN</code> di dalam <code>BEGIN</code> diabaikan; <code>ROLLBACK</code> membatalkan semuanya.</li>
+<li><strong>Mengabaikan <code>40001</code> (serialization failure).</strong> Perbaiki: ulangi transaksi dengan backoff.</li>
+<li><strong><code>ROLLBACK</code> setelah connection terputus.</strong> Server sudah membatalkannya; kode harus menangani koneksi mati.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">10.7</span> Limitasi</h3>
+<ul>
+<li>Isolation level yang tersedia berbeda antar basis data; tabel di atas mengikuti PostgreSQL.</li>
+<li>Contoh memakai <code>psycopg</code> 3; nama API berbeda di driver lain.</li>
+<li>ACID tidak menjamin kinerja. Transaksi panjang menurunkan throughput dan bisa memperbesar blokir.</li>
+<li>Kekekalan muatan di dunia nyata juga bergantung pengukuran dan kalibrasi tangki, bukan hanya aritmetika basis data.</li>
+</ul>
+<hr>
+<h2 class="sec">§11. Performa SQL</h2>
+<h3 class="subsec"><span class="h3num">11.1</span> Intuisi</h3>
+<p>Query lambat hampir selalu karena pemindaian yang tidak perlu. <code>EXPLAIN</code> memperlihatkan rencana eksekusi: apakah basis data memakai index atau membaca seluruh tabel. Membaca rencana jauh lebih murah daripada menebak.</p>
+<h3 class="subsec"><span class="h3num">11.2</span> EXPLAIN</h3>
+<figure class="formula"><pre><code>EXPLAIN ANALYZE
+SELECT id, name FROM ships WHERE dwt &gt; 40000 ORDER BY dwt DESC LIMIT 10;
+</code></pre></figure>
+<p>Baca dari dalam ke luar:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seq Scan</code></td>
+<td>baca seluruh tabel</td>
+</tr>
+<tr>
+<td><code>Index Scan</code></td>
+<td>telusuri index lalu ambil baris</td>
+</tr>
+<tr>
+<td><code>Index Only Scan</code></td>
+<td>jawab dari index tanpa menyentuh tabel</td>
+</tr>
+<tr>
+<td><code>Bitmap Index Scan</code></td>
+<td>kumpulkan halaman dulu, cocok untuk selektivitas sedang</td>
+</tr>
+<tr>
+<td><code>Sort</code></td>
+<td>urutkan; mahal bila data besar</td>
+</tr>
+<tr>
+<td><code>Nested Loop</code></td>
+<td>join per baris; baik untuk himpunan kecil</td>
+</tr>
+<tr>
+<td><code>Hash Join</code></td>
+<td>bangun tabel hash; baik untuk himpunan besar tanpa index</td>
+</tr>
+<tr>
+<td><code>Merge Join</code></td>
+<td>gabung dua aliran terurut</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka yang harus dibaca: <code>rows</code> perkiraan versus aktual, <code>actual time</code>, dan <code>Buffers</code> (dengan <code>EXPLAIN (ANALYZE, BUFFERS)</code>). Perbedaan besar antara <code>rows</code> perkiraan dan aktual menandakan statistik usang; jalankan <code>ANALYZE</code>.</p>
+<h3 class="subsec"><span class="h3num">11.3</span> Jenis index</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Cocok untuk</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-tree (default)</td>
+<td><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, <code>ORDER BY</code></td>
+<td><code>CREATE INDEX ON ships (dwt)</code></td>
+</tr>
+<tr>
+<td>Hash</td>
+<td>hanya <code>=</code></td>
+<td>jarang dipakai karena B-tree juga bisa</td>
+</tr>
+<tr>
+<td>GIN</td>
+<td>array, <code>jsonb</code>, full-text</td>
+<td><code>CREATE INDEX ON ships USING gin (tags)</code></td>
+</tr>
+<tr>
+<td>GiST</td>
+<td>geometri, rentang</td>
+<td>posisi AIS, <code>tstzrange</code></td>
+</tr>
+<tr>
+<td>BRIN</td>
+<td>tabel sangat besar dan terurut fisik</td>
+<td>log dengan kolom waktu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Index komposit mengikuti urutan kolom di definisi:</p>
+<figure class="formula"><pre><code>CREATE INDEX idx_ships_type_dwt ON ships (type, dwt);
+</code></pre></figure>
+<p>Index ini melayani filter <code>type = 'tanker'</code> dan <code>type = 'tanker' AND dwt &gt; 40000</code>, tetapi tidak melayani filter <code>dwt</code> saja. Kolom dengan selektivitas tinggi di kiri untuk pencarian; kolom pengurutan di kanan.</p>
+<p>Index parsial untuk query yang selalu punya syarat:</p>
+<figure class="formula"><pre><code>CREATE INDEX idx_ships_active_dwt ON ships (dwt) WHERE status = 'active';
+</code></pre></figure>
+<p>Indeks fungsional untuk pencarian tak peka huruf:</p>
+<figure class="formula"><pre><code>CREATE INDEX idx_ships_name_lower ON ships (lower(name));
+-- dipakai oleh: WHERE lower(name) = lower($1)
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">11.4</span> Optimasi query</h3>
+<p>Langkah yang terbukti, urut dari termurah:</p>
+<ol>
+<li>Tambah index pada kolom filter dan join. Ukur sebelum dan sesudah.</li>
+<li>Batasi kolom: <code>SELECT id, name</code>, bukan <code>SELECT *</code>.</li>
+<li>Batasi baris: <code>LIMIT</code> dan paginasi cursor.</li>
+<li>Ganti <code>OFFSET</code> besar dengan <code>WHERE id &gt; $last ORDER BY id LIMIT 20</code>.</li>
+<li>Hindari fungsi pada kolom terindeks di sisi filter: <code>WHERE date(created_at) = $1</code> mematikan index; pakai rentang <code>created_at &gt;= $1 AND created_at &lt; $2</code>.</li>
+<li>Periksa statistik: <code>ANALYZE ships</code>.</li>
+<li>Baru setelah itu pertimbangkan denormalisasi atau tabel ringkasan.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">11.5</span> N+1 problem</h3>
+<p>Gejala: satu query untuk daftar, lalu satu query per baris untuk relasinya.</p>
+<figure class="formula formula--data"><pre><code># N+1: 1 + 500 query
+ships = cur.execute(&quot;SELECT id, name FROM ships LIMIT 500&quot;).fetchall()
+for ship in ships:
+    voyages = cur.execute(
+        &quot;SELECT id FROM voyages WHERE ship_id = %s&quot;, (ship[&quot;id&quot;],)
+    ).fetchall()
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code># 1 query
+rows = cur.execute(&quot;&quot;&quot;
+    SELECT s.id AS ship_id, s.name, v.id AS voyage_id
+    FROM ships s
+    LEFT JOIN voyages v ON v.ship_id = s.id
+    WHERE s.id IN (SELECT id FROM ships ORDER BY id LIMIT 500)
+&quot;&quot;&quot;).fetchall()
+</code></pre></figure>
+<p>Pada 500 kapal, versi pertama menunggu 501 perjalanan pulang-pergi. Bila setiap perjalanan 1 ms, totalnya sekitar 0,5 detik hanya untuk latensi jaringan, belum termasuk kerja basis data. Versi kedua satu perjalanan.</p>
+<p>Dua alternatif bila JOIN menghasilkan duplikasi: <code>IN</code> dengan daftar id (<code>WHERE ship_id = ANY($1)</code>) atau <code>json_agg</code> untuk mengumpulkan anak dalam satu baris.</p>
+<h3 class="subsec"><span class="h3num">11.6</span> Contoh lengkap</h3>
+<figure class="formula formula--data"><pre><code>-- sebelum: filter + urut tanpa index pendukung
+EXPLAIN ANALYZE
+SELECT id, name, dwt FROM ships
+WHERE type = 'tanker' AND dwt &gt; 40000
+ORDER BY dwt DESC
+LIMIT 10;
+-- Seq Scan + Sort + Limit
+
+CREATE INDEX idx_ships_type_dwt ON ships (type, dwt DESC);
+ANALYZE ships;
+
+-- sesudah: index komposit melayani filter dan urutan
+EXPLAIN ANALYZE
+SELECT id, name, dwt FROM ships
+WHERE type = 'tanker' AND dwt &gt; 40000
+ORDER BY dwt DESC
+LIMIT 10;
+-- Index Scan atau Bitmap Index Scan, tanpa Sort
+</code></pre></figure>
+<p>Yang berubah: <code>Seq Scan</code> menjadi <code>Index Scan</code>, dan langkah <code>Sort</code> hilang karena index sudah terurut. Pengurangan waktu sebenarnya bergantung ukuran tabel; jangan mengutip angka tanpa <code>EXPLAIN ANALYZE</code> pada basis data nyata.</p>
+<h3 class="subsec"><span class="h3num">11.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Index di setiap kolom.</strong> Setiap index memperlambat <code>INSERT</code>/<code>UPDATE</code> dan memakan disk. Perbaiki: index pada kolom yang benar-benar difilter.</li>
+<li><strong>Index tidak terpakai.</strong> Gejala: <code>Seq Scan</code> tetap muncul. Periksa urutan kolom komposit, tipe data, dan fungsi pada kolom.</li>
+<li><strong><code>SELECT *</code> di jalur panas.</strong> Membaca kolom yang tidak dipakai dan mematikan index-only scan.</li>
+<li><strong><code>OFFSET</code> besar.</strong> Biaya naik linear dengan offset. Pakai cursor.</li>
+<li><strong>N+1 tanpa sadar.</strong> Biasanya muncul dari ORM yang memuat relasi malas.</li>
+<li><strong><code>LIKE '%kata'</code>.</strong> Awalan liar tidak bisa memakai B-tree; pakai GIN trigram atau full-text.</li>
+<li><strong>Menganggap <code>EXPLAIN</code> perkiraan sebagai kebenaran.</strong> Tanpa <code>ANALYZE</code>, yang keluar hanya rencana, bukan waktu nyata.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">11.8</span> Limitasi</h3>
+<ul>
+<li>Semua angka waktu harus diukur pada data dan mesin nyata; modul ini tidak menjalankan query.</li>
+<li>Optimizer berbeda antar basis data; nama node pada MySQL bukan sama dengan PostgreSQL.</li>
+<li>Index tidak menolong query yang memang harus membaca sebagian besar tabel.</li>
+<li>Partisi tabel dan materialized view berguna pada skala besar, tetapi menambah biaya perawatan.</li>
+</ul>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

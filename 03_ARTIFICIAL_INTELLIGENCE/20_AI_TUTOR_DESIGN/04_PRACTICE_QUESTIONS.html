@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LATIHAN: DESAIN AI TUTOR</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 20</p>
+<h1>LATIHAN: DESAIN AI TUTOR</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 20 &middot; LATIHAN: DESAIN AI T</span><span>AI-20</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>LATIHAN: DESAIN AI TUTOR</h1>
+<h2 class="sec">LEVEL 1: BASIC UNDERSTANDING</h2>
+<h3 class="subsec">Q1.1 [Pilihan Ganda]</h3>
+<p>[Tujuan: menguji pemahaman peran mode socratic]
+Mode socratic berbeda dari mode learning karena ...
+a. mode socratic memakai model bahasa yang lebih besar
+b. mode socratic menahan jawaban dan memberi pertanyaan penuntun
+c. mode socratic tidak menyitasi sumber
+d. mode socratic hanya untuk pelajaran matematika</p>
+<h3 class="subsec">Q1.2 [Pilihan Ganda]</h3>
+<p>[Tujuan: menguji batas mode exam]
+Manakah perilaku yang benar untuk mode exam?
+a. memberi petunjuk bila pelajar bingung
+b. menjawab langsung soal yang sulit
+c. menolak semua bantuan sampai ujian selesai
+d. menampilkan kunci jawaban di akhir setiap soal</p>
+<h3 class="subsec">Q1.3 [Jawaban Singkat]</h3>
+<p>[Tujuan: menguji terminologi]
+Sebutkan tiga kolom metadata minimum yang membuat jawaban tutor dapat disitasi.</p>
+<h3 class="subsec">Q1.4 [Jawaban Singkat]</h3>
+<p>[Tujuan: menguji definisi]
+Apa yang dimaksud normalized gain, dan mengapa lebih baik daripada selisih mentah post dikurangi pre?</p>
+<h2 class="sec">LEVEL 2: APPLICATION</h2>
+<h3 class="subsec">Q2.1 [Perhitungan Mastery]</h3>
+<p>[Tujuan: menerapkan rumus mastery_update]
+Seorang pelajar mengerjakan satu kompetensi dengan urutan jawaban: salah, benar, benar.
+Mastery awal 0, langkah 0,3. Hitung mastery setelah tiap percobaan, lalu tentukan pitanya.</p>
+<h3 class="subsec">Q2.2 [Perhitungan Kalibrasi]</h3>
+<p>[Tujuan: menerapkan Brier score]
+Empat soal, keyakinan <code>p = [0,8, 0,6, 0,3, 0,9]</code>, kebenaran <code>o = [1, 0, 0, 1]</code>.
+Hitung Brier score. Soal mana yang paling merusak kalibrasi?</p>
+<h3 class="subsec">Q2.3 [Perancangan]</h3>
+<p>[Tujuan: menyusun satu mode]
+Rancang mode "review" untuk pelajar dengan tiga kompetensi:
+NAV-06 mastery 0,5 (attempts 3), NAV-10 mastery 0,2 (attempts 2), NAV-02 mastery 0,9 (attempts 5).
+Urutkan materi yang diulang dan jelaskan alasan urutannya.</p>
+<h2 class="sec">LEVEL 3: ANALYSIS</h2>
+<h3 class="subsec">Q3.1 [Analisis Kasus]</h3>
+<p>[Tujuan: menafsirkan metrik]
+Sebuah tutor mendapat context precision@3 = 0,33 dan context recall@3 = 0,90.
+Jelaskan apa artinya, dan langkah perbaikan mana yang paling mendesak.</p>
+<h3 class="subsec">Q3.2 [Analisis Kegagalan]</h3>
+<p>[Tujuan: mengenali mode gagal]
+Pelajar melaporkan "tutor selalu memberi jawaban, jadi saya berhenti berpikir".
+Mode mana yang paling mungkin salah dijalankan, dan bagaimana mendeteksinya dari data sesi?</p>
+<h3 class="subsec">Q3.3 [Analisis Keamanan]</h3>
+<p>[Tujuan: menilai risiko]
+Sistem menyimpan satu berkas progres untuk semua pelajar dan mengirim soal bersama kuncinya.
+Sebutkan dua risiko konkret dan perbaikannya.</p>
+<h2 class="sec">LEVEL 4: MINI PROJECT</h2>
+<h3 class="subsec">Q4.1 [Rancangan Modul Baru]</h3>
+<p>[Tujuan: penerapan mandiri]
+Rancang mode kesepuluh untuk AI Tutor. Mode ini harus menangani satu situasi belajar yang belum dicakup sembilan mode. Sertakan: tujuan, pemicu, keluaran, batasan, satu contoh trace, dan satu metrik untuk menilai keberhasilannya.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Bobot</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kebenaran rancangan (kontrak mode lengkap)</td>
+<td>40</td>
+<td>/40</td>
+</tr>
+<tr>
+<td>Proses (alasan pilihan, kaitan ke pedagogi)</td>
+<td>30</td>
+<td>/30</td>
+</tr>
+<tr>
+<td>Presentasi (trace dan metrik jelas)</td>
+<td>20</td>
+<td>/20</td>
+</tr>
+<tr>
+<td>Refleksi (batasan mode yang dirancang)</td>
+<td>10</td>
+<td>/10</td>
+</tr>
+</tbody>
+</table></div>
+<div class="extra quiz" id="quiz">
+<h2 class="sec">Kuis (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; latihan cepat dari soal pilihan ganda. Jawaban lengkap ada di <code>05_ANSWER_KEY</code>.</p>
+<div id="quizScore" class="text-sm font-bold my-2"></div>
+<div class="quiz-q" data-qid="q1_1"><strong>Q1.1</strong>
+<label class="quiz-opt" data-letter="a"><input type="radio" name="q1_1" value="a"> a. mode socratic memakai model bahasa yang lebih besar</label>
+<label class="quiz-opt" data-letter="b"><input type="radio" name="q1_1" value="b"> b. mode socratic menahan jawaban dan memberi pertanyaan penuntun</label>
+<label class="quiz-opt" data-letter="c"><input type="radio" name="q1_1" value="c"> c. mode socratic tidak menyitasi sumber</label>
+<label class="quiz-opt" data-letter="d"><input type="radio" name="q1_1" value="d"> d. mode socratic hanya untuk pelajaran matematika</label>
+<div class="q-feedback text-xs mt-1"></div></div>
+<div class="quiz-q" data-qid="q1_2"><strong>Q1.2</strong>
+<label class="quiz-opt" data-letter="a"><input type="radio" name="q1_2" value="a"> a. memberi petunjuk bila pelajar bingung</label>
+<label class="quiz-opt" data-letter="b"><input type="radio" name="q1_2" value="b"> b. menjawab langsung soal yang sulit</label>
+<label class="quiz-opt" data-letter="c"><input type="radio" name="q1_2" value="c"> c. menolak semua bantuan sampai ujian selesai</label>
+<label class="quiz-opt" data-letter="d"><input type="radio" name="q1_2" value="d"> d. menampilkan kunci jawaban di akhir setiap soal</label>
+<div class="q-feedback text-xs mt-1"></div></div>
+<button id="quizCheck" class="mt-3 px-4 py-2 rounded font-bold no-print" style="background:#0b2a4a;color:#fff">Periksa</button>
+</div>
+<script>
+(function(){
+  var answers = {};
+  var btn = document.getElementById('quizCheck');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var score = 0, total = 0;
+    document.querySelectorAll('.quiz-q').forEach(function(q){
+      var qid = q.getAttribute('data-qid');
+      total++;
+      var sel = q.querySelector('input:checked');
+      var correct = answers[qid];
+      var opts = q.querySelectorAll('.quiz-opt');
+      opts.forEach(function(o){
+        o.classList.remove('correct','wrong');
+        var L = o.getAttribute('data-letter').toLowerCase();
+        if (L === correct) o.classList.add('correct');
+        else if (sel && L === sel.value.toLowerCase()) o.classList.add('wrong');
+      });
+      var fb = q.querySelector('.q-feedback');
+      if (sel && sel.value.toLowerCase() === correct) { score++; fb.textContent = 'Benar'; fb.style.color='#2e9e4f'; }
+      else { fb.textContent = 'Salah. Jawaban: ' + (correct||'?').toUpperCase(); fb.style.color='#c2452d'; }
+    });
+    document.getElementById('quizScore').textContent = 'Skor: ' + score + ' / ' + total;
+  });
+})();
+</script>
+<div class="quiz-answers">
+<h2>Kunci Jawaban Kuis (tambahan)</h2>
+<p><strong>Q1.1</strong>: ?. </p>
+<p><strong>Q1.2</strong>: ?. </p>
+</div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

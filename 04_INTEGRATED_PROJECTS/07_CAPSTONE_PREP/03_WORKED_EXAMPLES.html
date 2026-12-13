@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: PERSIAPAN CAPSTONE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 07</p>
+<h1>CONTOH PENGERJAAN: PERSIAPAN CAPSTONE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 07 &middot; CONTOH PENGERJAAN: P</span><span>IP-07</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: PERSIAPAN CAPSTONE</h1>
+<p>Lima contoh berikut memakai satu proyek contoh: asisten naval berbasis RAG dengan agent, untuk 30 pertanyaan uji. Angka dihitung dengan skrip Python 3.13 pustaka standar.</p>
+<hr>
+<h2 class="sec">Contoh A: Estimasi PERT</h2>
+<p><strong>Tujuan:</strong> menghitung estimasi dan cadangan untuk rencana enam minggu.</p>
+<p class="lead-in"><strong>Rumus:</strong> <code>E = (O + 4M + P) / 6</code>, dalam hari kerja. Satu hari kerja 6 jam.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tugas</th>
+<th>O</th>
+<th>M</th>
+<th>P</th>
+<th>E (hari)</th>
+<th>Jam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG pipeline</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>3,167</td>
+<td>19,0</td>
+</tr>
+<tr>
+<td>API FastAPI</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>3,000</td>
+<td>18,0</td>
+</tr>
+<tr>
+<td>Agent tools</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>5,167</td>
+<td>31,0</td>
+</tr>
+<tr>
+<td>Pengujian</td>
+<td>2</td>
+<td>4</td>
+<td>7</td>
+<td>4,167</td>
+<td>25,0</td>
+</tr>
+<tr>
+<td>Dokumen</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2,000</td>
+<td>12,0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>17,5</strong></td>
+<td><strong>105,0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Perhitungan satu baris (agent tools):</strong></p>
+<figure class="formula formula--data"><pre><code>E = (3 + 4 x 5 + 8) / 6
+  = (3 + 20 + 8) / 6
+  = 31 / 6
+  = 5,167 hari
+</code></pre></figure>
+<p><strong>Cadangan 20 persen:</strong></p>
+<figure class="formula formula--data"><pre><code>cadangan  = 17,5 x 0,20 = 3,5 hari
+total     = 21,0 hari
+total jam = 21,0 x 6 = 126 jam
+</code></pre></figure>
+<p><strong>Beban per minggu (6 minggu):</strong></p>
+<figure class="formula"><pre><code>21,0 / 6 = 3,5 hari per minggu
+126 / 6  = 21 jam per minggu
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>RAG pipeline 3.167 jam 19.0
+API FastAPI 3.0 jam 18.0
+agent tools 5.167 jam 31.0
+testing 4.167 jam 25.0
+docs 2.0 jam 12.0
+total 17.5 buffer 21.0 jam 126.0
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Estimasi 105 jam berarti 17,5 hari. Dengan cadangan, 21 hari. Pada 21 jam per minggu, rencana selesai dalam enam minggu. Bila tersedia 15 jam per minggu, kapasitas total hanya 90 jam, kurang 36 jam dari rencana. Pilihannya: memotong lingkup atau menambah waktu, bukan menghapus cadangan.</p>
+<p><strong>Batas.</strong> PERT adalah tebakan terstruktur. Angka <code>M</code> bergantung pengalaman. Tanpa data proyek sebelumnya, <code>M</code> hanya harapan yang diberi bentuk.</p>
+<hr>
+<h2 class="sec">Contoh B: Skor Risiko</h2>
+<p><strong>Tujuan:</strong> mengurutkan risiko dan memilih mitigasi yang diuji.</p>
+<p><strong>Aturan:</strong> <code>skor = P x I</code>, keduanya 1 sampai 5.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Risiko</th>
+<th>P</th>
+<th>I</th>
+<th>Skor</th>
+<th>Mitigasi</th>
+<th>Status mitigasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paket tidak dapat dipasang</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>Jalur stdlib diuji hari pertama</td>
+<td>diuji</td>
+</tr>
+<tr>
+<td>Data korpus tidak lengkap</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>Kunci daftar chunk minggu 1</td>
+<td>belum</td>
+</tr>
+<tr>
+<td>Waktu habis sebelum uji</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+<td>Uji ditulis bersamaan fitur</td>
+<td>belum</td>
+</tr>
+<tr>
+<td>Kualitas jawaban rendah</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>Tiga metrik evaluasi, klaim diturunkan</td>
+<td>sebagian</td>
+</tr>
+<tr>
+<td>Anggota tim sakit</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>Dokumentasi langkah</td>
+<td>belum</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>risk scores [20, 12, 6, 10, 4]
+top risk 20
+</code></pre></figure>
+<p><strong>Urutan penanganan:</strong> 20, 12, 10, 6, 4. Perhatikan bahwa skor 10 (P 5, I 2) lebih tinggi daripada skor 6 (P 2, I 3), walau dampaknya lebih kecil. Probabilitas tinggi layak ditangani lebih dulu karena lebih sering terjadi.</p>
+<p><strong>Interpretasi.</strong> Risiko nomor satu bukan soal algoritma, melainkan soal paket yang belum tentu terpasang. Itu pelajaran dari modul sebelumnya: mesin penyusunan tidak punya <code>pip</code>. Proyek yang hanya bergantung pada satu jalur instalasi rapuh.</p>
+<p><strong>Batas.</strong> P dan I adalah penilaian penyusun. Dua orang dapat memberi angka berbeda. Yang penting angka itu ditulis, sehingga dapat dibantah dengan bukti.</p>
+<hr>
+<h2 class="sec">Contoh C: Ketertelusuran Kebutuhan</h2>
+<p><strong>Tujuan:</strong> memastikan setiap kebutuhan punya uji, dan setiap uji punya status.</p>
+<p><strong>Kebutuhan:</strong></p>
+<figure class="formula formula--data"><pre><code>F-1  Setiap jawaban memuat minimal satu sitasi [S#].
+F-2  Pertanyaan tanpa chunk di atas ambang menghasilkan &quot;Tidak ditemukan di sumber.&quot;
+F-3  top_k di luar 1..8 ditolak dengan 422.
+NF-1 p95 waktu respons kurang dari 2.000 ms pada 30 pertanyaan.
+NF-2 ketersediaan 99,9 persen per bulan.
+</code></pre></figure>
+<p><strong>Matriks:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Uji</th>
+<th>Dijalankan?</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1</td>
+<td>T-01, T-02</td>
+<td>ya</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>F-2</td>
+<td>T-03</td>
+<td>ya</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>F-3</td>
+<td>T-04</td>
+<td>ya</td>
+<td>lulus</td>
+</tr>
+<tr>
+<td>NF-1</td>
+<td>T-05</td>
+<td>belum</td>
+<td>tidak ada data</td>
+</tr>
+<tr>
+<td>NF-2</td>
+<td>T-06</td>
+<td>tidak</td>
+<td>tidak diuji</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pemeriksa otomatis:</strong></p>
+<figure class="formula formula--data"><pre><code>REQ = {&quot;F-1&quot;, &quot;F-2&quot;, &quot;F-3&quot;, &quot;NF-1&quot;, &quot;NF-2&quot;}
+COVERED = {&quot;F-1&quot;, &quot;F-2&quot;, &quot;F-3&quot;}
+missing = REQ - COVERED   # {'NF-1', 'NF-2'}
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>kebutuhan 5, tercakup 3, belum {'NF-1', 'NF-2'}
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Tiga kebutuhan fungsional punya bukti. Dua kebutuhan nonfungsional belum. Laporan yang menulis "sistem cepat dan andal" tanpa NF-1 dan NF-2 adalah klaim tanpa bukti.</p>
+<p><strong>Batas.</strong> Matriks hanya berguna bila diperbarui. Matriks yang disusun di akhir proyek adalah cerita, bukan alat.</p>
+<hr>
+<h2 class="sec">Contoh D: Cakupan dan Tingkat Lulus</h2>
+<p><strong>Tujuan:</strong> melaporkan pengujian dengan dua angka yang tidak dicampur.</p>
+<p><strong>Data:</strong> 24 uji direncanakan, 19 dijalankan, 15 lulus.</p>
+<figure class="formula formula--data"><pre><code>cakupan eksekusi = 19 / 24 = 0,7917 = 79,2 persen
+tingkat lulus    = 15 / 19 = 0,7895 = 78,9 persen
+uji gagal        = 19 - 15 = 4
+uji belum jalan  = 24 - 19 = 5
+</code></pre></figure>
+<p><strong>Tabel laporan:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Jumlah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direncanakan</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Dijalankan</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Lulus</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Gagal</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Belum dijalankan</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>coverage 79.2 passrate 78.9
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> "79 persen lulus" adalah kalimat yang salah dua kali: 79,2 persen adalah cakupan eksekusi, dan 78,9 persen adalah tingkat lulus dari uji yang dijalankan. Empat uji gagal dan lima belum dijalankan adalah dua masalah berbeda: yang pertama bug, yang kedua ketidaktahuan.</p>
+<p><strong>Batas.</strong> Tidak semua uji sama penting. Satu uji Must yang gagal lebih berat daripada lima uji Could yang gagal. Bobot kebutuhan harus disebut bersama angka cakupan.</p>
+<hr>
+<h2 class="sec">Contoh E: Penilaian Rubrik</h2>
+<p><strong>Tujuan:</strong> menghitung skor rubrik dan membaca kriteria yang lemah.</p>
+<p><strong>Bobot:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Bobot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masalah</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Desain</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Implementasi</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Pengujian</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Dokumentasi</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Presentasi</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Skor contoh (0 sampai 1 per kriteria):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Bobot</th>
+<th>Skor</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masalah</td>
+<td>15</td>
+<td>0,75</td>
+<td>11,25</td>
+</tr>
+<tr>
+<td>Desain</td>
+<td>20</td>
+<td>0,90</td>
+<td>18,00</td>
+</tr>
+<tr>
+<td>Implementasi</td>
+<td>30</td>
+<td>0,85</td>
+<td>25,50</td>
+</tr>
+<tr>
+<td>Pengujian</td>
+<td>15</td>
+<td>0,95</td>
+<td>14,25</td>
+</tr>
+<tr>
+<td>Dokumentasi</td>
+<td>10</td>
+<td>0,80</td>
+<td>8,00</td>
+</tr>
+<tr>
+<td>Presentasi</td>
+<td>10</td>
+<td>0,90</td>
+<td>9,00</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td><strong>86,00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>sum 100
+masalah 11.25
+desain 18.0
+implementasi 25.5
+pengujian 14.25
+dokumen 8.0
+presentasi 9.0
+total 86.0
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Skor 86,00 masuk rentang 85-100. Kriteria terlemah adalah masalah (0,75) dan dokumentasi (0,80). Karena masalah berbobot 15, perbaikan dari 0,75 ke 1,00 menambah 3,75 poin; perbaikan implementasi dari 0,85 ke 1,00 menambah 4,50 poin. Perbaikan pada kriteria berbobot besar memberi hasil lebih besar, kecuali kriteria itu sudah mendekati 1,00.</p>
+<p><strong>Batas.</strong> Skor 0,85 untuk implementasi berarti "baik", bukan "tanpa bug". Rubrik menilai bukti dan keputusan, bukan kesempurnaan.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Angka</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estimasi PERT</td>
+<td>17,5 hari</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Cadangan 20 persen</td>
+<td>3,5 hari</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Total rencana</td>
+<td>21 hari / 126 jam</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Beban per minggu</td>
+<td>21 jam</td>
+<td>Contoh A</td>
+</tr>
+<tr>
+<td>Skor risiko tertinggi</td>
+<td>20</td>
+<td>Contoh B</td>
+</tr>
+<tr>
+<td>Kebutuhan tanpa bukti</td>
+<td>2 dari 5</td>
+<td>Contoh C</td>
+</tr>
+<tr>
+<td>Cakupan eksekusi</td>
+<td>79,2 persen</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Tingkat lulus</td>
+<td>78,9 persen</td>
+<td>Contoh D</td>
+</tr>
+<tr>
+<td>Skor rubrik</td>
+<td>86,00</td>
+<td>Contoh E</td>
+</tr>
+</tbody>
+</table></div>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

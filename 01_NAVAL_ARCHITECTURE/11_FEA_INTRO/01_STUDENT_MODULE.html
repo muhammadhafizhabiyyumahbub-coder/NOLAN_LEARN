@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-19 - FEA INTRO</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>MODUL NAV-19 - FEA INTRO</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; MODUL NAV-19 - FEA I</span><span>NAV-19</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-19 - FEA INTRO</h1>
+<p><em>Sumber utama: dokumentasi FreeCAD (FEM workbench), dokumentasi Code_Aster, catatan FEA (OpenNAOE), buku mekanika bahan. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari rumus tertutup ke solusi numerik</h3>
+<p>Ship Structures I dan II memakai rumus balok dan pelat sederhana. Rumus itu cepat dan cukup untuk bentuk yang teratur, tetapi gagal pada bentuk rumit: sambungan sudut, bukaan palka, fondasi mesin, atau daerah dengan perubahan tebal. Untuk bentuk seperti itu, insinyur memakai <strong>Metode Elemen Hingga</strong> (Finite Element Analysis, FEA).</p>
+<p>FEA membagi struktur menjadi potongan kecil (<strong>elemen</strong>) yang dihubungkan di <strong>titik simpul</strong> (<strong>node</strong>). Di setiap elemen, persamaan mekanika bahan diselesaikan secara numerik, lalu digabung menjadi satu sistem besar. Solusinya adalah perpindahan di tiap node; dari perpindahan itu tegangan dihitung.</p>
+<p>Kekuatan FEA sekaligus kelemahannya: ia memberi angka di mana-mana, termasuk di tempat yang angkanya tidak berarti. Karena itu inti modul ini bukan "menjalankan perangkat lunak", melainkan <strong>membaca hasil dengan kritis</strong>: memeriksa apakah mesh cukup rapat, apakah syarat batas masuk akal, dan apakah tegangan puncak nyata atau artefak.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika modul</h3>
+<figure class="formula formula--data"><pre><code>Geometri + material  ──▶  mesh (node + elemen)  ──▶  syarat batas + beban  ──▶  solusi {F} = [K]{u}
+                                                                                     │
+                                                        perpindahan  ──▶  tegangan (von Mises) + reaksi
+</code></pre></figure>
+<p>Empat hal yang menentukan hasil: <strong>mesh</strong> (bagaimana struktur dipotong), <strong>syarat batas</strong> (bagaimana struktur ditahan), <strong>beban</strong> (apa yang bekerja), dan <strong>post-processing</strong> (bagaimana angka dibaca).</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metode elemen hingga</td>
+<td>Finite element method</td>
+<td>Metode numerik membagi struktur menjadi elemen kecil</td>
+</tr>
+<tr>
+<td>Diskretisasi</td>
+<td>Discretization</td>
+<td>Pembagian struktur kontinu menjadi elemen berhingga</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>Node</td>
+<td>Titik simpul tempat elemen bertemu; tempat perpindahan dihitung</td>
+</tr>
+<tr>
+<td>Elemen</td>
+<td>Element</td>
+<td>Potongan kecil struktur dengan bentuk sederhana</td>
+</tr>
+<tr>
+<td>Derajat kebebasan</td>
+<td>Degree of freedom (DOF)</td>
+<td>Perpindahan atau rotasi bebas di satu node</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>Mesh</td>
+<td>Kumpulan elemen dan node yang menyusun model</td>
+</tr>
+<tr>
+<td>Ukuran elemen</td>
+<td>Element size</td>
+<td>Panjang sisi atau karakteristik elemen</td>
+</tr>
+<tr>
+<td>Kepadatan mesh</td>
+<td>Mesh density</td>
+<td>Jumlah elemen per satuan luas atau volume</td>
+</tr>
+<tr>
+<td>Kualitas elemen</td>
+<td>Element quality</td>
+<td>Ukuran keburukan bentuk elemen (aspek, miring)</td>
+</tr>
+<tr>
+<td>Konvergensi mesh</td>
+<td>Mesh convergence</td>
+<td>Hasil yang stabil saat mesh diperhalus</td>
+</tr>
+<tr>
+<td>Uji konvergensi</td>
+<td>Convergence study</td>
+<td>Analisis berulang dengan mesh berbeda</td>
+</tr>
+<tr>
+<td>Singularitas</td>
+<td>Stress singularity</td>
+<td>Titik dengan tegangan tak berhingga (sudut tajam)</td>
+</tr>
+<tr>
+<td>Titik puncak palsu</td>
+<td>Spurious peak</td>
+<td>Tegangan tinggi akibat mesh atau sudut, bukan nyata</td>
+</tr>
+<tr>
+<td>Syarat batas</td>
+<td>Boundary condition</td>
+<td>Penetapan tumpuan dan beban pada model</td>
+</tr>
+<tr>
+<td>Penahan</td>
+<td>Constraint</td>
+<td>Pembatasan derajat kebebasan di node</td>
+</tr>
+<tr>
+<td>Penahan tetap</td>
+<td>Fixed constraint</td>
+<td>Mengunci semua perpindahan di suatu permukaan</td>
+</tr>
+<tr>
+<td>Bidang simetri</td>
+<td>Symmetry plane</td>
+<td>Bidang pantul untuk memodelkan separuh struktur</td>
+</tr>
+<tr>
+<td>Beban</td>
+<td>Load</td>
+<td>Gaya, tekanan, atau perpindahan yang dikenakan</td>
+</tr>
+<tr>
+<td>Tekanan</td>
+<td>Pressure</td>
+<td>Beban normal per satuan luas (Pa)</td>
+</tr>
+<tr>
+<td>Gaya terpusat</td>
+<td>Concentrated force</td>
+<td>Beban pada satu node atau titik</td>
+</tr>
+<tr>
+<td>Reaksi</td>
+<td>Reaction</td>
+<td>Gaya tumpuan hasil solusi FEA</td>
+</tr>
+<tr>
+<td>Kesetimbangan gaya</td>
+<td>Force equilibrium</td>
+<td>Jumlah reaksi sama dengan jumlah beban</td>
+</tr>
+<tr>
+<td>Gerak benda kaku</td>
+<td>Rigid body motion</td>
+<td>Perpindahan tanpa deformasi karena tumpuan kurang</td>
+</tr>
+<tr>
+<td>Gerak benda kaku terhambat</td>
+<td>Over-constraint</td>
+<td>Tumpuan berlebihan yang mencegah deformasi wajar</td>
+</tr>
+<tr>
+<td>Matriks kekakuan</td>
+<td>Stiffness matrix [K]</td>
+<td>Matriks hubungan gaya dan perpindahan</td>
+</tr>
+<tr>
+<td>Vektor gaya</td>
+<td>Load vector {F}</td>
+<td>Kumpulan gaya nodal</td>
+</tr>
+<tr>
+<td>Vektor perpindahan</td>
+<td>Displacement vector {u}</td>
+<td>Kumpulan perpindahan nodal</td>
+</tr>
+<tr>
+<td>Analisis statis</td>
+<td>Static analysis</td>
+<td>Solusi beban tetap, tanpa efek inersia</td>
+</tr>
+<tr>
+<td>Analisis linier</td>
+<td>Linear analysis</td>
+<td>Hubungan tegangan-regangan tetap sebanding</td>
+</tr>
+<tr>
+<td>Analisis nonlinier</td>
+<td>Nonlinear analysis</td>
+<td>Hubungan tidak sebanding (bahan, geometri)</td>
+</tr>
+<tr>
+<td>Tegangan normal</td>
+<td>Normal stress</td>
+<td>Komponen tegak lurus penampang (σx, σy, σz)</td>
+</tr>
+<tr>
+<td>Tegangan geser</td>
+<td>Shear stress</td>
+<td>Komponen tangensial penampang (τxy, τyz, τzx)</td>
+</tr>
+<tr>
+<td>Tensor tegangan</td>
+<td>Stress tensor</td>
+<td>Susunan sembilan komponen tegangan</td>
+</tr>
+<tr>
+<td>Tegangan utama</td>
+<td>Principal stress</td>
+<td>Tegangan normal maksimum di titik tanpa geser</td>
+</tr>
+<tr>
+<td>Tegangan von Mises</td>
+<td>Von Mises stress</td>
+<td>Tegangan ekuivalen untuk pembandingan luluh</td>
+</tr>
+<tr>
+<td>Tegangan ekuivalen</td>
+<td>Equivalent stress</td>
+<td>Nama lain tegangan von Mises</td>
+</tr>
+<tr>
+<td>Kriteria luluh</td>
+<td>Yield criterion</td>
+<td>Syarat bahan mulai luluh</td>
+</tr>
+<tr>
+<td>Energi distorsi</td>
+<td>Distortion energy</td>
+<td>Dasar fisis kriteria von Mises</td>
+</tr>
+<tr>
+<td>Hot spot</td>
+<td>Hot spot</td>
+<td>Titik tegangan lokal tinggi, kandidat kelelahan</td>
+</tr>
+<tr>
+<td>Faktor konsentrasi tegangan</td>
+<td>Stress concentration factor (SIF)</td>
+<td>Rasio tegangan puncak terhadap nominal</td>
+</tr>
+<tr>
+<td>Ekstrapolasi tegangan</td>
+<td>Stress extrapolation</td>
+<td>Pendugaan tegangan pada permukaan dari titik dalam</td>
+</tr>
+<tr>
+<td>Tegangan izin</td>
+<td>Allowable stress</td>
+<td>Batas tegangan desain</td>
+</tr>
+<tr>
+<td>Faktor keamanan</td>
+<td>Safety factor</td>
+<td>Pengali beban atau pembagi kekuatan</td>
+</tr>
+<tr>
+<td>Utilisasi</td>
+<td>Utilization</td>
+<td>Rasio tegangan kerja terhadap muatan</td>
+</tr>
+<tr>
+<td>Elemen batang</td>
+<td>Beam element</td>
+<td>Elemen 1D untuk balok dan penegar</td>
+</tr>
+<tr>
+<td>Elemen cangkang</td>
+<td>Shell element</td>
+<td>Elemen 2D untuk pelat dan lambung</td>
+</tr>
+<tr>
+<td>Elemen pejal</td>
+<td>Solid element</td>
+<td>Elemen 3D untuk blok tebal</td>
+</tr>
+<tr>
+<td>Elemen tetra</td>
+<td>Tetrahedral element</td>
+<td>Elemen pejal bentuk tetrahedron</td>
+</tr>
+<tr>
+<td>Elemen heksa</td>
+<td>Hexahedral element</td>
+<td>Elemen pejal bentuk kubus</td>
+</tr>
+<tr>
+<td>Pre-processing</td>
+<td>Pre-processing</td>
+<td>Penyiapan geometri, mesh, syarat batas, bahan</td>
+</tr>
+<tr>
+<td>Solver</td>
+<td>Solver</td>
+<td>Program yang menyelesaikan sistem persamaan</td>
+</tr>
+<tr>
+<td>Post-processing</td>
+<td>Post-processing</td>
+<td>Penampilan dan pembacaan hasil</td>
+</tr>
+<tr>
+<td>FreeCAD</td>
+<td>FreeCAD</td>
+<td>Perangkat CAD bebas dengan workbench FEM</td>
+</tr>
+<tr>
+<td>Code_Aster</td>
+<td>Code_Aster</td>
+<td>Solver elemen hingga bebas (open source)</td>
+</tr>
+<tr>
+<td>CalculiX</td>
+<td>CalculiX</td>
+<td>Solver yang dipakai di belakang FEM FreeCAD</td>
+</tr>
+<tr>
+<td>Gmsh</td>
+<td>Gmsh</td>
+<td>Pembuat mesh bebas</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Konsep Dasar FEA</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Diskretisasi</h3>
+<p>Struktur nyata bersifat <strong>kontinu</strong>: setiap titik punya perpindahan. Menyelesaikan persamaan diferensial pada domain kontinu hampir selalu mustahil untuk bentuk rumit. FEA mengganti domain kontinu dengan <strong>sejumlah node berhingga</strong>. Perpindahan di antara node diinterpolasi dari nilai nodal. Semakin banyak node, semakin dekat hasil ke solusi sebenarnya.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Node, elemen, dan derajat kebebasan</h3>
+<ul>
+<li><strong>Node</strong> adalah titik hitung. Setiap node menyimpan perpindahan yang belum diketahui.</li>
+<li><strong>Elemen</strong> menghubungkan beberapa node dan mendefinisikan bagaimana perpindahan di dalamnya diinterpolasi.</li>
+<li><strong>Derajat kebebasan (DOF)</strong> adalah jumlah perpindahan bebas. Elemen batang atau cangkang biasanya punya 6 DOF per node (3 translasi + 3 rotasi); elemen pejal hanya 3 DOF per node (3 translasi).</li>
+</ul>
+<p>Jumlah total DOF menentukan besar sistem persamaan. Model dengan 100.000 node elemen cangkang punya sekitar 600.000 DOF; itulah sebabnya model besar butuh memori dan waktu.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Sistem persamaan kekakuan</h3>
+<p>FEA merakit hubungan linear:</p>
+<figure class="formula"><p class="lead-in"><code>{F} = [K] · {u}
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>{F}</code> = vektor gaya nodal, <code>[K]</code> = matriks kekakuan global, <code>{u}</code> = vektor perpindahan nodal. Solver mencari <code>{u}</code> dengan membalik <code>[K]</code>. Untuk kasus statis linier, satu penyelesaian sudah cukup. Untuk kasus nonlinier (kontak, bahan plastis, perpindahan besar), sistem diselesaikan berulang.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Asumsi analisis statis linier</h3>
+<p>Modul ini memakai <strong>analisis statis linier</strong>. Asumsinya:</p>
+<ul>
+<li>Bahan elastis, hubungan tegangan-regangan sebanding (hukum Hooke).</li>
+<li>Perpindahan kecil, sehingga geometri tidak berubah berarti.</li>
+<li>Beban tetap, tanpa efek inersia dan redaman.</li>
+</ul>
+<p>Bila salah satu asumsi dilanggar (mis. tekuk, kontak, beban impak), hasil linier tidak sahih dan dibutuhkan analisis nonlinier.</p>
+<hr>
+<h2 class="sec">4. Mesh</h2>
+<p>Mesh adalah wajah FEA. Ia menentukan ketelitian sekaligus biaya hitung.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Jenis elemen</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dimensi</th>
+<th>Elemen</th>
+<th>Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1D</td>
+<td>Batang (beam)</td>
+<td>Balok, penegar, rangka</td>
+</tr>
+<tr>
+<td>2D</td>
+<td>Cangkang (shell)</td>
+<td>Pelat, lambung, sekat, geladak</td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Pejal (tetra, heksa)</td>
+<td>Blok tebal, sambungan, fondasi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pilihan elemen mengikuti bentuk. Lambung kapal tipis, sehingga <strong>elemen cangkang</strong> paling efisien. Blok mesin yang tebal memerlukan <strong>elemen pejal</strong>. Penegar sering dimodelkan batang atau cangkang yang dipertebal.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Ukuran elemen</h3>
+<p>Ukuran elemen harus cukup kecil untuk menangkap variasi tegangan, tetapi tidak lebih kecil dari yang diperlukan. Daerah dengan gradien tegangan tinggi (lubang, sudut, sambungan) butuh elemen lebih rapat daripada daerah rata. <strong>Local refinement</strong> (penghalusan lokal) lebih hemat daripada memperhalus seluruh model.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Kualitas elemen</h3>
+<p>Elemen yang buruk bentuknya memberi tegangan palsu. Ukuran kualitas yang umum:</p>
+<ul>
+<li><strong>Aspect ratio:</strong> perbandingan sisi terpanjang dan terpendek. Nilai besar (mis. &gt; 10) membuat elemen kaku palsu.</li>
+<li><strong>Skewness:</strong> seberapa miring sudut elemen dari bentuk ideal.</li>
+<li><strong>Jacobian:</strong> ukuran pemetaan elemen; nilai mendekati nol atau negatif menandakan elemen terbalik.</li>
+</ul>
+<p>Sebagian besar perangkat memberi pemeriksaan kualitas otomatis. Jangan lanjutkan analisis yang mesh-nya gagal pemeriksaan.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Konvergensi mesh</h3>
+<p>Hasil FEA <strong>harus stabil saat mesh diperhalus</strong>. Cara memeriksanya: jalankan model yang sama dengan beberapa ukuran elemen, lalu bandingkan tegangan di titik yang sama. Perubahan relatif:</p>
+<figure class="formula"><pre><code>δ = |σ_i − σ_(i−1)| / σ_i × 100%
+</code></pre></figure>
+<p>Bila perubahan turun di bawah ambang (mis. 2% atau 5%), hasil dianggap konvergen. Bila tegangan terus naik tanpa henti saat mesh diperhalus, itu tanda <strong>singularitas</strong> (mis. sudut tajam tanpa pembulatan), bukan tegangan nyata. Singularitas harus diselesaikan secara geometris (tambah fillet), atau didekati dengan metode resmi seperti ekstrapolasi hot spot.</p>
+<hr>
+<h2 class="sec">5. Syarat Batas dan Pembebanan</h2>
+<p>Syarat batas adalah tempat FEA paling sering salah. Model yang salah ditahan memberi tegangan yang terlihat wajar tetapi salah.</p>
+<h3 class="subsec"><span class="h3num">5.1</span> Constraint (syarat batas kinematik)</h3>
+<p>Constraint membatasi derajat kebebasan node:</p>
+<ul>
+<li><strong>Fixed:</strong> mengunci semua perpindahan (dan rotasi, bila ada) di node atau permukaan.</li>
+<li><strong>Pinned / simply supported:</strong> mengunci translasi, membebaskan rotasi.</li>
+<li><strong>Symmetry:</strong> memantulkan model; permukaan simetri tidak boleh bergerak tegak lurus atau berputar di bidangnya.</li>
+<li><strong>Spring:</strong> mengganti tumpuan kaku dengan pegas berperilaku terukur.</li>
+</ul>
+<p>Model wajib ditahan cukup untuk mencegah <strong>gerak benda kaku</strong>, tetapi tidak berlebihan sampai mencegah deformasi wajar yang diinginkan.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Beban</h3>
+<p>Beban yang umum: <strong>gaya terpusat</strong>, <strong>tekanan</strong> (per satuan luas, cocok untuk tekanan hidrostatik), <strong>beban garis</strong>, <strong>percepatan</strong> (untuk kasus dengan inersia), dan <strong>temperatur</strong>. Tekanan hidrostatik pada lambung dimasukkan sebagai tekanan yang berubah dengan kedalaman (<code>p = ρ·g·h</code>).</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Reaksi dan kesetimbangan gaya</h3>
+<p>Setelah solusi, perangkat melaporkan <strong>reaksi</strong> di node yang ditahan. Untuk model statis yang benar, jumlah reaksi harus sama dengan jumlah beban:</p>
+<figure class="formula"><pre><code>Σ R = Σ F_beban
+</code></pre></figure>
+<p>Selisih kecil (biasanya di bawah 0,1% sampai 1% dari beban total) adalah galat numerik solver. Selisih besar berarti ada kesalahan: constraint kurang, beban ganda, atau satuan salah. <strong>Selalu periksa reaksi</strong> sebelum mempercayai tegangan.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Rigid body motion dan singularitas</h3>
+<ul>
+<li><strong>Rigid body motion:</strong> bila constraint kurang, model melayang tanpa deformasi. Solver memberi peringatan matriks singular atau hasil tak terhingga.</li>
+<li><strong>Over-constraint:</strong> constraint berlebihan menahan pemuaian atau lentur yang seharusnya terjadi, sehingga tegangan palsu muncul.</li>
+<li><strong>Singularitas tegangan:</strong> sudut tajam atau titik beban terpusat menghasilkan tegangan tak berhingga secara teori; nilainya bergantung mesh dan tidak konvergen.</li>
+</ul>
+<hr>
+<h2 class="sec">6. Analisis Statis dan Tegangan von Mises</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Alur solusi</h3>
+<p>Alur analisis statis: pre-processing (geometri, bahan, mesh, constraint, beban) → solver (<code>{u}</code>) → post-processing (tegangan, perpindahan, reaksi). Galat pada tahap mana pun merambat ke hasil akhir; memeriksa reaksi dan konvergensi adalah cara menutupnya.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Komponen tegangan</h3>
+<p>Di satu titik, tegangan dinyatakan <strong>tiga komponen normal</strong> (<code>σx</code>, <code>σy</code>, <code>σz</code>) dan <strong>tiga komponen geser</strong> (<code>τxy</code>, <code>τyz</code>, <code>τzx</code>). Model cangkang dan plane stress sering hanya memakai <code>σx</code>, <code>σy</code>, dan <code>τxy</code>.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Tegangan utama</h3>
+<p>Tegangan utama adalah tegangan normal di bidang tanpa geser. Untuk keadaan tegangan bidang:</p>
+<figure class="formula"><p class="lead-in"><code>σ_1,2 = (σx + σy)/2 ± √( ((σx − σy)/2)² + τxy² )
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>σ_1</code> = tegangan utama terbesar, <code>σ_2</code> = terkecil, keduanya dalam Pa. Tegangan utama dipakai untuk menilai arah dan sifat tegangan, serta sebagai alternatif hitung von Mises.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Tegangan von Mises</h3>
+<p>Untuk keadaan tegangan bidang:</p>
+<figure class="formula"><pre><code>σ_vm = √( σx² − σx·σy + σy² + 3·τxy² )
+</code></pre></figure>
+<p>Untuk keadaan tegangan tiga dimensi:</p>
+<figure class="formula"><pre><code>σ_vm = √( ½[(σx − σy)² + (σy − σz)² + (σz − σx)²] + 3(τxy² + τyz² + τzx²) )
+</code></pre></figure>
+<p>Dari tegangan utama, von Mises juga dapat dihitung:</p>
+<figure class="formula"><p class="lead-in"><code>σ_vm = √( σ_1² − σ_1·σ_2 + σ_2² )
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>σ_vm</code> = tegangan ekuivalen von Mises (Pa). Tegangan ini menggabungkan semua komponen menjadi satu angka pembanding luluh. Bila <code>σ_vm</code> mencapai kekuatan luluh <code>ReH</code>, bahan mulai luluh menurut energi distorsi.</p>
+<h3 class="subsec"><span class="h3num">6.5</span> Perbandingan dengan tegangan izin</h3>
+<p>Perbandingan yang dipakai:</p>
+<figure class="formula"><p class="lead-in"><code>utilisasi = σ_vm / σ_allow
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>σ_allow</code> = tegangan izin (Pa). Bila utilisasi di bawah 1, komponen lolos. Tegangan izin biasanya <code>ReH</code> dibagi faktor keamanan, atau nilai aturan society. Untuk daerah kelelahan (bukaan, sambungan), tegangan puncak dibandingkan dengan kurva S-N, bukan hanya luluh.</p>
+<hr>
+<h2 class="sec">7. Perangkat Lunak: FreeCAD dan Code_Aster</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> FreeCAD FEM workbench</h3>
+<p><strong>FreeCAD</strong> adalah perangkat CAD tiga dimensi bebas. Workbench <strong>FEM</strong> di dalamnya menyediakan alur FEA lengkap: geometri dari CAD, pembuat mesh, penentuan bahan, constraint, beban, solver, dan penampil hasil. Secara bawaan FreeCAD memakai <strong>CalculiX</strong> sebagai solver, dan <strong>Gmsh</strong> sebagai pembuat mesh.</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Alur langkah di FreeCAD</h3>
+<ol>
+<li>Buat atau impor geometri di workbench Part atau Part Design.</li>
+<li>Aktifkan workbench <strong>FEM</strong>. Buat <strong>Analysis</strong> baru.</li>
+<li>Tambahkan <strong>material</strong> (baja: <code>E ≈ 206 GPa</code>, <code>ν = 0,3</code>, <code>ReH</code> sesuai kelas).</li>
+<li>Buat <strong>mesh</strong> (FEM MeshGmsh): atur ukuran elemen, lalu periksa kualitas.</li>
+<li>Tetapkan <strong>constraint</strong> (Fixed, Symmetry) dan <strong>beban</strong> (Force, Pressure).</li>
+<li>Jalankan <strong>solver</strong> (CalculiX).</li>
+<li>Baca hasil: perpindahan, tegangan von Mises, dan reaksi. Periksa reaksi terhadap beban.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">7.3</span> Code_Aster</h3>
+<p><strong>Code_Aster</strong> adalah solver elemen hingga bebas dari EDF, kuat untuk analisis lanjut (nonlinier, kelelahan, dinamika). Ia bekerja dengan berkas perintah (command file) dan biasanya dipakai lewat antarmuka seperti Salome-Meca. FreeCAD cocok untuk belajar dan model sedang; Code_Aster cocok untuk analisis berat dan otomatisasi.</p>
+<hr>
+<h2 class="sec">8. Membaca Hasil FEA dengan Kritis</h2>
+<p>Urutan pemeriksaan sebelum mempercayai angka:</p>
+<ol>
+<li><strong>Reaksi seimbang?</strong> Jumlah reaksi sama dengan jumlah beban. Selisih besar berarti model salah.</li>
+<li><strong>Mesh konvergen?</strong> Tegangan puncak stabil saat mesh diperhalus. Bila tidak, itu singularitas.</li>
+<li><strong>Kualitas mesh lulus?</strong> Tidak ada elemen miring atau terbalik di daerah kritis.</li>
+<li><strong>Constraint masuk akal?</strong> Model tidak terlalu longgar (melayang) atau terlalu kaku (over-constraint).</li>
+<li><strong>Beban benar arah dan besar?</strong> Tekanan mengarah normal ke permukaan, gaya pada titik yang benar.</li>
+<li><strong>Puncak nyata atau artefak?</strong> Puncak sempit di sudut tajam adalah artefak; puncak lebar di daerah berdinding tebal lebih mungkin nyata.</li>
+<li><strong>Bandingkan dengan hitung tangan.</strong> Tegangan nominal dari rumus balok atau pelat harus sejalan dengan tegangan jauh dari gangguan. Bila beda jauh tanpa alasan, curigai model.</li>
+</ol>
+<hr>
+<h2 class="sec">9. Studi Kasus: Interpretasi FEA Midship</h2>
+<p>Sebuah penampang midship sederhana dimodelkan dengan elemen cangkang untuk analisis sagging. Hitung tangan (Ship Structures I) memberi tegangan geladak nominal 71,8 MPa (tekan). Hasil FEA:</p>
+<ul>
+<li>Tegangan jauh dari bukaan palka sekitar 70 sampai 75 MPa, cocok dengan hitung tangan. Ini melegakan: model memberi tegangan membran yang benar.</li>
+<li>Di sudut bukaan palka, tegangan puncak jauh lebih tinggi (mis. 110 MPa). Puncak ini muncul karena <strong>konsentrasi tegangan</strong> di sudut, diperkuat sudut yang tajam.</li>
+<li>Uji konvergensi: bila sudut dimodelkan tajam, tegangan puncak terus naik saat mesh diperhalus (singularitas). Setelah sudut diberi <strong>fillet</strong> (pembulatan) sesuai gambar las nyata, puncak konvergen ke nilai tetap (mis. 110 MPa) dan dapat dibandingkan dengan izin.</li>
+</ul>
+<p>Pelajaran: model midship berguna untuk memeriksa distribusi tegangan, tetapi angka di sudut tajam hanya bermakna setelah geometri sudut dimodelkan benar. Hal yang sama berlaku untuk <strong>MOL Comfort</strong> (2013), di mana pemeriksaan tegangan luluh saja tidak cukup; kekuatan ultimate dan tekuk pelat geladak yang harus diperiksa.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Tidak memeriksa reaksi.</strong>
+- Penyebab: langsung melihat peta tegangan berwarna.
+- Perbaikan: bandingkan jumlah reaksi dengan jumlah beban sebelum apa pun. Selisih besar berarti model salah.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Mesh terlalu kasar di daerah kritis.</strong>
+- Penyebab: menghemat waktu hitung.
+- Perbaikan: haluskan lokal di sudut, lubang, dan sambungan; lakukan uji konvergensi di titik itu.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Mempercayai puncak di sudut tajam.</strong>
+- Penyebab: menganggap semua tegangan tinggi itu nyata.
+- Perbaikan: sudut tajam adalah singularitas; puncaknya bergantung mesh. Bulatkan sudut (fillet) atau pakai metode hot spot.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Constraint berlebihan.</strong>
+- Penyebab: menahan semua permukaan agar "aman".
+- Perbaikan: tahan hanya sesuai kondisi nyata. Over-constraint mengunci deformasi dan membuat tegangan palsu.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Satuan tercampur.</strong>
+- Penyebab: <code>E</code> dalam MPa, panjang dalam mm, gaya dalam N tanpa penyesuaian.
+- Perbaikan: pakai satu sistem satuan konsisten (mis. N, mm, MPa) untuk seluruh model.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Memakai analisis linier untuk kasus nonlinier.</strong>
+- Penyebab: mengabaikan tekuk atau kontak.
+- Perbaikan: kenali kapan asumsi linier gagal, lalu pindah ke analisis nonlinier.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Membandingkan von Mises dengan tegangan tarik izin yang salah.</strong>
+- Penyebab: von Mises adalah tegangan ekuivalen, bukan tegangan normal.
+- Perbaikan: bandingkan <code>σ_vm</code> dengan tegangan izin berbasis luluh (<code>ReH</code> / faktor keamanan), bukan dengan tegangan tarik bahan.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li>FEA membagi struktur kontinu menjadi <strong>node</strong> dan <strong>elemen</strong>, lalu menyelesaikan <code>{F} = [K]{u}</code>.</li>
+<li><strong>Mesh</strong> menentukan ketelitian: ukuran elemen, kualitas, dan <strong>konvergensi</strong> harus diperiksa.</li>
+<li><strong>Syarat batas</strong> dan <strong>beban</strong> menentukan kebenaran model; <strong>reaksi</strong> harus seimbang dengan beban.</li>
+<li><strong>Analisis statis linier</strong> sahih hanya bila bahan elastis, perpindahan kecil, beban tetap.</li>
+<li><strong>Tegangan von Mises</strong> menggabungkan komponen tegangan menjadi satu angka pembanding luluh: <code>σ_vm = √(σx² − σxσy + σy² + 3τxy²)</code> (bidang); dibandingkan dengan tegangan izin.</li>
+<li><strong>FreeCAD</strong> (workbench FEM, solver CalculiX) cocok untuk belajar; <strong>Code_Aster</strong> untuk analisis lanjut.</li>
+<li>Membaca hasil dengan kritis: periksa reaksi, konvergensi, kualitas mesh, dan bedakan puncak nyata dari artefak.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">13. Verifikasi dan Validasi (V&amp;V) (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi: dua pertanyaan berbeda</h3>
+<p>Ada dua cara berbeda sebuah model FEA bisa salah, dan keduanya butuh pemeriksaan sendiri:</p>
+<ul>
+<li><strong>Verifikasi:</strong> "Apakah saya menyelesaikan persamaan dengan benar?" Ini soal kode dan angka, bukan fisika.</li>
+<li><strong>Validasi:</strong> "Apakah saya menyelesaikan persamaan yang benar?" Ini soal cocok atau tidaknya model dengan kenyataan.</li>
+</ul>
+<p>Ringkasnya: verifikasi memastikan dibangun dengan benar (build the thing right), validasi memastikan yang dibangun memang yang dibutuhkan (build the right thing).</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Teori</h3>
+<p><strong>Verifikasi</strong> terbagi dua tingkat:
+- <strong>Code verification:</strong> memastikan kode/solver bebas galat pemrograman. Alat: <strong>patch test</strong>, <strong>uji order of accuracy</strong>, dan <strong>method of manufactured solutions (MMS)</strong>.
+- <strong>Calculation verification:</strong> memastikan solusi numerik akurat untuk kasus tertentu. Alat: <strong>uji konvergensi mesh</strong> (§14) dan estimasi galat (GCI).</p>
+<p><strong>Validasi</strong> membandingkan hasil dengan <strong>data eksperimen</strong> atau <strong>solusi analitik</strong> untuk kasus fisik nyata. Ukurannya galat relatif, metrik validasi, dan interval ketidakpastian.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Alur V&amp;V</h3>
+<figure class="formula"><pre><code>model → simulasi → verifikasi → validasi → penggunaan
+</code></pre></figure>
+<ol>
+<li><strong>Model:</strong> definisikan masalah fisik, geometri, bahan, beban, dan asumsi (§3.4).</li>
+<li><strong>Simulasi:</strong> jalankan FEA, dapatkan <code>{u}</code> dan tegangan.</li>
+<li><strong>Verifikasi:</strong> periksa reaksi seimbang (§5.3), konvergensi mesh (§14), dan bila perlu MMS.</li>
+<li><strong>Validasi:</strong> bandingkan dengan eksperimen/analitik yang syarat batasnya sama.</li>
+<li><strong>Penggunaan:</strong> pakai hasil untuk keputusan desain, dengan menyebut keterbatasannya.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">13.4</span> Rumus/ukuran</h3>
+<ul>
+<li>Galat relatif: <code>E = |σ_num − σ_ref| / |σ_ref| × 100%</code></li>
+<li>Orde akurasi dari galat: <code>e(h) ≈ C·h^p</code>, dengan <code>p</code> diestimasi dari dua mesh (lihat §14.3)</li>
+<li>GCI (Roache): <code>GCI = F_s · |ε| / (r^p − 1)</code>, <code>F_s = 1,25</code></li>
+<li>MMS: pilih solusi buatan <code>u_exact(x)</code>, turunkan suku sumber yang cocok, jalankan solver, lalu periksa apakah galat menurun mengikuti <code>h^p</code> yang diharapkan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">13.5</span> Contoh</h3>
+<p>Balok sederhana dengan tegangan analitik <code>σ = 100 MPa</code>.</p>
+<ul>
+<li>Simulasi FEA mesh halus memberi <code>σ = 99,3 MPa</code>. Galat <code>0,7%</code>, order sesuai teori, reaksi seimbang. Ini <strong>verified</strong> (calculation verification).</li>
+<li>Bandingkan dengan uji laboratorium yang memberi <code>95 MPa ± 5 MPa</code>. Hasil FEA masuk dalam pita uji, sehingga <strong>validated</strong> untuk kasus itu.</li>
+<li>MMS: bila solusi buatan memberi orde 1, padahal skema elemen orde 2, ada bug di kode.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">13.6</span> Common mistakes</h3>
+<ul>
+<li>Menyamakan verifikasi dan validasi: reaksi seimbang dan mesh konvergen hanya <strong>verifikasi</strong>, belum validasi.</li>
+<li>Mengklaim "validated" tanpa data eksperimen atau analitik pembanding.</li>
+<li>Membandingkan dengan eksperimen yang syarat batas, bahan, atau skala berbeda dari model.</li>
+<li>Tidak melaporkan galat dan ketidakpastian sama sekali, sehingga hasil terlihat lebih pasti dari kenyataan.</li>
+</ul>
+<h2 class="sec">14. Studi Konvergensi Mesh (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Mesh yang lebih halus memberi jawaban yang lebih dekat ke solusi kontinu. Cara memeriksanya sederhana: perhalus mesh berulang, bandingkan angka di titik yang sama, dan lihat apakah ia berhenti berubah.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Teori</h3>
+<p>Galat diskretisasi berkurang mengikuti orde metode:</p>
+<figure class="formula"><pre><code>e(h) = σ_h − σ_exact ≈ C · h^p
+</code></pre></figure>
+<p><code>h</code> = ukuran elemen, <code>p</code> = orde konvergensi (≈ 2 untuk elemen orde dua yang halus), <code>C</code> = konstanta. Jadi <strong>memperhalus <code>h</code> menjadi separuh menurunkan galat sekitar <code>2^p</code> kali</strong> (4 kali untuk <code>p = 2</code>).</p>
+<h3 class="subsec"><span class="h3num">14.3</span> Rumus</h3>
+<ul>
+<li>Perubahan relatif antar mesh: <code>δ_i = |σ_i − σ_{i−1}| / σ_i × 100%</code></li>
+<li>Rasio penyempurnaan <code>r = h_{i−1}/h_i</code>. Uji orde: <code>ε_32/ε_21 = r^p</code>, sehingga <code>p = log(ε_32/ε_21) / log(r)</code>.</li>
+<li>Ekstrapolasi Richardson (titik solusi sebenarnya): <code>σ_∞ ≈ σ_1 + (σ_1 − σ_2)/(r^p − 1)</code></li>
+<li>Grid Convergence Index: <code>GCI = F_s · |ε_21| / (r^p − 1)</code>, <code>F_s = 1,25</code></li>
+</ul>
+<h3 class="subsec"><span class="h3num">14.4</span> Contoh</h3>
+<p>Tegangan di satu titik (mis. hot spot) dari empat mesh, <code>h</code> dihaluskan setiap kali (<code>r = 2</code>, <code>p = 2</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Mesh h (mm)</th>
+<th>σ (MPa)</th>
+<th>δ terhadap mesh sebelumnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>88,0</td>
+<td>acuan (mesh terkasar)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>97,0</td>
+<td>9,3%</td>
+</tr>
+<tr>
+<td>2,5</td>
+<td>99,25</td>
+<td>2,3%</td>
+</tr>
+<tr>
+<td>1,25</td>
+<td>99,81</td>
+<td>0,6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uji orde: <code>ε_32/ε_21 = 2,25/9,00 = 0,25 = 2^p</code> → <code>p = 2</code>, sesuai skema orde dua (menandakan tidak ada bug dan tidak ada singularitas).</p>
+<p>Ekstrapolasi Richardson dari pasangan terhalus:</p>
+<figure class="formula"><pre><code>σ_∞ ≈ 99,81 + (99,81 − 99,25)/(2² − 1) = 99,81 + 0,56/3 = 100,00 MPa
+</code></pre></figure>
+<p><code>GCI = 1,25 × 0,56 / 3 = 0,23 MPa ≈ 0,23%</code>, artinya solusi mesh terhalus berjarak sekitar 0,23% dari solusi sebenarnya.</p>
+<p><strong>Kapan konvergen?</strong> Bergantung ambang yang dipakai:
+- Ambang 5%: sudah konvergen di <code>h = 2,5 mm</code> (<code>δ = 2,3%</code>).
+- Ambang 2%: konvergen di <code>h = 1,25 mm</code> (<code>δ = 0,6%</code>).
+- Aturan praktis: berhenti bila <code>δ</code> di bawah ambang <strong>dan</strong> uji orde memberi <code>p</code> yang wajar (bukan melengkung).</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Common mistakes</h3>
+<ul>
+<li>Melaporkan tegangan puncak dari mesh kasar lalu menganggapnya final.</li>
+<li>Membandingkan node acak, bukan titik geometri yang sama.</li>
+<li>Mengubah geometri, constraint, atau bahan antar mesh; yang boleh berubah hanya ukuran elemen.</li>
+<li>Berhenti karena satu angka "kelihatan wajar", tanpa uji orde.</li>
+<li>Mengira semua puncak yang konvergen berarti nyata: bila tegangan terus naik tanpa batas (singularitas di sudut tajam), uji orde gagal. Perbaiki dengan fillet, lalu ulangi (§9).</li>
+</ul>
+<hr>
+<h2 class="sec">15. Elemen, Shape Function, dan Assembly (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Dari kontinu ke diskret</h3>
+<p>Modul ini memakai <code>{F} = [K]{u}</code> sebagai kotak hitam. Bab ini membuka kotaknya: bagaimana <code>[K]</code> dibentuk, dari mana bentuknya, dan bagaimana solusi nodal berubah menjadi peta tegangan.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Elemen 1D bar (truss)</h3>
+<p>Elemen batang hanya menerima gaya aksial. Untuk batang panjang <code>L</code>, luas <code>A</code>, modulus <code>E</code>, hubungan gaya-perpindahan nodal <code>[u_1, u_2]</code>:</p>
+<figure class="formula"><pre><code>k = (E·A / L) · [ 1  −1 ]
+               [−1   1 ]
+</code></pre></figure>
+<p>Matriks 2×2 ini adalah matriks kekakuan elemen. Simetri dan jumlah baris/kolom nol (gerak kaku tak minta gaya) adalah sifat wajib tiap matriks kekakuan elemen.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Elemen 2D plane stress (segitiga CST)</h3>
+<p>Untuk bidang tegangan (plane stress), elemen segitiga linear (Constant Strain Triangle, CST) punya 6 DOF: <code>(u, v)</code> di tiga node. Matriks kekakuan elemen:</p>
+<figure class="formula"><p class="lead-in"><code>k = A · t · Bᵀ · D · B
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>t</code> = tebal (m), <code>A</code> = luas segitiga (m²), <code>B</code> = matriks regangan-perpindahan (turunan shape function), <code>D</code> = matriks elastisitas bahan. Untuk plane stress:</p>
+<figure class="formula"><pre><code>D = E/(1−ν²) · [ 1   ν    0      ]
+                [ ν   1    0      ]
+                [ 0   0  (1−ν)/2  ]
+</code></pre></figure>
+<p>Sebutan <strong>constant strain</strong> karena <code>B</code> konstan: regangan (dan tegangan) seragam di seluruh elemen.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Shape function</h3>
+<p>Perpindahan di dalam elemen diinterpolasi dari nilai nodal lewat <strong>shape function</strong> <code>N_i</code>:</p>
+<figure class="formula"><pre><code>u(x) = Σ_i N_i(x) · u_i
+</code></pre></figure>
+<p>Elemen 1D dengan koordinat alami <code>ξ ∈ [−1, 1]</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tingkat</th>
+<th>Shape function</th>
+<th>Node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear (2 node)</td>
+<td><code>N_1 = (1−ξ)/2</code>, <code>N_2 = (1+ξ)/2</code></td>
+<td>−1, +1</td>
+</tr>
+<tr>
+<td>Kuadratik (3 node)</td>
+<td><code>N_1 = ξ(ξ−1)/2</code>, <code>N_2 = 1−ξ²</code>, <code>N_3 = ξ(ξ+1)/2</code></td>
+<td>−1, 0, +1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shape function memiliki sifat <strong>partisi kesatuan</strong> (<code>Σ N_i = 1</code>) dan <strong>delta Kronecker</strong> (<code>N_i</code> bernilai 1 di node-nya, 0 di node lain). Orde lebih tinggi (kuadratik) menangkap gradien tegangan lebih baik, dengan harga DOF lebih banyak. <strong>Isoparametrik</strong> = bentuk dan perpindahan memakai shape function yang sama.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Matriks kekakuan dan assembly</h3>
+<p>Tiap elemen punya matriks lokal. <strong>Assembly</strong> menjumlahkan kontribusi tiap elemen ke posisi DOF global yang sesuai:</p>
+<figure class="formula"><p class="lead-in"><code>[K] = Σ_e ( A_eᵀ · k_e · A_e )
+</code></pre></figure>
+<p><strong>Simbol:</strong> <code>A_e</code> = matriks pemetaan DOF elemen ke DOF global. Hasilnya matriks global besar, simetris, jarang (sparse). Sistem diselesaikan:</p>
+<figure class="formula"><pre><code>{F} = [K] · {u}      →      {u} = [K]⁻¹ · {F}
+</code></pre></figure>
+<p>Dalam praktik <code>[K]⁻¹</code> tidak dihitung; dipakai dekomposisi (Cholesky/LU) atau solver iteratif. Syarat batas dimasukkan dengan <strong>menghapus baris/kolom DOF terkunci</strong> (atau lewat penalti/multiplier), sehingga <code>[K]</code> tak singular dan <code>{u}</code> unik.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Nodal displacement</h3>
+<p><code>{u}</code> adalah jawaban utama: perpindahan (dan rotasi, bila ada) di tiap node. Semua besaran lain dihitung dari sini. Dua pengukuran berguna:</p>
+<ul>
+<li><strong>Perpindahan maksimum</strong> (<code>u_max</code>) untuk cek kekakuan dan batas operasional.</li>
+<li><strong>Pola deformasi</strong> untuk cek bahwa struktur melentur sesuai dugaan, bukan gerak kaku.</li>
+</ul>
+<p>Dari <code>{u}</code>: regangan <code>ε = B·u_e</code>, tegangan <code>σ = D·ε</code>, lalu tegangan von Mises (§6.4).</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Interpretasi hasil: displacement dan stress contour</h3>
+<ul>
+<li><strong>Displacement contour:</strong> peta besar perpindahan; cocok untuk cek kekakuan, defleksi geladak, dan arah lentur. Perhatikan <strong>skala deformasi diperbesar</strong> (scale factor) agar terlihat; jangan salah membacanya sebagai perpindahan nyata.</li>
+<li><strong>Stress contour:</strong> peta tegangan (biasanya von Mises). Warna dari node diinterpolasi ke dalam elemen. Puncak di node tidak sama dengan puncak sebenarnya; sering dipakai tegangan <strong>node-averaged</strong> (rata-rata node) untuk mengurangi artefak.</li>
+<li>Aturan lama tetap berlaku: periksa reaksi (§5.3), konvergensi mesh (§14), dan bedakan puncak nyata dari singularitas sudut tajam (§8, §9).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">15.8</span> Common mistakes</h3>
+<ul>
+<li>Membaca stress contour tanpa memeriksa reaksi seimbang dan konvergensi mesh.</li>
+<li>Menganggap tegangan seragam CST berlaku untuk gradien tajam; CST butuh mesh sangat halus atau elemen orde lebih tinggi.</li>
+<li>Membuat <code>[K]</code> tanpa mengunci DOF cukup, sehingga solver melaporkan singularitas (gerak kaku).</li>
+<li>Menukar perpindahan diperbesar (scale factor) dengan perpindahan nyata.</li>
+<li>Lupa bahwa tiap matriks kekakuan elemen harus simetris dan jumlah barisnya nol.</li>
+</ul>
+<hr>
+<h2 class="sec">16. Weak Formulation</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Persamaan diferensial (strong form) menuntut kesetaraan di setiap titik. Itu mustahil dipenuhi oleh polinomial sederhana pada geometri sembarang. Bentuk lemah melemahkan tuntutan: kesetaraan hanya perlu berlaku setelah dikalikan fungsi uji dan diintegralkan. Pelemahan itu justru membuat solusi bisa dicari dengan elemen hingga.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Strong form: contoh batang 1D</h3>
+<p>Batang elastis panjang <code>L</code>, luas <code>A</code>, modulus <code>E</code>, beban aksial terdistribusi <code>q(x)</code> per satuan panjang:</p>
+<figure class="formula"><pre><code>-d/dx (E A du/dx) = q(x),    0 &lt; x &lt; L
+</code></pre></figure>
+<p>dengan syarat batas <code>u(0) = 0</code> (terkunci) dan <code>E A du/dx = P</code> di <code>x = L</code> (gaya).</p>
+<p>Bentuk kuat menuntut turunan kedua <code>u</code> ada di setiap titik. Untuk solusi yang hanya kontinu (misalnya penampang berubah), syarat itu terlalu keras.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Integration by parts</h3>
+<p>Kalikan dengan fungsi uji <code>v</code> yang nol di batas terkunci, lalu integralkan:</p>
+<figure class="formula"><pre><code>integral_0^L [ -d/dx(EA du/dx) ] v dx = integral_0^L q v dx
+</code></pre></figure>
+<p>Integrasi parsial pada ruas kiri:</p>
+<figure class="formula"><pre><code>integral_0^L (EA du/dx)(dv/dx) dx - [EA du/dx v]_0^L = integral_0^L q v dx
+</code></pre></figure>
+<p>Suku batas hilang di <code>x = 0</code> karena <code>v(0) = 0</code>, dan di <code>x = L</code> menjadi <code>P v(L)</code>. Hasilnya bentuk lemah:</p>
+<figure class="formula"><pre><code>integral_0^L EA (du/dx)(dv/dx) dx = integral_0^L q v dx + P v(L)
+</code></pre></figure>
+<p>Turunan tertinggi turun dari dua menjadi satu. Fungsi uji cukup kontinu, tidak perlu terdiferensial dua kali.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Galerkin</h3>
+<p>Metode Galerkin memakai fungsi bentuk yang sama untuk aproksimasi solusi dan fungsi uji:</p>
+<figure class="formula"><pre><code>u(x) ≈ sum_j N_j(x) u_j,     v(x) = N_i(x)
+</code></pre></figure>
+<p>Substitusi ke bentuk lemah memberi sistem:</p>
+<figure class="formula formula--data"><pre><code>[K] {u} = {F}
+K_ij = integral_0^L EA (dN_i/dx)(dN_j/dx) dx
+F_i  = integral_0^L q N_i dx + P N_i(L)
+</code></pre></figure>
+<p>Matriks kekakuan inilah yang dibahas sebagai "kotak hitam" di §15.</p>
+<p>Untuk satu elemen 2 node dengan panjang <code>L</code> dan <code>N_1 = 1 - x/L</code>, <code>N_2 = x/L</code>:</p>
+<figure class="formula formula--data"><pre><code>dN_1/dx = -1/L,   dN_2/dx = 1/L
+K = (EA/L) * [[ 1, -1],
+              [-1,  1]]
+</code></pre></figure>
+<p>Hasil ini sama dengan matriks batang di §15.2; bentuk lemah menjelaskan dari mana asalnya.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Contoh: batang 1D dengan Galerkin</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+E, A, L, P = 210e9, 1.0e-3, 2.0, 10e3      # Pa, m2, m, N
+n_elem = 4
+n_node = n_elem + 1
+h = L / n_elem
+
+K = np.zeros((n_node, n_node))
+for e in range(n_elem):
+    ke = (E * A / h) * np.array([[1.0, -1.0], [-1.0, 1.0]])
+    K[e:e+2, e:e+2] += ke
+
+F = np.zeros(n_node)
+F[-1] = P                                   # gaya di ujung bebas
+
+# syarat batas u0 = 0: hapus baris/kolom 0
+Kb, Fb = K[1:, 1:], F[1:]
+u = np.zeros(n_node)
+u[1:] = np.linalg.solve(Kb, Fb)
+
+print(np.round(u * 1e3, 6))                 # perpindahan dalam mm
+</code></pre></figure>
+<p>Perpindahan eksak di ujung bebas: <code>u = P L / (E A) = 10000 * 2 / (210e9 * 1e-3) ≈ 9.5238e-5 m</code>, yaitu sekitar <code>0.0952 mm</code>. Solusi elemen hingga dengan 4 elemen linear harus <strong>tepat</strong> untuk kasus beban titik pada batang homogen, karena solusi eksaknya linear. Hasil di layar harus mendekati angka itu; bila tidak, ada kesalahan assembly atau syarat batas.</p>
+<p>Memakai 1 elemen saja sudah memberi hasil tepat untuk kasus ini. Menambah elemen tidak salah, tetapi juga tidak menambah akurasi, dan itu pelajaran penting: lebih banyak elemen tidak otomatis lebih baik bila solusinya sudah di dalam ruang aproksimasi.</p>
+<h3 class="subsec"><span class="h3num">16.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Syarat batas esensial dipaksakan pada bentuk lemah secara salah.</strong> <code>u = 0</code> diterapkan dengan menambahkan angka besar ke diagonal (penalti), yang menggeser solusi; lebih baik hapus baris/kolom.</li>
+<li><strong>Mengabaikan suku batas.</strong> <code>P v(L)</code> hilang, sehingga beban titik tidak masuk dan perpindahan terlalu kecil.</li>
+<li><strong>Fungsi uji tidak nol di batas terkunci.</strong> Suku batas tidak hilang dan sistem menjadi tidak konsisten.</li>
+<li><strong>Mengira bentuk lemah dan bentuk kuat memberi solusi berbeda.</strong> Untuk solusi eksak keduanya setara; perbedaannya pada ruang fungsi yang diizinkan.</li>
+<li><strong>Tanda turunan tertukar saat integrasi parsial.</strong> Menghasilkan matriks kekakuan yang tidak simetris.</li>
+<li><strong>Menganggap matriks harus selalu simetris pada semua masalah.</strong> Untuk masalah dengan konveksi dominan (aliran), bentuk Galerkin standar menghasilkan matriks tak simetris; itu benar, bukan bug.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.7</span> Limitasi</h3>
+<ul>
+<li>Turunan bentuk lemah di atas untuk kasus 1D linear elastis; untuk 2D/3D, bentuknya sama tetapi dengan operator gradien dan integral area/volume.</li>
+<li>Syarat kontinuitas yang disyaratkan bentuk lemah disebut <code>H¹</code>; penjelasan formal butuh ruang Sobolev.</li>
+<li>Contoh memakai 4 elemen untuk memperlihatkan assembly, bukan untuk menunjukkan konvergensi.</li>
+</ul>
+<hr>
+<h2 class="sec">17. Numerical Integration (Quadrature)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Matriks kekakuan elemen berisi integral. Integral itu tidak dihitung dengan rumus antiturunan, karena fungsi bentuk pada elemen isoparametrik terlalu rumit. Yang dipakai adalah quadrature: jumlah berbobot dari nilai fungsi di beberapa titik.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Gauss-Legendre</h3>
+<p>Pada interval <code>[-1, 1]</code>:</p>
+<figure class="formula"><pre><code>integral_{-1}^{1} f(xi) dxi ≈ sum_i w_i f(xi_i)
+</code></pre></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>n</code> titik</th>
+<th>Titik <code>xi_i</code></th>
+<th>Bobot <code>w_i</code></th>
+<th>Eksak sampai derajat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>±1/√3 ≈ ±0.5773502692</td>
+<td>1, 1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0, ±√(3/5) ≈ ±0.7745966692</td>
+<td>8/9, 5/9, 5/9</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>±0.3399810436, ±0.8611363116</td>
+<td>0.6521451549, 0.3478548451</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan umum: <code>n</code> titik eksak untuk polinomial sampai derajat <code>2n - 1</code>.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Pemetaan ke elemen nyata</h3>
+<p>Untuk elemen dengan batas <code>[a, b]</code>:</p>
+<figure class="formula"><pre><code>x = (a + b)/2 + (b - a)/2 * xi
+dx = (b - a)/2 * dxi
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def gauss_legendre(n):
+    return np.polynomial.legendre.leggauss(n)   # nodes, weights
+
+def integrate(f, a, b, n=2):
+    xi, w = gauss_legendre(n)
+    x = 0.5 * (b - a) * xi + 0.5 * (a + b)
+    return 0.5 * (b - a) * np.dot(w, f(x))
+</code></pre></figure>
+<p>Untuk <code>f(x) = x**3</code> pada <code>[0, 2]</code>, nilai eksaknya <code>4</code>. Dengan 2 titik, quadrature tepat karena kubik masih di bawah derajat 3. Dengan 1 titik, hasilnya <code>2 * (1)^3 = 2</code>, yaitu setengah dari nilai benar.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Exactness dan integrasi kekakuan</h3>
+<p>Integran matriks kekakuan elemen batang:</p>
+<figure class="formula"><pre><code>K = integral_0^L EA (dN_i/dx)(dN_j/dx) dx
+</code></pre></figure>
+<p>Untuk elemen linear, <code>dN/dx</code> konstan, sehingga integran konstan: 1 titik Gauss sudah eksak. Untuk elemen kuadratik, <code>dN/dx</code> linear, perkaliannya kuadratik: 2 titik Gauss (eksak sampai derajat 3) cukup.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Elemen</th>
+<th>Derajat integran</th>
+<th>Titik Gauss minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>linear (2 node)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>kuadratik (3 node)</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>kubik (4 node)</td>
+<td>4</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Memakai lebih banyak titik dari yang dibutuhkan menambah biaya tanpa menambah akurasi. Memakai lebih sedikit menghasilkan <strong>locking</strong> (matriks terlalu kaku) atau matriks singular.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Contoh</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+xi, w = np.polynomial.legendre.leggauss(2)
+print(xi, w)                       # [-0.5774  0.5774] [1. 1.]
+
+# integral x^2 pada [0, 3]; eksak = 9
+f = lambda x: x**2
+a, b = 0.0, 3.0
+x = 0.5 * (b - a) * xi + 0.5 * (a + b)
+print(0.5 * (b - a) * np.dot(w, f(x)))       # 9.0
+</code></pre></figure>
+<p>Untuk <code>x^2</code>, derajat 2 masih di bawah batas eksak 3 dari 2 titik, jadi hasilnya tepat <code>9.0</code>. Galat hanya muncul pada integran berderajat lebih tinggi atau tak polinomial.</p>
+<h3 class="subsec"><span class="h3num">17.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Lupa faktor Jacobian <code>(b-a)/2</code>.</strong> Hasil diskalakan salah; untuk elemen panjang <code>L</code>, galatnya faktor <code>L/2</code>.</li>
+<li><strong>Titik dan bobot tertukar.</strong> <code>leggauss</code> mengembalikan <code>(nodes, weights)</code>; urutan ini dipakai konsisten.</li>
+<li><strong>Terlalu sedikit titik pada integran nonpolinomial.</strong> Untuk material nonlinear atau beban bervariasi, 2 titik tidak cukup.</li>
+<li><strong>Reduced integration pada elemen tertentu.</strong> Menghemat waktu tetapi dapat memunculkan hourglass mode (energi regangan nol); hanya dipakai dengan kontrol khusus.</li>
+<li><strong>Menganggap quadrature orde tinggi selalu lebih akurat.</strong> Untuk fungsi dengan diskontinuitas, menambah titik tidak membantu.</li>
+<li><strong>Menguji hanya dengan polinomial.</strong> Uji dengan fungsi yang tidak diintegrasikan eksak untuk melihat galat sebenarnya.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">17.7</span> Limitasi</h3>
+<ul>
+<li>Tabel di atas untuk Gauss-Legendre; aturan lain (Lobatto, Radau) punya titik yang berbeda.</li>
+<li>Untuk elemen isoparametrik pada geometri melengkung, integran bukan polinomial meski fungsi bentuknya polinomial; galat integrasi muncul.</li>
+<li>Contoh angka dihitung dari rumus dan tabel, bukan dari proses yang dijalankan.</li>
+</ul>
+<hr>
+<h2 class="sec"><em>Semua angka contoh di §1 sampai §15 adalah nilai model sintetis untuk latihan membaca hasil, bukan keluaran perangkat lunak yang benar-benar dijalankan. Tegangan nominal 71,8 MPa diambil dari Ship Structures I; faktor konsentrasi tegangan dan data konvergensi adalah contoh tipikal. Tegangan izin, faktor keamanan, dan ambang konvergensi mengikuti praktik umum; nilai yang mengikat dari kode yang berlaku. FreeCAD dan Code_Aster adalah perangkat bebas dan gratis; langkah pemasangan dan versinya belum diverifikasi di modul ini (GATE 1). Angka pada §16 dan §17 dihitung tangan dari rumus dan tabel quadrature, bukan dari proses yang dijalankan.</em></h2>
+<h2 class="sec">§16. Mesh Quality (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Mesh buruk → hasil FEA salah. Quality: aspect ratio, skewness, sizing.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Aspect Ratio</h3>
+<p>max/min sisi elemen. 1 = sempurna, &gt;3 = buruk. Ship hull: elongated (tinggi).</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Skewness</h3>
+<p>Deviasi dari ideal (segiempat/kunci). 0 = sempurna, 1 = buruk.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Sizing</h3>
+<p>Trefine di high stress. Coarse di low.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Common Mistakes</h3>
+<ol>
+<li>Mesh uniform (mahal + tak perlu) 2. Tanpa refinement study 3. Aspect ratio tinggi</li>
+</ol>
+<hr>
+<h2 class="sec">§17. Sensitivity Analysis (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>"Parameter mana yang paling ngaruh ke hasil?" Tornado chart.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Parameter Sweep</h3>
+<p>Variate 1 parameter, lihat output. Range: ±20%.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Tornado Chart</h3>
+<p>Bar: Δ output per parameter. Top = paling sensitif.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Contoh</h3>
+<p>Variate Cb ±20%: Psh range 8.5-10.8 MW. Cb paling sensitif.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Common Mistakes</h3>
+<ol>
+<li>Tanpa range (100% vs ±20%) 2. Parameter tidak independent 3. Tanpa uncertainty</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

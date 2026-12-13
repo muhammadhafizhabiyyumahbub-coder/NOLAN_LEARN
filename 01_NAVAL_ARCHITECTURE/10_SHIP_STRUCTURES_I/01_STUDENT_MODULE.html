@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-15 (BAGIAN I) - SHIP STRUCTURES I</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 10</p>
+<h1>MODUL NAV-15 (BAGIAN I) - SHIP STRUCTURES I</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 10 &middot; MODUL NAV-15 (BAGIAN</span><span>NAV-15</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-15 (BAGIAN I) - SHIP STRUCTURES I</h1>
+<p><em>Sumber utama: USNA EN400 (bab Ship Structure, Bab 6 pada Course Notes AY2021), IACS UR S11 (Longitudinal Strength Standard), OpenNAOE (catatan kekuatan struktur kapal). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Lambung sebagai balok</h3>
+<p>Kapal mengapung karena gaya apung (buoyancy) menopang beratnya. Tetapi gaya apung tidak tersebar sama rata; ia mengikuti bentuk lambung dan berubah setiap kali gelombang lewat. Berat juga tidak tersebar rata: mesin berat di buritan, kargo mungkin menumpuk di tengah. Selisih antara gaya apung dan berat per satuan panjang inilah yang membengkokkan lambung.</p>
+<p>Karena lambung jauh lebih panjang daripada lebar atau tingginya, ia berperilaku seperti <strong>balok</strong> (beam). Balok dibengkokkan, dan di dalam bahannya muncul <strong>tegangan</strong> (stress). Modul ini adalah jalan dari beban (gelombang, kargo) menuju angka tegangan pada pelat geladak dan lunas.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika</h3>
+<p>Seluruh modul mengikuti satu rantai:</p>
+<figure class="formula formula--data"><pre><code>Beban q(x)  ──▶  gaya lintang Q(x)  ──▶  momen lentur M(x)  ──▶  tegangan σ = M·y/I
+                      │                                                │
+                 (integrasi)                                    (penampang midship)
+</code></pre></figure>
+<p>Empat langkah itu adalah inti kekuatan memanjang (longitudinal strength). Setiap langkah dibahas dari dasar.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tegangan</td>
+<td>Stress</td>
+<td>Gaya per luas penampang (N/m² = Pa); normal atau geser</td>
+</tr>
+<tr>
+<td>Regangan</td>
+<td>Strain</td>
+<td>Perubahan panjang per panjang awal (tanpa satuan)</td>
+</tr>
+<tr>
+<td>Modulus Young</td>
+<td>Young's modulus (E)</td>
+<td>Kemiringan kurva tegangan-regangan elastis (Pa)</td>
+</tr>
+<tr>
+<td>Hukum Hooke</td>
+<td>Hooke's law</td>
+<td><code>σ = E·ε</code> pada daerah elastis</td>
+</tr>
+<tr>
+<td>Kekuatan luluh</td>
+<td>Yield strength</td>
+<td>Tegangan saat baja mulai berdeformasi plastis (Pa)</td>
+</tr>
+<tr>
+<td>Beban terdistribusi</td>
+<td>Distributed load <code>q(x)</code></td>
+<td>Gaya per satuan panjang (N/m)</td>
+</tr>
+<tr>
+<td>Gaya lintang</td>
+<td>Shear force <code>Q(x)</code></td>
+<td>Integral beban; gaya geser dalam pada potongan</td>
+</tr>
+<tr>
+<td>Momen lentur</td>
+<td>Bending moment <code>M(x)</code></td>
+<td>Integral gaya lintang; penyebab lenturan</td>
+</tr>
+<tr>
+<td>Balok</td>
+<td>Beam</td>
+<td>Elemen panjang yang menahan lentur</td>
+</tr>
+<tr>
+<td>Sumbu netral</td>
+<td>Neutral axis</td>
+<td>Garis pada penampang dengan tegangan lentur nol</td>
+</tr>
+<tr>
+<td>Momen inersia</td>
+<td>Second moment of area <code>I</code></td>
+<td>Ukuran kekakuan lentur penampang (m⁴)</td>
+</tr>
+<tr>
+<td>Section modulus</td>
+<td>Section modulus <code>Z</code></td>
+<td><code>Z = I/y</code>; ukuran kapasitas lentur penampang (m³)</td>
+</tr>
+<tr>
+<td>Serat terjauh</td>
+<td>Extreme fibre</td>
+<td>Titik penampang terjauh dari sumbu netral</td>
+</tr>
+<tr>
+<td>Girder lambung</td>
+<td>Hull girder</td>
+<td>Lambung dipandang sebagai balok keseluruhan</td>
+</tr>
+<tr>
+<td>Hogging</td>
+<td>Hogging</td>
+<td>Kapal melengkung dengan bagian tengah terangkat; geladak tarik, lunas tekan</td>
+</tr>
+<tr>
+<td>Sagging</td>
+<td>Sagging</td>
+<td>Kapal melengkung dengan bagian tengah turun; geladak tekan, lunas tarik</td>
+</tr>
+<tr>
+<td>Momen lentur air tenang</td>
+<td>Still-water bending moment (SWBM)</td>
+<td>Momen dari selisih berat dan apung di air tenang</td>
+</tr>
+<tr>
+<td>Momen lentur gelombang</td>
+<td>Wave bending moment (VWBM)</td>
+<td>Momen tambahan akibat gelombang</td>
+</tr>
+<tr>
+<td>Koefisien gelombang</td>
+<td>Wave coefficient <code>C_W</code></td>
+<td>Koefisien fungsi panjang kapal pada rumus IACS</td>
+</tr>
+<tr>
+<td>Penampang midship</td>
+<td>Midship section</td>
+<td>Penampang melintang terbesar di tengah kapal</td>
+</tr>
+<tr>
+<td>Tegangan geser</td>
+<td>Shear stress <code>τ</code></td>
+<td>Tegangan tangensial; memotong pelat sisi</td>
+</tr>
+<tr>
+<td>Aliran geser</td>
+<td>Shear flow</td>
+<td>Distribusi gaya geser sepanjang dinding penampang</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Tegangan dan Regangan (Stress dan Strain)</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Tegangan</h3>
+<p><strong>Tegangan</strong> adalah gaya dalam per satuan luas:</p>
+<figure class="formula"><p class="lead-in"><code>σ = F / A
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>F</code> = gaya (N), <code>A</code> = luas penampang (m²), <code>σ</code> = tegangan (Pa = N/m²). Satuan praktis: 1 MPa = 10⁶ Pa; 1 N/mm² = 1 MPa.</p>
+<p>Tegangan <strong>normal</strong> (tarik atau tekan) bekerja tegak lurus penampang. Tegangan <strong>geser</strong> (τ) bekerja sejajar penampang, dan dibahas di §6.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Regangan</h3>
+<p><strong>Regangan</strong> adalah perubahan panjang relatif:</p>
+<figure class="formula"><p class="lead-in"><code>ε = ΔL / L₀
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ΔL</code> = perubahan panjang (m), <code>L₀</code> = panjang awal (m), <code>ε</code> = regangan (tanpa satuan, sering dinyatakan ×10⁻⁶).</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Modulus Young dan hukum Hooke</h3>
+<p>Pada daerah elastis, tegangan sebanding dengan regangan:</p>
+<figure class="formula"><p class="lead-in"><code>σ = E · ε
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>E</code> = modulus Young (Pa). Baja struktural: <code>E ≈ 206.000 MPa = 206 GPa</code>. Simbol <code>ε</code> sering dipakai sebagai regangan, <code>σ</code> sebagai tegangan.</p>
+<p>Hukum Hooke hanya berlaku sampai <strong>kekuatan luluh</strong> (yield strength). Baja kapal biasanya <code>ReH = 235 MPa</code> (mild steel) atau lebih tinggi untuk baja kekuatan tinggi (e.g. AH36, <code>ReH = 355 MPa</code>). Melewati luluh, regangan plastis permanen muncul dan struktur tidak lagi elastis.</p>
+<hr>
+<h2 class="sec">4. Gaya Lintang dan Momen Lentur (Shear Force dan Bending Moment)</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Dari beban ke gaya lintang dan momen</h3>
+<p>Untuk balok dengan beban terdistribusi <code>q(x)</code> (gaya per satuan panjang, N/m):</p>
+<figure class="formula"><p class="lead-in"><code>Q(x) = ∫ q(x) dx          (gaya lintang)
+M(x) = ∫ Q(x) dx          (momen lentur)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>x</code> = jarak sepanjang balok (m), <code>q</code> = beban terdistribusi (N/m), <code>Q</code> = gaya lintang (N), <code>M</code> = momen lentur (N·m). Dalam konteks kapal, <code>q(x)</code> = berat per panjang dikurangi apung per panjang.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Arti fisisnya</h3>
+<ul>
+<li><strong>Gaya lintang</strong> <code>Q</code> adalah resultan gaya geser pada potongan. Ia menunjuk laju perubahan momen: <code>dM/dx = Q</code>.</li>
+<li><strong>Momen lentur</strong> <code>M</code> adalah momen dalam yang membengkokkan balok. Ia nol di ujung bebas dan maksimum di tempat gaya lintang nol.</li>
+</ul>
+<p>Konsekuensi penting untuk kapal: <strong>momen lentur maksimum ada di midship</strong> (tempat <code>Q</code> mendekati nol), sedangkan <strong>gaya lintang maksimum ada di sekitar seperempat panjang</strong> (quarter-length), bukan di midship. Bab ini akan memakainya di Contoh A.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Tegangan lentur</h3>
+<p>Tegangan lentur pada jarak <code>y</code> dari sumbu netral:</p>
+<figure class="formula"><p class="lead-in"><code>σ = M · y / I
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>M</code> = momen lentur (N·m), <code>y</code> = jarak dari sumbu netral (m), <code>I</code> = momen inersia penampang tentang sumbu netral (m⁴), <code>σ</code> = tegangan lentur (Pa).</p>
+<p>Tegangan terbesar terjadi pada serat terjauh (<code>y</code> maksimum): geladak dan lunas. Didefinisikan <strong>section modulus</strong>:</p>
+<figure class="formula"><p class="lead-in"><code>Z = I / y          sehingga       σ = M / Z
+</code></pre></figure>
+<p><strong>Asumsi:</strong> balok lurus, bahan elastis homogen, penampang tetap, dan lentur tanpa puntir. Untuk lambung kapal yang penampangnya berubah, rumus dipakai di midship (penampang kritis).</p>
+<hr>
+<h2 class="sec">5. Penampang Midship dan Sumbu Netral</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Sumbu netral</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva Fatigue S-N <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><line x1="80.0" y1="280" x2="80.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="80.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">103</text><line x1="190.0" y1="280" x2="190.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="190.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">104</text><line x1="300.0" y1="280" x2="300.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="300.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">105</text><line x1="410.0" y1="280" x2="410.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="410.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">106</text><line x1="520.0" y1="280" x2="520.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="520.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">107</text><line x1="630.0" y1="280" x2="630.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="630.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">108</text><text x="72" y="284.0" text-anchor="end" fill="#1673b8" font-size="10">0</text><text x="72" y="224.0" text-anchor="end" fill="#1673b8" font-size="10">50</text><text x="72" y="164.0" text-anchor="end" fill="#1673b8" font-size="10">100</text><text x="72" y="104.0" text-anchor="end" fill="#1673b8" font-size="10">150</text><text x="72" y="44.0" text-anchor="end" fill="#1673b8" font-size="10">200</text><polyline points="80.0,100.0 190.0,136.0 300.0,160.0 410.0,172.0 520.0,184.0 630.0,190.0" fill="none" stroke="#f08a24" stroke-width="3"/><circle cx="80.0" cy="100.0" r="3" fill="#c2452d"/><circle cx="190.0" cy="136.0" r="3" fill="#c2452d"/><circle cx="300.0" cy="160.0" r="3" fill="#c2452d"/><circle cx="410.0" cy="172.0" r="3" fill="#c2452d"/><circle cx="520.0" cy="184.0" r="3" fill="#c2452d"/><circle cx="630.0" cy="190.0" r="3" fill="#c2452d"/>
+    <rect x="490" y="20" width="190" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">σ_a = σ'f × N^(-b)</text>
+    <text x="500" y="82" fill="#1673b8" font-size="12">b ≈ 0.1, N ≥ 10⁶</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva S-N (Fatigue)</text>
+    <text x="350" y="310" text-anchor="middle" fill="#0b2a4a" font-size="12">log siklus N</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">σ (MPa)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p><strong>Sumbu netral</strong> adalah garis mendatar penampang dengan tegangan lentur nol. Letaknya dari kesetimbangan luas:</p>
+<figure class="formula"><p class="lead-in"><code>ȳ = Σ(A_i · y_i) / Σ A_i
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>A_i</code> = luas komponen penampang (m²), <code>y_i</code> = jarak titik berat komponen dari garis acuan (m), <code>ȳ</code> = jarak sumbu netral dari garis acuan (m).</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Momen inersia dan section modulus</h3>
+<p>Momen inersia penampang tentang sumbu netral (teorema sumbu sejajar):</p>
+<figure class="formula"><p class="lead-in"><code>I = Σ ( I_i + A_i · d_i² )
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>I_i</code> = momen inersia komponen tentang sumbu netralnya sendiri (m⁴), <code>d_i</code> = jarak titik berat komponen ke sumbu netral (m).</p>
+<p>Kemudian <code>Z_geladak = I / y_geladak</code> dan <code>Z_lunas = I / y_lunas</code>, dengan <code>y</code> diukur dari sumbu netral ke serat terjauh.</p>
+<div class="callout callout--catatan"><strong>Catatan penyederhanaan:</strong> penampang midship sungguhan terdiri atas pelat geladak, pelat dasar, pelat sisi, dasar ganda, ditambah puluhan penegar memanjang (longitudinals). Modul ini memakai penampang <strong>terhimpun</strong> (luas geladak, dasar, dan sisi digabung) untuk melatih alur hitung. Scantling rinci ada di Ship Structures II.</div>
+<hr>
+<h2 class="sec">6. Tegangan Geser pada Pelat Sisi</h2>
+<p>Gaya lintang <code>Q</code> disalurkan melalui pelat sisi sebagai <strong>tegangan geser</strong>. Pada dinding tipis, tegangan geser maksimum:</p>
+<figure class="formula"><p class="lead-in"><code>τ_max = Q · S / (I · t)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>Q</code> = gaya lintang (N), <code>S</code> = momen pertama luas (first moment of area) bagian penampang di atas (atau di bawah) titik tinjau, terhadap sumbu netral (m³), <code>I</code> = momen inersia penampang (m⁴), <code>t</code> = tebal total dinding yang memikul geser (m), <code>τ</code> = tegangan geser (Pa).</p>
+<p>Tegangan geser maksimum terjadi di <strong>sumbu netral</strong> (tempat <code>S</code> terbesar). Tegangan geser izin biasanya jauh lebih rendah daripada tegangan normal, dan untuk baja berkaitan dengan luluh geser <code>τ_y ≈ ReH/√3</code>.</p>
+<hr>
+<h2 class="sec">7. Kekuatan Memanjang dan Momen Gelombang</h2>
+<h3 class="subsec"><span class="h3num">7.1</span> Hogging dan sagging</h3>
+<ul>
+<li><strong>Hogging:</strong> bagian tengah kapal terangkat relatif terhadap haluan dan buritan. Geladak <strong>tarik</strong>, lunas <strong>tekan</strong>. Terjadi saat puncak gelombang ada di tengah (atau berat terkonsentrasi di ujung).</li>
+<li><strong>Sagging:</strong> bagian tengah turun. Geladak <strong>tekan</strong>, lunas <strong>tarik</strong>. Terjadi saat palung gelombang ada di tengah (atau berat terkonsentrasi di tengah).</li>
+</ul>
+<p>Tanda dan konvensi di setiap aturan berbeda. IACS memakai momen hogging positif dan sagging negatif; selalu periksa konvensi kode yang dipakai sebelum menjumlahkan momen. Modul ini memakai definisi fisik di atas (hogging = tengah terangkat, geladak tarik).</p>
+<h3 class="subsec"><span class="h3num">7.2</span> Momen lentur gelombang (IACS UR S11)</h3>
+<p>IACS UR S11 memberi nilai momen lentur gelombang vertikal (VWBM) yang harus ditahan kapal pada layanan samudra tak terbatas. Di midship:</p>
+<figure class="formula"><p class="lead-in"><code>M_WH = + 0,19 · C_W · L² · B · Cb           (hogging, kN·m)
+M_WS = − 0,11 · C_W · L² · B · (Cb + 0,7)    (sagging, kN·m)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>L</code> = panjang (m, antara 90 dan 350 m), <code>B</code> = lebar (m), <code>Cb</code> = koefisien blok (tidak kurang dari 0,6), <code>M</code> dalam kN·m.</p>
+<p>Koefisien gelombang:</p>
+<figure class="formula"><p class="lead-in"><code>C_W = 10,75 − ((300 − L) / 100)^1,5        untuk 90 ≤ L ≤ 300 m
+</code></pre></figure>
+<p><strong>Asumsi:</strong> <code>L</code> dalam meter, <code>Cb</code> pada sarat muat musim panas. Untuk kapal berbendera/formula lebih kecil, rumus UR S11 berlaku mulai L = 90 m; kapal lebih pendek memakai aturan society masing-masing.</p>
+<h3 class="subsec"><span class="h3num">7.3</span> Momen total</h3>
+<p>Momen rencana total di midship adalah gabungan momen air tenang dan gelombang:</p>
+<figure class="formula"><pre><code>M_total = M_SW + M_W
+</code></pre></figure>
+<p><code>M_SW</code> (still-water) dari distribusi muatan; <code>M_W</code> (wave) dari rumus di atas. Contoh di modul ini memakai pemuatan homogen sehingga <code>M_SW ≈ 0</code> (disajikan sebagai asumsi), sehingga <code>M_total ≈ M_W</code>.</p>
+<h3 class="subsec"><span class="h3num">7.4</span> Model balok sederhana untuk gaya lintang</h3>
+<p>Rumus UR S11 untuk momen dipakai langsung. Untuk <strong>gaya lintang gelombang</strong>, UR S11 memakai fungsi distribusi sepanjang kapal (<code>F1</code>, <code>F2</code>), sehingga tidak ada satu angka tunggal yang dapat dikutip begitu saja. Contoh di modul ini menghitung gaya lintang dengan <strong>model balok sederhana</strong>: kapal diidealkan sebagai balok kotak (box beam) DENGAN panjang gelombang sama dengan panjang kapal dan puncak di tengah. Perubahan apung per panjang:</p>
+<figure class="formula"><pre><code>q(x) = − q₀ · cos(2π x / L),      q₀ = ρ · g · B · (H / 2)
+</code></pre></figure>
+<p>Hasil integrasi (lihat Contoh A):</p>
+<figure class="formula"><p class="lead-in"><code>Q(x) = − q₀ · (L / 2π) · sin(2π x / L)          |Q| maks di x = L/4 (seperempat panjang)
+M(x) = q₀ · (L² / 4π²) · (cos(2π x / L) − 1)    |M| maks di x = L/2 (midship)
+</code></pre></figure>
+<p><strong>Asumsi dan keterbatasan:</strong> model ini menganggap lambung kotak (lebar penuh sampai ujung) dan pemuatan homogen, sehingga hasilnya cenderung <strong>konservatif</strong> (lebih besar dari kenyataan). Model ini untuk melatih alur integrasi beban, bukan pengganti analisis strip atau aturan IACS.</p>
+<hr>
+<h2 class="sec">8. Contoh Pengerjaan</h2>
+<p>Tiga contoh ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li><strong>Contoh A:</strong> momen lentur dan gaya lintang dari data kapal batch 1, memakai model balok gelombang dan dibandingkan dengan rumus IACS.</li>
+<li><strong>Contoh B:</strong> momen inersia dan section modulus penampang midship sederhana, lalu tegangan lentur di geladak dan lunas serta regangannya.</li>
+<li><strong>Contoh C:</strong> tegangan geser pada pelat sisi di seperempat panjang.</li>
+</ol>
+<hr>
+<h2 class="sec">9. Studi Kasus: Mengapa Kapal Patah di Midship</h2>
+<p>Kapal patah menjadi dua hampir selalu di daerah midship, bukan di haluan atau buritan. Alasannya langsung dari modul ini: momen lentur maksimum ada di midship. Bila tegangan lentur melampaui kapasitas penampang (karena korosi mengurangi ketebalan, kekuatan ultimate kurang, atau beban gelombang melampaui rencana), serat terjauh gagal lebih dahulu.</p>
+<p>Tiga kasus nyata yang menjadi pelajaran: <strong>Erika</strong> (1999) dan <strong>Prestige</strong> (2002), tanker lambung tunggal yang patah setelah korosi menurunkan section modulus di bawah minimum aturan, dan <strong>MOL Comfort</strong> (2013), kapal kontainer yang patah di midship meski kondisi laut masih dalam rencana. Pelajaran untuk perancang: menjaga section modulus (terutama terhadap korosi dan terhadap kekuatan ultimate, bukan hanya luluh), dan untuk operator: mematuhi selubung momen air tenang (SWBM envelope) yang disetujui kelas lewat loading instrument.</p>
+<hr>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Menganggap gaya lintang maksimum ada di midship.</strong>
+- Penyebab: momen maksimum ada di midship, dikira gaya lintang juga.
+- Perbaikan: momen maksimum justru di tempat gaya lintang nol (midship), sedangkan gaya lintang maksimum di sekitar seperempat panjang. Keduanya di potongan berbeda.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Menjumlahkan momen hogging dan sagging tanpa memperhatikan tanda.</strong>
+- Penyebab: nilai mutlak dianggap cukup.
+- Perbaikan: hogging dan sagging adalah kondisi terpisah dengan geladak/lunas bertukar tarik-tekan. Periksa keduanya terhadap tegangan izin.</div>
+<p><strong>Kesalahan 3: Memakai <code>y</code> (jarak serat) tanpa acuan sumbu netral.</strong>
+- Penyebab: <code>y</code> diukur dari dasar, bukan dari sumbu netral.
+- Perbaikan: <code>σ = M·y/I</code> selalu memakai <code>y</code> dari <strong>sumbu netral</strong>. Tentukan sumbu netral lebih dahulu.</p>
+<div class="callout callout--hati"><strong>Kesalahan 4: Mengukur tegangan tanpa memeriksa satuan.</strong>
+- Penyebab: kN·m dibagi m³ tanpa konversi.
+- Perbaikan: <code>kN·m / m³ = kN/m² = kPa</code>. Samakan satuan sebelum membandingkan dengan tegangan izin (MPa).</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Mencampur tegangan normal dan tegangan geser.</strong>
+- Penyebab: keduanya disebut "tegangan".
+- Perbaikan: tegangan normal (<code>σ = M·y/I</code>) menahan lentur; tegangan geser (<code>τ = Q·S/(I·t)</code>) menahan gaya lintang. Keduanya diperiksa terpisah terhadap izin masing-masing.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Memakai tegangan luluh sebagai tegangan izin.</strong>
+- Penyebab: <code>ReH = 235 MPa</code> dianggap batas aman.
+- Perbaikan: desain memakai tegangan izin yang lebih rendah dari luluh (mis. IACS memakai 175 MPa untuk baja 235 MPa pada kekuatan memanjang), memberi margin terhadap faktor beban dan ketidakpastian.</div>
+<hr>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li>Tegangan <code>σ = F/A</code>; regangan <code>ε = ΔL/L₀</code>; pada daerah elastis <code>σ = E·ε</code> dengan <code>E ≈ 206 GPa</code>.</li>
+<li>Dari beban <code>q(x)</code>: gaya lintang <code>Q = ∫q dx</code>, momen lentur <code>M = ∫Q dx</code>. Gaya lintang maksimum di sekitar seperempat panjang; momen lentur maksimum di midship (tempat <code>Q ≈ 0</code>).</li>
+<li>Tegangan lentur <code>σ = M·y/I</code> atau <code>σ = M/Z</code>, dengan <code>Z = I/y</code>. Sumbu netral dari <code>Σ A_i y_i / Σ A_i</code>.</li>
+<li>Momen gelombang IACS UR S11 di midship: <code>M_WH = +0,19·C_W·L²·B·Cb</code> dan <code>M_WS = −0,11·C_W·L²·B·(Cb + 0,7)</code>, dengan <code>C_W = 10,75 − ((300−L)/100)^1,5</code>.</li>
+<li>Hogging: geladak tarik, lunas tekan. Sagging: geladak tekan, lunas tarik.</li>
+<li>Tegangan geser pelat sisi <code>τ = Q·S/(I·t)</code>, maksimum di sumbu netral.</li>
+<li>Kapal patah di midship karena momen lentur maksimum ada di sana.</li>
+</ul>
+<hr>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">13. Core: Momen Lentur Air Tenang (Still Water Bending)</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>Kapal mengapung karena gaya apung mengimbangi berat, tetapi di sepanjang badan kapal kedua gaya itu tidak selalu seimbang <strong>di setiap titik</strong>. Di satu tempat berat bagian kapal lebih besar dari apung setempat, di tempat lain sebaliknya. Selisih lokal inilah yang melenturkan kapal seperti balok. Perhitungan "air tenang" (still water) mengabaikan gelombang dan hanya melihat distribusi berat dan apung pada air rata. Ia adalah dasar yang harus benar sebelum momen gelombang ditambahkan.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Teori</h3>
+<p>Bayangkan kapal dipotong menjadi irisan tipis sepanjang <code>dx</code>. Tiap irisan menerima dua beban terdistribusi: <strong>kurva berat</strong> <code>w(x)</code> (kN/m, semua berat kapal dan muatan) dan <strong>kurva apung</strong> <code>b(x)</code> (kN/m, gaya apung akibat bagian yang tercelup). Selisihnya adalah <strong>kurva beban</strong> <code>p(x)</code>. Mengintegralkan kurva beban sekali memberi <strong>gaya lintang</strong> (shear force), dan sekali lagi memberi <strong>momen lentur</strong> (bending moment). Karena kapal benda bebas yang setimbang, gaya lintang dan momen lentur bernilai nol di kedua ujung.</p>
+<p>Lentur yang melengkung ke bawah di tengah (lambung menekuk seperti mangkuk) disebut <strong>sagging</strong>; yang melengkung ke atas di tengah (punggung melengkung) disebut <strong>hogging</strong>. Bila berat terpusat di tengah sementara apung lebih besar di ujung, muncul sagging; sebaliknya muncul hogging.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Rumus</h3>
+<figure class="formula"><pre><code>p(x)  = w(x) − b(x)              (kurva beban, kN/m; positif = berat berlebih setempat)
+SF(x) = ∫₀ˣ p(x) dx              (gaya lintang, kN)
+BM(x) = ∫₀ˣ SF(x) dx            (momen lentur, kN·m)
+b(x)  = ρ g A(x)                 (apung dari luas penampang tercelup A, m²)
+</code></pre></figure>
+<p><strong>Syarat batas benda bebas (kesetimbangan):</strong></p>
+<figure class="formula"><p class="lead-in"><code>∫₀ᴸ p(x) dx = 0        →  SF(0) = SF(L) = 0
+∫₀ᴸ p(x)·x dx = 0      →  BM(0) = BM(L) = 0
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>w</code>, <code>b</code> (kN/m), <code>A</code> (m²), <code>ρ</code> (t/m³ atau kg/m³, konsisten dengan <code>g</code>), <code>g = 9,81 m/s²</code>, <code>SF</code> (kN), <code>BM</code> (kN·m). Bila <code>p(x)</code> positif (berat berlebih), kurva lendut setempat cenderung ke bawah.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Contoh hitung (tongkang contoh)</h3>
+<p>Ambil tongkang kotak sederhana untuk menunjukkan metode: <code>L = 60 m</code>, <code>B = 10 m</code>, <code>T = 3 m</code>, <code>Cb = 1,0</code>. Berat total sama dengan apung total.</p>
+<figure class="formula"><pre><code>∇ = 60 × 10 × 3 = 1.800 m³
+W = ρ ∇ = 1,025 × 1.800 = 1.845 t  →  W = 1.845 × 9,81 = 18.099 kN
+</code></pre></figure>
+<p><strong>Apung seragam</strong> (kotak, sarat rata): <code>b = W / L = 18.099 / 60 = 301,7 kN/m</code>.</p>
+<p>Andaikan seluruh berat (muatan) terkumpul merata pada <strong>separuh tengah</strong> kapal (x dari L/4 sampai 3L/4), sehingga intensitasnya <code>w = W / (L/2) = 603,3 kN/m</code> di separuh tengah dan nol di kedua ujung. Kurva beban menjadi:</p>
+<ul>
+<li><code>x</code> di <code>0</code> sampai <code>L/4</code>: <code>p = 0 − 301,7 = −301,7</code> (netapung naik)</li>
+<li><code>x</code> di <code>L/4</code> sampai <code>3L/4</code>: <code>p = 603,3 − 301,7 = +301,7</code> (netaberat turun, sagging)</li>
+<li><code>x</code> di <code>3L/4</code> sampai <code>L</code>: <code>p = −301,7</code></li>
+</ul>
+<p><strong>Gaya lintang.</strong> Dari ujung kiri, di <code>x = L/4</code>:</p>
+<figure class="formula"><pre><code>SF(L/4) = 301,7 × 15 = 4.526 kN
+</code></pre></figure>
+<p>oleh simetri <code>SF</code> kembali nol di <code>x = L/2</code> (tengah kapal).</p>
+<p><strong>Momen lentur.</strong> Di titik seperempat (<code>x = L/4</code>):</p>
+<figure class="formula"><pre><code>BM(L/4) = W L / 32 = 18.099 × 60 / 32 = 33.937 kN·m
+</code></pre></figure>
+<p>Di tengah kapal (<code>x = L/2</code>):</p>
+<figure class="formula"><pre><code>BM(L/2) = W L / 16 = 18.099 × 60 / 16 = 67.873 kN·m ≈ 67,9 MN·m   (sagging)
+</code></pre></figure>
+<p>Jadi momen lentur air tenang maksimum tongkang ini sekitar <strong>67,9 MN·m sagging</strong>. Angka <code>W·L/16</code> muncul karena muatan seragam hanya di separuh tengah; bila muatan juga merata sepanjang kapal, <code>p(x) = 0</code> di mana-mana dan momen lentur air tenang menjadi nol. Pelajaran pentingnya: <strong>lentur lahir dari ketakseragaman distribusi berat dan apung, bukan dari besarnya berat.</strong></p>
+<h3 class="subsec"><span class="h3num">13.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Melupakan kesetimbangan.</strong> Hasil <code>SF</code> atau <code>BM</code> yang tidak kembali nol di ujung kapal menandakan kurva beban tidak setimbang (ada berat belum dihitung atau helm salah).</li>
+<li><strong>Menukar tanda hogging dan sagging.</strong> Sagging (tengah ke bawah) dan hogging (tengah ke atas) berlawanan tanda; salah tanda membalik arah tegangan.</li>
+<li><strong>Memakai <code>w(x)</code> sebagai apung atau sebaliknya.</strong> Kurva beban adalah <strong>selisih berat minus apung</strong>, bukan salah satunya.</li>
+<li><strong>Menganggap momen air tenang sebagai momen maksimum.</strong> Hampir selalu momen gelombang (S3) lebih besar dan menentukan.</li>
+<li><strong>Mengabaikan berat peralatan dan bahan bakar.</strong> Kurva berat harus memuat semua, bukan hanya muatan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">13.6</span> Limitasi</h3>
+<ul>
+<li>Hanya berlaku pada <strong>air tenang</strong> (tanpa gelombang). Momen gelombang dihitung terpisah dan digabung.</li>
+<li>Contoh di atas adalah <strong>idealisasi preliminer</strong>: tongkang kotak dengan distribusi sederhana, bukan kapal penuh dengan berat tersebar kompleks. Kapal nyata memerlukan kurva berat dan Bonjean sesungguhnya.</li>
+<li>Perhitungan menganggap penampang cukup kaku sehingga teori balok (beam theory) berlaku; penampang tipis lebar memerlukan koreksi geser.</li>
+<li>Untuk desain sebenarnya, momen lentur air tenang digabung dengan momen gelombang mengikuti <strong>IACS UR S11</strong> yang berlaku; angka di sini hanya latihan metode.</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (L 120 m, B 20 m, T 8 m, Cb 0,752, ∇ 14.432 m³, Δ 14.792,8 t) sama dengan batch 1 (NAV-02). Tinggi gelombang 6 m, depth 9,0 m, luas terhimpun penampang, dan tegangan geser izin diberi label "asumsi". Penampang midship disederhanakan. Ini latihan metode preliminer, bukan spesifikasi kapal nyata. Untuk desain sebenarnya, momen gelombang memakai IACS UR S11 yang berlaku, dan penampang memakai scantling penuh dengan penegar memanjang.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

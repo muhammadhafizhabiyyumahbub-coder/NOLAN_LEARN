@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL NAV-15 (BAGIAN II) - SHIP STRUCTURES II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 10</p>
+<h1>MODUL NAV-15 (BAGIAN II) - SHIP STRUCTURES II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 10 &middot; MODUL NAV-15 (BAGIAN</span><span>NAV-15</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL NAV-15 (BAGIAN II) - SHIP STRUCTURES II</h1>
+<p><em>Sumber utama: USNA EN400 (bab Ship Structure, Bab 6 pada Course Notes AY2021), IACS (Common Structural Rules; aturan scantling society), OpenNAOE (catatan struktur kapal). Daftar lengkap menyusul di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Dari tegangan global ke pelat nyata</h3>
+<p>Ship Structures I menghitung tegangan memanjang pada lambung sebagai satu balok besar. Angka itu memberi tahu apakah kapal kuat menahan lentur gelombang, tetapi tidak memberi tahu berapa tebal pelat, berapa besar penegar, atau seberapa tebal web frame. Itu pekerjaan bagian II.</p>
+<p>Lambung sungguhan adalah jaringan pelat yang bertulang. Beban datang dari segala arah: tekanan air di luar, tekanan muatan atau balast di dalam, beban lokal (mesin, tiang, crane). Setiap pelat dan setiap penegar harus cukup kuat menahan bagiannya. Proses memilih ukuran komponen inilah yang disebut <strong>scantling</strong>.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Urutan logika modul</h3>
+<figure class="formula formula--data"><pre><code>Beban (tekanan p)  ──▶  momen pada penegar/frame  ──▶  section modulus  ──▶  ukuran (t, h, profil)
+        │                                                          │
+   (tekanan hidrostatik)                                (tegangan izin σ_allow)
+</code></pre></figure>
+<p>Empat elemen yang menyusun rantai itu: <strong>plate girder</strong> (penyalur beban besar), <strong>framing</strong> (kerangka penegar), <strong>web frame dan floor</strong> (penegar besar melintang), dan <strong>keel</strong> serta <strong>topside</strong> (struktur tepi atas dan bawah).</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pelat</td>
+<td>Plating</td>
+<td>Lembaran baja penutup lambung</td>
+</tr>
+<tr>
+<td>Penegar</td>
+<td>Stiffener</td>
+<td>Profil memanjang/melintang yang menegarkan pelat</td>
+</tr>
+<tr>
+<td>Framing melintang</td>
+<td>Transverse framing</td>
+<td>Penegar utama melintang (gading), jarak rapat</td>
+</tr>
+<tr>
+<td>Framing memanjang</td>
+<td>Longitudinal framing</td>
+<td>Penegar utama memanjang, gading melintang jarang</td>
+</tr>
+<tr>
+<td>Gading</td>
+<td>Frame</td>
+<td>Penegar melintang penopang pelat sisi</td>
+</tr>
+<tr>
+<td>Web frame</td>
+<td>Web frame</td>
+<td>Gading besar dan tebal, penopang gading kecil</td>
+</tr>
+<tr>
+<td>Floor</td>
+<td>Floor</td>
+<td>Pelat melintang di dasar/dasar ganda</td>
+</tr>
+<tr>
+<td>Plate girder</td>
+<td>Plate girder</td>
+<td>Balok I dari pelat (web + flange) penyalur beban besar</td>
+</tr>
+<tr>
+<td>Girder</td>
+<td>Girder</td>
+<td>Balok memanjang/melintang besar penopang struktur</td>
+</tr>
+<tr>
+<td>Balok memanjang</td>
+<td>Longitudinal</td>
+<td>Penegar memanjang pada geladak, sisi, atau dasar</td>
+</tr>
+<tr>
+<td>Lunas</td>
+<td>Keel</td>
+<td>Balok memanjang dasar kapal; punggung lambung</td>
+</tr>
+<tr>
+<td>Pelat lunas</td>
+<td>Keel plate</td>
+<td>Pelat dasar di garis tengah</td>
+</tr>
+<tr>
+<td>Lunas batang</td>
+<td>Bar keel</td>
+<td>Lunas berbentuk batang (kapal kecil)</td>
+</tr>
+<tr>
+<td>Dasar ganda</td>
+<td>Double bottom</td>
+<td>Ruang antara pelat dasar dan dasar dalam</td>
+</tr>
+<tr>
+<td>Dasar dalam</td>
+<td>Inner bottom</td>
+<td>Pelat atas dasar ganda (alas ruang muat)</td>
+</tr>
+<tr>
+<td>Topside tank</td>
+<td>Topside tank</td>
+<td>Tank segitiga di sisi atas, penambah kekakuan</td>
+</tr>
+<tr>
+<td>Hopper</td>
+<td>Hopper</td>
+<td>Bidang miring dasar ruang muat</td>
+</tr>
+<tr>
+<td>Sekat</td>
+<td>Bulkhead</td>
+<td>Dinding pemisah melintang/memanjang</td>
+</tr>
+<tr>
+<td>Scantling</td>
+<td>Scantling</td>
+<td>Ukuran (dimensi) komponen struktur</td>
+</tr>
+<tr>
+<td>Penambahan korosi</td>
+<td>Corrosion addition</td>
+<td>Tambahan ketebalan untuk kehilangan akibat korosi</td>
+</tr>
+<tr>
+<td>Net scantling</td>
+<td>Net scantling</td>
+<td>Ketebalan setelah dikurangi penambahan korosi</td>
+</tr>
+<tr>
+<td>Gross scantling</td>
+<td>Gross scantling</td>
+<td>Ketebalan terpasang (net + korosi)</td>
+</tr>
+<tr>
+<td>Tekanan lateral</td>
+<td>Lateral pressure</td>
+<td>Tekanan tegak lurus pelat (air/muatan)</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>Head</td>
+<td>Tinggi kolom cairan penentu tekanan</td>
+</tr>
+<tr>
+<td>Tegangan izin</td>
+<td>Allowable stress</td>
+<td>Batas tegangan desain</td>
+</tr>
+<tr>
+<td>Tekuk pelat</td>
+<td>Plate buckling</td>
+<td>Kegagalan stabilitas pelat tertekan sebelum luluh</td>
+</tr>
+<tr>
+<td>Tegangan kritis tekuk</td>
+<td>Critical buckling stress</td>
+<td>Tegangan saat pelat mulai menekuk</td>
+</tr>
+<tr>
+<td>Bracket</td>
+<td>Bracket</td>
+<td>Pelat penguat sambungan ujung penegar</td>
+</tr>
+<tr>
+<td>Knee</td>
+<td>Knee</td>
+<td>Sambungan bersiku pada ujung gading</td>
+</tr>
+<tr>
+<td>Jarak gading</td>
+<td>Frame spacing</td>
+<td>Jarak antar gading (m)</td>
+</tr>
+<tr>
+<td>Span</td>
+<td>Span</td>
+<td>Panjang bentang tak tertopang suatu penegar</td>
+</tr>
+<tr>
+<td>Beban terdistribusi</td>
+<td>Distributed load</td>
+<td>Tekanan × jarak gading (kN/m)</td>
+</tr>
+<tr>
+<td>Momen jepit</td>
+<td>Fixed-end moment</td>
+<td>Momen pada ujung terjepit</td>
+</tr>
+<tr>
+<td>Penegar T</td>
+<td>T-stiffener</td>
+<td>Profil T (web + face plate)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. Elemen Struktur Lambung</h2>
+<p>Lambung disusun dari elemen yang masing-masing punya tugas. Susunan dari bawah ke atas:</p>
+<h3 class="subsec"><span class="h3num">3.1</span> Lunas (keel)</h3>
+<p><strong>Lunas</strong> adalah balok memanjang di garis tengah dasar kapal. Ia menjadi tulang punggung (backbone): menerima gaya saat kapal didok (docking), menahan gaya dari lunas memanjang, dan menjadi ujung bawah girder lambung. Pada kapal besar, lunas berbentuk <strong>pelat lunas</strong> (keel plate) yang lebih tebal dari pelat dasar sekitarnya; pada kapal kecil, <strong>lunas batang</strong> (bar keel) berupa batang tempa. Karena berada di titik terrendah, lunas juga serat terjauh penampang midship, sehingga tegangan lenturnya maksimum (lihat Ship Structures I).</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Pelat dasar dan dasar ganda</h3>
+<p><strong>Pelat dasar</strong> (bottom plating) menutup bagian bawah. Pada kapal besar, dasar berbentuk <strong>dasar ganda</strong> (double bottom): dua lapis pelat, <strong>pelat dasar</strong> di bawah dan <strong>dasar dalam</strong> (inner bottom) di atas, dipisahkan tinggi tertentu (biasanya 0,8 sampai 1,5 m). Dasar ganda berfungsi ganda: menambah kekuatan memanjang dan menjadi tanki balast atau ruang ganda. Antara pelat dasar dan dasar dalam dipasang <strong>floor</strong> dan <strong>girder</strong> yang membagi ruang menjadi sel.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Sisi kapal</h3>
+<p>Sisi kapal terdiri atas <strong>pelat sisi</strong> (side shell) yang diperkuat penegar. Sisi memikul tekanan air dari luar dan tekanan muatan/balast dari dalam. Ia bersifat geser tinggi saat gaya lintang maksimum (lihat Ship Structures I), sehingga tebal pelat sisi menentukan kekuatan geser lambung.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Geladak dan topside</h3>
+<p><strong>Pelat geladak</strong> (deck plating) menutup bagian atas. Saat sagging, geladak tertekan (serat kritis tekuk); saat hogging, geladak tertarik. Pada kapal tanker dan bulk carrier, sisi atas sering dibentuk <strong>topside tank</strong> (wing tank berbentuk segitiga di atas sisi) yang sekaligus tanki balast dan penambah kekakuan bersudut. <strong>Hopper</strong> adalah bidang miring di bawah yang mengarahkan muatan curah ke tengah.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Girder dan plate girder</h3>
+<p><strong>Girder</strong> adalah balok besar memanjang atau melintang yang menyalurkan beban dari penegar kecil ke penopang besar. Bila girder dibentuk dari pelat dengan web tinggi dan flange (pelat sayap), disebut <strong>plate girder</strong>: balok I dari pelat yang efisien menahan lentur besar. Contoh: <strong>center girder</strong> (girder tengah) dan <strong>side girder</strong> di dasar ganda, atau girders yang mendukung ruang mesin.</p>
+<hr>
+<h2 class="sec">4. Sistem Framing: Melintang vs Memanjang</h2>
+<p>Cara menyusun penegar menentukan karakter kekuatan lambung.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Framing melintang (transverse framing)</h3>
+<p>Penegar utama <strong>melintang</strong> (gading/frames) dipasang tiap 0,6 sampai 1,0 m, dan penegar memanjang sedikit. Karakter:</p>
+<ul>
+<li>Lebih mudah dibangun, cocok untuk kapal pendek dan lambung yang berubah bentuk cepat.</li>
+<li>Kekuatan memanjang terutama dari pelat sisi, geladak, dan dasar.</li>
+<li>Umum pada kapal kecil, kapal penumpang, dan sebagian besar kapal tua.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.2</span> Framing memanjang (longitudinal framing)</h3>
+<p>Penegar utama <strong>memanjang</strong> dipasang tiap 0,6 sampai 0,9 m (di geladak, sisi, dasar), dan gading melintang besar (<strong>web frame</strong>) jarang. Karakter:</p>
+<ul>
+<li>Efisien menahan lentur memanjang: penegar memanjang ikut menjadi bagian penampang midship, menambah section modulus.</li>
+<li>Lebih hemat berat untuk kapal panjang (tanker, bulk carrier, kapal kontainer).</li>
+<li>Membutuhkan <strong>web frame</strong> dan <strong>floor</strong> melintang yang kuat untuk menahan kolom penegar memanjang.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">4.3</span> Gabungan</h3>
+<p>Banyak kapal besar memakai <strong>gabungan</strong>: dasar dan geladak dengan framing memanjang, sisi dengan framing melintang, atau sebaliknya. Pilihannya berpengaruh pada jarak web frame dan pembagian beban yang harus ditopang.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Web frame dan floor</h3>
+<p><strong>Web frame</strong> adalah gading besar (web tinggi, tebal) yang dipasang tiap 2,5 sampai 4 m. Ia menopang penegar memanjang dan menyalurkan beban ke geladak dan dasar. <strong>Floor</strong> adalah pelat melintang di dasar ganda yang menopang pelat dasar dan menghubungkan pelat dasar ke dasar dalam. Keduanya adalah penopang melintang utama pada sistem framing memanjang.</p>
+<p><strong>Keel, floor, dan web frame bertemu</strong> di dasar ganda: <strong>floor</strong> (pelat melintang) dipasang berjarak sepanjang kapal, sedangkan <strong>girder</strong> (center dan side girder) membentang memanjang; keduanya membentuk sel-sel yang kaku.</p>
+<hr>
+<h2 class="sec">5. Dari Tekanan ke Momen</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Tekanan hidrostatik</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Kurva Fatigue S-N <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><line x1="80.0" y1="280" x2="80.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="80.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">103</text><line x1="190.0" y1="280" x2="190.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="190.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">104</text><line x1="300.0" y1="280" x2="300.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="300.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">105</text><line x1="410.0" y1="280" x2="410.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="410.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">106</text><line x1="520.0" y1="280" x2="520.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="520.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">107</text><line x1="630.0" y1="280" x2="630.0" y2="100.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="3,3"/><text x="630.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">108</text><text x="72" y="284.0" text-anchor="end" fill="#1673b8" font-size="10">0</text><text x="72" y="224.0" text-anchor="end" fill="#1673b8" font-size="10">50</text><text x="72" y="164.0" text-anchor="end" fill="#1673b8" font-size="10">100</text><text x="72" y="104.0" text-anchor="end" fill="#1673b8" font-size="10">150</text><text x="72" y="44.0" text-anchor="end" fill="#1673b8" font-size="10">200</text><polyline points="80.0,100.0 190.0,136.0 300.0,160.0 410.0,172.0 520.0,184.0 630.0,190.0" fill="none" stroke="#f08a24" stroke-width="3"/><circle cx="80.0" cy="100.0" r="3" fill="#c2452d"/><circle cx="190.0" cy="136.0" r="3" fill="#c2452d"/><circle cx="300.0" cy="160.0" r="3" fill="#c2452d"/><circle cx="410.0" cy="172.0" r="3" fill="#c2452d"/><circle cx="520.0" cy="184.0" r="3" fill="#c2452d"/><circle cx="630.0" cy="190.0" r="3" fill="#c2452d"/>
+    <rect x="490" y="20" width="190" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">σ_a = σ'f × N^(-b)</text>
+    <text x="500" y="82" fill="#1673b8" font-size="12">b ≈ 0.1, N ≥ 10⁶</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Kurva S-N (Fatigue)</text>
+    <text x="350" y="310" text-anchor="middle" fill="#0b2a4a" font-size="12">log siklus N</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">σ (MPa)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p>Tekanan lateral pada kedalaman <code>h</code>:</p>
+<figure class="formula"><p class="lead-in"><code>p = ρ · g · h
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ρ</code> = massa jenis cairan (kg/m³, air laut 1.025), <code>g</code> = 9,81 m/s², <code>h</code> = tinggi kolom cairan di atas titik (m), <code>p</code> = tekanan (Pa). 1 kPa = 1.000 Pa.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Beban terdistribusi pada penegar</h3>
+<p>Penegar menerima tekanan pada daerah pengaruhnya (jarak gading <code>s</code>):</p>
+<figure class="formula"><p class="lead-in"><code>w = p · s
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>w</code> = beban terdistribusi (N/m atau kN/m), <code>s</code> = jarak penegar (m).</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Momen pada penegar</h3>
+<p>Bergantung tumpuan:</p>
+<figure class="formula"><p class="lead-in"><code>Balok tertumpu sederhana:  M = w · l² / 8
+Balok ujung terjepit:      M = w · l² / 12
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>l</code> = panjang bentang (m), <code>M</code> = momen maksimum (N·m). Ujung penegar yang diberi <strong>bracket</strong> mendekati kondisi terjepit, sehingga <code>l²/12</code> lebih dekat. Modul ini memakainya untuk ujung ter-bracket.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Section modulus dan ukuran penegar</h3>
+<figure class="formula"><p class="lead-in"><code>Z = M / σ_allow
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>σ_allow</code> = tegangan izin (Pa), <code>Z</code> = section modulus minimum (m³). Untuk penegar berprofil T (web tinggi <code>h_w</code> tebal <code>t_w</code>, face plate <code>b_f × t_f</code>), <code>Z = I / y_maks</code> dihitung dari penampang T (lihat Contoh A).</p>
+<h3 class="subsec"><span class="h3num">5.5</span> Derivation: Section Modulus pada Plate Girder</h3>
+<p><strong>Intuisi:</strong> Balok melentur karena beban. Serat terjauh dari sumbu netral paling teregang dan paling tertekan. Untuk menahan tegangan, yang penting bukan hanya besar penampang (I), tetapi juga seberapa jauh serat terjauh dari sumbu netral (y). Rasio <code>I/y</code> itulah yang menentukan tegangan lentur maksimum.</p>
+<p><strong>Derivation formal:</strong></p>
+<ol>
+<li>Teori lentur Euler-Bernoulli: tegangan lentur <code>σ = M × y / I</code>, dengan <code>M</code> momen lentur, <code>I</code> momen inersia penampang, <code>y</code> jarak serat dari sumbu netral.</li>
+<li>Tegangan maksimum terjadi pada serat terjauh, <code>y = y_maks</code>: <code>σ_maks = M × y_maks / I</code>.</li>
+<li>Definisikan <strong>section modulus</strong> <code>Z = I / y_maks</code>. Maka <code>σ_maks = M / Z</code>.</li>
+<li>Untuk batas tegangan izin <code>σ_allow</code>, ukuran penampang minimum: <code>Z = M / σ_allow</code> (sebagian sumber menulis <code>S</code> untuk besaran yang sama).</li>
+<li><strong>Plate girder</strong> adalah balok I dari pelat. Dua flange (pelat sayap) memikul sebagian besar tarik/tekan, dan web (pelat badan) memikul geser. Flange yang lebar dan terpisah jauh menaikkan <code>y_maks</code> dan <code>I</code> sekaligus, sehingga <code>Z</code> besar dengan bahan hemat.</li>
+</ol>
+<p><strong>Interpretasi:</strong>
+- <code>I</code> mengatur kekakuan (defleksi, <code>δ ∝ 1/I</code>); <code>Z = I/y_maks</code> mengatur tegangan (<code>σ = M/Z</code>). Keduanya berbeda meski dari penampang yang sama.
+- Menambah tinggi web menaikkan <code>Z</code> lebih cepat daripada menambah tebal, karena <code>I ∝ h³</code> dan <code>y_maks ∝ h</code>.</p>
+<p><strong>Limitasi derivation:</strong>
+- Teori lentur mengasumsikan bahan linear elastis, penampang tetap rata (plane sections stay plane), dan defleksi kecil.
+- Tidak menutup tekuk web atau tekuk flange tekan, yang diperiksa terpisah (§6.1).
+- Berlaku bila beban bekerja pada bidang simetri penampang.</p>
+<h3 class="subsec"><span class="h3num">5.6</span> Asumsi &amp; Limitasi Modul Ini</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Asumsi</th>
+<th>Valid</th>
+<th>Tidak Valid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear elastis</td>
+<td>Tegangan &lt; luluh <code>σ_y</code></td>
+<td>Tegangan lewat luluh (plastis, kekuatan ultimate)</td>
+</tr>
+<tr>
+<td>Defleksi kecil</td>
+<td>Lendutan jauh lebih kecil dari bentang</td>
+<td>Lendutan besar (geometri non-linear)</td>
+</tr>
+<tr>
+<td>Penampang rata tetap rata</td>
+<td>Balok langsing, tanpa geser dominan</td>
+<td>Balok tebal/pendek (geser dominan)</td>
+</tr>
+<tr>
+<td>Tegangan izin = <code>σ_y / SF</code></td>
+<td>Faktor keamanan (SF) dipakai</td>
+<td>Memakai <code>σ_y</code> langsung (tanpa SF)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">6. Scantling Pelat</h2>
+<p>Ketebalan pelat ditentukan dari tekanan lateral. Model sederhana: potongan pelat selebar satu satuan (1 m) dianggap balok dengan ujung terjepit, memikul tekanan:</p>
+<figure class="formula"><p class="lead-in"><code>M = p · l_p² / 12          (per satuan lebar)
+t = √( 6 · M / σ_allow )
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>l_p</code> = jarak penegar penopang pelat (m), <code>M</code> = momen per satuan lebar (N·m/m), <code>σ_allow</code> = tegangan izin pelat (Pa), <code>t</code> = ketebalan minimum (m).</p>
+<p><strong>Penambahan korosi:</strong> ketebalan terpasang = ketebalan minimum + penambahan korosi (1,0 sampai 3,5 mm, tergantung jenis ruang), lalu dibulatkan ke ketebalan pelat standar.</p>
+<h3 class="subsec"><span class="h3num">6.1</span> Tekuk pelat (plate buckling)</h3>
+<p>Pelat yang tertekan (mis. geladak saat sagging) dapat menekuk sebelum luluh bila tipis. Tegangan kritis tekuk pelat panjang:</p>
+<figure class="formula"><p class="lead-in"><code>σ_cr = k · π² · E / (12 (1 − ν²)) · (t / b)²
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>k</code> = koefisien tekuk (≈ 4,0 untuk pelat panjang di antara penegar), <code>E</code> = modulus Young (206 GPa), <code>ν</code> = rasio Poisson (0,3), <code>t</code> = tebal pelat (m), <code>b</code> = lebar pelat di antara penegar (m), <code>σ_cr</code> = tegangan kritis (Pa). Aturan CSR membatasi utilisasi tekuk (mis. ≤ 0,8) di bawah beban gabungan.</p>
+<hr>
+<h2 class="sec">7. Contoh Pengerjaan</h2>
+<p>Tiga contoh ada di <code>03_WORKED_EXAMPLES.md</code>:</p>
+<ol>
+<li><strong>Contoh A:</strong> menentukan ketebalan <strong>web frame</strong> dari momen dan section modulus.</li>
+<li><strong>Contoh B:</strong> memeriksa <strong>tekuk pelat geladak</strong> di bawah tegangan memanjang (menyambung Ship Structures I).</li>
+<li><strong>Contoh C:</strong> menghitung <strong>ketebalan pelat dasar</strong> dari tekanan lateral + penambahan korosi.</li>
+</ol>
+<hr>
+<h2 class="sec">8. Studi Kasus: Mengapa Kapal Kontainer Hampir selalu Framing Memanjang</h2>
+<p>Kapal kontainer punya bukaan geladak besar (palka hampir selebar kapal). Akibatnya geladak kehilangan banyak material di tengah, sehingga kekuatan memanjang harus dikompensasi di tempat lain: pelat sisi dan dasar yang lebih tebal, serta penegar memanjang yang rapat. Framing memanjang membuat penegar ikut menambah section modulus penampang midship, sementara framing melintang saja akan boros bahan.</p>
+<p>Kasus <strong>MOL Comfort</strong> (2013) menunjukkan sisi lain: geladak yang terlalu banyak terbuka dan kekuatan ultimate yang kurang. Pelajaran untuk perancang: bukan hanya kekuatan luluh, tetapi juga <strong>kekuatan ultimate</strong> dan <strong>tekuk</strong> pelat geladak yang harus diperiksa. Itulah sebabnya CSR menambahkan pemeriksaan tekuk dan kekuatan ultimate, bukan hanya tegangan luluh.</p>
+<hr>
+<h2 class="sec">9. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Memakai beban titik alih-alih tekanan terdistribusi.</strong>
+- Penyebab: tekanan dikalikan luas lalu dianggap satu gaya.
+- Perbaikan: ubah tekanan menjadi beban per panjang <code>w = p·s</code> sebelum menghitung momen.</div>
+<p><strong>Kesalahan 2: Memakai <code>w·l²/8</code> untuk penegar ber-bracket.</strong>
+- Penyebab: menganggap tumpuan sederhana.
+- Perbaikan: ujung ber-bracket mendekati terjepit, pakai <code>w·l²/12</code>. Periksa ujung yang sebenarnya dalam gambar.</p>
+<div class="callout callout--hati"><strong>Kesalahan 3: Lupa menambahkan penambahan korosi.</strong>
+- Penyebab: tebal minimum dianggap tebal terpasang.
+- Perbaikan: tebal terpasang = tebal minimum + penambahan korosi, lalu bulatkan ke tebal standar.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Mengabaikan tekuk pada pelat tertekan.</strong>
+- Penyebab: hanya tegangan luluh diperiksa.
+- Perbaikan: pelat geladak/geladak saat sagging diperiksa terhadap <code>σ_cr</code>; utilisasi tekuk dibatasi aturan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Menghitung jarak gading tetapi memakai jarak web frame sebagai bentang penegar.</strong>
+- Penyebab: dua jarak tertukar.
+- Perbaikan: bentang penegar memanjang adalah jarak <strong>web frame</strong>; bentang pelat adalah jarak <strong>penegar</strong>.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Menganggap framing memanjang selalu lebih baik.</strong>
+- Penyebab: "memanjang lebih kuat".
+- Perbaikan: pilihannya bergantung panjang kapal, susunan bukaan geladak, dan kemudahan bangun. Kapal pendek sering lebih ekonomis dengan framing melintang.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Menukar section modulus (Z) dan momen inersia (I).</strong>
+- Penyebab: keduanya dari penampang yang sama dan sering ditabulasi berdampingan.
+- Perbaikan: <code>I</code> (m⁴) mengatur kekakuan dan defleksi; <code>Z = I/y_maks</code> (m³) mengatur tegangan (<code>σ = M/Z</code>). Memilih profil dari <code>I</code> saja bisa salah bila yang dituntut adalah tegangan izin.</div>
+<div class="callout callout--hati"><strong>Kesalahan 8: Memakai tegangan luluh tanpa faktor keamanan.</strong>
+- Penyebab: <code>σ_y</code> dianggap batas desain.
+- Perbaikan: ukuran dihitung dari <code>Z = M/σ_allow</code>, dengan <code>σ_allow = σ_y/SF</code> (faktor keamanan, atau tegangan izin aturan society). Memakai <code>σ_y</code> langsung melebihkan kekuatan dan mengabaikan korosi serta beban dinamis.</div>
+<hr>
+<h2 class="sec">10. Ringkasan</h2>
+<ul>
+<li>Lambung disusun dari pelat berpenegar: <strong>keel</strong>, pelat dasar, dasar ganda, sisi, geladak, sekat, <strong>topside tank</strong>, <strong>hopper</strong>.</li>
+<li><strong>Framing melintang:</strong> gading rapat, mudah dibangun, umum pada kapal kecil. <strong>Framing memanjang:</strong> penegar memanjang rapat + web frame jarang, efisien untuk kapal panjang.</li>
+<li><strong>Plate girder, web frame, floor:</strong> penyalur dan penopang beban besar melintang.</li>
+<li>Tekanan lateral <code>p = ρ·g·h</code>; beban pada penegar <code>w = p·s</code>; momen <code>M = w·l²/8</code> (tertumpu) atau <code>w·l²/12</code> (terjepit); section modulus <code>Z = M/σ_allow</code>.</li>
+<li>Ketebalan pelat dari <code>t = √(6·M/σ_allow)</code> (per satuan lebar) + penambahan korosi.</li>
+<li>Tekuk pelat <code>σ_cr = k·π²E/(12(1−ν²))·(t/b)²</code>; diperiksa pada pelat tertekan.</li>
+<li>Scantling adalah proses memilih ukuran komponen; rumus aturan society menjadi acuan yang mengikat.</li>
+</ul>
+<hr>
+<h2 class="sec">11. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat <code>05_ANSWER_KEY.md</code> sebelum mengerjakan.</p>
+<hr>
+<h2 class="sec">12. Kelelahan dan Kurva S-N (Pelengkap)</h2>
+<p>Bagian ini menambahkan beban berulang (fatigue), yang tidak dibahas di §5 sampai §6. Angka contoh di atas tidak diubah.</p>
+<h3 class="subsec"><span class="h3num">12.1</span> Intuisi: mengapa baja patah di bawah luluh</h3>
+<p>Beban tunggal di bawah <code>σ_y</code> tidak merusak. Tetapi beban yang naik-turun jutaan kali dapat memulai retak kecil di titik tegangan tinggi (las, lubang, sambungan), lalu menumbuhkannya sampai patah, meski tegangan puncaknya jauh di bawah luluh. Inilah <strong>kelelahan (fatigue)</strong>.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> Teori: kurva S-N</h3>
+<p>Uji kelelahan mengenakan tegangan siklik dengan amplitudo tetap <code>σ_a</code> dan mencatat jumlah siklus sampai patah <code>N</code>. Diplot pada skala log-log, hubungannya mendekati garis lurus (hukum Basquin).</p>
+<p class="lead-in"><strong>Rumus (Basquin).</strong></p>
+<figure class="formula"><p class="lead-in"><code>σ_a^m × N = C
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>σ_a</code> = amplitudo tegangan (MPa), <code>N</code> = jumlah siklus sampai patah, <code>C</code> = konstanta (MPa^m), <code>m</code> = eksponen kemiringan (tanpa satuan). Bentuk lain: <code>N = C / σ_a^m</code>. Beberapa standar memakai <strong>rentang tegangan</strong> <code>Δσ</code> (dengan <code>Δσ = 2σ_a</code>): <code>Δσ^m × N = C</code>.</p>
+<p>Nilai <code>m</code> tipikal: <strong>3</strong> untuk sambungan las (mengandung cacat, kemiringan curam), <strong>4 sampai 5</strong> untuk baja tanpa las.</p>
+<h3 class="subsec"><span class="h3num">12.3</span> Batas kelelahan (fatigue limit)</h3>
+<p><strong>Intuisi.</strong> Bila <code>σ_a</code> cukup kecil, baja bisa bertahan tanpa batas. Kurva S-N berhenti menurun dan menjadi datar.</p>
+<p><strong>Teori.</strong> Untuk <strong>baja karbon dan baja tanpa sambungan kritis</strong>, batas kelelahan (endurance limit) sekitar <code>5×10⁸</code> siklus. Di bawah tegangan itu, umur tak berhingga. <strong>Perhatian:</strong> sambungan las tidak punya batas kelelahan sejati; kurvanya hanya berubah kemiringan (biasanya pada <code>N ≈ 10⁷</code>), tetap menurun.</p>
+<p><strong>Common mistakes.</strong>
+- Menganggap sambungan las punya batas kelelahan: ia tetap menurun, tidak pernah aman tanpa batas.
+- Memakai <code>10⁶</code> sebagai batas lelah; itu titik acuan kurva, bukan batas lelah.</p>
+<h3 class="subsec"><span class="h3num">12.4</span> Aturan Miner (kerusakan kumulatif)</h3>
+<p><strong>Intuisi.</strong> Umur tidak dihabiskan oleh satu level tegangan, tetapi oleh campuran. Setiap siklus menghabiskan sebagian kecil umur.</p>
+<p><strong>Teori.</strong> Miner mengasumsikan kerusakan linier dan tidak bergantung urutan.</p>
+<p class="lead-in"><strong>Rumus.</strong></p>
+<figure class="formula"><p class="lead-in"><code>D = Σ ( n_i / N_i ) ,        D ≥ 1 → gagal
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>n_i</code> = jumlah siklus nyata pada level tegangan <code>i</code>, <code>N_i</code> = jumlah siklus izin pada level itu (dari kurva S-N), <code>D</code> = indeks kerusakan total (tanpa satuan).</p>
+<h3 class="subsec"><span class="h3num">12.5</span> Contoh</h3>
+<p>Ambil baja las dengan <code>m = 3</code> dan <code>C = 1×10¹² MPa³·siklus</code>, sehingga <code>N = 1×10¹² / σ_a³</code>. Umur izin:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>σ_a (MPa)</th>
+<th>N_i (siklus)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>1,00×10⁶</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1,95×10⁶</td>
+</tr>
+<tr>
+<td>60</td>
+<td>4,63×10⁶</td>
+</tr>
+</tbody>
+</table></div>
+<p>Riwayat beban: <code>n₁ = 0,4×10⁶</code> siklus pada 100 MPa, <code>n₂ = 0,8×10⁶</code> siklus pada 80 MPa.</p>
+<figure class="formula"><pre><code>D = 0,4×10⁶/1,00×10⁶ + 0,8×10⁶/1,95×10⁶
+  = 0,400 + 0,410 = 0,810 &lt; 1
+</code></pre></figure>
+<p>Belum gagal; sisa umur <code>1 - 0,810 = 0,190</code>. Bila sisa itu dipakai pada 60 MPa: <code>0,190 × 4,63×10⁶ ≈ 0,88×10⁶</code> siklus lagi sebelum <code>D</code> mencapai 1.</p>
+<h3 class="subsec"><span class="h3num">12.6</span> Common mistakes: statis vs kelelahan, SF vs kelelahan</h3>
+<p><strong>Statis vs kelelahan.</strong>
+- Pemeriksaan statis memakai satu beban dan membandingkan <code>σ</code> dengan luluh/ultimate (<code>Z = M/σ_allow</code>, §5.4).
+- Kelelahan memakai ribuan sampai jutaan siklus, tegangan jauh di bawah luluh, lalu dibandingkan dengan kurva S-N.
+- Patah lelah dapat terjadi pada 40 sampai 50% <code>σ_y</code>. Lolos statis tidak berarti lolos lelah.</p>
+<p><strong>Faktor keamanan (SF) vs kelelahan.</strong>
+- SF pada luluh (<code>σ_allow = σ_y/SF</code>, §5.6) bukan jaminan lelah. Kelelahan memakai kurva S-N dengan faktor keamanan parsial dan kurva desain (nilai rata-rata dikurangi 2 standar deviasi, per DNV/IACS).
+- Lupa <strong>faktor konsentrasi tegangan (SCF)</strong>: <code>σ_a</code> di detail = <code>SCF × σ_a nominal</code>. Sudut las dan lubang menaikkan SCF beberapa kali.
+- Menukar <code>Δσ</code> (rentang) dan <code>σ_a</code> (amplitudo): selalu konsisten, <code>Δσ = 2σ_a</code>.
+- Miner mengabaikan urutan dan interaksi beban; riwayat nyata yang didahului beban besar bisa memperpendek umur lebih dari prediksi.</p>
+<hr>
+<h2 class="sec">13. Core: Kekuatan Memanjang Hull Girder</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>Kalau seluruh kapal dipandang dari jauh, ia bukan kumpulan pelat dan penegar, melainkan <strong>satu balok besar</strong> (hull girder) yang membentang dari haluan ke buritan. Beban memanjang dari gelombang dan berat melenturkannya seperti balok. Yang menentukan keselamatan kapal bukan kekuatan satu penegar, tetapi apakah balok raksasa ini kuat menahan tegangan lentur memanjang di geladak dan di lunas. Inilah kekuatan memanjang.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Teori</h3>
+<p>Hull girder dianggap balok dengan penampang melintang berbentuk kotak berlubang. Serat terjauh dari sumbu netral menerima tegangan terbesar. Dalam sagging (tengah kapal melengkung ke bawah), geladak tertekan dan lunas tertarik; dalam hogging (tengah melengkung ke atas), kebalikannya. Tegangan lentur dihitung dari teori balok Euler-Bernoulli:</p>
+<figure class="formula"><pre><code>σ = M / Z
+</code></pre></figure>
+<p>dengan <code>M</code> momen lentur total (air tenang + gelombang) dan <code>Z</code> section modulus penampang di titik yang ditinjau. Momen total adalah jumlah momen air tenang <code>M_SW</code> (dari perhitungan distribusi berat dan apung) dan momen gelombang <code>M_W</code> (S3).</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Rumus</h3>
+<figure class="formula formula--data"><p class="lead-in"><code>M_total = M_SW + M_W
+σ       = M_total / Z_D           (tegangan geladak)
+Z_min   = M_total / σ_allow       (section modulus minimum yang diperlukan)
+SF      = Z_aktual / Z_min         (faktor keamanan terhadap tegangan izin)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>M</code> (N·m), <code>Z</code> (m³, sering ditulis <code>Z_D</code> untuk geladak dan <code>Z_K</code> untuk lunas), <code>σ</code> (Pa), <code>σ_allow</code> tegangan izin (Pa), <code>SF</code> faktor keamanan (tanpa satuan).</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Contoh hitung (kapal contoh 120 m)</h3>
+<p>Data modul: geladak <code>M_Wh = +342.982 kN·m</code> (hogging), <code>M_Ws = −383.407 kN·m</code> (sagging), <code>Z_D = 5,341 m³</code>, <code>σ_allow = 175 MPa</code>. Ambil momen air tenang contoh <code>M_SW = +8,0 MN·m</code> (sagging, dari metode S2; kecil dan diasumsikan).</p>
+<p><strong>Kombinasi sagging</strong> (gabungan searah, kritis):</p>
+<figure class="formula"><pre><code>M_total = 8,0 + 383,4 = +391,4 MN·m
+σ_geladak = M_total / Z_D = 391,4 / 5,341 = 73,3 MPa
+</code></pre></figure>
+<p><strong>Cek terhadap tegangan izin:</strong></p>
+<figure class="formula"><pre><code>Z_min = 391,4 / 175 = 2,24 m³
+SF = 5,341 / 2,24 = 2,38   (aman)
+</code></pre></figure>
+<p>Di lunas (<code>Z_K = 5,757 m³</code>): <code>σ_lunas = 391,4 / 5,757 = 68,0 MPa</code>, juga aman.</p>
+<p><strong>Pelajaran penting:</strong> momen air tenang <code>M_SW = 8,0 MN·m</code> saja hanya menuntut <code>Z = 8,0 / 175 = 0,0457 m³</code> (sekitar 46.000 cm³). Namun begitu momen gelombang ditambahkan, tuntutan melonjak ke <code>2,24 m³</code>, sekitar <strong>lima puluh kali</strong> lipat. Karena itu kekuatan memanjang sangat ditentukan oleh momen gelombang, bukan oleh berat kapal semata.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Menghitung tegangan dengan momen air tenang saja.</strong> Momen gelombang biasanya jauh lebih besar dan menentukan.</li>
+<li><strong>Lupa menjumlahkan momen hogging dan sagging pada kombinasi kritis.</strong> Keduanya bisa searah, dan yang terbesar belum tentu yang sendirian terbesar.</li>
+<li><strong>Memakai satu <code>Z</code> untuk geladak dan lunas.</strong> Geladak dan lunas berada pada jarak berbeda dari sumbu netral, sehingga <code>Z</code> berbeda.</li>
+<li><strong>Membandingkan tegangan dengan luluh tanpa faktor.</strong> Perbandingan memakai <code>σ_allow = σ_y / SF</code>, bukan <code>σ_y</code>.</li>
+<li><strong>Menambah <code>M_SW</code> dan <code>M_W</code> dengan tanda salah.</strong> Keduanya harus dalam konvensi tanda yang sama (mis. sagging positif) sebelum dijumlahkan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">13.6</span> Limitasi</h3>
+<ul>
+<li>Teori balok menganggap penampang tetap rata dan bahan linear elastis; pada tegangan tinggi (lewat luluh, atau tekuk lokal) asumsi ini runtuh.</li>
+<li>Tidak menutup tekuk pelat geladak dan penegar, yang diperiksa terpisah (S4).</li>
+<li>Momen gelombang dan momen air tenang di sini memakai nilai contoh; desain sebenarnya memakai <strong>IACS UR S11</strong> dan penampang scantling penuh.</li>
+<li>Distribusi tegangan di area bukaan (hatch, lubang) dan konsentrasi tegangan lokal tidak tercakup.</li>
+</ul>
+<hr>
+<h2 class="sec">14. Core: Momen Lentur Akibat Gelombang (Wave-Induced Bending)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Kapal hampir selalu berlayar di atas gelombang, sehingga apung tidak lagi seragam: bila puncak gelombang berada di tengah, apung di tengah naik dan kapal melengkung hogging; bila lembah gelombang di tengah, apung di tengah turun dan kapal melengkung sagging. Berbeda dari momen air tenang yang relatif tetap, momen gelombang berubah terus mengikuti posisi gelombang terhadap kapal. Nilai ekstremnya yang dipakai untuk desain.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Teori</h3>
+<p>Momen gelombang sulit dihitung persis karena bergantung bentuk gelombang, kecepatan, dan bentuk lambung. Karena itu aturan klasifikasi memberi <strong>rumus empiris</strong> yang memberi momen gelombang karakteristik langsung dari dimensi utama dan <code>Cb</code>. Rumus <strong>IACS UR S11</strong> adalah acuan yang umum dipakai. Dua nilai dihitung: hogging (puncak gelombang di tengah) dan sagging (lembah gelombang di tengah), lalu yang terbesar biasanya sagging.</p>
+<h3 class="subsec"><span class="h3num">14.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>C      = 10,75 − ((300 − L) / 100)^1,5        (90 ≤ L ≤ 300 m)
+M_Wh   = +0,19 × C × L² × B × Cb               (hogging, kN·m)
+M_Ws   = −0,11 × C × L² × B × (Cb + 0,7)       (sagging, kN·m)
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>L</code> panjang aturan (m), <code>B</code> lebar moulded (m), <code>Cb</code> koefisien blok (tanpa satuan), <code>C</code> koefisien panjang (tanpa satuan), <code>M_Wh</code>, <code>M_Ws</code> momen gelombang (kN·m). Aturan memakai faktor distribusi yang berbeda menurut posisi sepanjang kapal, dengan nilai maksimum di tengah.</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Contoh hitung (kapal contoh 120 m)</h3>
+<p>Kapal contoh: <code>L = 120 m</code>, <code>B = 20 m</code>, <code>Cb = 0,752</code>.</p>
+<p><strong>Koefisien panjang:</strong></p>
+<figure class="formula"><pre><code>(300 − 120) / 100 = 1,80
+C = 10,75 − 1,80^1,5 = 10,75 − 2,415 = 8,335
+</code></pre></figure>
+<p><strong>Momen hogging:</strong></p>
+<figure class="formula"><pre><code>M_Wh = 0,19 × 8,335 × 120² × 20 × 0,752
+     = 0,19 × 8,335 × 14.400 × 20 × 0,752
+     = +342.982 kN·m
+</code></pre></figure>
+<p><strong>Momen sagging:</strong></p>
+<figure class="formula"><pre><code>M_Ws = 0,11 × 8,335 × 14.400 × 20 × (0,752 + 0,7)
+     = 0,11 × 8,335 × 14.400 × 20 × 1,452
+     = −383.407 kN·m
+</code></pre></figure>
+<p>Sagging (383,4 MN·m) lebih besar dari hogging (343,0 MN·m). Karena itu kondisi <strong>sagging yang menentukan</strong> kekuatan memanjang (§13), dan geladak menanggung tekan terbesar.</p>
+<p><strong>Ukuran relatif kapal.</strong> Rasio <code>Δ / L = 14.792,8 / 120 = 123,27</code> menggambarkan kapal yang relatif berat terhadap panjangnya, dan pangkat <code>(123,27)^(2/3) = 24,76</code> sering muncul pada estimasi awal momen gelombang. Namun untuk desain, <strong>angka IACS di atas yang dipakai</strong>, bukan estimasi kasar.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai momen hogging sebagai kondisi kritis.</strong> Untuk kapal dengan <code>Cb</code> sedang, sagging biasanya lebih besar; periksa keduanya.</li>
+<li><strong>Memakai <code>L</code> yang bukan panjang aturan.</strong> IACS memakai panjang aturan (antara 90 dan 300 m di rumus ini), bukan <code>LOA</code>.</li>
+<li><strong>Menganggap <code>C</code> konstan.</strong> <code>C</code> bergantung <code>L</code>; memakai nilai kapal lain menyalahi rumusnya.</li>
+<li><strong>Menjumlahkan momen gelombang hogging dan sagging sebagai satu momen.</strong> Keduanya kondisi terpisah, masing-masing digabung dengan momen air tenang sendiri.</li>
+<li><strong>Lupa faktor distribusi.</strong> Puncak momen terjadi di tengah kapal; memakainya begitu saja di ujung melebih-lebihkan tegangan setempat.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">14.6</span> Limitasi</h3>
+<ul>
+<li>Rumus IACS UR S11 berlaku pada rentang <code>90 ≤ L ≤ 300 m</code>; di luar itu rumus tidak sah.</li>
+<li>Ini momen <strong>karakteristik</strong> untuk desain, hasil regresi statistik; kejadian gelombang ekstrem sesungguhnya bisa berbeda.</li>
+<li>Tidak menutup momen puntir (torsion) dan momen horizontal gelombang, yang penting untuk kapal dengan bukaan geladak besar (mis. kontainer).</li>
+<li>Faktor distribusi, koreksi beban, dan kombinasi beban lengkap diatur di aturan; rumus di sini hanya besaran maksimum di tengah.</li>
+</ul>
+<hr>
+<h2 class="sec">15. Core: Tekuk Pelat dan Penegar (Buckling)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Batang tipis yang didorong dari ujungnya tidak selalu hancur karena luluh; ia bisa <strong>melengkung tiba-tiba</strong> ke samping dan kehilangan kemampuan menahan beban. Itulah tekuk (buckling). Pelat dan penegar kapal banyak yang tipis dan panjang, sehingga tekuk sering menjadi penentu ukuran, bukan kekuatan bahan. Pelat geladak yang tipis bisa menekuk di bawah tekan sagging jauh sebelum bajanya luluh.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Teori</h3>
+<p>Ada dua bentuk tekuk yang diperiksa. <strong>Tekuk pelat</strong>: pelat yang tertekan menonjol keluar bidangnya; tegangan kritisnya turun dengan kuadrat rasio tebal terhadap lebar <code>(t/b)</code>. <strong>Tekuk penegar (kolom)</strong>: penegar yang tertekan melengkung seperti batang Euler; tegangan kritisnya turun dengan kuadrat panjang <code>l</code> dan naik dengan kekakuan lentur <code>I</code>. Penegar yang tipis di antara penopangnya biasanya lebih rentan tekuk daripada pelatnya.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>Tekuk pelat:    σ_cr = k × π² E / (12 (1 − ν²)) × (t / b)²
+Tekuk kolom:    σ_cr = π² E I / (A l²)      (ujung sendi)
+Definisi:       r² = I / A   →   σ_cr = π² E r² / l²
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>k</code> koefisien tekuk (≈ 4,0 untuk pelat panjang), <code>E</code> modulus Young (206 GPa = 206.000 MPa), <code>ν</code> rasio Poisson (0,3), <code>t</code> tebal pelat (m), <code>b</code> lebar pelat antar penegar (m), <code>I</code> momen inersia penegar (m⁴), <code>A</code> luas penampang penegar (m²), <code>l</code> panjang penegar antar penopang (m), <code>r</code> jari-jari girasi (m), <code>σ_cr</code> tegangan kritis (Pa).</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Contoh hitung</h3>
+<p><strong>Pelat geladak</strong>, <code>t = 12 mm = 0,012 m</code>, <code>b = 800 mm = 0,80 m</code>, <code>k = 4,0</code>:</p>
+<figure class="formula"><pre><code>σ_cr = 4 × π² × 206.000 / (12 × (1 − 0,09)) × (0,012 / 0,80)²
+     = 4 × 9,870 × 206.000 / 10,92 × (0,015)²
+     = 7,447×10⁸ × 2,25×10⁻⁴
+     = 167.554 kPa  (dalam MPa: 167,6 MPa)
+</code></pre></figure>
+<p>Pelat menekuk pada sekitar <strong>167,6 MPa</strong>, sedikit di bawah <code>σ_allow = 175 MPa</code>. Artinya pelat ini hampir menekuk sebelum mencapai tegangan izin; CSR membatasi utilisasi tekuk (mis. ≤ 0,8), sehingga pelat perlu ditambah tebal atau jarak penegar <code>b</code> diperkecil.</p>
+<p><strong>Penegar sebagai kolom</strong>, penampang persegi <code>100 mm × 50 mm</code>, panjang <code>l = 3 m</code>, ujung sendi. Sumbu lemah (kedalaman 50 mm):</p>
+<figure class="formula"><pre><code>r² = h² / 12 = 50² / 12 = 208,3 mm²
+σ_cr = π² × 206.000 × 208,3 / (3.000)²
+     = 9,870 × 206.000 × 208,3 / 9×10⁶
+     = 47,1 MPa
+</code></pre></figure>
+<p>Penegar menekuk pada hanya <strong>47 MPa</strong>, jauh di bawah pelat (167,6 MPa) dan sangat jauh di bawah <code>σ_allow</code> (175 MPa). <strong>Penegar kolom itulah yang menentukan.</strong> Inilah sebabnya penegar diberi face plate dan diikat pada web frame agar panjang efektif <code>l</code> turun dan <code>r</code> naik.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memeriksa hanya tegangan luluh, bukan tekuk.</strong> Penegar tipis bisa menekuk pada tegangan jauh di bawah luluh.</li>
+<li><strong>Memakai sumbu kuat untuk kolom.</strong> Tekuk kolom terjadi pada sumbu dengan <code>r</code> terkecil (paling lemah). Selalu periksa sumbu lemah.</li>
+<li><strong>Menganggap ujung kolom selalu sendi.</strong> Ujung terjepit memberi panjang efektif lebih kecil (<code>l_eff = 0,5 l</code>) dan <code>σ_cr</code> lebih tinggi; memakai asumsi salah bisa terlalu konservatif atau terlalu longgar.</li>
+<li><strong>Memakai lebar pelat penuh <code>b</code> tanpa lebar efektif.</strong> Sebagian pelat di dekat penegar lebih efektif; ada konsep lebar efektif (effective width).</li>
+<li><strong>Membandingkan <code>σ_cr</code> dengan <code>σ_y</code> langsung.</strong> Tekuk dan luluh adalah mode kegagalan berbeda; interaksinya diatur aturan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">15.6</span> Limitasi</h3>
+<ul>
+<li>Rumus tekuk di atas menganggap pelat/kolom sempurna: tanpa cacat awal, tanpa tegangan sisa, tanpa eksentrisitas. Benda nyata selalu punya cacat, sehingga tekuk nyata terjadi lebih awal.</li>
+<li>Tekuk pelat dan tekuk penegar tidak berdiri sendiri; ada <strong>interaksi</strong> (kombinasi) yang lebih rumit dan diatur penuh oleh rumus CSR.</li>
+<li>Tidak menutup tekuk torsi (torsional buckling) penegar, yang penting untuk penegar berprofil T terbuka.</li>
+<li>Angka di contoh memakai penampang sederhana dan beban tunggal; desain nyata memakai beban gabungan (tekan + geser + tekanan lateral) dan faktor sampai aturan society.</li>
+</ul>
+<hr>
+<h2 class="sec">16. ADVANCED (S5): Panel Berpenegar (Stiffened Panel)</h2>
+<p><em>Pelengkap §4, §5, dan §6. Beban, jarak web frame, dan tegangan izin tetap seperti modul; pelat dan penegar digabung menjadi satu penampang.</em></p>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Pelat tipis yang tertekan mudah menekuk sendiri. Dengan menempelkan <strong>penegar (stiffener)</strong> di atasnya, pelat dibagi menjadi panel-panel kecil yang saling menopang; penegar dan sebagian pelat di dekatnya bekerja bersama sebagai satu balok berpenampang <strong>T</strong>. Tetapi tidak seluruh lebar pelat ikut bekerja sama rata: pelat paling efektif hanya di dekat penegar, dan makin jauh dari penegar kontribusinya menurun. Lebar pelat yang benar-benar bekerja itulah <strong>lebar efektif (effective width)</strong>.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Teori</h3>
+<p>Panel berpenegar = <strong>pelat + penegar</strong>. Karena penegar dianggap menyatu dengan pelat, penampang gabungan berbentuk T: pelat (flange atas, selebar <code>b_e</code>) + web penegar + face plate. Beban lentur ditahan penampang gabungan, dan tegangan diperiksa dengan <code>Z</code> penampang gabungan.</p>
+<p><strong>Lebar efektif.</strong> Pada pelat tertekan, hanya pelat yang cukup dekat penegar berpartisipasi penuh. Lebar efektif dari tegangan luluh (von Kármán):</p>
+<figure class="formula"><pre><code>b_e = 1,9 · t · √(E / σ_y)      , dibatasi b_e ≤ s
+</code></pre></figure>
+<p>Setelah <code>b_e</code> diperoleh, susun penampang T (pelat efektif + web + face), hitung <code>Z = I / y_maks</code>, lalu <code>σ = M / Z</code>.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>b_e = 1,9 · t · √(E / σ_y)          (≤ s)
+A   = Σ Aᵢ
+ȳ   = Σ(Aᵢ·yᵢ) / ΣAᵢ
+I   = Σ [ (1/12)·bᵢ·tᵢ³ + Aᵢ(yᵢ − ȳ)² ]
+Z   = I / y_maks
+σ   = M / Z
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>t</code> = tebal pelat (m), <code>E</code> = modulus Young (206 GPa = 206.000 MPa), <code>σ_y</code> = tegangan luluh (MPa), <code>s</code> = jarak penegar (m), <code>b_e</code> = lebar pelat efektif (m), <code>A</code> (m² atau mm²), <code>I</code> (m⁴ atau mm⁴), <code>Z</code> (m³ atau mm³), <code>M</code> = momen lentur (N·m), <code>σ</code> = tegangan (Pa).</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Contoh: web frame</h3>
+<p>Web frame dengan pelatnya. Span <code>l = 6,0 m</code>, jarak web frame <code>s = 2,4 m</code>, tekanan dari head balast 5 m, pelat <code>t = 12 mm</code>, <code>σ_y = 235 MPa</code>.</p>
+<figure class="formula"><pre><code>p = ρ·g·h = 1.025 × 9,81 × 5 = 50,28 kPa
+w = p·s   = 50,28 × 2,4 = 120,7 kN/m
+M = w·l²/12 = 120,7 × 6,0² / 12 = 362,0 kN·m   (ujung ber-bracket → terjepit)
+</code></pre></figure>
+<p>Lebar efektif pelat:</p>
+<figure class="formula"><pre><code>b_e = 1,9 × 12 × √(206.000/235) = 1,9 × 12 × 29,6 ≈ 676 mm ≈ 0,68 m   (≤ s = 2,4 m)
+</code></pre></figure>
+<p>Penampang gabungan (dari permukaan pelat, dalam mm):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>A (mm²)</th>
+<th>y (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pelat efektif 680 × 12</td>
+<td>8.160</td>
+<td>6,0</td>
+</tr>
+<tr>
+<td>Web 800 × 12</td>
+<td>9.600</td>
+<td>412,0</td>
+</tr>
+<tr>
+<td>Face 200 × 15</td>
+<td>3.000</td>
+<td>819,5</td>
+</tr>
+<tr>
+<td><strong>Σ</strong></td>
+<td><strong>20.760</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula"><pre><code>ȳ = 6.462.660 / 20.760 = 311,3 mm
+I ≈ 2,145×10⁹ mm⁴
+y_maks = 834,5 − 311,3 = 523,2 mm
+Z = 2,145×10⁹ / 523,2 = 4,10×10⁶ mm³ = 4,10×10⁻³ m³
+σ = M / Z = 3,620×10⁸ / 4,10×10⁶ = 88,3 MPa
+</code></pre></figure>
+<p>Tegangan 88,3 MPa &lt; <code>σ_allow</code> = 175 MPa (SF ≈ 2,0). Web frame dan pelatnya kuat terhadap beban contoh.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai lebar pelat penuh <code>s</code> sebagai flange</strong> tanpa lebar efektif: melebihkan <code>Z</code> dan menaksir kekuatan terlalu tinggi.</li>
+<li><strong>Menghitung <code>Z</code> tanpa pelat sama sekali</strong> (hanya web + face): kurang dari kekuatan sebenarnya, karena pelat ikut bekerja.</li>
+<li><strong>Lupa batas <code>b_e ≤ s</code>.</strong></li>
+<li><strong>Menukar bentang penegar dan bentang pelat.</strong> (<code>b_e</code> dari pelat; <code>l</code> dari penegar.)</li>
+</ul>
+<h3 class="subsec"><span class="h3num">16.6</span> Limitasi</h3>
+<ul>
+<li>Rumus <code>b_e</code> von Kármán di atas untuk pelat tertekan; pada lentur pelat antar gading, <code>b_e</code> bergantung rasio <code>a/b</code> dan dapat berbeda.</li>
+<li>Penampang gabungan menganggap pelat dan penegar bekerja bersama tanpa slip (las/rivet sempurna).</li>
+<li>Tidak menutup tekuk penegar (kolom), yang diperiksa terpisah (§15).</li>
+<li>Angka contoh memakai penampang sederhana, bukan scantling aturan society.</li>
+</ul>
+<hr>
+<h2 class="sec">17. ADVANCED (S7): Keandalan Struktur (Structural Reliability)</h2>
+<p><em>Pelengkap §9 dan §15. Beban dan kekuatan dipandang sebagai besaran acak.</em></p>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Perhitungan biasa memakai satu faktor keamanan dan satu nilai beban; padahal keduanya sebenarnya acak: beban gelombang bervariasi, kekuatan bahan dan ukuran juga bervariasi. Keandalan struktur menukar pertanyaan "berapa faktor keamanannya" menjadi "berapa <strong>peluang</strong> kapal gagal". Bila kekuatan R selalu lebih besar dari beban S, tidak ada kegagalan; karena R dan S menyebar, ada ekor tempat S melebihi R, dan itulah peluang gagal.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Teori</h3>
+<p>Definisikan <strong>fungsi batas (limit state)</strong> <code>g = R − S</code>; gagal bila <code>g ≤ 0</code>. Kedua sisi dimodelkan:</p>
+<ul>
+<li><strong>Model beban (S):</strong> tegangan/beban dari berat, air tenang, dan gelombang, dengan rerata <code>μ_S</code> dan simpangan baku <code>σ_S</code>.</li>
+<li><strong>Model tahanan (R):</strong> tegangan yang dapat ditahan (luluh, ultimate, tekuk), dengan rerata <code>μ_R</code> dan simpangan baku <code>σ_R</code>.</li>
+</ul>
+<p>Bila R dan S keduanya normal dan saling bebas, selisihnya juga normal, dan <strong>peluang gagal (probability of failure)</strong> <code>Pf = P(R &lt; S)</code> dinyatakan lewat <strong>indeks keandalan β</strong>:</p>
+<figure class="formula"><pre><code>β  = (μ_R − μ_S) / √(σ_R² + σ_S²)
+Pf = Φ(−β)
+</code></pre></figure>
+<p><code>Φ</code> = fungsi distribusi normal kumulatif standar. Makin besar β, makin kecil <code>Pf</code>.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Rumus</h3>
+<figure class="formula"><pre><code>g   = R − S
+Pf  = P(R &lt; S) = Φ(−β)
+β   = (μ_R − μ_S) / √(σ_R² + σ_S²)
+</code></pre></figure>
+<p>Hubungan β ↔ Pf (nilai baku): β = 2 → Pf ≈ 2,3×10⁻²; β = 3 → ≈ 1,3×10⁻³; β = 3,8 → ≈ 7×10⁻⁵; β = 4,5 → ≈ 3×10⁻⁶.</p>
+<p class="lead-in"><strong>Simbol dan satuan:</strong> <code>μ_R, μ_S</code> = rerata tahanan dan beban (MPa), <code>σ_R, σ_S</code> = simpangan bakunya (MPa), <code>β</code> = indeks keandalan (tanpa satuan), <code>Pf</code> = peluang gagal (tanpa satuan).</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Contoh</h3>
+<p>Tegangan izin sebagai <strong>tahanan</strong> R dan tegangan kerja sebagai <strong>beban</strong> S (nilai contoh):</p>
+<figure class="formula"><pre><code>μ_R = 175 MPa,  σ_R = 20 MPa
+μ_S =  90 MPa,  σ_S = 15 MPa
+β = (175 − 90) / √(20² + 15²) = 85 / √625 = 85 / 25,0 = 3,40
+Pf = Φ(−3,40) ≈ 3,4×10⁻⁴   (sekitar 1 dalam 2.900)
+</code></pre></figure>
+<p>Pelajaran: menaikkan rerata tahanan saja tidak cukup bila sebarannya besar. Untuk menaikkan β (menurunkan Pf), perbesar selisih rerata, kecilkan variabilitas (<code>σ</code>), atau keduanya. Ini yang tidak tertangkap oleh satu angka faktor keamanan.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai β sebagai faktor keamanan biasa.</strong> β adalah ukuran peluang (indeks pada distribusi normal), bukan rasio tegangan.</li>
+<li><strong>Mengabaikan σ (variabilitas).</strong> Dua desain dengan rerata sama tetapi sebaran berbeda punya <code>Pf</code> yang sangat berbeda.</li>
+<li><strong>Menerapkan rumus normal pada data yang jelas tak normal</strong> tanpa ekuivalensi (kekuatan dan beban sering lognormal/Weibull).</li>
+<li><strong>Menyebut <code>Pf</code> tanpa menyebut definisi <code>g</code>.</strong> Perlu dinyatakan batas mana (luluh, tekuk, ultimate) yang diwakili <code>g</code>.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">17.6</span> Limitasi</h3>
+<ul>
+<li>Bentuk sederhana <code>(μ_R − μ_S)/√(σ_R²+σ_S²)</code> hanya sah bila R dan S normal dan saling bebas.</li>
+<li>Distribusi beban gelombang dan kekuatan ultimate umumnya tak normal.</li>
+<li>Target β (mis. 3 sampai 4) berbeda menurut standar dan mode kegagalan.</li>
+<li>Contoh memakai angka tegangan contoh, bukan data statistik terukur.</li>
+</ul>
+<hr>
+<h2 class="sec">18. ADVANCED (S8): Kombinasi Beban (Load Combinations)</h2>
+<p><em>Pelengkap §13 dan §14. Momen air tenang dan momen gelombang digabung dengan komponen dinamis dan faktor kombinasi.</em></p>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>Struktur tidak pernah menanggung satu beban saja. Saat berlayar, momen air tenang (dari muatan dan ballast), momen gelombang, dan beban dinamis terjadi bersamaan. Desain harus memeriksa <strong>kombinasi</strong> yang memberi tegangan terbesar, bukan tiap beban sendirian.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> Teori</h3>
+<p>Tiga komponen beban dominan untuk kekuatan memanjang:</p>
+<ol>
+<li><strong>Air tenang (still water, SW):</strong> dari distribusi berat dan apung; relatif tetap.</li>
+<li><strong>Gelombang (wave, W):</strong> berubah mengikuti posisi gelombang; nilai ekstremnya dipakai untuk desain.</li>
+<li><strong>Dinamis (dynamic):</strong> tambahan akibat percepatan kapal di gelombang (heave/pitch, percepatan muatan); penting untuk struktur lokal dan beban tangki.</li>
+</ol>
+<p>Karena ketiganya jarang mencapai ekstrem <strong>bersamaan</strong>, aturan memakai <strong>faktor kombinasi (load combination factors, ψ ≤ 1)</strong> untuk meredam beban yang tidak selalu hadir bersama. Kombinasi sederhana:</p>
+<figure class="formula"><pre><code>M_total = M_SW + M_W + ψ_d · M_dyn
+</code></pre></figure>
+<p>Untuk kekuatan memanjang, gelombang biasanya dominan.</p>
+<h3 class="subsec"><span class="h3num">18.3</span> Rumus</h3>
+<figure class="formula formula--data"><p class="lead-in"><code>M_SW    = momen lentur air tenang        (kN·m)
+M_W     = momen gelombang hogging/sagging (kN·m)
+M_dyn   = momen/beban dinamis tambahan    (kN·m)
+M_total = M_SW + M_W + ψ_d · M_dyn
+σ       = M_total / Z
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong> <code>ψ_d</code> = faktor kombinasi komponen dinamis (tanpa satuan, 0–1), <code>Z</code> = section modulus (m³), <code>M</code> (kN·m atau N·m). Tanda momen harus konsisten (mis. sagging positif) sebelum dijumlahkan.</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Contoh (kapal contoh 120 m)</h3>
+<p>Dari §13.4 dan §14.4: <code>M_SW = +8,0 MN·m</code> (sagging), <code>M_Ws = −383,4 MN·m</code> (sagging), <code>Z_D = 5,341 m³</code>. Ambil komponen dinamis contoh <code>M_dyn = 20,0 MN·m</code> dengan <code>ψ_d = 0,5</code>.</p>
+<p>Kombinasi sagging:</p>
+<figure class="formula"><pre><code>M_total = 8,0 + 383,4 + 0,5×20,0 = 8,0 + 383,4 + 10,0 = 401,4 MN·m
+σ_geladak = 401,4 / 5,341 = 75,2 MPa
+</code></pre></figure>
+<p>Tanpa komponen dinamis (<code>ψ_d = 0</code>): <code>M_total = 391,4 MN·m</code> → <code>σ = 73,3 MPa</code> (sama dengan §13.4). Faktor 0,5 menaikkan tegangan sekitar <strong>1,9 MPa</strong> (≈ 2,6%). Pelajaran: komponen dinamis menggeser hasil, tetapi pada kapal contoh momen gelombang tetap yang terbesar.</p>
+<h3 class="subsec"><span class="h3num">18.5</span> Kesalahan umum</h3>
+<ul>
+<li><strong>Memakai momen air tenang saja</strong> (lupa gelombang). Gelombang biasanya komponen terbesar.</li>
+<li><strong>Menjumlahkan hogging dan sagging sebagai satu kombinasi.</strong> Keduanya kondisi terpisah, masing-masing digabung dengan momen air tenang sendiri.</li>
+<li><strong>Menerapkan faktor kombinasi ψ tanpa dasar aturan.</strong> ψ dan tanda harus mengikuti aturan (IACS/CSR).</li>
+<li><strong>Mencampur satuan</strong> (kN·m vs MN·m) sebelum menjumlahkan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">18.6</span> Limitasi</h3>
+<ul>
+<li>Faktor kombinasi dan aturan tandanya berbeda menurut standar; angka <code>ψ_d = 0,5</code> dan <code>M_dyn = 20,0 MN·m</code> di sini <strong>asumsi contoh</strong>, bukan nilai aturan.</li>
+<li>Kombinasi di sini untuk kekuatan memanjang <strong>global</strong>; struktur lokal memakai kombinasi lain (tekan + tekanan lateral).</li>
+<li>Tidak menutup momen puntir (torsion) dan kombinasi beban horizontal, yang penting untuk kapal dengan bukaan geladak besar.</li>
+<li>Tidak menutup kelelahan (fatigue), yang memakai spektrum beban dan bukan satu kombinasi statis (§12).</li>
+</ul>
+<hr>
+<p><em>Kapal contoh di modul ini (L 120 m, B 20 m, T 8 m, Cb 0,752) sama dengan batch 1 (NAV-02). Head ballast 5 m, jarak web frame 2,4 m, bentang frame 6,0 m, tegangan izin 150 MPa dan 175 MPa, serta penambahan korosi 1,5 mm diberi label "asumsi". Contoh memakai model pelat dan balok sederhana, bukan rumus scantling aturan society yang sebenarnya. Untuk desain nyata, pakai CSR dan aturan society yang berlaku.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

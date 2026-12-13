@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIP GEOMETRY I & II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 02</p>
+<h1>SHIP GEOMETRY I & II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 02 &middot; SHIP GEOMETRY I & II</span><span>NAV-02</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>SHIP GEOMETRY I &amp; II</h1>
+<p><em>Sumber utama: USNA EN400 Principles of Ship Performance (Ch 2-4), ITTC Dictionary of Ship Hydrodynamics (notasi), UTM NA2 Ch 4 (Simpson rules), MIT OCW 2.700 (L3-L4). Daftar lengkap di <code>08_REFERENCES_AND_SOURCES.md</code>.</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<p>Ship Fundamentals memperkenalkan besaran geometri sebagai simbol: Cb, Cp, Cw, Awp, Am. Modul ini menjawab pertanyaan yang belum dijawab di sana: <strong>dari gambar mana angka itu diambil, dan bagaimana menghitungnya</strong>. Jawabannya ada pada lima objek geometri berikut. Tiap objek punya definisi tepat di babnya masing-masing, jadi jangan berhenti di ringkasan ini.</p>
+<ul>
+<li><strong>Waterplane (bidang garis air):</strong> potongan horizontal lambung tepat di permukaan air (§3).</li>
+<li><strong>Midship section (penampang tengah):</strong> potongan melintang vertikal di tengah panjang kapal, yaitu di midships (§4).</li>
+<li><strong>Sectional area curve (kurva luas penampang):</strong> rangkaian luas penampang melintang di setiap stasiun, yaitu penampang acuan bernomor dengan jarak seragam sepanjang kapal (§5).</li>
+<li><strong>Offset:</strong> tabel setengah lebar lambung per stasiun per tinggi, sumber semua kurva di atas (§7).</li>
+<li><strong>Shear:</strong> kenaikan garis geladak ke atas di haluan dan buritan (§8).</li>
+</ul>
+<p>Semua volume dan koefisien dihitung dari kelima hal ini. Karena itu urutan berpikirnya selalu sama: <strong>gambar atau tabel → luas → volume → koefisien</strong>. Modul ini berlatih urutan itu sampai lancar.</p>
+<div class="callout callout--analogi"><strong>Analogi (bukan pengganti definisi):</strong> bayangkan lambung sebagai roti yang diiris dua arah. Irisan mendatar (waterplane) memberi tahu seberapa lebar kapal "menyentuh" air. Irisan melintang (midship section) memberi tahu seberapa penuh bentuk di tengah. Bila tiap irisan melintang ditimbang luasnya dan disusun berurutan, kita dapat "profil luas" sepanjang kapal, dan luas di bawah profil itulah volume displacement. Analogi ini menerangkan alur, tetapi angka sesungguhnya dihitung dengan integral dan aturan Simpson (§3.2 dan §5), bukan dari perasaan.</div>
+<p><strong>Bahan pendamping:</strong> spesifikasi lima diagram (bidang garis air, penampang tengah, body plan, kurva luas penampang, tabel offset) ada di <code>02_VISUAL_GUIDE.md</code>. Rujuk Diagram 1 saat membaca §3, Diagram 2 saat §4, Diagram 4 saat §5, Diagram 5 saat §7, dan Diagram 3 saat §8.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci (Ringkas)</h2>
+<p>Daftar lengkap ada di <code>07_GLOSSARY.md</code>. Istilah inti bab ini:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bidang garis air</td>
+<td>Waterplane</td>
+<td>Bidang potong horizontal lambung pada garis air tertentu</td>
+</tr>
+<tr>
+<td>Luas bidang garis air</td>
+<td>Waterplane area (Awp)</td>
+<td>Luas bidang potong pada garis air (m²)</td>
+</tr>
+<tr>
+<td>Penampang tengah</td>
+<td>Midship section</td>
+<td>Potongan melintang vertikal lambung di tengah kapal (midships)</td>
+</tr>
+<tr>
+<td>Luas penampang tengah</td>
+<td>Midship section area (Am)</td>
+<td>Luas penampang lambung di bawah garis air pada midships (m²)</td>
+</tr>
+<tr>
+<td>Kurva luas penampang</td>
+<td>Sectional area curve</td>
+<td>Grafik luas penampang melintang terhadap posisi memanjang</td>
+</tr>
+<tr>
+<td>Stasiun</td>
+<td>Station</td>
+<td>Penampang melintang acuan bernomor sepanjang kapal, biasanya 0 di AP dan nomor terakhir di FP</td>
+</tr>
+<tr>
+<td>Tengah kapal</td>
+<td>Midships / midship</td>
+<td>Titik tengah panjang LBP; acuan posisi memanjang, tempat midship section berada</td>
+</tr>
+<tr>
+<td>Offset</td>
+<td>Offset</td>
+<td>Tabel setengah lebar (half-breadth) lambung per stasiun per tinggi</td>
+</tr>
+<tr>
+<td>Shear / sheer</td>
+<td>Shear</td>
+<td>Kelengkungan garis geladak/garis air naik di haluan dan buritan</td>
+</tr>
+<tr>
+<td>Aturan Simpson</td>
+<td>Simpson's rules</td>
+<td>Rumus integrasi numerik untuk luas di bawah kurva</td>
+</tr>
+<tr>
+<td>Titik apung memanjang</td>
+<td>Longitudinal center of buoyancy (LCB)</td>
+<td>Posisi memanjang titik apung dari midships atau AP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notasi:</strong> modul ini memakai notasi ITTC. Cb (block coefficient), Cm (midship section), Cp (prismatic), Cw (waterplane area), sering ditulis juga Cwp, Cvp (vertical prismatic). ∇ = volume displacement (m³), Δ = displacement massa (t), Awp = luas bidang garis air (m²), Am = luas penampang tengah (m²). GML (tinggi metasentrik memanjang) dan IL (momen inersia bidang garis air terhadap sumbu melintang) baru dipakai di §10.2, jadi boleh dilewati saat membaca bab awal.</p>
+<hr>
+<h2 class="sec">3. Bidang Garis Air (Waterplane) dan Awp</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Definisi</h3>
+<p><strong>Waterplane</strong> adalah bidang datar horizontal yang memotong lambung tepat pada permukaan air. Bentuknya adalah "tapak" kapal di air. <strong>Awp</strong> adalah luas bidang itu.</p>
+<p>Awp penting karena tiga besaran bergantung padanya: TPC (§10.1), FWA (§10.3), dan Cw (§6.4). Semuanya berubah jika sarat berubah, karena bentuk potongan pada sarat berbeda tidak sama.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Menghitung Awp dengan aturan Simpson</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram1 Waterplane</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Bidang Garis Air (Waterplane) & Awp</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal contoh: LBP 120 m · B 20 m · 11 stasiun · h = 12 m · Awp = 1.968 m²</text><path d="M 60.0 160.0 L 120.0 91.8 L 180.0 67.6 L 240.0 56.0 L 300.0 55.0 L 360.0 55.0 L 420.0 55.0 L 480.0 56.0 L 540.0 69.7 L 600.0 91.8 L 660.0 160.0 L 660.0 160.0 L 600.0 228.2 L 540.0 250.3 L 480.0 263.9 L 420.0 265.0 L 360.0 265.0 L 300.0 265.0 L 240.0 263.9 L 180.0 252.4 L 120.0 228.2 Z" fill="#1673b8" fill-opacity="0.15" stroke="#1673b8" stroke-width="1.5"/><line x1="60" y1="160.0" x2="660" y2="160.0" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><text x="64" y="154.0" font-size="9" fill="#f08a24">garis tengah</text><line x1="60.0" y1="160.0" x2="60.0" y2="160.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="60.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">0</text><line x1="120.0" y1="91.8" x2="120.0" y2="228.2" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="120.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">1</text><line x1="180.0" y1="67.6" x2="180.0" y2="252.4" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="180.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">2</text><line x1="240.0" y1="56.0" x2="240.0" y2="263.9" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="240.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">3</text><line x1="300.0" y1="55.0" x2="300.0" y2="265.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="300.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">4</text><line x1="360.0" y1="55.0" x2="360.0" y2="265.0" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="360.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">5</text><line x1="420.0" y1="55.0" x2="420.0" y2="265.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="420.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">6</text><line x1="480.0" y1="56.0" x2="480.0" y2="263.9" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="480.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">7</text><line x1="540.0" y1="69.7" x2="540.0" y2="250.3" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="540.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">8</text><line x1="600.0" y1="91.8" x2="600.0" y2="228.2" stroke="#6b7a8d" stroke-width="0.7" stroke-dasharray="4,3"/><text x="600.0" y="279" text-anchor="middle" font-size="9" fill="#6b7a8d">9</text><line x1="660.0" y1="160.0" x2="660.0" y2="160.0" stroke="#0b2a4a" stroke-width="0.7" stroke-dasharray="4,3"/><text x="660.0" y="279" text-anchor="middle" font-size="9" fill="#0b2a4a">10</text><text x="123.0" y="94.75" font-size="8" fill="#1673b8">6.5</text><text x="183.0" y="70.6" font-size="8" fill="#1673b8">8.8</text><text x="243.0" y="59.05" font-size="8" fill="#1673b8">9.9</text><text x="303.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="363.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="423.0" y="58.0" font-size="8" fill="#1673b8">10.0</text><text x="483.0" y="59.05" font-size="8" fill="#1673b8">9.9</text><text x="543.0" y="72.7" font-size="8" fill="#1673b8">8.6</text><text x="603.0" y="94.75" font-size="8" fill="#1673b8">6.5</text><line x1="360.0" y1="55.0" x2="360.0" y2="265.0" stroke="#0b2a4a" stroke-width="2"/><text x="365.0" y="160.0" font-size="11" font-weight="700" fill="#0b2a4a">B = 20 m</text><text x="360.0" y="118.0" text-anchor="middle" font-size="12" font-weight="700" fill="#f08a24">Awp = 1.968 m²</text><rect x="520" y="270" width="170" height="34" rx="4" fill="#0b2a4a"/><text x="525" y="282" font-size="9" fill="#fff">Cw = Awp/(L×B) = 0,820</text><text x="525" y="296" font-size="9" fill="#f08a24">Simpson: Awp = 2×(h/3)×Σ</text><text x="60" y="279" font-size="9" fill="#6b7a8d">buritan (AP)</text><text x="660" y="279" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (FP)</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram1 Waterplane — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+
+<p>Untuk waterplane yang tidak beraturan, Awp dihitung sebagai integral lebar terhadap panjang. Karena waterplane simetris terhadap garis tengah kapal, kita cukup mengukur <strong>setengah lebar (half-breadth)</strong> <code>y</code> di tiap stasiun, lalu mengalikan dua.</p>
+<p>Simpson punya beberapa varian; modul ini memakai varian <strong>pertama</strong> karena semua tabel ordinatnya berjarak sama. Varian 5-8-1 hanya muncul bila jarak ordinat tidak seragam, dan tidak dipakai di contoh manapun di sini.</p>
+<p><strong>Aturan Simpson pertama</strong> (jumlah interval genap, jumlah ordinat ganjil):</p>
+<figure class="formula"><p class="lead-in"><code>Awp = 2 × (h/3) × [ y₀ + 4(y₁ + y₃ + ... ) + 2(y₂ + y₄ + ... ) + yₙ ]
+</code></pre></figure>
+<p><strong>Simbol dan satuan:</strong>
+- <code>yᵢ</code> = setengah lebar waterplane di stasiun ke-i (m).
+- <code>h</code> = jarak antar stasiun (m); <code>h = LBP / n</code>, dengan <code>n</code> = jumlah interval (genap).
+- <code>n</code> = jumlah interval; jumlah ordinat = <code>n + 1</code> (harus ganjil untuk Simpson pertama).
+- <code>2×</code> = faktor simetri (lambung kiri dan kanan).
+- <code>Awp</code> = luas bidang garis air (m²).</p>
+<p class="lead-in"><strong>Asumsi:</strong>
+- Kurva setengah lebar antar stasiun dianggap dapat didekati polinomial derajat dua (parabola). Simpson tepat untuk fungsi kuadratik dan sangat baik untuk kurva lambung yang halus.
+- Stasiun diberi jarak sama <code>h</code>. Jika tidak sama, Simpson pertama tidak berlaku; pakai Simpson 5-8-1 atau integrasi trapezoid.
+- Waterplane simetris kiri-kanan.</p>
+<div class="callout callout--contoh"><div class="callout callout--contoh"><strong>Contoh angka:</strong> waterplane kapal contoh (LBP 120 m, 11 stasiun, h = 12 m) memiliki setengah lebar <code>y = [0; 6,5; 8,8; 9,9; 10,0; 10,0; 10,0; 9,9; 8,6; 6,5; 0]</code> m. Dengan Simpson: <code>Awp = 2 × (12/3) × [0 + 4(42,8) + 2(37,4) + 0] = 2 × 4 × 246,0 = 1.968 m²</code>. Baris setengah lebar seperti ini berasal dari tabel offset (lihat modul Lines Plan, NAV-03); cara membacanya dilatih di sana.</div></div>
+<h3 class="subsec"><span class="h3num">3.3</span> Koefisien luas bidang garis air Cw</h3>
+<figure class="formula"><p class="lead-in"><code>Cw = Awp / (L × B)
+</code></pre></figure>
+<ul>
+<li><code>L</code> = panjang acuan (m, pakai LBP), <code>B</code> = lebar moulded (m).</li>
+<li><code>Cw</code> dimensionless, bernilai 0 sampai 1.</li>
+<li><strong>Asumsi:</strong> pembagi memakai persegi <code>L × B</code>, bukan bentuk lengkung geladak. Nilai tipikal: kapal lambat bertipe penuh 0,80-0,87; kapal cepat ramping 0,65-0,75.</li>
+</ul>
+<p>Sebuah waterplane dengan Cw tinggi berarti lebar maksimum bertahan jauh ke arah haluan dan buritan. Kapal tanker (Cw 0,85) punya waterplane hampir persegi panjang; kapal cepat (Cw 0,70) menyempit tajam di kedua ujung.</p>
+<div class="callout callout--catatan"><div class="callout callout--catatan"><strong>Catatan notasi:</strong> <code>Cw</code>, <code>Cwp</code>, dan <code>CL</code> adalah nama berbeda untuk besaran yang sama (waterplane area coefficient). Modul ini memakai <code>Cw</code> pada tabel ringkas dan <code>Cwp</code> bila menegaskan nama panjangnya. <code>Cvp</code> (§6.5) adalah besaran yang berbeda.</div></div>
+<hr>
+<h2 class="sec">4. Penampang Tengah (Midship Section) dan Am</h2>
+<p>§3 memotong lambung secara mendatar untuk mendapat luas permukaan air. Bab ini memotongnya secara melintang di midships untuk mendapat luas penampang basah, pasangan vertikal bagi Awp.</p>
+<h3 class="subsec"><span class="h3num">4.1</span> Definisi</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram2 Midship Section</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" style="max-width:600px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="300.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 2 — Penampang Tengah (Midship Section) & Am</text><text x="300.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">Stasiun 5 (midships) · B 20 m · T 8 m · Am 158 m²</text><path d="M 50.0 50.0 L 100.0 50.0 C 100.0 127.5, 100.0 282.5, 150.0 360.0 L 450.0 360.0 C 500.0 282.5, 500.0 127.5, 500.0 50.0 L 550.0 50.0 L 550.0 50.0 Z" fill="#1673b8" fill-opacity="0.2" stroke="#0b2a4a" stroke-width="1.5"/><line x1="50.0" y1="50.0" x2="550.0" y2="50.0" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="46.0" y="46.0" text-anchor="end" font-size="9" fill="#f08a24">garis air (WL)</text><line x1="50.0" y1="360.0" x2="550.0" y2="360.0" stroke="#6b7a8d" stroke-width="1"/><text x="46.0" y="372.0" text-anchor="end" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="50.0" y1="40.0" x2="550.0" y2="40.0" stroke="#0b2a4a" stroke-width="2"/><text x="300.0" y="36.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0b2a4a">B = 20 m</text><line x1="560.0" y1="360.0" x2="560.0" y2="50.0" stroke="#0b2a4a" stroke-width="2"/><text x="564.0" y="205.0" font-size="11" font-weight="700" fill="#0b2a4a">T = 8 m</text><text x="300.0" y="205.0" text-anchor="middle" font-size="13" font-weight="700" fill="#f08a24">Am = 158 m²</text><rect x="440" y="370" width="150" height="36" rx="4" fill="#0b2a4a"/><text x="445" y="384" font-size="10" fill="#fff">Cm = Am/(B×T)</text><text x="445" y="398" font-size="10" fill="#fff" font-weight="700">Cm = 0,988</text><rect x="50.0" y="50.0" width="500.0" height="77.5" fill="#e8f1fb" opacity="0.5"/><text x="300.0" y="92.8" text-anchor="middle" font-size="9" fill="#1f2733">20 m × 2 m</text><rect x="75.0" y="127.5" width="450.0" height="77.5" fill="#d4e8fa" opacity="0.5"/><text x="300.0" y="170.2" text-anchor="middle" font-size="9" fill="#1f2733">18 m × 2 m</text><rect x="125.0" y="205.0" width="350.0" height="77.5" fill="#e8f1fb" opacity="0.5"/><text x="300.0" y="247.8" text-anchor="middle" font-size="9" fill="#1f2733">14 m × 2 m</text><rect x="150.0" y="282.5" width="300.0" height="77.5" fill="#d4e8fa" opacity="0.5"/><text x="300.0" y="325.2" text-anchor="middle" font-size="9" fill="#1f2733">12 m × 2 m</text><text x="300.0" y="412" text-anchor="middle" font-size="9" fill="#6b7a8d">4 pias mendatar · Am ≈ Σ(lebar × tinggi) · bilga (bilge) di sisi · deadrise kecil di dasar</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram2 Midship Section — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+
+<p><strong>Midship section</strong> adalah potongan melintang vertikal lambung tepat di tengah panjang kapal (midships). <strong>Am</strong> adalah luas bagian yang tercelup (di bawah garis air) pada potongan itu.</p>
+<p>Am adalah penampang terbesar pada hampir semua kapal niaga. Karena itu ia dipakai sebagai acuan pada koefisien prismatik (§6.3). Am dihitung dari separuh penampang yang digambar di body plan (lihat modul Lines Plan).</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Menghitung Am dari gambar penampang</h3>
+<p>Am dihitung dengan membagi penampang menjadi pias-pias. Cara paling praktis: bagi tinggi sarat <code>T</code> menjadi beberapa pias mendatar sama tinggi, ukur lebar tiap pias, lalu jumlahkan.</p>
+<figure class="formula"><p class="lead-in"><code>Am = Σ (lebar pias i × tinggi pias)
+</code></pre></figure>
+<ul>
+<li><code>Am</code> = luas penampang tengah (m²).</li>
+<li><code>lebar</code> = lebar potongan pada kedalaman tertentu (m), termasuk sisi kiri dan kanan.</li>
+<li><strong>Asumsi:</strong> pias cukup rapat sehingga bentuknya mendekati trapesium. Untuk hasil presisi, pakai Simpson pada separuh penampang lalu kalikan dua.</li>
+</ul>
+<p>Bila sumbernya tabel offset (§7), tiap sel hanya berisi <strong>setengah</strong> lebar. Jumlahkan setengah lebar tiap pias, lalu kalikan dua di akhir, sama seperti faktor simetri pada Awp.</p>
+<div class="callout callout--contoh"><div class="callout callout--contoh"><strong>Contoh angka:</strong> kapal contoh memiliki Am = 158 m² pada midships. Karena B = 20 m dan T = 8 m, maka <code>B × T = 160 m²</code>, sehingga <code>Cm = 158/160 = 0,988</code>.</div></div>
+<h3 class="subsec"><span class="h3num">4.3</span> Koefisien penampang tengah Cm</h3>
+<figure class="formula"><p class="lead-in"><code>Cm = Am / (B × T)
+</code></pre></figure>
+<ul>
+<li><code>Cm</code> dimensionless, nilai tipikal 0,85-0,99.</li>
+<li><strong>Asumsi:</strong> Am, B, dan T memakai acuan yang sama (moulded). Untuk kapal niaga besar dengan bentuk dasar relatif datar dan sisi hampir tegak, Cm mendekati 1 (bulk carrier 0,97-0,99; container 0,95-0,98). Kapal ramping dengan bentuk V tajam (frigate) Cm 0,75-0,88.</li>
+</ul>
+<hr>
+<h2 class="sec">5. Volume Displacement dari Kurva Luas Penampang</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Dari luas penampang ke volume</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram4 Sectional Area</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 340" width="100%" style="max-width:650px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="325.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 4 — Kurva Luas Penampang & Volume Displacement</text><text x="325.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">11 stasiun · h = 12 m · ∇ = 14.432 m³ · Cb = 0,752</text><line x1="60" y1="280.0" x2="610" y2="280.0" stroke="#1f2733" stroke-width="1.5"/><line x1="60" y1="50" x2="60" y2="280.0" stroke="#1f2733" stroke-width="1.5"/><line x1="60" y1="85.9" x2="610" y2="85.9" stroke="#6b7a8d" stroke-width="1" stroke-dasharray="6,4"/><text x="606" y="81.9" text-anchor="end" font-size="9" fill="#6b7a8d">L×B×T = 19.200 m³ (balok)</text><path d="M 60.0 280.0 L 60.0 270.3 L 115.0 199.9 L 170.0 136.9 L 225.0 102.9 L 280.0 90.8 L 335.0 88.3 L 390.0 89.5 L 445.0 98.0 L 500.0 119.9 L 555.0 168.4 L 610.0 248.5 L 610.0 280.0 Z" fill="#1673b8" fill-opacity="0.2"/><path d="M 60.0 270.3 L 115.0 199.9 L 170.0 136.9 L 225.0 102.9 L 280.0 90.8 L 335.0 88.3 L 390.0 89.5 L 445.0 98.0 L 500.0 119.9 L 555.0 168.4 L 610.0 248.5 " fill="none" stroke="#0b2a4a" stroke-width="2"/><circle cx="60.0" cy="270.3" r="3" fill="#0b2a4a"/><text x="60.0" y="262.3" text-anchor="middle" font-size="9" fill="#1f2733">8</text><circle cx="115.0" cy="199.9" r="3" fill="#0b2a4a"/><text x="115.0" y="191.9" text-anchor="middle" font-size="9" fill="#1f2733">66</text><circle cx="170.0" cy="136.9" r="3" fill="#0b2a4a"/><text x="170.0" y="128.9" text-anchor="middle" font-size="9" fill="#1f2733">118</text><circle cx="225.0" cy="102.9" r="3" fill="#0b2a4a"/><text x="225.0" y="94.9" text-anchor="middle" font-size="9" fill="#1f2733">146</text><circle cx="280.0" cy="90.8" r="3" fill="#0b2a4a"/><text x="280.0" y="82.8" text-anchor="middle" font-size="9" fill="#1f2733">156</text><circle cx="335.0" cy="88.3" r="3" fill="#f08a24"/><text x="335.0" y="80.3" text-anchor="middle" font-size="9" fill="#1f2733">158</text><circle cx="390.0" cy="89.5" r="3" fill="#0b2a4a"/><text x="390.0" y="81.5" text-anchor="middle" font-size="9" fill="#1f2733">157</text><circle cx="445.0" cy="98.0" r="3" fill="#0b2a4a"/><text x="445.0" y="90.0" text-anchor="middle" font-size="9" fill="#1f2733">150</text><circle cx="500.0" cy="119.9" r="3" fill="#0b2a4a"/><text x="500.0" y="111.9" text-anchor="middle" font-size="9" fill="#1f2733">132</text><circle cx="555.0" cy="168.4" r="3" fill="#0b2a4a"/><text x="555.0" y="160.4" text-anchor="middle" font-size="9" fill="#1f2733">92</text><circle cx="610.0" cy="248.5" r="3" fill="#0b2a4a"/><text x="610.0" y="240.5" text-anchor="middle" font-size="9" fill="#1f2733">26</text><text x="60.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">0</text><text x="115.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">1</text><text x="170.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">2</text><text x="225.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">3</text><text x="280.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">4</text><text x="335.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">5</text><text x="390.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">6</text><text x="445.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">7</text><text x="500.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">8</text><text x="555.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">9</text><text x="610.0" y="296.0" text-anchor="middle" font-size="10" fill="#6b7a8d">10</text><text x="265.0" y="332" text-anchor="middle" font-size="10" fill="#6b7a8d">posisi memanjang (stasiun) · buritan → haluan</text><text x="16" y="165.0" text-anchor="middle" font-size="10" fill="#6b7a8d" transform="rotate(-90, 16, 165.0)">luas A (m²)</text><circle cx="335.0" cy="88.3" r="5" fill="none" stroke="#f08a24" stroke-width="2"/><text x="335.0" y="74.3" text-anchor="middle" font-size="10" font-weight="700" fill="#f08a24">puncak 158 m²</text><text x="335.0" y="207.2" text-anchor="middle" font-size="13" font-weight="700" fill="#f08a24">∇ = 14.432 m³</text><rect x="450" y="292" width="190" height="36" rx="4" fill="#0b2a4a"/><text x="455" y="306" font-size="9" fill="#fff">∇ = (h/3)[A₀+4ΣAᵍ+2ΣAᵉ+Aₙ]</text><text x="455" y="320" font-size="10" fill="#fff" font-weight="700">Cb = ∇/(L×B×T) = 0,752</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram4 Sectional Area — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+
+<p>Volume displacement adalah "jumlah semua penampang melintang dari haluan sampai buritan":</p>
+<figure class="formula"><p class="lead-in"><code>∇ = ∫₀ᴸ A(x) dx
+</code></pre></figure>
+<ul>
+<li><code>A(x)</code> = luas penampang melintang pada posisi memanjang <code>x</code> (m²).</li>
+<li><code>∇</code> = volume displacement (m³).</li>
+<li><strong>Asumsi:</strong> lambung terendam sampai sarat yang dimaksud; <code>x</code> diukur sepanjang LBP.</li>
+</ul>
+<p>Integral ini dihitung secara numerik dengan <strong>aturan Simpson</strong> memakai tabel luas penampang per stasiun. Bentuk praktisnya sama seperti Awp (§3.2), hanya <code>y</code> diganti <code>A</code> dan faktor <code>2×</code> tidak dipakai (A sudah luas penuh):</p>
+<figure class="formula"><div class="callout callout--contoh"><code>∇ = (h/3) × [ A₀ + 4(A₁ + A₃ + ... ) + 2(A₂ + A₄ + ... ) + Aₙ ]
+</code></pre></figure>
+<ul>
+<li><code>Aᵢ</code> = luas penampang penuh di stasiun ke-i (m²).</li>
+<li><code>h</code> = jarak antar stasiun (m); <code>n</code> = jumlah interval (genap).</li>
+<li><code>∇</code> dalam m³.</li>
+</ul>
+<div class="callout callout--contoh"><p><strong>Contoh angka:</strong> kurva 11 stasiun kapal contoh, <code>A = [8, 66, 118, 146, 156, 158, 157, 150, 132, 92, 26]</code> m², <code>h = 12 m</code>, memberi <code>∇ = (12/3) × [8 + 4(612) + 2(563) + 26] = 4 × 3.608 = 14.432 m³</code>. Langkah lengkap di Contoh A.</div></div>
+<h3 class="subsec"><span class="h3num">5.2</span> Mengapa tabel stasiun, bukan integral tangan</h3>
+<p>Integrasi bentuk lambung secara analitik tidak mungkin karena kurvanya hanya diketahui dari gambar. Karena itu naval architecture bekerja dengan <strong>tabel ordinat</strong> di stasiun yang berjarak tetap. Aturan Simpson dan aturan trapezoid adalah alat standar. Untuk tabel rapat, perbedaan keduanya kecil; untuk tabel kasar, Simpson lebih akurat karena menangkap kelengkungan.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Hubungan ∇ dengan displacement massa</h3>
+<figure class="formula"><p class="lead-in"><code>Δ = ρ × ∇
+</code></pre></figure>
+<ul>
+<li><code>Δ</code> = displacement massa (t), <code>ρ</code> = massa jenis air (t/m³), <code>∇</code> = volume (m³).</li>
+<li><strong>Asumsi:</strong> hukum Archimedes, air homogen. Air laut <code>ρ = 1,025</code>; air tawar <code>ρ = 1,000</code>.</li>
+</ul>
+<p>Untuk kapal contoh: <code>Δ = 1,025 × 14.432 = 14.792,8 t</code> (air laut).</p>
+<hr>
+<h2 class="sec">6. Koefisien Bentuk dan Hubungannya</h2>
+<p>Kelima koefisien meringkas bentuk lambung menjadi angka 0 sampai 1. Bab ini menyusunnya sebagai satu sistem yang saling terikat, bukan lima rumus terpisah.</p>
+<h3 class="subsec"><span class="h3num">6.1</span> Cb - Block coefficient</h3>
+<figure class="formula"><pre><code>Cb = ∇ / (L × B × T)
+</code></pre></figure>
+<ul>
+<li>Mengukur kepenuhan lambung terhadap balok <code>L × B × T</code>.</li>
+<li><code>L</code> pakai LBP secara konsisten. Nilai tipikal: tanker/bulk 0,75-0,85; container 0,60-0,70; frigate 0,35-0,50.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">6.2</span> Cm - Midship section coefficient</h3>
+<p>Lihat §4.3: <code>Cm = Am / (B × T)</code>. Menjembatani Cb dan Cp.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Cp - Prismatic coefficient</h3>
+<figure class="formula"><pre><code>Cp = ∇ / (Am × L)   dan   Cp = Cb / Cm
+</code></pre></figure>
+<ul>
+<li>Mengukur kemerataan distribusi volume <strong>sepanjang</strong> kapal.</li>
+<li><strong>Interpretasi:</strong> Cp tinggi (dekat 1) berarti volume merata sampai ujung haluan dan buritan (lambung "penuh" di ujung; khas tanker/bulk, Cp 0,75-0,82). Cp rendah berarti volume terkonsentrasi di tengah dengan ujung ramping (khas container/passenger, Cp 0,60-0,70).</li>
+<li><strong>Asumsi:</strong> kedua rumus ekuivalen hanya jika Am dan L memakai acuan sama seperti Cb.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">6.4</span> Cw - Waterplane area coefficient</h3>
+<p>Lihat §3.3: <code>Cw = Awp / (L × B)</code>. Mengukur kepenuhan bidang garis air.</p>
+<h3 class="subsec"><span class="h3num">6.5</span> Cvp - Vertical prismatic coefficient</h3>
+<figure class="formula"><pre><code>Cvp = ∇ / (Awp × T)   dan   Cvp = Cb / Cw
+</code></pre></figure>
+<ul>
+<li>Mengukur kemerataan volume arah <strong>vertikal</strong>: apakah volume tersebar merata dari dasar sampai garis air, atau menumpuk di bagian bawah.</li>
+<li><strong>Interpretasi:</strong> Cvp mendekati 1 untuk lambung bersisi tegak (wall-sided) dengan distribusi volume merata secara vertikal. Nilai tipikal kapal niaga 0,80-0,95. Nilai jauh di bawah 1 menandakan volume terkonsentrasi di bagian bawah (bentuk dasar sempit, seperti bentuk V).</li>
+<li><strong>Asumsi:</strong> Awp diukur pada sarat T yang sama dengan yang dipakai untuk ∇.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">6.6</span> Sistem hubungan (bukan lima rumus terpisah)</h3>
+<p>Kelima koefisien saling mengunci lewat dua identitas:</p>
+<figure class="formula"><pre><code>Cm × Cp = Cb        (karena Cp = Cb / Cm)
+Cw × Cvp = Cb        (karena Cvp = Cb / Cw)
+</code></pre></figure>
+<p>Artinya, sebuah kapal hanya bebas memilih <strong>tiga</strong> dari lima koefisien; dua sisanya terikat. Ini berguna sebagai <strong>cek silang</strong>: bila hasil hitung tidak memenuhi kedua identitas, ada salah hitung.</p>
+<p><strong>Ringkasan kapal contoh (LBP 120 m, B 20 m, T 8 m):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Rumus</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>∇</td>
+<td>dari kurva §5</td>
+<td>14.432 m³</td>
+</tr>
+<tr>
+<td>Δ (air laut)</td>
+<td>ρ·∇</td>
+<td>14.792,8 t</td>
+</tr>
+<tr>
+<td>Am</td>
+<td>dari penampang §4</td>
+<td>158 m²</td>
+</tr>
+<tr>
+<td>Awp</td>
+<td>dari waterplane §3</td>
+<td>1.968 m²</td>
+</tr>
+<tr>
+<td>Cb</td>
+<td>∇/(L·B·T)</td>
+<td>0,752</td>
+</tr>
+<tr>
+<td>Cm</td>
+<td>Am/(B·T)</td>
+<td>0,988</td>
+</tr>
+<tr>
+<td>Cp</td>
+<td>Cb/Cm</td>
+<td>0,761</td>
+</tr>
+<tr>
+<td>Cw</td>
+<td>Awp/(L·B)</td>
+<td>0,820</td>
+</tr>
+<tr>
+<td>Cvp</td>
+<td>Cb/Cw</td>
+<td>0,917</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cek silang: <code>Cm × Cp = 0,988 × 0,761 = 0,752 = Cb</code>. Benar. <code>Cw × Cvp = 0,820 × 0,917 = 0,752 = Cb</code>. Benar.</p>
+<hr>
+<h2 class="sec">7. Offset: Tabel Sumber Semua Kurva</h2>
+<p>Bab ini sengaja diletakkan setelah koefisien. Offset baru berguna setelah pembaca tahu besaran apa yang diintegrasikan dari tabelnya. Bila urutannya terasa terbalik, baca §7 lebih dulu lalu ulangi §5 dan §6; hasilnya akan lebih masuk akal.</p>
+<h3 class="subsec"><span class="h3num">7.1</span> Definisi</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram5 Offset Table</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" style="max-width:600px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="300.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Tabel Offset Dua Arah</text><text x="300.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">Setengah lebar (m) per stasiun per garis air · sumber semua kurva</text><text x="92" y="52" text-anchor="end" font-size="10" font-weight="700" fill="#0b2a4a">Garis air</text><text x="124.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">0</text><text x="172.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">1</text><text x="220.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">2</text><text x="268.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">3</text><text x="316.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">4</text><text x="364.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">5</text><text x="412.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">6</text><text x="460.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">7</text><text x="508.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">8</text><text x="556.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">9</text><text x="604.0" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">10</text><rect x="92" y="60" width="536" height="30" fill="#fbfcfe"/><text x="92" y="79.0" text-anchor="end" font-size="9" fill="#1f2733">WL0 (keel)</text><text x="124.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><text x="172.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.5</text><text x="220.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">1.2</text><text x="268.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.0</text><text x="316.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="364.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.8</text><text x="412.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="460.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">2.0</text><text x="508.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">1.2</text><text x="556.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.5</text><text x="604.0" y="79.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><rect x="92" y="90" width="536" height="30" fill="#f0f4f8"/><text x="92" y="109.0" text-anchor="end" font-size="9" fill="#1f2733">WL1 (mid)</text><text x="124.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><text x="172.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="220.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">4.8</text><text x="268.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">6.2</text><text x="316.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.0</text><text x="364.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.2</text><text x="412.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">7.0</text><text x="460.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">6.2</text><text x="508.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">4.9</text><text x="556.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">2.5</text><text x="604.0" y="109.0" text-anchor="middle" font-size="10" fill="#1f2733">0.0</text><rect x="92" y="120" width="536" height="30" fill="#fff7ed"/><text x="92" y="139.0" text-anchor="end" font-size="9" fill="#1f2733">WL2 (WL desain)</text><text x="124.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">0.0</text><text x="172.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">6.5</text><text x="220.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">8.8</text><text x="268.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">9.9</text><text x="316.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="364.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="412.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">10.0</text><text x="460.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">9.9</text><text x="508.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">8.6</text><text x="556.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">6.5</text><text x="604.0" y="139.0" text-anchor="middle" font-size="10" fill="#f08a24">0.0</text><line x1="110" y1="153.0" x2="570" y2="153.0" stroke="#f08a24" stroke-width="2"/><polygon points="570,149.0 576,153.0 570,157.0" fill="#f08a24"/><text x="340" y="167.0" text-anchor="middle" font-size="9" fill="#f08a24" font-weight="700">← baris = bidang garis air (waterplane) →</text><line x1="316.0" y1="64" x2="316.0" y2="146" stroke="#1673b8" stroke-width="2"/><polygon points="312.0,64 320.0,64 316.0,72" fill="#1673b8"/><text x="322.0" y="120" font-size="9" fill="#1673b8" font-weight="700">kolom = penampang</text><text x="300.0" y="372" text-anchor="middle" font-size="9" fill="#6b7a8d">WL2 (desain) = setengah lebar dari modul §3.2 · WL0/WL1 perkiraan skematik</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram5 Offset Table — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+
+<p><strong>Offset</strong> adalah tabel yang memberi <strong>setengah lebar (half-breadth)</strong> lambung pada setiap kombinasi stasiun (arah memanjang) dan garis air/ketinggian (arah vertikal). Ia adalah bentuk numerik dari lines plan, yaitu gambar tiga pandangan yang didefinisikan penuh di modul berikutnya (Lines Plan, NAV-03). Semua kurva Awp, Am, dan sectional area dihasilkan dari tabel ini.</p>
+<p>Bentuk umum tabel offset:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Station \ Waterline</th>
+<th>WL0 (keel/baseline)*</th>
+<th>WL1</th>
+<th>WL2</th>
+<th>...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (AP)</td>
+<td>0,00</td>
+<td>1,20</td>
+<td>2,00</td>
+<td>...</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1,50</td>
+<td>3,80</td>
+<td>6,50</td>
+<td>...</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Angka di dalam sel = setengah lebar <code>y</code> (m) pada stasiun itu dan garis air itu.</li>
+<li><strong>Asumsi:</strong> offset mengukur ke sisi luar rangka (moulded), bukan ke pelat.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">7.2</span> Cara memakai offset</h3>
+<p>Untuk menghitung Awp pada suatu garis air, ambil <strong>satu baris</strong> (satu garis air) dari kolom kiri ke kanan, lalu integrasikan dengan Simpson seperti §3.2. Untuk menghitung Am, ambil <strong>satu kolom</strong> (satu stasiun) dan integrasikan terhadap tinggi dari keel ke sarat.</p>
+<p>Karena itu offset adalah tabel dua arah: satu baris memberi waterplane, satu kolom memberi penampang.</p>
+<div class="callout callout--contoh"><div class="callout callout--contoh"><strong>Contoh angka:</strong> pada garis air desain, baris offset memberi setengah lebar per stasiun; Simpson atas baris itu menghasilkan Awp (§3.2). Contoh A di <code>03_WORKED_EXAMPLES.md</code> mengerjakan langkah ini. Latihan membaca sel tabel ada di modul Lines Plan (NAV-03) §5.</div></div>
+<hr>
+<h2 class="sec">8. Shear (Lendut Memanjang)</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Definisi</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec">Diagram3 Body Plan</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420" width="100%" style="max-width:750px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="375.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 3 — Rencana Badan (Body Plan) dengan Shear</text><text x="375.0" y="40" text-anchor="middle" font-size="10" fill="#6b7a8d">11 penampang · stasiun 0-5 kiri (buritan) · 6-10 kanan (haluan) · cermin</text><line x1="375.0" y1="55" x2="375.0" y2="365" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><text x="379.0" y="67" font-size="9" fill="#f08a24">garis tengah</text><path d="M 321.3 272.0 C 321.3 310.8, 348.2 295.3, 375.0 295.3 C 401.8 295.3, 428.7 310.8, 428.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="375.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">0</text><line x1="321.3" y1="268.0" x2="428.7" y2="268.0" stroke="#f08a24" stroke-width="1.5"/><path d="M 153.9 272.0 C 153.9 361.0, 230.9 325.4, 308.0 325.4 C 385.1 325.4, 462.1 361.0, 462.1 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="308.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">1</text><line x1="153.9" y1="265.6" x2="462.1" y2="265.6" stroke="#f08a24" stroke-width="1.5"/><path d="M 34.9 272.0 C 34.9 387.0, 138.0 341.0, 241.0 341.0 C 344.0 341.0, 447.1 387.0, 447.1 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="241.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">2</text><path d="M -55.2 272.0 C -55.2 391.2, 59.4 343.5, 174.0 343.5 C 288.6 343.5, 403.2 391.2, 403.2 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="174.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">3</text><path d="M -129.9 272.0 C -129.9 391.2, -11.5 343.5, 107.0 343.5 C 225.5 343.5, 343.9 391.2, 343.9 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="107.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">4</text><path d="M -198.5 272.0 C -198.5 391.2, -79.2 343.5, 40.0 343.5 C 159.2 343.5, 278.5 391.2, 278.5 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="40.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">5</text><path d="M 204.3 272.0 C 204.3 391.2, 323.1 343.5, 442.0 343.5 C 560.9 343.5, 679.7 391.2, 679.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="442.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">6</text><path d="M 276.7 272.0 C 276.7 391.2, 392.8 343.5, 509.0 343.5 C 625.2 343.5, 741.3 391.2, 741.3 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="509.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">7</text><path d="M 358.0 272.0 C 358.0 391.2, 467.0 343.5, 576.0 343.5 C 685.0 343.5, 794.0 391.2, 794.0 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="576.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">8</text><path d="M 461.0 272.0 C 461.0 374.9, 552.0 333.7, 643.0 333.7 C 734.0 333.7, 825.0 374.9, 825.0 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#6b7a8d" stroke-width="0.8"/><text x="643.0" y="264.0" text-anchor="middle" font-size="10" fill="#6b7a8d" font-weight="700">9</text><line x1="461.0" y1="265.6" x2="825.0" y2="265.6" stroke="#f08a24" stroke-width="1.5"/><path d="M 613.3 272.0 C 613.3 332.3, 661.6 308.2, 710.0 308.2 C 758.4 308.2, 806.7 332.3, 806.7 272.0 Z" fill="#1673b8" fill-opacity="0.1" stroke="#0b2a4a" stroke-width="1.5"/><text x="710.0" y="264.0" text-anchor="middle" font-size="10" fill="#0b2a4a" font-weight="700">10</text><line x1="613.3" y1="268.0" x2="806.7" y2="268.0" stroke="#f08a24" stroke-width="1.5"/><text x="810.7" y="272.0" font-size="9" fill="#f08a24">shear</text><line x1="40" y1="272.0" x2="710" y2="272.0" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="44" y="268.0" font-size="9" fill="#f08a24">garis air (waterline)</text><text x="-1300.0" y="412" text-anchor="middle" font-size="10" fill="#6b7a8d">buritan (st. 0-5)</text><text x="2050.0" y="412" text-anchor="middle" font-size="10" fill="#6b7a8d">haluan (st. 6-10)</text><text x="375.0" y="292.0" text-anchor="middle" font-size="9" fill="#6b7a8d">Cm dibaca dari st. 5 · shear di atas garis air (tidak masuk ∇)</text></svg>
+<p class="text-xs text-slate-500">Diagram Diagram3 Body Plan — dari spesifikasi <code>02_VISUAL_GUIDE.md</code>, kapal contoh LBP 120 m / B 20 m / T 8 m.</p>
+</div>
+
+
+<p><strong>Shear</strong> adalah kenaikan garis geladak lambung (dan sering garis air) ke atas saat mendekati haluan dan buritan, dibanding posisi di tengah kapal. Istilah Inggrisnya ditulis <em>sheer</em>, kadang <em>shear</em>; keduanya menunjuk lengkung yang sama dan modul ini memakai keduanya bergantian. Geladak kapal tidak pernah lurus sempurna: ia naik di kedua ujung. Di body plan (Diagram 3 <code>02_VISUAL_GUIDE.md</code>), bentuk shear muncul sebagai kurva geladak yang lebih tinggi di sisi dekat haluan/buritan.</p>
+<h3 class="subsec"><span class="h3num">8.2</span> Mengapa shear ada</h3>
+<ul>
+<li>Menambah <strong>tinggi lambung di ujung</strong> agar air yang naik saat pitching (kapal mengangguk) tidak mudah masuk ke geladak.</li>
+<li>Menambah <strong>cadangan daya apung</strong> di haluan, sehingga haluan lebih mudah mengangkat saat menabrak gelombang.</li>
+<li>Memberi ruang lebih di ujung untuk perlengkapan (jangkar, windlass di haluan).</li>
+</ul>
+<h3 class="subsec"><span class="h3num">8.3</span> Shear bukan bagian volume bawah air</h3>
+<p>Shear <strong>tidak</strong> masuk perhitungan volume displacement, karena volume displacement adalah volume <strong>di bawah garis air</strong>, sedangkan shear berada di atas garis air (di geladak). Shear memengaruhi bukan ∇, melainkan <strong>freeboard</strong> dan <strong>reserve buoyancy</strong>. Ini kesalahan konsep yang sering terjadi (§12).</p>
+<p class="lead-in"><strong>Simbol:</strong> shear biasanya dinyatakan sebagai tinggi shear standar. Aturan klasifikasi umum (bukan angka mutlak, hanya acuan): shear standard kurang lebih <code>25 × (L/3 + 10)</code> mm di AP (buritan) dan <code>50 × (L/3 + 10)</code> mm di FP (haluan) sesuai ICLL 1966 Reg. 38. Untuk L = 120 m: AP = 25 × (40 + 10) = 1.250 mm, FP = 50 × (40 + 10) = 2.500 mm. Nilai pasti mengikuti aturan klasifikasi yang berlaku; modul ini tidak menetapkan angka desain.</p>
+<hr>
+<h2 class="sec">9. LCB - Longitudinal Center of Buoyancy</h2>
+<h3 class="subsec"><span class="h3num">9.1</span> Definisi</h3>
+<p><strong>LCB</strong> adalah posisi memanjang titik apung (center of buoyancy, titik B) sepanjang kapal. Ia adalah "titik tangkap" resultan gaya apung pada arah memanjang. LCB diukur dari <strong>midships</strong> (tengah LBP) atau dari <strong>AP</strong>, dalam meter atau sebagai persentase LBP.</p>
+<h3 class="subsec"><span class="h3num">9.2</span> Rumus</h3>
+<figure class="formula"><p class="lead-in"><code>LCB = (1/∇) × ∫ x · A(x) dx
+</code></pre></figure>
+<ul>
+<li><code>x</code> = posisi memanjang stasiun dari acuan, biasanya dari midships atau dari AP (m).</li>
+<li><code>A(x)</code> = luas penampang pada posisi <code>x</code> (m²).</li>
+<li><code>LCB</code> = jarak dari acuan (m); positif bila ke arah haluan dari midships.</li>
+<li><strong>Asumsi:</strong> integrasi atas seluruh panjang pada sarat yang dimaksud. Bentuk diskret dihitung dengan Simpson, seperti volume.</li>
+</ul>
+<p>Bentuk diskret untuk tabel 11 stasiun, dengan <code>xᵢ</code> diukur dari midships (positif ke haluan):</p>
+<figure class="formula"><pre><code>LCB = Σ(wᵢ · xᵢ · Aᵢ) / Σ(wᵢ · Aᵢ)
+</code></pre></figure>
+<p><code>wᵢ</code> adalah bobot Simpson 1, 4, 2, 4, ..., 4, 1. Penyebutnya sama dengan 3∇/h, sehingga LCB tidak bergantung pada <code>h</code> dan hanya ditentukan bentuk kurva. Tanda positif berarti volume lebih berat ke haluan dari midships.</p>
+<h3 class="subsec"><span class="h3num">9.3</span> Arti fisis</h3>
+<p>LCB adalah <strong>titik berat geometri (centroid)</strong> dari volume displacement terhadap sumbu melintang. Jika volume lebih berat di belakang, LCB bergeser ke buritan; jika volume merata, LCB dekat midships. Kapal dengan LCB persis di midships berarti distribusi volume simetris terhadap tengah panjang. LCB dipakai bersama LCG (titik berat kapal) untuk menghitung trim; itu topik modul Stability, bukan di sini.</p>
+<div class="callout callout--contoh"><div class="callout callout--contoh"><strong>Contoh angka (bentuk ringkas):</strong> bila LCB berada 1,2 m di depan midships pada kapal LBP 120 m, maka <code>LCB = +1,2 m</code> atau <code>+1,0% LBP</code>. Tanda positif menandakan volume sedikit lebih berat ke haluan.</div></div>
+<hr>
+<h2 class="sec">10. Besaran Hidrostatik Khusus: TPC, MCT, FWA</h2>
+<p>Tiga besaran berikut bukan koefisien tanpa satuan. Masing-masing bersatuan dan dipakai untuk menghitung perubahan sarat serta trim. Ketiganya hanya menurunkan Awp, ∇, dan IL yang sudah dihitung di bab sebelumnya, jadi tidak ada rumus baru yang perlu dihafal terpisah.</p>
+<h3 class="subsec"><span class="h3num">10.1</span> TPC - Tonnes Per Centimetre immersion</h3>
+<figure class="formula"><p class="lead-in"><code>TPC = (Awp × ρ) / 100
+</code></pre></figure>
+<ul>
+<li><strong>Definisi:</strong> massa (ton) yang dibutuhkan untuk menambah sarat rata-rata 1 cm.</li>
+<li><code>Awp</code> = luas bidang garis air pada sarat tersebut (m²).</li>
+<li><code>ρ</code> = massa jenis air (t/m³).</li>
+<li><code>TPC</code> = t/cm.</li>
+<li><strong>Asumsi:</strong> berlaku untuk perubahan sarat kecil (orde 1 cm), sehingga bentuk waterplane dianggap tidak berubah (bangunan <em>wall-sided</em> pada selang itu). Untuk perubahan besar (docking, pemuatan penuh), pakai kurva hidrostatik, bukan TPC tunggal.</li>
+<li>Bentuk praktis air laut: <code>TPC ≈ Awp / 97,56</code>.</li>
+</ul>
+<div class="callout callout--contoh"><p><strong>Contoh angka:</strong> kapal contoh <code>Awp = 1.968 m²</code>, air laut <code>ρ = 1,025</code> → <code>TPC = 1.968 × 1,025 / 100 = 20,17 t/cm</code>.</p></div>
+<h3 class="subsec"><span class="h3num">10.2</span> MCT1cm - Moment to Change Trim 1 cm</h3>
+<figure class="formula"><p class="lead-in"><code>MCT1cm = (Δ × GML) / (100 × L)
+</code></pre></figure>
+<ul>
+<li><strong>Definisi:</strong> momen yang dibutuhkan untuk mengubah trim (selisih sarat haluan dan buritan) sebesar 1 cm.</li>
+<li><code>Δ</code> = displacement massa (t).</li>
+<li><code>GML</code> = tinggi metasentrik memanjang (m). Untuk kapal biasa <code>GML ≈ BML</code>, dengan <code>BML = IL/∇</code> (jari-jari metasentrik memanjang); <code>IL</code> = momen inersia bidang garis air terhadap sumbu melintang (m⁴).</li>
+<li><code>L</code> = panjang acuan (m, pakai LBP).</li>
+<li><code>MCT1cm</code> = t·m/cm.</li>
+<li><strong>Asumsi:</strong> sudut trim sangat kecil (hubungan linear), distribusi berat diketahui, dan GML dianggap konstan pada selang 1 cm.</li>
+</ul>
+<p>Untuk waterplane mendekati persegi panjang, <code>IL ≈ Cw × L³ × B / 12</code>. Nilai pasti memakai tabel hidrostatik.</p>
+<div class="callout callout--contoh"><div class="callout callout--contoh"><strong>Contoh angka:</strong> kapal contoh <code>IL = 0,820 × 120³ × 20 / 12 = 2.361.600 m⁴</code>, <code>BML = 2.361.600 / 14.432 = 163,6 m</code>, <code>MCT1cm = 14.792,8 × 163,6 / (100 × 120) = 201,7 t·m/cm</code>.</div></div>
+<h3 class="subsec"><span class="h3num">10.3</span> FWA - Fresh Water Allowance</h3>
+<figure class="formula"><p class="lead-in"><code>FWA (mm) = Δ / (4 × TPC)
+</code></pre></figure>
+<ul>
+<li><strong>Definisi:</strong> kenaikan sarat saat kapal berpindah dari air laut ke air tawar pada displacement yang sama. Karena air tawar lebih ringan (ρ = 1,000 vs 1,025), lambung harus tercelup lebih dalam untuk memindahkan massa yang sama.</li>
+<li><code>Δ</code> = displacement massa (t) pada sarat kerja.</li>
+<li><code>TPC</code> = t/cm, pada sarat kerja yang sama.</li>
+<li><code>FWA</code> = mm.</li>
+<li><strong>Asumsi:</strong> TPC dianggap konstan pada selang kecil (bangunan wall-sided), dan displacement tidak berubah saat berpindah jenis air.</li>
+</ul>
+<div class="callout callout--contoh"><p><strong>Contoh angka:</strong> kapal contoh <code>Δ = 14.792,8 t</code>, <code>TPC = 20,17 t/cm</code> → <code>FWA = 14.792,8 / (4 × 20,17) = 183,3 mm</code>. Artinya kapal harus turun sekitar 18,3 cm saat masuk air tawar agar massa tetap.</p></div>
+<hr>
+<h2 class="sec">11. Contoh Pengerjaan</h2>
+<p>Tiga contoh langkah demi langkah ada di <code>03_WORKED_EXAMPLES.md</code>. Kerjakan setelah §3 sampai §10:</p>
+<ol>
+<li><strong>Volume displacement dari kurva luas penampang</strong> dengan aturan Simpson, lalu turunkan Cb, Cm, Cp.</li>
+<li><strong>Cb, Cm, Cp, Cw, Cvp dari data</strong> sebuah kapal container, termasuk cek silang identitas.</li>
+<li><strong>TPC dan FWA</strong> sebuah bulk carrier, dengan pemeriksaan satuan.</li>
+</ol>
+<hr>
+<h2 class="sec">12. Kesalahan Umum</h2>
+<div class="callout callout--hati"><strong>Kesalahan 1: Memakai LOA saat menghitung Cb atau Awp.</strong>
+- Penyebab: LOA lebih mudah diingat karena tertulis di brosur.
+- Perbaikan: pakai LBP sebagai acuan panjang, konsisten sampai akhir. LOA membuat Cb dan Cw lebih kecil dari seharusnya.</div>
+<div class="callout callout--hati"><strong>Kesalahan 2: Menghitung Awp tanpa faktor 2 (simetri).</strong>
+- Penyebab: offset memberi setengah lebar, lalu hasilnya langsung dipakai sebagai luas penuh.
+- Perbaikan: kalikan dua. Awp adalah luas kiri + kanan.</div>
+<div class="callout callout--hati"><strong>Kesalahan 3: Menyamakan Cb dengan Cp atau Cw.</strong>
+- Penyebab: ketiganya bernilai 0,6-0,8 sehingga tampak sama.
+- Perbaikan: Cb memakai balok <code>L·B·T</code>, Cp memakai prisma <code>Am·L</code>, Cw memakai persegi <code>L·B</code>. Hubungkan lewat <code>Cb = Cp × Cm = Cvp × Cw</code>.</div>
+<div class="callout callout--hati"><strong>Kesalahan 4: Memasukkan shear ke volume displacement.</strong>
+- Penyebab: shear dianggap bagian bentuk lambung yang terendam.
+- Perbaikan: shear berada di atas garis air. Ia memengaruhi freeboard dan reserve buoyancy, bukan ∇.</div>
+<div class="callout callout--hati"><strong>Kesalahan 5: Memakai Simpson pertama pada tabel dengan jumlah interval ganjil.</strong>
+- Penyebab: lupa bahwa Simpson pertama menuntut jumlah ordinat ganjil (interval genap).
+- Perbaikan: cek jumlah ordinat lebih dulu. Bila ganjil interval, pecah menjadi dua blok atau pakai aturan lain.</div>
+<div class="callout callout--hati"><strong>Kesalahan 6: Mencampur satuan pada TPC dan FWA.</strong>
+- Penyebab: Δ dalam ton, Awp dalam m², ρ = 1,025; satuannya mudah tertukar.
+- Perbaikan: tulis satuan tiap langkah. TPC hasilnya t/cm; FWA hasilnya mm karena pembagi 4 datang dari 1/400 cm.</div>
+<div class="callout callout--hati"><strong>Kesalahan 7: Menganggap satu nilai Cb berlaku untuk semua sarat.</strong>
+- Penyebab: Cb dihafal sebagai satu angka milik kapal.
+- Perbaikan: Cb berubah dengan sarat. Selalu sebut sarat yang dipakai saat menulis koefisien.</div>
+<hr>
+<h2 class="sec">13. Ringkasan</h2>
+<ul>
+<li>Bentuk lambung didefinisikan oleh waterplane, midship section, kurva luas penampang, offset, dan shear.</li>
+<li>Awp dihitung dari setengah lebar per stasiun dengan Simpson, dikalikan dua. <code>Cw = Awp/(L·B)</code>.</li>
+<li>Am dihitung dari pias penampang melintang. <code>Cm = Am/(B·T)</code>.</li>
+<li><code>∇ = ∫A(x)dx</code>, dihitung dengan Simpson atas tabel luas penampang. <code>Δ = ρ·∇</code>.</li>
+<li>Koefisien: <code>Cb = ∇/(L·B·T)</code>, <code>Cp = ∇/(Am·L) = Cb/Cm</code>, <code>Cw = Awp/(L·B)</code>, <code>Cvp = ∇/(Awp·T) = Cb/Cw</code>.</li>
+<li>Identitas cek silang: <code>Cb = Cp × Cm = Cvp × Cw</code>.</li>
+<li>Offset adalah tabel dua arah sumber semua kurva; shear ada di atas garis air dan tidak mengubah ∇.</li>
+<li>LCB = centroid volume displacement arah memanjang (dari midships atau AP).</li>
+<li>Hidrostatik khusus: <code>TPC = Awp·ρ/100</code>; <code>MCT1cm = Δ·GML/(100·L)</code>; <code>FWA = Δ/(4·TPC)</code>.</li>
+<li>Semua koefisien dan besaran hidrostatik bergantung pada sarat; tulis saratnya.</li>
+</ul>
+<hr>
+<h2 class="sec">14. Latihan</h2>
+<p>Latihan 4 level ada di <code>04_PRACTICE_QUESTIONS.md</code> (GATE 4, belum diproduksi). Jangan melihat kunci sebelum mengerjakan.</p>
+<hr>
+<p><em>Sumber: USNA EN400 (Ch 2-4), ITTC Dictionary (notasi), UTM NA2 Ch 4 (Simpson), MIT OCW 2.700 (L3-L4). Detail dan tanggal verifikasi di <code>08_REFERENCES_AND_SOURCES.md</code>.</em></p>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

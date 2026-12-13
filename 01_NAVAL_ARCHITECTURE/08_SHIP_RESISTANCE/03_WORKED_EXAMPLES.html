@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - SHIP RESISTANCE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 08</p>
+<h1>CONTOH PENGERJAAN - SHIP RESISTANCE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 08 &middot; CONTOH PENGERJAAN - </span><span>NAV-08</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - SHIP RESISTANCE</h1>
+<p>Tiga contoh berikut dikerjakan langkah demi langkah. Format setiap langkah: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>. Setiap langkah diakhiri pemeriksaan (cek) sederhana.</p>
+<p>Kerjakan setelah membaca §4 sampai §10 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: USNA EN400 Bab 5, garis gesek ITTC 1958, pendekatan Denny-Mumford untuk luas permukaan basah. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Ketiga contoh memakai satu kapal contoh yang sama (batch 1, NAV-02): general cargo, LBP 120 m, B 20 m, T 8 m, Cb 0,752, ∇ 14.432 m³, kecepatan dinas 10,79 kn. Nilai yang diasumsikan diberi label. Ini latihan metode preliminer, bukan spesifikasi kapal nyata.</p></blockquote>
+<p><strong>Rancangan acuan (dipakai di ketiga contoh):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Simbol</th>
+<th>Nilai</th>
+<th>Satuan</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panjang antara tegak</td>
+<td>L</td>
+<td>120</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Lebar moulded</td>
+<td>B</td>
+<td>20</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Sarat</td>
+<td>T</td>
+<td>8</td>
+<td>m</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Koefisien blok</td>
+<td>Cb</td>
+<td>0,752</td>
+<td>-</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Volume displacement</td>
+<td>∇</td>
+<td>14.432</td>
+<td>m³</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Kecepatan dinas</td>
+<td>V</td>
+<td>10,79</td>
+<td>kn</td>
+<td>batch 1 (NAV-02)</td>
+</tr>
+<tr>
+<td>Massa jenis air laut</td>
+<td>ρ</td>
+<td>1.025</td>
+<td>kg/m³</td>
+<td>asumsi</td>
+</tr>
+<tr>
+<td>Viskositas kinematik</td>
+<td>ν</td>
+<td>1,19×10⁻⁶</td>
+<td>m²/s</td>
+<td>air laut 15 °C</td>
+</tr>
+<tr>
+<td>Faktor bentuk</td>
+<td>(1+k)</td>
+<td>1,20</td>
+<td>-</td>
+<td>asumsi (kargo menengah)</td>
+</tr>
+<tr>
+<td>Koefisien gelombang</td>
+<td>C_W</td>
+<td>0,0006</td>
+<td>-</td>
+<td>asumsi (Fn rendah)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kecepatan dalam satuan SI lebih dulu (dipakai di semua contoh):</p>
+<figure class="formula"><pre><code>V = 10,79 × 0,514444 = 5,551 m/s
+</code></pre></figure>
+<hr>
+<h2 class="sec">Contoh A - Hambatan Gesek dan Hambatan Bentuk</h2>
+<p><strong>Melatih:</strong> §4 (bilangan Reynolds, garis ITTC 1958), §5 (luas permukaan basah), §6 (hambatan gesek dan bentuk).</p>
+<h3 class="subsec">Soal</h3>
+<p>Kapal contoh berlayar pada <code>V = 5,551 m/s</code> (10,79 kn).</p>
+<p><strong>Ditanya:</strong> bilangan Reynolds, koefisien gesek <code>Cf</code>, luas permukaan basah <code>S</code>, hambatan gesek <code>R_F</code>, dan hambatan bentuk <code>R_form</code>.</p>
+<h3 class="subsec">Langkah 1: Bilangan Reynolds</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Re = (V × L) / ν</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Re = (5,551 × 120) / (1,19×10⁻⁶)
+Re = 666,12 / 1,19×10⁻⁶
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Re = 5,60×10⁸</code> (tepatnya 559.749.656)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> kapal 120 m pada 10,79 kn punya <code>Re</code> orde 10⁸. Aliran pasti turbulen (jauh di atas Re kritis 5×10⁵). Cocok untuk garis turbulen ITTC 1958.</p></blockquote>
+<h3 class="subsec">Langkah 2: Koefisien hambatan gesek (garis ITTC 1958)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Cf = 0,075 / (log10 Re − 2)²</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>log10 Re = log10 (5,60×10⁸) = 8,748
+(log10 Re − 2)² = (8,748 − 2)² = 6,748² = 45,53
+Cf = 0,075 / 45,53
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cf = 0,001647</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> nilai Cf kapal kargo berkisar 0,0015-0,0020 pada Re orde 10⁸. 0,001647 masuk rentang. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Luas permukaan basah (Denny-Mumford)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>S = 1,7 × L × T + ∇ / T</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>1,7 × L × T = 1,7 × 120 × 8 = 1.632 m²
+∇ / T = 14.432 / 8 = 1.804 m²
+S = 1.632 + 1.804
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>S = 3.436 m²</code></p>
+<blockquote class="quote"><p><strong>Cek silang:</strong> rumus alternatif <code>S = L × (1,7T + Cb·B) = 120 × (13,6 + 15,04) = 3.437 m²</code>. Beda 1 m² (0,03%). Baik.</p></blockquote>
+<h3 class="subsec">Langkah 4: Hambatan gesek</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_F = ½ × ρ × S × V² × Cf</code></p>
+<p>Tekanan dinamik:</p>
+<figure class="formula"><pre><code>q = ½ × ρ × V² = 0,5 × 1.025 × 5,551² = 0,5 × 1.025 × 30,81 = 15.791 Pa
+</code></pre></figure>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_F = q × S × Cf = 15.791 × 3.436 × 0,001647
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_F = 89.367 N ≈ 89,4 kN</code></p>
+<blockquote class="quote"><p><strong>Cek satuan:</strong> Pa × m² = N. Benar. Cek angka: 15.791 × 3.436 = 54.257.876; × 0,001647 = 89.363 N ≈ 89,4 kN. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 5: Hambatan bentuk</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_form = k × R_F</code>, dengan <code>k = (1+k) − 1 = 1,20 − 1 = 0,20</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_form = 0,20 × 89.367
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_form = 17.873 N ≈ 17,9 kN</code></p>
+<h3 class="subsec">Langkah 6: Hambatan viskous total</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_viscous = R_F + R_form = (1+k) × R_F</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_viscous = 89.367 + 17.873 = 1,20 × 89.367
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_viscous = 107.241 N ≈ 107,2 kN</code></p>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Hambatan gesek <code>R_F = 89,4 kN</code> mendominasi (83% dari hambatan viskous). Ini ciri kapal lambat: gesekan, bukan gelombang, adalah musuh utamanya.</li>
+<li>Hambatan bentuk <code>R_form = 17,9 kN</code> adalah 20% dari gesek. Memperhalus bentuk tiga dimensi memberi perbaikan, tetapi porsi terbesar tetap dari luas permukaan basah.</li>
+<li>Setiap angka bergantung pada <code>Cf</code> (fungsi Re), <code>S</code> (fungsi bentuk), dan faktor bentuk (asumsi). Faktor bentuk harus diverifikasi lewat uji model (Prohaska).</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Hambatan Gelombang, Hambatan Total, dan Daya Efektif</h2>
+<p><strong>Melatih:</strong> §7 (hambatan gelombang), §8 (hambatan total, daya efektif).</p>
+<h3 class="subsec">Soal</h3>
+<p>Kapal contoh yang sama: <code>V = 5,551 m/s</code>, <code>S = 3.436 m²</code>, <code>Cf = 0,001647</code>, <code>(1+k) = 1,20</code>. Ambil <code>C_W = 0,0006</code> (asumsi kapal lambat, Fn ≈ 0,16).</p>
+<p><strong>Ditanya:</strong> angka Froude, hambatan gelombang <code>R_W</code>, hambatan total <code>R_T</code>, dan daya efektif <code>P_E</code>.</p>
+<h3 class="subsec">Langkah 1: Angka Froude</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Fn = V / √(g × L)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>√(g × L) = √(9,81 × 120) = √1.177,2 = 34,31 m/s
+Fn = 5,551 / 34,31
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Fn = 0,162</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> Fn 0,162 &lt; 0,20, rezim kapal lambat. Cw 0,0006 (kecil) konsisten. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Hambatan gelombang</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_W = q × S × C_W</code>, dengan <code>q = ½ρV² = 15.791 Pa</code> (dari Contoh A).</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_W = 15.791 × 3.436 × 0,0006
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_W = 32.555 N ≈ 32,6 kN</code></p>
+<blockquote class="quote"><p><strong>Cek porsi:</strong> R_W / R_T = 32,6 / 139,8 = 23%. Untuk Fn 0,16, hambatan gelombang sekitar 20-30% total. Wajar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Koefisien hambatan total</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>C_T = Cf × (1+k) + C_W</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Cf × (1+k) = 0,001647 × 1,20 = 0,001976
+C_T = 0,001976 + 0,000600
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>C_T = 0,002576</code></p>
+<h3 class="subsec">Langkah 4: Hambatan total</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_T = ½ × ρ × S × V² × C_T = q × S × C_T</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_T = 15.791 × 3.436 × 0,002576
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_T = 139.796 N ≈ 139,8 kN</code></p>
+<blockquote class="quote"><p><strong>Cek konsistensi:</strong> <code>R_F + R_form + R_W = 89,4 + 17,9 + 32,6 = 139,9 kN ≈ 139,8 kN</code>. Cocok (selisih pembulatan). Benar.</p></blockquote>
+<h3 class="subsec">Langkah 5: Daya efektif</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>P_E = R_T × V</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>P_E = 139.796 × 5,551
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P_E = 776.000 W = 776,0 kW</code></p>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Daya efektif <code>P_E = 776 kW</code> adalah daya untuk <strong>menarik</strong> kapal pada 10,79 kn. Ini belum daya mesin: daya poros <code>P_S = P_E / η_D</code>, dan dengan <code>η_D ≈ 0,65</code> diperoleh <code>P_S ≈ 1.194 kW</code>.</li>
+<li>Hambatan total 139,8 kN adalah gaya. Bandingkan dengan berat kapal (Δ = 14.792,8 t = 145 MN berat). Hambatan hanya 0,096% berat kapal. Kapal besar bergerak dengan gaya yang, relatif terhadap beratnya, sangat kecil: itu sebabnya kapal butuh waktu lama untuk berhenti.</li>
+<li><code>P_E</code> naik mengikuti <code>V³</code> secara kasar (karena <code>R_T ≈ ½ρSV²Ct</code> dan <code>P_E = R_T·V</code>). Menaikkan kecepatan 10% menaikkan daya sekitar 30%. Inilah hukum dasar ekonomi pelayaran.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Konversi Model ke Kapal (Efek Skala)</h2>
+<p><strong>Melatih:</strong> §10 (keserupaan Froude, koreksi efek skala).</p>
+<h3 class="subsec">Soal</h3>
+<p>Model skala <code>λ = 25</code> dari kapal contoh diuji di tangki tarik. Diketahui: <code>L_model = 4,8 m</code>, <code>S_model = 5,498 m²</code>. Model ditarik pada kecepatan yang memberi Fn sama. Uji mengukur koefisien hambatan total model <code>C_T(model) = 0,004760</code> (asumsi wajar). Faktor bentuk <code>(1+k) = 1,20</code>, <code>C_W</code> sama untuk model dan kapal.</p>
+<p><strong>Ditanya:</strong> kecepatan model, <code>Re</code> dan <code>Cf</code> model, <code>C_W</code> dari hasil uji, <code>C_T</code> kapal, dan hambatan kapal.</p>
+<h3 class="subsec">Langkah 1: Kecepatan model (keserupaan Froude)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>V_model = V_kapal / √λ</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>V_model = 5,551 / √25 = 5,551 / 5
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>V_model = 1,110 m/s</code> (setara 2,16 kn)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> model 4,8 m berlayar 1,110 m/s. Fn model = 1,110/√(9,81×4,8) = 1,110/6,862 = 0,162 = Fn kapal. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Bilangan Reynolds dan Cf model</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>Re_model = (V_model × L_model) / ν</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Re_model = (1,110 × 4,8) / (1,19×10⁻⁶) = 5,329 / 1,19×10⁻⁶
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Re_model = 4,48×10⁶</code></p>
+<figure class="formula"><pre><code>log10 Re_model = 6,651
+Cf(model) = 0,075 / (6,651 − 2)² = 0,075 / 4,651² = 0,075 / 21,63
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>Cf(model) = 0,003467</code></p>
+<blockquote class="quote"><p><strong>Cek efek skala:</strong> <code>Cf(model) = 0,003467</code> lebih dari <strong>dua kali</strong> <code>Cf(kapal) = 0,001647</code>. Karena <code>Re</code> model jauh lebih kecil, gesek relatifnya jauh lebih besar. Bila tidak dikoreksi, kapal akan tampak dua kali lebih boros pada komponen gesek. Inilah keliru yang harus dihindari.</p></blockquote>
+<h3 class="subsec">Langkah 3: Koefisien gelombang dari hasil uji</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>C_W = C_T(model) − Cf(model) × (1+k)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Cf(model) × (1+k) = 0,003467 × 1,20 = 0,004160
+C_W = 0,004760 − 0,004160
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>C_W = 0,000600</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> hasil ini sama dengan asumsi <code>C_W = 0,0006</code> di Contoh B. Bagus: konsisten, dan memang disengaja agar capaian kedua contoh sepadan.</p></blockquote>
+<h3 class="subsec">Langkah 4: Koefisien dan hambatan total kapal</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>C_T(kapal) = Cf(kapal) × (1+k) + C_W</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>Cf(kapal) × (1+k) = 0,001647 × 1,20 = 0,001976
+C_T(kapal) = 0,001976 + 0,000600
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>C_T(kapal) = 0,002576</code></p>
+<p class="lead-in"><strong>Rumus hambatan:</strong> <code>R_T(kapal) = ½ × ρ × S × V² × C_T</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>R_T = 15.791 × 3.436 × 0,002576
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_T = 139.796 N ≈ 139,8 kN</code> (sama dengan Contoh B)</p>
+<h3 class="subsec">Langkah 5: Gaya tarik model (pemeriksaan)</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>R_T(model) = ½ × ρ × S_model × V_model² × C_T(model)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>q_model = 0,5 × 1.025 × 1,110² = 0,5 × 1.025 × 1,232 = 631,5 Pa
+R_T(model) = 631,5 × 5,498 × 0,004760
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>R_T(model) = 16,53 N ≈ 16,5 N</code></p>
+<blockquote class="quote"><p><strong>Cek skala:</strong> gaya model 16,5 N. Gaya kapal 139.796 N. Rasio = 139.796 / 16,53 = 8.457. Teori: rasio gaya Froude sebanding <code>λ³ = 25³ = 15.625</code> untuk massa, tetapi karena gaya dibagi <code>C_T</code> yang berbeda (efek skala), rasio aktual lebih kecil. Tidak ada kesalahan; perbedaan itu justru bukti efek skala bekerja.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Keserupaan Froude mengikat <strong>C_W</strong> (hambatan gelombang) tetap sama, tetapi membiarkan <strong>Cf</strong> berbeda karena Re berbeda. Konversi yang benar selalu mengoreksi Cf.</li>
+<li>Hasil akhir kapal (<code>R_T = 139,8 kN</code>, contoh B dan C sama) membuktikan prosedur koreksi berjalan: uji model + koreksi skala = perhitungan langsung bentuk lambung.</li>
+<li>Kesalahan paling mahal dalam uji tangki adalah memakai <code>C_T</code> model langsung untuk kapal. Untuk model kecil (<code>Re</code> rendah), kesalahan bisa 30-60%.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Rumus kunci</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Gesek + bentuk</td>
+<td><code>Re = VL/ν</code>, <code>Cf = 0,075/(logRe−2)²</code>, <code>S = 1,7LT + ∇/T</code>, <code>R_F = ½ρSV²Cf</code>, <code>R_form = k·R_F</code></td>
+<td>Re = 5,60×10⁸; Cf = 0,001647; S = 3.436 m²; R_F = 89,4 kN; R_form = 17,9 kN; R_viscous = 107,2 kN</td>
+</tr>
+<tr>
+<td>B. Gelombang + total + daya</td>
+<td><code>Fn = V/√(gL)</code>, <code>R_W = ½ρSV²C_W</code>, <code>C_T = Cf(1+k)+C_W</code>, <code>R_T = ½ρSV²C_T</code>, <code>P_E = R_T·V</code></td>
+<td>Fn = 0,162; R_W = 32,6 kN; C_T = 0,002576; R_T = 139,8 kN; P_E = 776,0 kW</td>
+</tr>
+<tr>
+<td>C. Efek skala</td>
+<td><code>V_m = V/√λ</code>, <code>C_W = C_Tm − Cfm(1+k)</code>, <code>C_Ts = Cfs(1+k) + C_W</code></td>
+<td>V_m = 1,110 m/s; Cf(model) = 0,003467; C_W = 0,0006; R_T(kapal) = 139,8 kN</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua hasil dibulatkan ke angka penting yang sesuai data masukan. Faktor bentuk (1+k) = 1,20, koefisien gelombang C_W = 0,0006, viskositas ν = 1,19×10⁻⁶ m²/s, dan C_T(model) = 0,004760 adalah asumsi wajar untuk latihan, bukan hasil pengukuran kapal sungguhan.</em></p>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Hambatan Kapal <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/>
+        <rect x="80" y="133.84" width="100" height="146.16" fill="#1673b8" rx="3"/>
+        <text x="130" y="125.84" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">304.5</text>
+        <text x="130" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Hambatan Gesek (Rf)</text>
+        <line x1="80" y1="280" x2="180" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+        <rect x="240" y="222.64" width="100" height="57.36" fill="#f08a24" rx="3"/>
+        <text x="290" y="214.64" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">119.5</text>
+        <text x="290" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Hambatan Gelombang (Rw)</text>
+        <line x1="240" y1="280" x2="340" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+        <rect x="400" y="47.68000000000001" width="100" height="232.32" fill="#0b2a4a" rx="3"/>
+        <text x="450" y="39.68000000000001" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">484.0</text>
+        <text x="450" y="298" text-anchor="middle" fill="#0b2a4a" font-size="10">Total (Rt)</text>
+        <line x1="400" y1="280" x2="500" y2="280" stroke="#0b2a4a" stroke-width="1"/>
+    <rect x="500" y="20" width="180" height="100" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="510" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="510" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Cf = 0.075/(lnC − 2.04)</text>
+    <text x="510" y="82" fill="#1673b8" font-size="12">Fn = V/√(g·L) = 0.178</text>
+    <text x="510" y="104" fill="#1673b8" font-size="12">V = 5 m/s, L = 120 m</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Komponen Hambatan Gesek &amp; Gelombang</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">Gaya (kN)</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

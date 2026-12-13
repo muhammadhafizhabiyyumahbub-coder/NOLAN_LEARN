@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUNCI JAWABAN: DEEP LEARNING ADVANCED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 17</p>
+<h1>KUNCI JAWABAN: DEEP LEARNING ADVANCED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 17 &middot; KUNCI JAWABAN: DEEP </span><span>AI-17</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>KUNCI JAWABAN: DEEP LEARNING ADVANCED</h1>
+<p>Jangan membaca berkas ini selama mengerjakan latihan.</p>
+<h2 class="sec">LEVEL 1</h2>
+<h3 class="subsec">Q1.1 -&gt; Jawaban: b</h3>
+<p>Bobot bersama berarti satu set bobot filter dipakai di seluruh posisi. Jumlah parameter bergantung pada jumlah kanal dan ukuran kernel, bukan pada ukuran gambar. Filter tidak otomatis lebih akurat (a salah), konvolusi tetap punya bias (c salah), dan convolution bekerja pada citra grayscale maupun berwarna (d salah).</p>
+<h3 class="subsec">Q1.2 -&gt; 32x32</h3>
+<figure class="formula formula--data"><pre><code>H_out = floor((64 + 2*1 - 1*(3-1) - 1)/2) + 1
+      = floor((64 + 2 - 2 - 1)/2) + 1
+      = floor(63/2) + 1
+      = 31 + 1
+      = 32
+</code></pre></figure>
+<h3 class="subsec">Q1.3 -&gt; Jawaban: b</h3>
+<p>Self-attention menghitung skor antar pasangan token tanpa mengetahui urutan. Karena itu posisi harus disuntikkan lewat positional encoding. Pilihan a dan d menyalahartikan fungsi PE; pilihan c salah karena PE justru menambah parameter atau vektor.</p>
+<h3 class="subsec">Q1.4 -&gt; Persamaan dan fungsi forget gate</h3>
+<figure class="formula"><pre><code>c_t = f_t * c_{t-1} + i_t * g_t
+h_t = o_t * tanh(c_t)
+</code></pre></figure>
+<p><code>f_t</code> adalah forget gate: mengali state sel sebelumnya dengan nilai 0 sampai 1. Jika <code>f_t</code> kecil, memori lama dibuang; jika mendekati 1, memori dipertahankan. Turunan <code>c_t</code> terhadap <code>c_{t-1}</code> sama dengan <code>f_t</code>, sehingga gate ini juga mengatur aliran gradien ke belakang.</p>
+<h3 class="subsec">Q1.5 -&gt; Salah</h3>
+<p>Residual connection tidak menggantikan aktivasi non-linear. Ia menambahkan jalur identitas <code>x</code> ke keluaran blok. Tanpa aktivasi di <code>F</code>, seluruh blok tetap setara transformasi linear.</p>
+<h2 class="sec">LEVEL 2</h2>
+<h3 class="subsec">Q2.1 -&gt; Keluaran 28x28x8, 80 parameter</h3>
+<figure class="formula"><pre><code>H_out = floor((28 + 2*1 - 1*(3-1) - 1)/1) + 1 = 28
+params = 8 * (1*3*3 + 1) = 8 * 10 = 80
+</code></pre></figure>
+<p>Verifikasi: <code>nn.Conv2d(1, 8, 3, padding=1)</code> memberi 80 parameter dan keluaran <code>(1, 8, 28, 28)</code>.</p>
+<h3 class="subsec">Q2.2 -&gt; max <code>[[5,7],[13,15]]</code>, avg <code>[[2.5,4.5],[10.5,12.5]]</code></h3>
+<p>Jendela kiri atas <code>[[0,1],[4,5]]</code> memberi max 5 dan avg 2.5. Jendela kanan atas <code>[[2,3],[6,7]]</code> memberi 7 dan 4.5. Jendela kiri bawah <code>[[8,9],[12,13]]</code> memberi 13 dan 10.5. Jendela kanan bawah <code>[[10,11],[14,15]]</code> memberi 15 dan 12.5.</p>
+<h3 class="subsec">Q2.3 -&gt; Kode dan hasil</h3>
+<figure class="formula formula--data"><pre><code>import torch
+import torch.nn.functional as F
+
+X = torch.arange(25, dtype=torch.float32).view(5, 5)
+K = torch.ones(3, 3) / 9
+
+out = torch.zeros(3, 3)
+for i in range(3):
+    for j in range(3):
+        out[i, j] = (X[i:i+3, j:j+3] * K).sum()
+
+ref = F.conv2d(X.view(1, 1, 5, 5), K.view(1, 1, 3, 3))[0, 0]
+print(out)
+print((out - ref).abs().max().item())
+</code></pre></figure>
+<p>Keluaran:</p>
+<figure class="formula formula--data"><pre><code>tensor([[ 6.0000,  7.0000,  8.0000],
+        [11.0000, 12.0000, 13.0000],
+        [16.0000, 17.0000, 18.0000]])
+selisih maksimum: 4.768e-07
+</code></pre></figure>
+<p>Selisih muncul karena float32, bukan karena rumus berbeda. Perhatikan pola: nilai 6 adalah rata-rata jendela <code>[[0,1,2],[5,6,7],[10,11,12]]</code>, yaitu <code>54/9 = 6</code>.</p>
+<h3 class="subsec">Q2.4 -&gt; Skor, bobot, keluaran</h3>
+<p>Skor <code>S = Q K^T / sqrt(3)</code>:</p>
+<figure class="formula"><pre><code>[[1.1547, 0.0000, 1.1547],
+ [0.0000, 0.5774, 0.0000]]
+</code></pre></figure>
+<p>Softmax:</p>
+<figure class="formula"><pre><code>[[0.4319, 0.1361, 0.4319],
+ [0.2645, 0.4711, 0.2645]]
+</code></pre></figure>
+<p>Keluaran <code>P V</code>:</p>
+<figure class="formula"><pre><code>[[0.8639, 0.5681],
+ [0.5289, 0.7355]]
+</code></pre></figure>
+<p><code>F.scaled_dot_product_attention</code> memberi <code>[[0.8639, 0.5681], [0.5289, 0.7355]]</code> (selisih di bawah <code>1e-6</code>).</p>
+<h2 class="sec">LEVEL 3</h2>
+<h3 class="subsec">Q3.1 -&gt; Dua alasan dan satu uji</h3>
+<p>Alasan 1: data sintetis hanya punya dua pola geometris yang sangat berbeda (cincin dan garis) dengan noise kecil. Dataset nyata punya variasi tulisan, pencahayaan, rotasi, dan background.</p>
+<p>Alasan 2: akurasi uji 1.00 dihitung pada 100 sampel dari generator yang sama dengan data latih. Itu mengukur kecocokan pada distribusi buatan, bukan generalisasi.</p>
+<p>Uji yang harus dilakukan: kumpulkan citra nyata dari kamera yang akan dipakai, beri label, lalu ukur akurasi pada set itu tanpa melatih ulang. Jika belum ada data nyata, klaim harus ditahan.</p>
+<h3 class="subsec">Q3.2 -&gt; Selisih besar dan prediksi dengan noise</h3>
+<p>Gelombang sinus deterministik dan periodik, sehingga nilai berikutnya dapat diprediksi hampir tepat dari 10 nilai sebelumnya. Baseline "nilai terakhir" buruk karena fase berubah cepat: pada puncak, nilai berikutnya sudah turun, padahal baseline mengulang nilai lama. MSE baseline 0.048943 kira-kira setara error RMS <code>sqrt(0.048943) = 0.2212</code>, yaitu sekitar 22 persen amplitudo. LSTM menekan error itu menjadi RMS <code>sqrt(0.0000041) = 0.00202</code>.</p>
+<p>Dengan noise 0.1, MSE uji akan naik mendekati varians noise, sekitar <code>0.01</code>, karena noise tidak dapat diprediksi dari masa lalu. Baseline juga akan naik ke sekitar <code>0.01 + 0.0489</code>. Selisih LSTM dan baseline menyempit, dan itu hasil yang jujur: model hanya bisa menghapus bagian yang deterministik.</p>
+<h3 class="subsec">Q3.3 -&gt; Parameter konstan, yang berubah adalah pembagian dimensi</h3>
+<p>Jumlah parameter <code>nn.MultiheadAttention</code> ditentukan oleh <code>d_model</code>: proyeksi <code>Q, K, V, O</code> masing-masing <code>(d_model, d_model)</code> plus bias. Dengan <code>d_model=8</code>, total 288 untuk semua <code>h</code>. Yang berubah adalah <code>d_k = d_model/h</code>: <code>h=1</code> memberi <code>d_k=8</code>, <code>h=2</code> memberi 4, <code>h=4</code> memberi 2. Head lebih banyak berarti beberapa relasi perhatian paralel pada subruang yang lebih sempit. Terlalu banyak head membuat <code>d_k</code> kecil dan kemampuan tiap head menurun.</p>
+<h2 class="sec">LEVEL 4</h2>
+<h3 class="subsec">Q4.1 -&gt; Hasil acuan dan rubrik</h3>
+<p>Model acuan: <code>Conv(1-&gt;4,3x3,p=1) -&gt; ReLU -&gt; Conv(4-&gt;4,3x3,p=1)</code>, residual <code>h + F.relu(c2(h))</code>, pool 2x2, <code>Linear(64, 2)</code>.</p>
+<figure class="formula formula--data"><pre><code>params = 40 + 148 + 8 (shortcut 1x1) + 130 = 326
+epoch 1:  loss 0.58359, akurasi uji 0.99
+epoch 15: loss 0.00006, akurasi uji 1.00
+</code></pre></figure>
+<p>Model tanpa residual (318 parameter) mencapai akurasi uji 1.00 pada tugas yang sama. Artinya residual <strong>tidak terlihat manfaatnya</strong> di sini: jaringan hanya 2 layer dan tugasnya mudah. Ini hasil yang benar dan harus dilaporkan apa adanya. Residual mulai terasa pada jaringan belasan sampai puluhan layer, atau saat sinyal gradien harus melewati banyak operasi.</p>
+<p>Rubrik penilaian:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Skor penuh</th>
+<th>Ciri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kebenaran</td>
+<td>40</td>
+<td>Dimensi shortcut cocok, penjumlahan setelah aktivasi, seed dan split benar</td>
+</tr>
+<tr>
+<td>Proses</td>
+<td>30</td>
+<td>Loss dan akurasi dilaporkan per epoch yang diminta, tidak memilih epoch terbaik dari data uji</td>
+</tr>
+<tr>
+<td>Presentasi</td>
+<td>20</td>
+<td>Tabel rapi, satuan dan istilah benar</td>
+</tr>
+<tr>
+<td>Refleksi</td>
+<td>10</td>
+<td>Menyebut bahwa residual tidak selalu memberi perbaikan dan menjelaskan alasannya</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Latihan Notebook (L2)</h2>
+<h3 class="subsec">N2.1 -&gt; 80 parameter, keluaran <code>(1, 8, 28, 28)</code></h3>
+<p>Sama dengan Q2.1. Verifikasi: <code>nn.Conv2d(1, 8, 3, padding=1)</code>.</p>
+<h3 class="subsec">N2.2 -&gt; max <code>[[5,7],[13,15]]</code>, avg <code>[[2.5,4.5],[10.5,12.5]]</code></h3>
+<p>Sama dengan Q2.2.</p>
+<h3 class="subsec">N2.3 -&gt; <code>c = 0.305809</code>, <code>h = 0.155719</code></h3>
+<figure class="formula formula--data"><pre><code>z_i = 0.5*0.5 + 0.1*0.2 = 0.27 -&gt; i = 0.567093
+z_f = 0.3*0.5 - 0.2*0.2 = 0.11 -&gt; f = 0.527472
+z_g = 0.8*0.5 + 0.4*0.2 = 0.48 -&gt; g = 0.446244
+z_o = 0.2*0.5 + 0.0*0.2 = 0.10 -&gt; o = 0.524979
+
+i*g = 0.253062;  f*c_0 = 0.052747
+c = 0.052747 + 0.253062 = 0.305809
+h = 0.524979*tanh(0.305809) = 0.155719
+</code></pre></figure>
+<p><code>nn.LSTMCell</code> memberi angka yang sama sampai 6 desimal.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

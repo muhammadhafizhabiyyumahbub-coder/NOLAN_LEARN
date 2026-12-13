@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOSSARY - PYTHON BASICS I & II</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 03</p>
+<h1>GLOSSARY - PYTHON BASICS I & II</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 03 &middot; GLOSSARY - PYTHON BA</span><span>PRG-03</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GLOSSARY - PYTHON BASICS I &amp; II</h1>
+<p>Referensi istilah. Format: <strong>Istilah ID | Istilah EN | Definisi</strong>. Urut menurut istilah Indonesia. Istilah yang hanya muncul di modul berikutnya (class, NumPy, DataFrame) tidak dimasukkan; lihat glossary modul terkait.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Argumen</td>
+<td>Argument</td>
+<td>Nilai yang dikirim ke fungsi saat dipanggil.</td>
+</tr>
+<tr>
+<td>Argumen keyword</td>
+<td>Keyword argument</td>
+<td>Argumen yang dikirim dengan nama parameter, mis. <code>cb(t=15)</code>.</td>
+</tr>
+<tr>
+<td>Argumen posisional</td>
+<td>Positional argument</td>
+<td>Argumen yang dicocokkan menurut urutan.</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>Assignment</td>
+<td>Menyimpan referensi objek ke nama, <code>x = 5</code>.</td>
+</tr>
+<tr>
+<td>Atribut</td>
+<td>Attribute</td>
+<td>Nilai atau fungsi yang menempel pada objek, diakses dengan titik (<code>teks.upper</code>).</td>
+</tr>
+<tr>
+<td>Batas slice</td>
+<td>Slice bound</td>
+<td>Indeks awal dan akhir slice; batas akhir tidak ikut.</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>Boolean</td>
+<td>Tipe <code>bool</code> dengan nilai <code>True</code> dan <code>False</code>.</td>
+</tr>
+<tr>
+<td>Break</td>
+<td>Break</td>
+<td>Instruksi keluar dari loop terdekat.</td>
+</tr>
+<tr>
+<td>Built-in</td>
+<td>Built-in</td>
+<td>Nama yang selalu tersedia tanpa import, mis. <code>len</code>, <code>print</code>, <code>int</code>.</td>
+</tr>
+<tr>
+<td>Casting</td>
+<td>Type casting</td>
+<td>Mengubah tipe nilai, mis. <code>float("15.2")</code>.</td>
+</tr>
+<tr>
+<td>Comprehension</td>
+<td>Comprehension</td>
+<td>Cara ringkas membuat list/dict dari iterable.</td>
+</tr>
+<tr>
+<td>Context manager</td>
+<td>Context manager</td>
+<td>Objek untuk <code>with</code>, yang menyiapkan dan membersihkan sumber daya.</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Comma-Separated Values</td>
+<td>Format teks tabel dengan pemisah koma; dibaca modul <code>csv</code>.</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Debugging</td>
+<td>Proses menemukan dan memperbaiki penyebab perilaku salah.</td>
+</tr>
+<tr>
+<td>Dict</td>
+<td>Dictionary</td>
+<td>Koleksi pasangan kunci-nilai, mutabel, urutan penyisipan terjaga.</td>
+</tr>
+<tr>
+<td>Dict comprehension</td>
+<td>Dict comprehension</td>
+<td>Membuat dict dengan <code>{k: v for ...}</code>.</td>
+</tr>
+<tr>
+<td>Docstring</td>
+<td>Docstring</td>
+<td>String di awal modul/fungsi untuk dokumentasi; dibaca <code>help()</code>.</td>
+</tr>
+<tr>
+<td>Dynamic typing</td>
+<td>Dynamic typing</td>
+<td>Tipe melekat pada objek, bukan nama; nama bisa menunjuk tipe lain.</td>
+</tr>
+<tr>
+<td>EAFP</td>
+<td>Easier to Ask Forgiveness than Permission</td>
+<td>Gaya mencoba operasi lalu menangkap galat.</td>
+</tr>
+<tr>
+<td>Ekspresi</td>
+<td>Expression</td>
+<td>Kombinasi nilai/operator yang menghasilkan nilai.</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>Exception</td>
+<td>Objek sinyal galat yang bisa ditangkap <code>try/except</code>.</td>
+</tr>
+<tr>
+<td>Falsy</td>
+<td>Falsy</td>
+<td>Nilai yang dianggap salah: <code>False</code>, <code>None</code>, <code>0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>.</td>
+</tr>
+<tr>
+<td>F-string</td>
+<td>Formatted string literal</td>
+<td>String <code>f"..."</code> yang menyisipkan ekspresi dan format.</td>
+</tr>
+<tr>
+<td>Float</td>
+<td>Floating-point number</td>
+<td>Tipe bilangan pecahan IEEE 754; tidak eksak untuk banyak desimal.</td>
+</tr>
+<tr>
+<td>For</td>
+<td>For loop</td>
+<td>Loop yang mengiterasi iterable.</td>
+</tr>
+<tr>
+<td>Fungsi</td>
+<td>Function</td>
+<td>Blok bernama yang bisa dipanggil dan mengembalikan nilai.</td>
+</tr>
+<tr>
+<td>Global</td>
+<td>Global scope</td>
+<td>Scope tingkat modul.</td>
+</tr>
+<tr>
+<td>Identitas</td>
+<td>Identity</td>
+<td>Objek yang sama di memori; diuji dengan <code>is</code>.</td>
+</tr>
+<tr>
+<td>Immutable</td>
+<td>Immutable</td>
+<td>Objek yang isinya tidak bisa diubah: int, float, str, tuple.</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Import</td>
+<td>Memuat modul atau nama dari modul.</td>
+</tr>
+<tr>
+<td>Indentasi</td>
+<td>Indentation</td>
+<td>Spasi awal baris penentu blok; standar 4 spasi.</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Index</td>
+<td>Posisi elemen dalam urutan, mulai 0.</td>
+</tr>
+<tr>
+<td>Iterable</td>
+<td>Iterable</td>
+<td>Objek yang bisa diulang: list, tuple, str, dict, range.</td>
+</tr>
+<tr>
+<td>Iterator</td>
+<td>Iterator</td>
+<td>Objek yang menghasilkan elemen satu per satu; dipakai <code>for</code> dan <code>next()</code>.</td>
+</tr>
+<tr>
+<td>Kunci</td>
+<td>Key</td>
+<td>Nama pada dict untuk mengambil nilai.</td>
+</tr>
+<tr>
+<td>LBYL</td>
+<td>Look Before You Leap</td>
+<td>Gaya memeriksa kondisi sebelum bertindak.</td>
+</tr>
+<tr>
+<td>List</td>
+<td>List</td>
+<td>Urutan mutabel, boleh berisi tipe campuran.</td>
+</tr>
+<tr>
+<td>List comprehension</td>
+<td>List comprehension</td>
+<td>Membuat list dengan <code>[x for x in ...]</code>.</td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>Loop</td>
+<td>Blok yang diulang (<code>for</code>, <code>while</code>).</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Method</td>
+<td>Fungsi yang terikat pada objek, dipanggil dengan titik.</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>Module</td>
+<td>File Python yang bisa diimpor.</td>
+</tr>
+<tr>
+<td>Mutable</td>
+<td>Mutable</td>
+<td>Objek yang isinya bisa diubah: list, dict, set.</td>
+</tr>
+<tr>
+<td>Name binding</td>
+<td>Name binding</td>
+<td>Menghubungkan nama ke objek; bukan menyalin isi.</td>
+</tr>
+<tr>
+<td>None</td>
+<td>None</td>
+<td>Nilai penanda "tidak ada"; bertipe <code>NoneType</code>.</td>
+</tr>
+<tr>
+<td>Operator</td>
+<td>Operator</td>
+<td>Simbol operasi: <code>+</code>, <code>//</code>, <code>==</code>, <code>and</code>, <code>in</code>.</td>
+</tr>
+<tr>
+<td>Parameter</td>
+<td>Parameter</td>
+<td>Nama penerima nilai di definisi fungsi.</td>
+</tr>
+<tr>
+<td>Parameter default</td>
+<td>Default parameter</td>
+<td>Parameter dengan nilai bila argumen tidak diberikan.</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Path</td>
+<td>Lokasi file/folder; diwakili <code>pathlib.Path</code>.</td>
+</tr>
+<tr>
+<td>PEP 8</td>
+<td>Python Enhancement Proposal 8</td>
+<td>Panduan gaya kode Python.</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>Print</td>
+<td>Fungsi bawaan untuk menulis ke stdout.</td>
+</tr>
+<tr>
+<td>Raise</td>
+<td>Raise</td>
+<td>Melempar exception secara eksplisit.</td>
+</tr>
+<tr>
+<td>REPL</td>
+<td>Read-Eval-Print Loop</td>
+<td>Mode interaktif Python.</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>Return</td>
+<td>Mengembalikan nilai dari fungsi dan menghentikannya.</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Scope</td>
+<td>Wilayah nama bisa diakses; aturan LEGB.</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>Set</td>
+<td>Koleksi nilai unik tanpa urutan.</td>
+</tr>
+<tr>
+<td>Shallow copy</td>
+<td>Shallow copy</td>
+<td>Salinan satu lapis; objek di dalamnya masih dipakai bersama.</td>
+</tr>
+<tr>
+<td>Slice</td>
+<td>Slice</td>
+<td>Potongan urutan <code>[awal:akhir:langkah]</code>.</td>
+</tr>
+<tr>
+<td>Snake case</td>
+<td>Snake case</td>
+<td>Gaya nama <code>huruf_kecil_dengan_garis_bawah</code>.</td>
+</tr>
+<tr>
+<td>Statement</td>
+<td>Statement</td>
+<td>Satu instruksi, mis. penugasan atau <code>if</code>.</td>
+</tr>
+<tr>
+<td>String</td>
+<td>String</td>
+<td>Urutan karakter Unicode yang imutabel.</td>
+</tr>
+<tr>
+<td>Syntax error</td>
+<td>Syntax error</td>
+<td>Kode tidak bisa diterjemahkan; program tidak berjalan.</td>
+</tr>
+<tr>
+<td>Traceback</td>
+<td>Traceback</td>
+<td>Jejak pemanggilan yang ditampilkan saat exception tidak ditangani.</td>
+</tr>
+<tr>
+<td>Try/except</td>
+<td>Try/except</td>
+<td>Blok penanganan exception.</td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td>Tuple</td>
+<td>Urutan imutabel; cocok untuk record tetap.</td>
+</tr>
+<tr>
+<td>Type hint</td>
+<td>Type hint</td>
+<td>Anotasi tipe, dokumentasi tanpa penegakan runtime.</td>
+</tr>
+<tr>
+<td>ValueError</td>
+<td>ValueError</td>
+<td>Exception saat tipe benar tetapi isi tidak sah.</td>
+</tr>
+<tr>
+<td>Variabel</td>
+<td>Variable</td>
+<td>Nama yang mengikat objek.</td>
+</tr>
+<tr>
+<td>Venv</td>
+<td>Virtual environment</td>
+<td>Lingkungan Python terisolasi dengan paket sendiri.</td>
+</tr>
+<tr>
+<td>While</td>
+<td>While loop</td>
+<td>Loop yang berjalan selama kondisi benar.</td>
+</tr>
+<tr>
+<td>Zip</td>
+<td>Zip</td>
+<td>Memasangkan dua iterable menjadi pasangan.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Catatan</h2>
+<ul>
+<li>Istilah "argumen" dan "parameter" sering tertukar. Parameter ada di definisi; argumen dikirim saat pemanggilan.</li>
+<li>Nama method di Python ditulis dengan titik, bukan tanda kurung: <code>teks.upper()</code>, bukan <code>upper(teks)</code>.</li>
+<li>Semua exception bawaan turunan <code>Exception</code>; <code>KeyboardInterrupt</code> dan <code>SystemExit</code> turunan <code>BaseException</code> dan tidak boleh ditelan <code>except Exception</code>.</li>
+</ul>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Tipe Data Python <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="300" fill="#f8f6f0"/><rect x="100" y="60" width="100" height="40" rx="4" fill="#1673b8" opacity="0.15" stroke="#1673b8" stroke-width="2"/><text x="150" y="85" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">int</text><rect x="100" y="120" width="100" height="40" rx="4" fill="#1673b8" opacity="0.15" stroke="#1673b8" stroke-width="2"/><text x="150" y="145" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">float</text><rect x="350" y="60" width="100" height="40" rx="4" fill="#1673b8" opacity="0.15" stroke="#1673b8" stroke-width="2"/><text x="400" y="85" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">str</text><rect x="350" y="120" width="100" height="40" rx="4" fill="#1673b8" opacity="0.15" stroke="#1673b8" stroke-width="2"/><text x="400" y="145" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">bool</text><rect x="200" y="180" width="100" height="40" rx="4" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="250" y="205" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">list</text><rect x="450" y="180" width="100" height="40" rx="4" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="500" y="205" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">dict</text><rect x="100" y="240" width="100" height="40" rx="4" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="150" y="265" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">tuple</text><rect x="350" y="240" width="100" height="40" rx="4" fill="#0b2a4a" opacity="0.15" stroke="#0b2a4a" stroke-width="2"/><text x="400" y="265" text-anchor="middle" fill="#0b2a4a" font-size="12" font-weight="bold">NoneType</text><line x1="150" y1="100" x2="200" y2="180" stroke="#666" stroke-width="1" marker-end="url(#arr)"/><line x1="400" y1="100" x2="450" y2="180" stroke="#666" stroke-width="1" marker-end="url(#arr)"/><line x1="400" y1="140" x2="450" y2="180" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+    <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#666"/></marker></defs>
+    <text x="350" y="20" text-anchor="middle" fill="{NAVY}" font-size="14" font-weight="bold">Hierarki Tipe Data Python</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

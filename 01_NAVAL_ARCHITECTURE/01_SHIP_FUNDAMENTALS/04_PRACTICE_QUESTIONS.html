@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LATIHAN 4 LEVEL - SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>LATIHAN 4 LEVEL - SHIP FUNDAMENTALS & INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; LATIHAN 4 LEVEL - SH</span><span>NAV-01</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>LATIHAN 4 LEVEL - SHIP FUNDAMENTALS &amp; INTRODUCTION TO NAVAL ARCHITECTURE</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode modul</td>
+<td>NAV-01</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>GATE 4 ASSESSMENT</td>
+</tr>
+<tr>
+<td>Cakupan</td>
+<td>Modul §1-§8, contoh A-C di <code>03_WORKED_EXAMPLES.md</code></td>
+</tr>
+<tr>
+<td>Waktu</td>
+<td>90 menit (Level 1-3) + 60 menit (Level 4, dikerjakan mandiri)</td>
+</tr>
+<tr>
+<td>Bobot total</td>
+<td>100 (L1 10, L2 30, L3 30, L4 30)</td>
+</tr>
+<tr>
+<td>Alat bantu</td>
+<td>Kalkulator biasa; ρ air laut = 1,025 t/m³, air tawar = 1,000 t/m³</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Petunjuk Pengerjaan</h2>
+<ol>
+<li>Kerjakan seluruh soal tanpa membuka <code>05_ANSWER_KEY.md</code>.</li>
+<li>Tulis satuan di setiap hasil akhir. Jawaban angka tanpa satuan dipotong 1 poin.</li>
+<li>Soal hitungan dinilai dari proses: tulis rumus, substitusi, hasil. Jawaban benar dengan proses kosong hanya dapat separuh poin.</li>
+<li>Jika tidak dinyatakan lain, pakai <strong>LBP</strong> sebagai panjang acuan.</li>
+<li>Angka pada Level 2 sampai Level 4 memakai data yang konsisten di dalam masing-masing soal. Jangan mencampur data antarsoal, kecuali soal Level 3 yang secara eksplisit mengacu data Level 2.</li>
+</ol>
+<h2 class="sec">Peta Penilaian</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Fokus</th>
+<th>Jumlah soal</th>
+<th>Bobot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Definisi, identifikasi, istilah</td>
+<td>5</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rumus, perhitungan, konversi</td>
+<td>5</td>
+<td>30</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Interpretasi, perbandingan, kesalahan</td>
+<td>3</td>
+<td>30</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Praktik mandiri (mini project)</td>
+<td>1</td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">LEVEL 1 - BASIC UNDERSTANDING (10 poin)</h2>
+<h3 class="subsec">Q1.1 [Pilihan Ganda]</h3>
+<p><strong>Tujuan:</strong> membedakan parameter massa dan parameter volume.
+<strong>Tingkat kesulitan:</strong> Mudah.
+<strong>Bobot:</strong> 2 poin.</p>
+<p>Manakah parameter berikut yang merupakan <strong>massa</strong> (bukan indeks volume)?</p>
+<p>a. GT (Gross Tonnage)
+b. NT (Net Tonnage)
+c. DWT (Deadweight Tonnage)
+d. Cb (Block Coefficient)</p>
+<hr>
+<h3 class="subsec">Q1.2 [Pilihan Ganda]</h3>
+<p><strong>Tujuan:</strong> menguji pemahaman arah port/starboard sebagai istilah relatif.
+<strong>Tingkat kesulitan:</strong> Mudah.
+<strong>Bobot:</strong> 2 poin.</p>
+<p>Sebuah kapal berlayar dengan haluan menghadap ke utara. Sisi <strong>port</strong> kapal berada di arah ...</p>
+<p>a. utara
+b. timur
+c. selatan
+d. barat</p>
+<hr>
+<h3 class="subsec">Q1.3 [Jawaban Singkat]</h3>
+<p><strong>Tujuan:</strong> menguji definisi LOA dan LBP serta alasan pemilihan acuan panjang.
+<strong>Tingkat kesulitan:</strong> Mudah.
+<strong>Bobot:</strong> 2 poin.</p>
+<p>Jelaskan perbedaan LOA dan LBP dalam 2-3 kalimat. Sebutkan juga mengapa LBP dipakai sebagai acuan perhitungan hidrostatik, bukan LOA.</p>
+<hr>
+<h3 class="subsec">Q1.4 [Menjodohkan]</h3>
+<p><strong>Tujuan:</strong> mengidentifikasi lima jenis kapal utama dari ciri dan muatannya.
+<strong>Tingkat kesulitan:</strong> Mudah.
+<strong>Bobot:</strong> 2 poin.</p>
+<p>Pasangkan jenis kapal (1-5) dengan ciri yang tepat (A-E).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Ciri atau muatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Muatan cair curah, Cb 0,80-0,85, wajib double hull menurut MARPOL Annex I</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Peti kemas ISO, kapasitas diukur dalam TEU, ada lashing bridge di geladak</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Muatan padat tanpa kemasan, palka berbentuk corong (hopper), diatur SOLAS Bab XII</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Gas cair pada suhu sekitar -163 °C, tangki berbentuk bola atau membran di geladak</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Banyak geladak dan bangunan atas, prioritas keselamatan penumpang menurut SOLAS</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Container ship</li>
+<li>Oil tanker</li>
+<li>Bulk carrier</li>
+<li>Gas carrier (LNG)</li>
+<li>Passenger ship</li>
+</ol>
+<p>Tulis jawaban dalam bentuk pasangan, contoh: 1-A.</p>
+<hr>
+<h3 class="subsec">Q1.5 [Uraian Singkat]</h3>
+<p><strong>Tujuan:</strong> menjelaskan prinsip Archimedes pada kapal baja.
+<strong>Tingkat kesulitan:</strong> Mudah.
+<strong>Bobot:</strong> 2 poin.</p>
+<p>Kapal dibuat dari baja yang massa jenisnya jauh lebih besar daripada air, tetapi kapal tetap mengapung. Jelaskan mengapa, dengan menyebut besaran yang dibandingkan dan rumus yang berlaku. Cukup 3-4 kalimat.</p>
+<hr>
+<h2 class="sec">LEVEL 2 - APPLICATION (30 poin)</h2>
+<h3 class="subsec">Q2.1 [Perhitungan]</h3>
+<p><strong>Tujuan:</strong> menerapkan rumus displacement, Cb, dan Cp pada satu kapal.
+<strong>Tingkat kesulitan:</strong> Sedang.
+<strong>Bobot:</strong> 6 poin.</p>
+<p>Sebuah kapal container memiliki data berikut.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LBP</td>
+<td>270</td>
+<td>m</td>
+</tr>
+<tr>
+<td>B</td>
+<td>38</td>
+<td>m</td>
+</tr>
+<tr>
+<td>T</td>
+<td>14</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Δ (di air laut)</td>
+<td>132.000</td>
+<td>t</td>
+</tr>
+<tr>
+<td>ρ air laut</td>
+<td>1,025</td>
+<td>t/m³</td>
+</tr>
+<tr>
+<td>Cm</td>
+<td>0,96</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ditanya:</strong>
+a. Volume displacement ∇ (m³).
+b. Cb dengan acuan LBP.
+c. Cp.</p>
+<p><strong>Petunjuk:</strong> Cp = Cb / Cm. Tulis rumus, substitusi, hasil, dan satuan di setiap langkah.</p>
+<hr>
+<h3 class="subsec">Q2.2 [Perhitungan]</h3>
+<p><strong>Tujuan:</strong> menghitung GT dan membedakannya dari parameter massa.
+<strong>Tingkat kesulitan:</strong> Sedang.
+<strong>Bobot:</strong> 6 poin.</p>
+<p>Sebuah kapal memiliki total volume ruang tertutup V = 250.000 m³.</p>
+<p><strong>Ditanya:</strong>
+a. Faktor K1 dengan rumus K1 = 0,2 + 0,02 × log10(V).
+b. GT kapal (bulatkan ke bawah ke bilangan bulat).
+c. Apakah GT boleh ditulis dengan satuan "ton"? Jelaskan satu kalimat.</p>
+<hr>
+<h3 class="subsec">Q2.3 [Perhitungan]</h3>
+<p><strong>Tujuan:</strong> menerapkan TPC dari luas bidang garis air.
+<strong>Tingkat kesulitan:</strong> Sedang.
+<strong>Bobot:</strong> 6 poin.</p>
+<p>Kapal container pada Contoh A (LBP 285 m, B 40 m) memiliki koefisien luas garis air Cw = 0,80 dan berlayar di air laut.</p>
+<p><strong>Ditanya:</strong>
+a. Luas bidang garis air Awp (m²).
+b. TPC (t/cm).
+c. Massa tambahan yang membuat sarat naik 5 cm.</p>
+<hr>
+<h3 class="subsec">Q2.4 [Konversi Satuan]</h3>
+<p><strong>Tujuan:</strong> mengonversi kecepatan dan jarak maritim, lalu menghitung waktu tempuh.
+<strong>Tingkat kesulitan:</strong> Sedang.
+<strong>Bobot:</strong> 6 poin.</p>
+<p>Sebuah kapal berlayar dengan kecepatan 18 knot dan menempuh jarak 420 nautical mile.</p>
+<p><strong>Ditanya:</strong>
+a. Kecepatan dalam m/s (gunakan 1 knot = 0,5144 m/s).
+b. Kecepatan dalam km/jam.
+c. Jarak dalam km.
+d. Waktu tempuh dalam jam dan menit.</p>
+<hr>
+<h3 class="subsec">Q2.5 [Perhitungan]</h3>
+<p><strong>Tujuan:</strong> menghitung DWT dan displacement dari komponen massa.
+<strong>Tingkat kesulitan:</strong> Sedang.
+<strong>Bobot:</strong> 6 poin.</p>
+<p>Sebuah kapal memuat data berikut pada sarat musim panas.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Massa (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lightweight</td>
+<td>31.500</td>
+</tr>
+<tr>
+<td>Bahan bakar minyak</td>
+<td>2.800</td>
+</tr>
+<tr>
+<td>Air tawar</td>
+<td>1.500</td>
+</tr>
+<tr>
+<td>Perbekalan &amp; stores dan lainnya</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kapal mengangkut muatan 14.200 t.</p>
+<p><strong>Ditanya:</strong>
+a. DWT kapal (t).
+b. Displacement Δ pada sarat tersebut (t).
+c. Periksa dengan hubungan Δ = lightweight + DWT.</p>
+<hr>
+<h2 class="sec">LEVEL 3 - ANALYSIS (30 poin)</h2>
+<h3 class="subsec">Q3.1 [Analisis Kasus]</h3>
+<p><strong>Tujuan:</strong> menganalisis perpindahan kapal dari air laut ke air tawar.
+<strong>Tingkat kesulitan:</strong> Sedang-Sulit.
+<strong>Bobot:</strong> 10 poin.</p>
+<p>Kapal container pada Contoh A (Δ = 117.000 t, Awp = 9.120 m², TPC = 93,48 t/cm di air laut) berpindah dari air laut ke air tawar. Massa kapal tidak berubah.</p>
+<p><strong>Ditanya:</strong>
+a. Volume displacement di air tawar (m³) dan selisihnya terhadap air laut (m³).
+b. Kenaikan sarat dalam cm, memakai Awp yang dianggap tetap (lambung wall-sided).
+c. Hitung FWA dengan rumus FWA (mm) = Δ / (4 × TPC), lalu bandingkan hasilnya dengan jawaban (b). Apakah kedua cara konsisten?</p>
+<hr>
+<h3 class="subsec">Q3.2 [Perbandingan dan Interpretasi]</h3>
+<p><strong>Tujuan:</strong> menafsirkan pengaruh Cb pada displacement untuk dimensi luar yang sama.
+<strong>Tingkat kesulitan:</strong> Sedang-Sulit.
+<strong>Bobot:</strong> 10 poin.</p>
+<p>Dua kapal memiliki dimensi luar yang sama: LBP = 285 m, B = 40 m, T = 15 m. Kapal P memiliki Cb = 0,65; kapal Q memiliki Cb = 0,82. Keduanya di air laut (ρ = 1,025 t/m³).</p>
+<p><strong>Ditanya:</strong>
+a. Hitung ∇ dan Δ untuk kedua kapal.
+b. Berapa persen displacement kapal Q lebih besar daripada kapal P?
+c. Berdasarkan nilai Cb dan pola di modul §3, kapal mana yang lebih mungkin container ship dan mana yang lebih mungkin tanker/bulk carrier? Jelaskan konsekuensinya terhadap kecepatan dan volume muat.</p>
+<hr>
+<h3 class="subsec">Q3.3 [Identifikasi Kesalahan]</h3>
+<p><strong>Tujuan:</strong> menemukan kesalahan konsep dan acuan dalam penyelesaian orang lain.
+<strong>Tingkat kesulitan:</strong> Sulit.
+<strong>Bobot:</strong> 10 poin.</p>
+<p>Seorang pelajar diminta menghitung Cb kapal pada Contoh A (LBP = 285 m, LOA = 300 m, B = 40 m, T = 15 m, Δ = 117.000 t, ρ = 1,025 t/m³). Ia menulis:</p>
+<figure class="formula"><pre><code>Langkah 1: ∇ = Δ = 117.000 m³
+Langkah 2: V = LOA × B × T = 300 × 40 × 15 = 180.000 m³
+Langkah 3: Cb = 117.000 / 180.000 = 0,650
+Kesimpulan: karena Cb = 0,65, kapal ini pasti tanker.
+</code></pre></figure>
+<p><strong>Ditanya:</strong>
+a. Temukan minimal tiga kesalahan pada penyelesaian di atas dan sebutkan jenis kesalahannya.
+b. Tulis penyelesaian yang benar (∇, V dengan acuan yang tepat, Cb).
+c. Perbaiki kesimpulan tentang jenis kapal.</p>
+<hr>
+<h2 class="sec">LEVEL 4 - MINI PROJECT (30 poin)</h2>
+<h3 class="subsec">Q4.1 [Praktik Mandiri: Lembar Data Kapal Feri Pesisir]</h3>
+<p><strong>Tujuan:</strong> menerapkan seluruh parameter dan koefisien modul pada satu kapal, menyajikannya sebagai lembar data, lalu menilai apakah angkanya masuk akal.
+<strong>Tingkat kesulitan:</strong> Sulit.
+<strong>Bobot:</strong> 30 poin.
+<strong>Waktu:</strong> 60 menit, dikerjakan mandiri di luar kelas.</p>
+<h4>Data kapal</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOA</td>
+<td>90</td>
+<td>m</td>
+</tr>
+<tr>
+<td>LBP</td>
+<td>84</td>
+<td>m</td>
+</tr>
+<tr>
+<td>B</td>
+<td>14</td>
+<td>m</td>
+</tr>
+<tr>
+<td>D</td>
+<td>7</td>
+<td>m</td>
+</tr>
+<tr>
+<td>T</td>
+<td>3,5</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Δ (air laut)</td>
+<td>2.350</td>
+<td>t</td>
+</tr>
+<tr>
+<td>Lightweight</td>
+<td>1.150</td>
+<td>t</td>
+</tr>
+<tr>
+<td>Cm</td>
+<td>0,95</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Cw</td>
+<td>0,78</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Volume ruang tertutup V</td>
+<td>9.800</td>
+<td>m³</td>
+</tr>
+<tr>
+<td>ρ air laut</td>
+<td>1,025</td>
+<td>t/m³</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tugas</h4>
+<p>Susun satu lembar data (spec sheet) yang memuat hasil hitung berikut. Setiap butir: tulis rumus, substitusi, hasil, satuan.</p>
+<p>a. Freeboard (m).
+b. Volume displacement ∇ (m³).
+c. Cb dengan acuan LBP.
+d. Cp.
+e. Awp (m²) dan TPC (t/cm).
+f. Cvp.
+g. KB dengan pendekatan Morrish: KB ≈ (T/3) × (2,5 − Cb/Cw).
+h. DWT (t).
+i. GT dengan rumus ITC69 (bulatkan ke bawah).
+j. Interpretasi: apakah Cb kapal ini wajar untuk feri penumpang? Apakah GT boleh dibandingkan langsung dengan DWT? Jelaskan masing-masing satu paragraf pendek.</p>
+<h4>Format keluaran</h4>
+<ol>
+<li>Tabel spec sheet berisi 9 besaran (a-i) dengan satuan.</li>
+<li>Bagian interpretasi (j), maksimal 150 kata.</li>
+<li>Satu paragraf refleksi: sebutkan satu angka yang Anda anggap paling tidak pasti dan alasannya.</li>
+</ol>
+<h4>Rubrik penilaian</h4>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Poin</th>
+<th>Cara penilaian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ketepatan perhitungan a-i (rumus, substitusi, hasil)</td>
+<td>10</td>
+<td>10 jika 9 besaran benar; 7-9 jika 1-2 salah; 4-6 jika 3-4 salah; 0-3 jika lebih dari 4 salah</td>
+</tr>
+<tr>
+<td>Ketepatan satuan dan acuan panjang</td>
+<td>8</td>
+<td>8 jika semua satuan dan acuan LBP konsisten; potong 1 per kesalahan, maksimal 8</td>
+</tr>
+<tr>
+<td>Interpretasi (j): Cb dan GT vs DWT</td>
+<td>6</td>
+<td>3 poin untuk tafsir Cb, 3 poin untuk pembedaan GT (volume) dan DWT (massa)</td>
+</tr>
+<tr>
+<td>Penyajian spec sheet (tabel rapi, mudah dibaca)</td>
+<td>3</td>
+<td>3 rapi dan lengkap; 1-2 ada bagian hilang atau tidak konsisten</td>
+</tr>
+<tr>
+<td>Refleksi dan kejujuran angka</td>
+<td>3</td>
+<td>3 menyebut ketidakpastian dengan alasan teknis; 1-2 alasan umum tanpa dasar</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Catatan pengerjaan</h4>
+<p>Angka pada mini project ini adalah data latihan, bukan spesifikasi kapal nyata. Jangan menyimpulkan bahwa kapal ini layak laut hanya dari hasil hitung. Modul ini melatih aritmetika dan pembacaan parameter, bukan analisis keselamatan.</p>
+<hr>
+<h2 class="sec">Setelah Selesai</h2>
+<ol>
+<li>Periksa jawaban dengan <code>05_ANSWER_KEY.md</code>. Baru buka setelah semua soal dikerjakan.</li>
+<li>Tandai soal yang salah karena konsep dan soal yang salah karena hitung. Dua jenis kesalahan ini butuh perbaikan berbeda.</li>
+<li>Jika nilai Level 2 di bawah 60%, ulangi Contoh A-C di <code>03_WORKED_EXAMPLES.md</code> sebelum lanjut ke modul Ship Geometry.</li>
+</ol>
+<hr>
+<!-- Catatan review (lihat 09_REVIEW_REPORT.md), belum diselesaikan: T-07 (MCT §5.8 belum diujikan di satu soal pun, termasuk mini project). -->
+
+<p><em>Disusun oleh Tara (Assessment Designer), Kantor 2. Skill yang dipakai: <code>antislop</code>, <code>antislop-copywriting</code>. Data mengacu pada <code>03_WORKED_EXAMPLES.md</code> agar self-consistent.</em></p>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Profile <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 1 — Profil Memanjang Lambung (Hull Side View)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Kapal container contoh: LOA 300 m · LBP 285 m · B 40 m · D 24 m · T 15 m · F 9 m</text><path d="M 20 200 L 50 200 C 80 200, 100 140, 120 90 L 538 90 C 578 90, 608 140, 638 155 L 608 200 Z" fill="#1673b8" fill-opacity="0.12" stroke="#0b2a4a" stroke-width="1.5"/><rect x="40" y="55" width="90" height="35" fill="none" stroke="#6b7a8d" stroke-width="1"/><text x="85" y="78" text-anchor="middle" font-size="8" fill="#6b7a8d">bangunan atas</text><line x1="20" y1="140" x2="637.6470588235294" y2="140" stroke="#f08a24" stroke-width="1.5" stroke-dasharray="8,4"/><text x="637.6470588235294" y="136" text-anchor="end" font-size="9" fill="#f08a24">garis air (waterline)</text><line x1="10" y1="200" x2="647.6470588235294" y2="200" stroke="#6b7a8d" stroke-width="1"/><text x="10" y="212" font-size="9" fill="#6b7a8d">baseline / lunas</text><line x1="20" y1="226" x2="637.6470588235294" y2="226" stroke="#0b2a4a" stroke-width="1.5"/><text x="328.8235294117647" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LOA = 300 m</text><line x1="27" y1="150" x2="27" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><line x1="630.6470588235294" y1="150" x2="630.6470588235294" y2="210" stroke="#6b7a8d" stroke-dasharray="3,3"/><text x="27" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">AP</text><text x="630.6470588235294" y="146" text-anchor="middle" font-size="8" fill="#6b7a8d">FP</text><text x="328.8235294117647" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2a4a">LBP = 285 m</text><line x1="655.6470588235294" y1="200" x2="655.6470588235294" y2="140" stroke="#0b2a4a" stroke-width="1.5"/><text x="659.6470588235294" y="173.0" font-size="9" font-weight="700" fill="#0b2a4a">T = 15 m</text><line x1="689.6470588235294" y1="200" x2="689.6470588235294" y2="90" stroke="#0b2a4a" stroke-width="1.5"/><text x="693.6470588235294" y="148.0" font-size="9" font-weight="700" fill="#0b2a4a">D = 24 m</text><line x1="729.6470588235294" y1="140" x2="729.6470588235294" y2="90" stroke="#f08a24" stroke-width="1.5"/><text x="733.6470588235294" y="118.0" font-size="9" font-weight="700" fill="#f08a24">F = 9 m</text><text x="26" y="292" font-size="9" fill="#6b7a8d">buritan (stern)</text><text x="637.6470588235294" y="292" text-anchor="end" font-size="9" fill="#6b7a8d">haluan (bow)</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+<div class="extra" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Diagram Shiptypes <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" width="100%" style="max-width:700px;background:#fbfcfe;border:1px solid #c8d1dc;border-radius:6px;font-family:ui-sans-serif,system-ui,Segoe UI,sans-serif"><text x="350.0" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Diagram 5 — Perbandingan Lima Jenis Kapal (Ship Type Comparison)</text><text x="350.0" y="38" text-anchor="middle" font-size="10" fill="#6b7a8d">Siluet skematik, bukan skala · rentang Cb dan kecepatan tipikal</text><line x1="40" y1="105" x2="360" y2="105" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 15 105 L 35 90 L 365 90 L 385 105 L 375 115 L 25 115 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="140" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="160" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="180" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="200" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="220" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><rect x="240" y="80" width="16" height="10" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="80" font-size="12" font-weight="700" fill="#0b2a4a">kapal peti kemas</text><text x="40" y="94" font-size="9" fill="#6b7a8d">(container ship)</text><text x="40" y="122" font-size="10" fill="#f08a24">Cb 0,60-0,70 · 18-24 kn</text><line x1="40" y1="175" x2="360" y2="175" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 175 L 18 160 L 382 160 L 402 175 L 392 185 L 8 185 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="150" font-size="12" font-weight="700" fill="#0b2a4a">kapal tangki minyak</text><text x="40" y="164" font-size="9" fill="#6b7a8d">(oil tanker)</text><text x="40" y="192" font-size="10" fill="#f08a24">Cb 0,80-0,85 · 12-16 kn</text><line x1="40" y1="245" x2="360" y2="245" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 0 245 L 20 230 L 380 230 L 400 245 L 390 255 L 10 255 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="220" font-size="12" font-weight="700" fill="#0b2a4a">kapal curah</text><text x="40" y="234" font-size="9" fill="#6b7a8d">(bulk carrier)</text><text x="40" y="262" font-size="10" fill="#f08a24">Cb 0,75-0,85</text><line x1="40" y1="315" x2="360" y2="315" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M -2 315 L 18 300 L 382 300 L 402 315 L 392 325 L 8 325 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><text x="40" y="290" font-size="12" font-weight="700" fill="#0b2a4a">kapal pengangkut gas</text><text x="40" y="304" font-size="9" fill="#6b7a8d">(gas carrier)</text><text x="40" y="332" font-size="10" fill="#f08a24">Cb 0,80-0,85</text><line x1="40" y1="385" x2="360" y2="385" stroke="#f08a24" stroke-width="1" stroke-dasharray="6,4"/><path d="M 10 385 L 30 370 L 370 370 L 390 385 L 380 395 L 20 395 Z" fill="#1673b8" fill-opacity="0.15" stroke="#0b2a4a" stroke-width="1.2"/><rect x="150" y="348" width="100" height="22" fill="none" stroke="#6b7a8d" stroke-width="0.7"/><text x="40" y="360" font-size="12" font-weight="700" fill="#0b2a4a">kapal penumpang</text><text x="40" y="374" font-size="9" fill="#6b7a8d">(passenger ship)</text><text x="40" y="402" font-size="10" fill="#f08a24">Cb halus · cepat</text><text x="350.0" y="410" text-anchor="middle" font-size="9" fill="#6b7a8d">Siluet skematik, bukan skala. Nilai Cb dan kecepatan adalah rentang tipikal, bukan data satu kapal.</text></svg>
+<p class="text-xs" style="color:#6b7a8d">Dari spesifikasi <code>02_VISUAL_GUIDE.md</code> — angka persis dari modul.</p>
+</div>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

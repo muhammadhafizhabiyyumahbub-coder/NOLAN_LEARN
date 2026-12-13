@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: LLM, RAG, DAN AI AGENTS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>CONTOH PENGERJAAN: LLM, RAG, DAN AI AGENTS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; CONTOH PENGERJAAN: L</span><span>AI-06</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: LLM, RAG, DAN AI AGENTS</h1>
+<p>Lima contoh berikut memakai korpus delapan chunk dari modul Naval Architecture. Angka berasal dari eksekusi nyata dengan scikit-learn 1.9.1 dan NumPy 2.5.5 pada Python 3.14.9.</p>
+<p>Korpus yang dipakai:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Path sumber</th>
+<th>Isi ringkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><code>06_SHIP_DESIGN/01_STUDENT_MODULE.md</code> §5.2</td>
+<td>Rumus Froude dan pemilihan Cb</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>06_SHIP_DESIGN/01_STUDENT_MODULE.md</code> §5.2</td>
+<td>Tabel Fn dan rentang Cb</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><code>06_SHIP_DESIGN/01_STUDENT_MODULE.md</code> §5.1</td>
+<td>nabla = Cb L B T</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><code>06_SHIP_DESIGN/01_STUDENT_MODULE.md</code> §5.3</td>
+<td>Konsekuensi Cb besar dan kecil</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><code>04_HYDROSTATICS_I/01_STUDENT_MODULE.md</code></td>
+<td>Definisi Cb dan nilai tipikal</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><code>05_SHIP_STABILITY/01_STUDENT_MODULE.md</code></td>
+<td>GM dan stabilitas</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><code>08_SHIP_RESISTANCE/01_STUDENT_MODULE.md</code></td>
+<td>Hambatan gelombang dan Fn kritis</td>
+</tr>
+<tr>
+<td>S8</td>
+<td><code>02_SHIP_GEOMETRY/01_STUDENT_MODULE.md</code></td>
+<td>LOA, B, T</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">Contoh A: Cosine Similarity</h2>
+<p><strong>Tujuan:</strong> menghitung kemiripan dua vektor dan menafsirkan hasilnya.</p>
+<p><strong>Data:</strong></p>
+<figure class="formula formula--data"><pre><code>a = [0.9, 0.1, 0.3]
+b = [0.8, 0.2, 0.25]
+c = [-0.1, 0.95, 0.05]
+</code></pre></figure>
+<p><strong>Langkah 1. Norma.</strong></p>
+<figure class="formula formula--data"><pre><code>||a|| = akar(0.81 + 0.01 + 0.09) = akar(0.91) = 0.9539
+||b|| = akar(0.64 + 0.04 + 0.0625) = akar(0.7425) = 0.8617
+||c|| = akar(0.01 + 0.9025 + 0.0025) = akar(0.915) = 0.9566
+</code></pre></figure>
+<p><strong>Langkah 2. Dot product.</strong></p>
+<figure class="formula"><pre><code>a . b = 0.9*0.8 + 0.1*0.2 + 0.3*0.25 = 0.72 + 0.02 + 0.075 = 0.815
+a . c = 0.9*(-0.1) + 0.1*0.95 + 0.3*0.05 = -0.09 + 0.095 + 0.015 = 0.020
+</code></pre></figure>
+<p><strong>Langkah 3. Cosine.</strong></p>
+<figure class="formula"><pre><code>cos(a,b) = 0.815 / (0.9539*0.8617) = 0.815 / 0.8220 = 0.9915
+cos(a,c) = 0.020 / (0.9539*0.9566) = 0.020 / 0.9125 = 0.0219
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>cos a b 0.9914907881841277 cos a c 0.021917890478257103
+norms 0.9539392014169457 0.8616843969807044 0.9565563234854495
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> <code>a</code> dan <code>b</code> hampir searah (0.9915), sehingga dianggap sangat mirip. <code>a</code> dan <code>c</code> hampir tegak lurus (0.0219), sehingga dianggap tidak mirip. Cosine mengabaikan panjang vektor: <code>[1, 0, 0]</code> dan <code>[10, 0, 0]</code> memiliki cosine 1.</p>
+<div class="callout callout--catatan"><strong>Catatan.</strong> Angka ini hanya berarti dalam ruang embedding yang dipakai. Cosine 0.9 dari model A dan model B tidak dapat dibandingkan.</div>
+<hr>
+<h2 class="sec">Contoh B: Chunking dengan Ukuran dan Overlap</h2>
+<p><strong>Tujuan:</strong> menghitung jumlah chunk dan memeriksa overlap.</p>
+<p><strong>Teks:</strong> gabungan delapan chunk korpus, panjang 1321 karakter.</p>
+<p><strong>Aturan:</strong> <code>size = 300</code>, <code>overlap = 60</code>, langkah <code>step = size - overlap = 240</code>.</p>
+<p><strong>Langkah 1. Posisi awal.</strong></p>
+<figure class="formula"><pre><code>0, 240, 480, 720, 960, 1200
+</code></pre></figure>
+<p>Posisi 1200 masih meninggalkan 121 karakter, jadi ada 6 chunk.</p>
+<p><strong>Langkah 2. Ukuran.</strong></p>
+<figure class="formula"><pre><code>[300, 300, 300, 300, 300, 121]
+</code></pre></figure>
+<p>Lima chunk penuh, satu chunk sisa. Ukuran chunk terakhir lebih pendek, dan itu normal.</p>
+<p><strong>Langkah 3. Periksa overlap.</strong></p>
+<p>60 karakter terakhir chunk 0 harus sama dengan 60 karakter pertama chunk 1:</p>
+<figure class="formula"><pre><code>parts[0][-60:] == parts[1][:60]   # True
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>len 1321 nchunks 6 sizes [300, 300, 300, 300, 300, 121]
+overlap check True
+</code></pre></figure>
+<p><strong>Variasi:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Overlap</th>
+<th>Jumlah chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>50</td>
+<td>9</td>
+</tr>
+<tr>
+<td>300</td>
+<td>60</td>
+<td>6</td>
+</tr>
+<tr>
+<td>400</td>
+<td>80</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpretasi.</strong> Chunk lebih kecil memberi lokasi yang lebih presisi tetapi memotong lebih banyak konteks dan menambah jumlah vektor. Overlap besar menambah redundansi: chunk yang bertetangga memuat teks yang sama, dan retrieval bisa mengembalikan dua hasil yang hampir identik.</p>
+<p><strong>Batas.</strong> Pemotongan per karakter dapat memutus kata dan kalimat. Untuk produksi, potong pada batas kalimat atau paragraf, lalu susun chunk sampai batas ukuran.</p>
+<hr>
+<h2 class="sec">Contoh C: Retrieval TF-IDF</h2>
+<p><strong>Tujuan:</strong> mengambil top-3 chunk untuk beberapa query dan membaca kelemahannya.</p>
+<p><strong>Kode inti:</strong></p>
+<figure class="formula formula--data"><pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
+M = vec.fit_transform(texts)
+skor = cosine_similarity(vec.transform([query]), M).ravel()
+</code></pre></figure>
+<p><strong>Hasil nyata, query 1: "Berapa Cb tipikal tanker dengan Fn di bawah 0.20?"</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Peringkat</th>
+<th>Chunk</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S2</td>
+<td>0.4568</td>
+</tr>
+<tr>
+<td>2</td>
+<td>S7</td>
+<td>0.0774</td>
+</tr>
+<tr>
+<td>3</td>
+<td>S5</td>
+<td>0.0650</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil nyata, query 2: "Apa rumus volume displacement dari Cb?"</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Peringkat</th>
+<th>Chunk</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S5</td>
+<td>0.2577</td>
+</tr>
+<tr>
+<td>2</td>
+<td>S3</td>
+<td>0.2426</td>
+</tr>
+<tr>
+<td>3</td>
+<td>S1</td>
+<td>0.1096</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil nyata, query 3: "Apa itu GM?"</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Peringkat</th>
+<th>Chunk</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S6</td>
+<td>0.3013</td>
+</tr>
+<tr>
+<td>2</td>
+<td>lainnya</td>
+<td>0.0000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil nyata, query di luar topik: "Bagaimana cara membuat kue?"</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Peringkat</th>
+<th>Chunk</th>
+<th>Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S6</td>
+<td>0.1436</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Membaca hasil.</strong></p>
+<ol>
+<li>Query 1 menemukan S2 dengan skor 0.4568, jauh di atas peringkat kedua. Retrieval berhasil.</li>
+<li>Query 2 menemukan S5 dan S3, keduanya relevan. Jawaban yang baik memakai keduanya: S5 untuk definisi, S3 untuk rumus.</li>
+<li>Query 3 hanya menemukan satu chunk relevan. Chunk lain mendapat 0.0 karena tidak memuat kata "GM".</li>
+<li>Query kue mendapat 0.1436 karena kata "membuat" muncul di S6. Ini <strong>false positive</strong> yang khas pada pencocokan leksikal.</li>
+<li>Query "Cb tanker Froude" hanya memberi 0.1339 untuk S1. Skor absolut lebih rendah dari query kue, padahal query itu relevan. Skor tidak dapat dipakai sebagai ambang universal tanpa kalibrasi.</li>
+</ol>
+<p><strong>Kesimpulan.</strong> TF-IDF cukup untuk demonstrasi dan istilah teknis unik. Untuk parafrase, sinonim, dan bahasa alami bebas, embedding densitas atau hybrid search diperlukan.</p>
+<hr>
+<h2 class="sec">Contoh D: Jawaban RAG dengan Sitasi</h2>
+<p><strong>Tujuan:</strong> menyusun jawaban hanya dari konteks, dengan sitasi dan penolakan.</p>
+<p><strong>Pertanyaan:</strong> "Kapal tanker dengan kecepatan 7 m/s dan panjang 250 m memakai Cb berapa?"</p>
+<p><strong>Langkah 1. Retrieval.</strong> Query "Cb tanker Froude" memberi S1 dan S2 sebagai dua teratas.</p>
+<p><strong>Langkah 2. Hitung Fn.</strong></p>
+<figure class="formula formula--data"><pre><code>Fn = V / akar(g*L)
+   = 7 / akar(9.81*250)
+   = 7 / 49.52
+   = 0.1413
+</code></pre></figure>
+<p><strong>Langkah 3. Prompt yang disusun.</strong></p>
+<figure class="formula formula--data"><pre><code>Anda asisten teknik perkapalan. Jawab HANYA dari KONTEKS.
+Setiap klaim diberi sitasi [S#]. Jika konteks tidak memuat jawaban,
+tulis &quot;Tidak ditemukan di sumber.&quot;
+
+KONTEKS:
+[S1] Langkah pertama adalah menghitung angka Froude ... Setelah Fn
+diketahui, Cb dipilih dari rentang jenis kapal.
+[S2] Tanker dan bulk carrier besar dengan Fn di bawah 0.20 memakai
+Cb 0.80 sampai 0.87. ...
+
+PERTANYAAN: Kapal tanker 7 m/s, L 250 m, Cb berapa?
+</code></pre></figure>
+<p><strong>Langkah 4. Jawaban.</strong></p>
+<blockquote class="quote"><p>Fn = 0.1413, di bawah 0.20. Tabel pada [S2] menyebut tanker dan bulk carrier besar dengan Fn di bawah 0.20 memakai Cb 0.80 sampai 0.87. Rentang ini adalah orientasi awal, bukan hasil desain final. Angka Fn dihitung dari V = 7 m/s dan L = 250 m; rumusnya ada di [S1].</p></blockquote>
+<p><strong>Langkah 5. Verifikasi.</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Klaim</th>
+<th>Sumber</th>
+<th>Ada di chunk?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fn = 0.1413</td>
+<td>hitungan</td>
+<td>Ya, 7/akar(9.81*250)</td>
+</tr>
+<tr>
+<td>Fn &lt; 0.20 memakai Cb 0.80-0.87</td>
+<td>S2</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Rumus Fn = V/akar(gL)</td>
+<td>S1</td>
+<td>Ya</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kasus penolakan.</strong> Pertanyaan "Berapa harga cat lambung?" tidak memiliki konteks. Jawaban yang benar:</p>
+<blockquote class="quote"><p>Tidak ditemukan di sumber.</p></blockquote>
+<p>Menolak lebih baik daripada mengarang harga. Sistem yang selalu menjawab terdengar membantu, tetapi tidak dapat dipakai untuk keputusan.</p>
+<hr>
+<h2 class="sec">Contoh E: Agent ReAct dengan Dua Alat</h2>
+<p><strong>Tujuan:</strong> menjalankan loop Thought, Action, Observation dan memeriksa pengaman alat.</p>
+<p><strong>Alat:</strong></p>
+<figure class="formula formula--data"><pre><code>def hitung_froude(kecepatan, panjang):
+    if kecepatan &lt; 0 or panjang &lt;= 0:
+        raise ValueError(&quot;kecepatan &gt;= 0 dan panjang &gt; 0&quot;)
+    return kecepatan / (9.81 * panjang) ** 0.5
+
+
+def cari_dokumen(query, top_k=3):
+    skor = cosine_similarity(vec.transform([query]), M).ravel()
+    urut = np.argsort(-skor)[:top_k]
+    return [{&quot;id&quot;: ids[i], &quot;skor&quot;: float(skor[i])} for i in urut]
+</code></pre></figure>
+<p><strong>Pertanyaan:</strong> "Tanker 7 m/s, L 250 m, Cb berapa?"</p>
+<p><strong>Trace:</strong></p>
+<figure class="formula formula--data"><pre><code>Thought 1: Butuh Fn dulu. Panggil hitung_froude.
+Action 1: hitung_froude(kecepatan=7, panjang=250)
+Observation 1: 0.14134925765692263
+
+Thought 2: Fn &lt; 0.20, cari rentang Cb tanker.
+Action 2: cari_dokumen(&quot;Cb tanker Froude&quot;, top_k=3)
+Observation 2: [{&quot;id&quot;: &quot;S1&quot;, &quot;skor&quot;: 0.1339},
+                {&quot;id&quot;: &quot;S2&quot;, &quot;skor&quot;: 0.1269},
+                {&quot;id&quot;: &quot;S3&quot;, &quot;skor&quot;: 0.0495}]
+
+Thought 3: S2 memuat tabel rentang. Cukup.
+Final: Fn 0.1413 &lt; 0.20; menurut [S2], Cb 0.80-0.87.
+</code></pre></figure>
+<p><strong>Pengaman yang diuji.</strong></p>
+<figure class="formula formula--data"><pre><code>hitung_froude(7, 0)      # ValueError: panjang &gt; 0
+hitung_froude(-1, 250)   # ValueError: kecepatan &gt;= 0
+cari_dokumen(&quot;resep kue&quot;)  # skor tertinggi 0.1436, di bawah ambang 0.20
+</code></pre></figure>
+<p><strong>Interpretasi.</strong></p>
+<ol>
+<li>Agent memecah pertanyaan menjadi dua langkah: hitung, lalu cari.</li>
+<li>Setiap langkah punya bukti. Angka Fn berasal dari alat, bukan dari model.</li>
+<li>Alat menolak argumen tidak valid sebelum model memakainya. Validasi ada di kode, bukan di prompt.</li>
+<li>Query di bawah ambang harus memicu "tidak ditemukan", bukan jawaban paksa.</li>
+</ol>
+<p><strong>Batas.</strong> Trace di atas adalah contoh yang dijalankan manual. Agent produksi dapat memilih alat yang salah atau mengulang langkah. Karena itu batas langkah, validasi, dan log wajib.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka yang Wajib Bisa Dihitung Ulang</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cos(a,b)</td>
+<td>0.9915</td>
+<td>A</td>
+</tr>
+<tr>
+<td>cos(a,c)</td>
+<td>0.0219</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Panjang korpus</td>
+<td>1321 karakter</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Chunk 300/60</td>
+<td>6 chunk</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Skor top query tanker</td>
+<td>S2 = 0.4568</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Skor query kue</td>
+<td>S6 = 0.1436</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Fn pada 7 m/s dan 250 m</td>
+<td>0.1413</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Rentang Cb tanker</td>
+<td>0.80-0.87 [S2]</td>
+<td>D</td>
+</tr>
+</tbody>
+</table></div>
+<div class="extra flashcards" id="flashcards">
+<h2 class="sec">Flashcard Istilah (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; ketuk kartu untuk membalik. 41 istilah dari glosarium.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S1</div><div class="flashcard-face flashcard-back">`06_SHIP_DESIGN/01_STUDENT_MODULE.md` §5.2<br><small>Rumus Froude dan pemilihan Cb</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S2</div><div class="flashcard-face flashcard-back">`06_SHIP_DESIGN/01_STUDENT_MODULE.md` §5.2<br><small>Tabel Fn dan rentang Cb</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S3</div><div class="flashcard-face flashcard-back">`06_SHIP_DESIGN/01_STUDENT_MODULE.md` §5.1<br><small>nabla = Cb L B T</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S4</div><div class="flashcard-face flashcard-back">`06_SHIP_DESIGN/01_STUDENT_MODULE.md` §5.3<br><small>Konsekuensi Cb besar dan kecil</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S5</div><div class="flashcard-face flashcard-back">`04_HYDROSTATICS_I/01_STUDENT_MODULE.md`<br><small>Definisi Cb dan nilai tipikal</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S6</div><div class="flashcard-face flashcard-back">`05_SHIP_STABILITY/01_STUDENT_MODULE.md`<br><small>GM dan stabilitas</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S7</div><div class="flashcard-face flashcard-back">`08_SHIP_RESISTANCE/01_STUDENT_MODULE.md`<br><small>Hambatan gelombang dan Fn kritis</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">S8</div><div class="flashcard-face flashcard-back">`02_SHIP_GEOMETRY/01_STUDENT_MODULE.md`<br><small>LOA, B, T</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front"></div><div class="flashcard-face flashcard-back">a<br><small></small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front"></div><div class="flashcard-face flashcard-back">b<br><small></small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front"></div><div class="flashcard-face flashcard-back">c<br><small></small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Size</div><div class="flashcard-face flashcard-back">Overlap<br><small>Jumlah chunk</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">200</div><div class="flashcard-face flashcard-back">50<br><small>9</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">300</div><div class="flashcard-face flashcard-back">60<br><small>6</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">400</div><div class="flashcard-face flashcard-back">80<br><small>5</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Peringkat</div><div class="flashcard-face flashcard-back">Chunk<br><small>Skor</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">1</div><div class="flashcard-face flashcard-back">S2<br><small>0.4568</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">2</div><div class="flashcard-face flashcard-back">S7<br><small>0.0774</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">3</div><div class="flashcard-face flashcard-back">S5<br><small>0.0650</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Peringkat</div><div class="flashcard-face flashcard-back">Chunk<br><small>Skor</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">1</div><div class="flashcard-face flashcard-back">S5<br><small>0.2577</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">2</div><div class="flashcard-face flashcard-back">S3<br><small>0.2426</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">3</div><div class="flashcard-face flashcard-back">S1<br><small>0.1096</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Peringkat</div><div class="flashcard-face flashcard-back">Chunk<br><small>Skor</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">1</div><div class="flashcard-face flashcard-back">S6<br><small>0.3013</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">2</div><div class="flashcard-face flashcard-back">lainnya<br><small>0.0000</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Peringkat</div><div class="flashcard-face flashcard-back">Chunk<br><small>Skor</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">1</div><div class="flashcard-face flashcard-back">S6<br><small>0.1436</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Klaim</div><div class="flashcard-face flashcard-back">Sumber<br><small>Ada di chunk?</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Fn = 0.1413</div><div class="flashcard-face flashcard-back">hitungan<br><small>Ya, 7/akar(9.81*250)</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Fn < 0.20 memakai Cb 0.80-0.87</div><div class="flashcard-face flashcard-back">S2<br><small>Ya</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Rumus Fn = V/akar(gL)</div><div class="flashcard-face flashcard-back">S1<br><small>Ya</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Besaran</div><div class="flashcard-face flashcard-back">Nilai<br><small>Lokasi</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">cos(a,b)</div><div class="flashcard-face flashcard-back">0.9915<br><small>A</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">cos(a,c)</div><div class="flashcard-face flashcard-back">0.0219<br><small>A</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Panjang korpus</div><div class="flashcard-face flashcard-back">1321 karakter<br><small>B</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Chunk 300/60</div><div class="flashcard-face flashcard-back">6 chunk<br><small>B</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Skor top query tanker</div><div class="flashcard-face flashcard-back">S2 = 0.4568<br><small>C</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Skor query kue</div><div class="flashcard-face flashcard-back">S6 = 0.1436<br><small>C</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Fn pada 7 m/s dan 250 m</div><div class="flashcard-face flashcard-back">0.1413<br><small>D</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Rentang Cb tanker</div><div class="flashcard-face flashcard-back">0.80-0.87 [S2]<br><small>D</small></div></div></div>
+</div></div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - FEA INTRO</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>CONTOH PENGERJAAN - FEA INTRO</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; CONTOH PENGERJAAN - </span><span>NAV-19</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - FEA INTRO</h1>
+<p>Contoh berikut dikerjakan langkah demi langkah. Format perhitungan: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>, diakhiri pemeriksaan (cek).</p>
+<p>Kerjakan setelah membaca §3 sampai §8 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: teori tegangan dan kriteria luluh von Mises, mekanika bahan dasar, praktik FEA (FreeCAD, Code_Aster). Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Data kapal contoh batch 1 (NAV-02): L 120 m, B 20 m, T 8 m, Cb 0,752, ρ 1,025 t/m³, g 9,81 m/s². Angka FEA di sini adalah <strong>nilai model sintetis</strong> untuk latihan membaca hasil, bukan keluaran perangkat lunak yang dijalankan. Nilai yang diasumsikan diberi label.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Tegangan von Mises dari Komponen Tegangan</h2>
+<p><strong>Melatih:</strong> §6.2 (komponen tegangan), §6.3 (tegangan utama), §6.4 (von Mises), §6.5 (perbandingan izin).</p>
+<h3 class="subsec">Soal</h3>
+<p>Di satu node dekat sambungan pelat, FEA memberi komponen tegangan bidang <code>σx = 110 MPa</code>, <code>σy = 35 MPa</code>, <code>τxy = 28 MPa</code>. Hitung tegangan utama, tegangan von Mises, dan bandingkan dengan tegangan izin <code>σ_allow = 175 MPa</code>. Bandingkan juga dengan tegangan nominal membran <code>σ_nom = 71,8 MPa</code> (Ship Structures I, Contoh B).</p>
+<p><strong>Ditanya:</strong> <code>σ_1</code>, <code>σ_2</code>, <code>σ_vm</code>, utilisasi, dan rasio lokal terhadap nominal.</p>
+<h3 class="subsec">Langkah 1: Tegangan utama</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>σ_1,2 = (σx + σy)/2 ± √( ((σx − σy)/2)² + τxy² )</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>(σx + σy)/2 = (110 + 35)/2 = 72,5 MPa
+(σx − σy)/2 = (110 − 35)/2 = 37,5 MPa
+√(37,5² + 28²) = √(1.406,25 + 784) = √2.190,25 = 46,80 MPa
+σ_1 = 72,5 + 46,80 = 119,30 MPa
+σ_2 = 72,5 − 46,80 = 25,70 MPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>σ_1 = 119,3 MPa</code>; <code>σ_2 = 25,7 MPa</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> <code>σ_1 + σ_2 = 119,30 + 25,70 = 145,0 MPa</code>, dan <code>σx + σy = 110 + 35 = 145,0 MPa</code>. Invarian jumlah tegangan normal terjaga. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 2: Tegangan von Mises (dua cara)</h3>
+<p class="lead-in"><strong>Rumus (dari komponen):</strong> <code>σ_vm = √(σx² − σx·σy + σy² + 3·τxy²)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>σx² = 110² = 12.100
+σx·σy = 110 × 35 = 3.850
+σy² = 35² = 1.225
+3·τxy² = 3 × 28² = 3 × 784 = 2.352
+σ_vm = √(12.100 − 3.850 + 1.225 + 2.352) = √11.827 = 108,75 MPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>σ_vm = 108,8 MPa</code></p>
+<p class="lead-in"><strong>Rumus (dari tegangan utama, pemeriksaan silang):</strong> <code>σ_vm = √(σ_1² − σ_1·σ_2 + σ_2²)</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>σ_1² = 119,30² = 14.232,5
+σ_1·σ_2 = 119,30 × 25,70 = 3.066,0
+σ_2² = 25,70² = 660,5
+σ_vm = √(14.232,5 − 3.066,0 + 660,5) = √11.827 = 108,75 MPa
+</code></pre></figure>
+<p><strong>Hasil:</strong> kedua cara memberi <code>σ_vm = 108,8 MPa</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> dua jalur rumus memberi angka identik (108,75 MPa). Benar. Ini bukti bahwa perhitungan konsisten.</p></blockquote>
+<h3 class="subsec">Langkah 3: Perbandingan dengan tegangan izin</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>utilisasi = σ_vm / σ_allow</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>utilisasi = 108,8 / 175 = 0,622
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>utilisasi = 0,62 &lt; 1</code> → <strong>LULUS</strong> terhadap tegangan izin 175 MPa</p>
+<blockquote class="quote"><p><strong>Cek:</strong> <code>σ_vm = 108,8 MPa &lt; σ_allow = 175 MPa</code>. Margin = <code>175 − 108,8 = 66,2 MPa</code>. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Rasio lokal terhadap tegangan nominal</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>SIF = σ_vm / σ_nom</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>SIF = 108,8 / 71,8 = 1,515
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>SIF ≈ 1,52</code> (tegangan lokal 52% lebih tinggi dari nominal)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> tegangan lokal lebih tinggi dari nominal karena konsentrasi di sambungan. Rasio 1,52 adalah nilai tipikal untuk sambungan tanpa fillet lebar. Bandingkan dengan tegangan izin: bila izin didasarkan pada tegangan <strong>nominal</strong> membran (mis. 175 MPa), maka <code>σ_nom = 71,8 MPa</code> lolos dengan margin besar; tetapi bila izin didasarkan pada <strong>hot spot</strong> (mis. region kelelahan), yang dibandingkan adalah <code>σ_vm = 108,8 MPa</code>.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Node ini punya <code>σ_vm = 108,8 MPa</code>, lolos terhadap izin luluh 175 MPa (utilisasi 0,62).</li>
+<li>Rasio lokal terhadap nominal 1,52 menunjukkan konsentrasi tegangan di sambungan. Angka ini penting untuk <strong>kelelahan</strong>: siklus tarik-tekan di titik ini (lihat Ship Structures I) dipakai menghitung umur.</li>
+<li>Bila titik ini adalah sudut tajam, <code>σ_vm = 108,8 MPa</code> hanya sahih setelah konvergensi mesh diperiksa (Contoh C) dan geometri sudut dimodelkan benar.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Verifikasi Syarat Batas lewat Reaksi</h2>
+<p><strong>Melatih:</strong> §5.1 (constraint), §5.2 (beban), §5.3 (reaksi dan kesetimbangan).</p>
+<h3 class="subsec">Soal</h3>
+<p>Sebuah potongan pelat dasar berukuran 2,5 m × 2,0 m dimodelkan dengan elemen cangkang. Dua sisi berlawanan ditahan (fixed), dua sisi lain bebas. Tekanan merata <code>p = 50 kPa</code> bekerja normal. Perangkat melaporkan empat kelompok reaksi: <code>R1 = 62,5 kN</code>, <code>R2 = 62,4 kN</code>, <code>R3 = 62,5 kN</code>, <code>R4 = 62,4 kN</code>. Periksa apakah syarat batas dan beban konsisten (kesetimbangan gaya).</p>
+<p><strong>Ditanya:</strong> beban total <code>P</code>, jumlah reaksi <code>ΣR</code>, dan residu relatif.</p>
+<h3 class="subsec">Langkah 1: Beban total</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>P = p · A</code>, dengan <code>A</code> = luas panel.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>A = 2,5 × 2,0 = 5,0 m²
+P = 50 kPa × 5,0 m² = 250 kN
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P = 250 kN</code></p>
+<blockquote class="quote"><p><strong>Cek:</strong> satuan: kPa × m² = kN. Benar. Tekanan 50 kPa setara kolom air laut sekitar 5 m, wajar untuk panel dasar pada kondisi tertentu.</p></blockquote>
+<h3 class="subsec">Langkah 2: Jumlah reaksi</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>ΣR = R1 + R2 + R3 + R4</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>ΣR = 62,5 + 62,4 + 62,5 + 62,4 = 249,8 kN
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>ΣR = 249,8 kN</code></p>
+<h3 class="subsec">Langkah 3: Residu relatif</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>residu = |P − ΣR| / P × 100%</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>residu = |250 − 249,8| / 250 × 100% = 0,2 / 250 × 100% = 0,08%
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>residu = 0,08%</code></p>
+<h3 class="subsec">Langkah 4: Kesimpulan</h3>
+<blockquote class="quote"><p><strong>Cek:</strong> residu 0,08% jauh di bawah ambang 1%. Ini galat pembulatan dan galat numerik solver, bukan kesalahan model. Syarat batas dan beban <strong>konsisten</strong>: <code>P ≈ ΣR</code>.</p>
+<p><strong>Cek momen:</strong> panel simetris dan beban merata, sehingga resultan beban berada di titik berat dan reaksi terbagi simetris (dua pasang sama besar). Resultan momen terhadap titik berat nol. Konsisten.</p></blockquote>
+<h3 class="subsec">Mengapa pemeriksaan ini penting</h3>
+<p>Bila residu besar (mis. <code>ΣR = 200 kN</code> terhadap <code>P = 250 kN</code>, residu 20%), penyebabnya bisa:</p>
+<ul>
+<li><strong>Constraint kurang:</strong> sebagian beban tidak punya tumpuan; model cenderung melayang (rigid body motion) dan solver memberi peringatan.</li>
+<li><strong>Beban ganda:</strong> beban yang sama dikenakan dua kali (mis. tekanan pada dua permukaan).</li>
+<li><strong>Satuan salah:</strong> gaya dalam N dicampur dengan panjang dalam mm, sehingga beban terhitung 1.000 kali.</li>
+</ul>
+<p>Jumlah reaksi adalah <strong>pemeriksaan termurah dan tercepat</strong> sebelum melihat peta tegangan. Biasakan menjalankannya lebih dulu.</p>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Model ini lolos kesetimbangan: <code>ΣR = 249,8 kN ≈ P = 250 kN</code> (residu 0,08%).</li>
+<li>Reaksi simetris mengonfirmasi constraint dan beban simetris, sesuai geometri.</li>
+<li>Tegangan hasil model baru boleh dipercaya setelah pemeriksaan reaksi ini lulus.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Konvergensi Mesh di Titik Hot Spot</h2>
+<p><strong>Melatih:</strong> §4.4 (konvergensi mesh), §8 (membaca hasil kritis), §9 (studi kasus midship).</p>
+<h3 class="subsec">Soal</h3>
+<p>Pada titik hot spot di sudut yang sudah diberi fillet, tegangan von Mises dihitung dengan beberapa ukuran elemen. Data hasil model:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Ukuran elemen (mm)</th>
+<th>Jumlah elemen</th>
+<th><code>σ_vm</code> puncak (MPa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>1.200</td>
+<td>92,1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4.800</td>
+<td>101,5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.200</td>
+<td>106,8</td>
+</tr>
+<tr>
+<td>2,5</td>
+<td>76.800</td>
+<td>108,4</td>
+</tr>
+<tr>
+<td>1,25</td>
+<td>307.200</td>
+<td>108,7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tentukan ukuran elemen yang cukup (konvergen) dengan ambang perubahan relatif 2%.</p>
+<p><strong>Ditanya:</strong> perubahan relatif antar tingkat dan ukuran elemen yang dipakai.</p>
+<h3 class="subsec">Langkah 1: Perubahan relatif</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>δ = |σ_i − σ_(i−1)| / σ_i × 100%</code></p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula formula--data"><pre><code>20 → 10   : |101,5 − 92,1| / 101,5   = 9,4 / 101,5   = 9,26%
+10 → 5    : |106,8 − 101,5| / 106,8  = 5,3 / 106,8   = 4,96%
+5 → 2,5   : |108,4 − 106,8| / 108,4  = 1,6 / 108,4   = 1,48%
+2,5 → 1,25: |108,7 − 108,4| / 108,7  = 0,3 / 108,7   = 0,28%
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>δ</code> = 9,26% → 4,96% → 1,48% → 0,28%</p>
+<h3 class="subsec">Langkah 2: Tentukan titik konvergensi</h3>
+<p>Ambang 2% pertama kali terpenuhi pada langkah <code>5 → 2,5 mm</code> (δ = 1,48% &lt; 2%). Setelah itu perubahan tinggal 0,28%, menandakan hasil sudah stabil.</p>
+<p><strong>Hasil:</strong> ukuran elemen <strong>2,5 mm</strong> memberi <code>σ_vm = 108,4 MPa</code> yang praktis konvergen (selisih ke tingkat berikutnya 0,3 MPa). Nilai asimtotik sekitar <code>108,8 MPa</code>, cocok dengan Contoh A.</p>
+<h3 class="subsec">Langkah 3: Interpretasi puncak</h3>
+<blockquote class="quote"><p><strong>Cek:</strong> kurva <code>σ</code> terhadap kerapatan mesh menurunkan laju kenaikan (9,26% → 4,96% → 1,48% → 0,28%). Ini pola <strong>konvergensi sehat</strong>: nilai menuju batas tetap.</p>
+<p><strong>Pembeda penting:</strong> bila sudut tajam (tanpa fillet), tegangan puncak akan <strong>terus naik</strong> tanpa melandai setiap kali mesh diperhalus (mis. 92 → 110 → 140 → 190 MPa tanpa henti). Itu <strong>singularitas</strong>, bukan tegangan nyata. Pada kasus ini, sudut sudah diberi fillet, sehingga puncak melandai dan bermakna.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Mesh 2,5 mm cukup: perubahan relatif di bawah 2%, dan nilai mendekati asimtotik 108,8 MPa.</li>
+<li>Memperhalus ke 1,25 mm hanya mengubah hasil 0,28% tetapi menambah elemen empat kali lipat; tidak sepadan untuk tujuan desain.</li>
+<li>Nilai konvergen (108,8 MPa) dipakai di Contoh A untuk perbandingan tegangan izin. Rantai Contoh A, B, dan C konsisten.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Topik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Von Mises</td>
+<td>Komponen tegangan → tegangan utama → von Mises</td>
+<td><code>σ_1 = 119,3 MPa</code>; <code>σ_2 = 25,7 MPa</code>; <code>σ_vm = 108,8 MPa</code>; utilisasi 0,62 LULUS; SIF lokal 1,52</td>
+</tr>
+<tr>
+<td>B. Reaksi</td>
+<td>Verifikasi syarat batas</td>
+<td><code>P = 250 kN</code>; <code>ΣR = 249,8 kN</code>; residu 0,08% (konsisten)</td>
+</tr>
+<tr>
+<td>C. Konvergensi mesh</td>
+<td>Hot spot vs ukuran elemen</td>
+<td>Konvergen di 2,5 mm (δ 1,48% &lt; 2%); <code>σ_vm → 108,8 MPa</code>; sudut tajam tanpa fillet = singularitas</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua angka adalah nilai model sintetis untuk latihan. Tegangan nominal 71,8 MPa dan momen gelombang diambil dari Ship Structures I. Geometri sambungan, data konvergensi, dan distribusi reaksi adalah asumsi untuk latihan; keluaran perangkat lunak nyata bergantung pada model dan solver. Nilai mengikat dari kode dan praktik yang berlaku.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

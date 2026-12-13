@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIP PERFORMANCE ANALYSIS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 09</p>
+<h1>SHIP PERFORMANCE ANALYSIS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 09 &middot; SHIP PERFORMANCE ANA</span><span>IP-10</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>SHIP PERFORMANCE ANALYSIS</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Satu kapal tidak dinilai dari satu angka. Kapal dengan daya rendah belum tentu baik bila stabilitasnya tipis; kapal dengan <code>GM</code> besar belum tentu baik bila daya dan roll-nya buruk. Analisis performa adalah seni <strong>membaca beberapa kurva bersama</strong> dan menyebut bobot keputusan.</p>
+<p>Modul ini memakai satu kapal acuan untuk tiga analisis:</p>
+<ol>
+<li><code>Cb</code> vs daya dan stabilitas.</li>
+<li><code>L/B</code> vs tahanan pada displacement tetap.</li>
+<li><code>KG</code> vs kurva <code>GZ</code> dan kriteria IMO.</li>
+</ol>
+<p>Hasilnya bukan "kapal terbaik", melainkan <strong>rentang yang masuk akal</strong> dan <strong>alasan memilih satu titik di dalamnya</strong>.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensitivitas</td>
+<td>Sensitivity</td>
+<td>Perubahan keluaran terhadap perubahan satu masukan.</td>
+</tr>
+<tr>
+<td>Elastisitas</td>
+<td>Elasticity</td>
+<td>Persentase perubahan keluaran per 1 persen perubahan masukan.</td>
+</tr>
+<tr>
+<td>Trade-off</td>
+<td>Trade-off</td>
+<td>Keuntungan satu aspek dibayar dengan kerugian aspek lain.</td>
+</tr>
+<tr>
+<td>Kurva GZ</td>
+<td>GZ curve</td>
+<td>Lengan penegak terhadap sudut kemiringan.</td>
+</tr>
+<tr>
+<td>Luas kurva</td>
+<td>Area under curve</td>
+<td>Energi penegak, <code>∫GZ dθ</code>.</td>
+</tr>
+<tr>
+<td>Sudut hilang stabilitas</td>
+<td>Angle of vanishing stability</td>
+<td>Sudut saat <code>GZ</code> menjadi nol.</td>
+</tr>
+<tr>
+<td>Regresi linier</td>
+<td>Linear regression</td>
+<td>Garis lurus yang meminimalkan jumlah kuadrat galat.</td>
+</tr>
+<tr>
+<td>Koefisien determinasi</td>
+<td>Coefficient of determination</td>
+<td><code>R²</code>; porsi variasi keluaran yang dijelaskan model.</td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>Residual</td>
+<td>Selisih nilai aktual dan nilai model.</td>
+</tr>
+<tr>
+<td>Ekstrapolasi</td>
+<td>Extrapolation</td>
+<td>Memakai model di luar rentang data.</td>
+</tr>
+<tr>
+<td>Matriks keputusan</td>
+<td>Decision matrix</td>
+<td>Tabel kriteria, bobot, dan skor.</td>
+</tr>
+<tr>
+<td>Bobot</td>
+<td>Weight</td>
+<td>Pentingnya kriteria relatif terhadap kriteria lain.</td>
+</tr>
+<tr>
+<td>Normalisasi</td>
+<td>Normalization</td>
+<td>Mengubah skor ke skala yang dapat dibandingkan.</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Baseline</td>
+<td>Konfigurasi acuan untuk perbandingan.</td>
+</tr>
+<tr>
+<td>Displacement tetap</td>
+<td>Fixed displacement</td>
+<td>Volume dan massa dijaga saat dimensi divariasikan.</td>
+</tr>
+<tr>
+<td>Daya poros</td>
+<td>Shaft power</td>
+<td>Daya pada poros baling-baling.</td>
+</tr>
+<tr>
+<td>Daya efektif</td>
+<td>Effective power</td>
+<td>Daya untuk menarik kapal, <code>PE = RT·V</code>.</td>
+</tr>
+<tr>
+<td>Hambatan gelombang</td>
+<td>Wave resistance</td>
+<td>Komponen tahanan akibat gelombang.</td>
+</tr>
+<tr>
+<td>Luas basah</td>
+<td>Wetted surface</td>
+<td>Luas kulit di bawah air.</td>
+</tr>
+<tr>
+<td><code>L/B</code></td>
+<td>Length-to-beam ratio</td>
+<td>Rasio panjang terhadap lebar.</td>
+</tr>
+<tr>
+<td><code>Cb</code></td>
+<td>Block coefficient</td>
+<td>Ukuran kepenuhan lambung.</td>
+</tr>
+<tr>
+<td><code>KG</code></td>
+<td>Height of centre of gravity</td>
+<td>Tinggi titik berat dari garis dasar.</td>
+</tr>
+<tr>
+<td><code>GM</code></td>
+<td>Metacentric height</td>
+<td>Ukuran stabilitas awal.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Kerangka Analisis</h2>
+<p>Setiap analisis di modul ini mengikuti lima langkah:</p>
+<ol>
+<li><strong>Tetapkan baseline.</strong> Kapal acuan <code>L=180</code>, <code>B=28</code>, <code>T=14</code>, <code>Cb=0,70</code>, <code>V=14 kn</code>.</li>
+<li><strong>Variasikan satu parameter.</strong> Parameter lain dijaga tetap, atau diikat oleh kendala (misalnya displacement tetap).</li>
+<li><strong>Hitung keluaran.</strong> Daya, <code>GM</code>, <code>MCT</code>, tahanan, luas <code>GZ</code>.</li>
+<li><strong>Ukur sensitivitas.</strong> Kemiringan lokal, elastisitas, atau <code>R²</code>.</li>
+<li><strong>Sebut batas.</strong> Model mana yang berlaku, dan apa yang tidak dapat disimpulkan.</li>
+</ol>
+<p>Tanpa langkah 5, analisis berubah menjadi klaim.</p>
+<h2 class="sec">4. <code>Cb</code> vs Daya dan Stabilitas</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Dimensi tetap</h3>
+<p><code>L</code>, <code>B</code>, <code>T</code> tetap; <code>Cb</code> divariasikan. Maka displacement ikut berubah:</p>
+<figure class="formula"><pre><code>Δ = ρ·Cb·L·B·T
+</code></pre></figure>
+<p>Daya Admiralty:</p>
+<figure class="formula"><pre><code>P_shp = Δ^(2/3)·V³/Ca
+</code></pre></figure>
+<p>Karena <code>Δ ∝ Cb</code>, maka:</p>
+<figure class="formula"><pre><code>P ∝ Cb^(2/3)
+</code></pre></figure>
+<p>Elastisitas daya terhadap <code>Cb</code>:</p>
+<figure class="formula"><pre><code>d ln P / d ln Cb = 2/3
+</code></pre></figure>
+<p>Artinya kenaikan <code>Cb</code> 1 persen menaikkan daya sekitar 0,67 persen. Untuk <code>Cb</code> 0,70, kenaikan 0,01 (1,43 persen) menaikkan daya sekitar 0,95 persen, atau sekitar 79 shp pada baseline.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Tabel</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>Cb</code></th>
+<th><code>Δ</code> (t)</th>
+<th><code>Psh</code> Admiralty (shp)</th>
+<th><code>P_kW</code></th>
+<th><code>Psh</code> tahanan (kW)</th>
+<th><code>GM</code> (m)</th>
+<th><code>MCT</code> (t·m/cm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,60</td>
+<td>43.394</td>
+<td>7.530</td>
+<td>5.538</td>
+<td>5.204</td>
+<td>2,86</td>
+<td>544,8</td>
+</tr>
+<tr>
+<td>0,65</td>
+<td>47.011</td>
+<td>7.943</td>
+<td>5.842</td>
+<td>5.383</td>
+<td>2,61</td>
+<td>574,2</td>
+</tr>
+<tr>
+<td>0,70</td>
+<td>50.627</td>
+<td>8.345</td>
+<td>6.138</td>
+<td>5.563</td>
+<td>2,38</td>
+<td>602,8</td>
+</tr>
+<tr>
+<td>0,75</td>
+<td>54.243</td>
+<td>8.738</td>
+<td>6.427</td>
+<td>5.742</td>
+<td>2,16</td>
+<td>630,7</td>
+</tr>
+<tr>
+<td>0,80</td>
+<td>57.859</td>
+<td>9.122</td>
+<td>6.709</td>
+<td>5.922</td>
+<td>1,96</td>
+<td>657,9</td>
+</tr>
+<tr>
+<td>0,85</td>
+<td>61.475</td>
+<td>9.498</td>
+<td>6.986</td>
+<td>6.101</td>
+<td>1,77</td>
+<td>684,6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dua kolom daya berbeda karena metode berbeda:</p>
+<ul>
+<li><strong>Admiralty</strong> memakai displacement dan konstanta empiris. Hasilnya daya poros servis.</li>
+<li><strong>Tahanan</strong> memakai <code>RT</code> dan <code>ηD</code>. Hasilnya juga daya poros servis, tetapi dengan jalur fisik yang berbeda.</li>
+</ul>
+<p>Selisih keduanya sekitar 6-15 persen pada tabel ini. Jangan merata-ratakan keduanya tanpa alasan; pilih metode yang sesuai tahap desain dan sebut pilihannya.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Stabilitas awal</h3>
+<p><code>BM = IT/∇</code> dan <code>IT ∝ Cw·L·B³</code>. Karena <code>Cw ∝ Cb^(2/3)</code> dan <code>∇ ∝ Cb</code>:</p>
+<figure class="formula"><pre><code>BM ∝ Cb^(2/3)/Cb = Cb^(−1/3)
+</code></pre></figure>
+<p>Jadi <code>BM</code> turun saat <code>Cb</code> naik. <code>KB</code> juga berubah, sehingga <code>GM</code> turun lebih cepat. Pada tabel, <code>GM</code> turun dari 2,86 m ke 1,77 m saat <code>Cb</code> naik 0,25.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Regresi lokal</h3>
+<p>Dengan enam titik dan model linier:</p>
+<figure class="formula"><pre><code>Psh = 7.869·Cb + 2.824       (shp), R² = 0,9997
+GM  = −4,355·Cb + 5,449      (m),  R² = 0,9972
+</code></pre></figure>
+<p>Kemiringan dibaca per 1,0 <code>Cb</code>, bukan per 0,01:</p>
+<ul>
+<li><code>dPsh/dCb = 7.869 shp</code> per 1,0 <code>Cb</code> = <code>78,7 shp</code> per 0,01.</li>
+<li><code>dGM/dCb = −4,355 m</code> per 1,0 <code>Cb</code> = <code>−0,044 m</code> per 0,01.</li>
+</ul>
+<p><code>R²</code> tinggi karena hubungan deterministik dan halus, bukan karena model linier adalah hukum fisika. Ekstrapolasi ke <code>Cb = 0,95</code> tidak boleh.</p>
+<h2 class="sec">5. <code>L/B</code> vs Tahanan pada Displacement Tetap</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Kendala</h3>
+<p>Jika <code>∇</code>, <code>Cb</code>, dan <code>T</code> tetap:</p>
+<figure class="formula"><pre><code>L·B = ∇/(Cb·T) = 49.392/(0,70·14) = 5.040 m²
+</code></pre></figure>
+<p>Untuk setiap rasio <code>r = L/B</code>:</p>
+<figure class="formula"><pre><code>L = √(r·5.040)
+B = √(5.040/r)
+</code></pre></figure>
+<p>Panjang dan lebar berubah bersama; displacement tidak berubah. Ini yang membuat perbandingan adil.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Tabel</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>L/B</code></th>
+<th><code>L</code> (m)</th>
+<th><code>B</code> (m)</th>
+<th><code>S</code> (m²)</th>
+<th><code>Fn</code></th>
+<th><code>Rf</code> (kN)</th>
+<th><code>Rw</code> (kN)</th>
+<th><code>RT</code> (kN)</th>
+<th><code>Psh</code> (kW)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5,5</td>
+<td>166,5</td>
+<td>30,27</td>
+<td>7.491</td>
+<td>0,1782</td>
+<td>304,5</td>
+<td>119,5</td>
+<td>484,9</td>
+<td>5.373</td>
+</tr>
+<tr>
+<td>6,0</td>
+<td>173,9</td>
+<td>28,98</td>
+<td>7.667</td>
+<td>0,1744</td>
+<td>310,0</td>
+<td>122,3</td>
+<td>494,3</td>
+<td>5.477</td>
+</tr>
+<tr>
+<td>6,5</td>
+<td>181,0</td>
+<td>27,85</td>
+<td>7.836</td>
+<td>0,1709</td>
+<td>315,3</td>
+<td>125,0</td>
+<td>503,3</td>
+<td>5.577</td>
+</tr>
+<tr>
+<td>7,0</td>
+<td>187,8</td>
+<td>26,83</td>
+<td>7.998</td>
+<td>0,1678</td>
+<td>320,3</td>
+<td>127,6</td>
+<td>512,0</td>
+<td>5.673</td>
+</tr>
+<tr>
+<td>7,5</td>
+<td>194,4</td>
+<td>25,92</td>
+<td>8.155</td>
+<td>0,1649</td>
+<td>325,2</td>
+<td>130,1</td>
+<td>520,4</td>
+<td>5.766</td>
+</tr>
+<tr>
+<td>8,0</td>
+<td>200,8</td>
+<td>25,10</td>
+<td>8.307</td>
+<td>0,1623</td>
+<td>330,0</td>
+<td>132,5</td>
+<td>528,5</td>
+<td>5.856</td>
+</tr>
+<tr>
+<td>8,5</td>
+<td>207,0</td>
+<td>24,35</td>
+<td>8.454</td>
+<td>0,1598</td>
+<td>334,6</td>
+<td>134,8</td>
+<td>536,3</td>
+<td>5.943</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">5.3</span> Membaca hasil</h3>
+<ul>
+<li><code>L/B</code> 5,5 -&gt; 8,5 menaikkan <code>S</code> 12,9 persen dan <code>RT</code> 10,6 persen.</li>
+<li>Pada rentang <code>Fn</code> 0,16-0,18, tahanan gelombang kecil dan <code>Cw</code> model dianggap konstan. Karena itu <code>RT</code> mengikuti luas basah.</li>
+<li>Model ini <strong>tidak</strong> menemukan optimum <code>L/B</code>. Model tidak menangkap penurunan tahanan gelombang saat kapal lebih panjang dan ramping.</li>
+<li>Karena itu, jangan menyimpulkan "L/B 5,5 paling baik" dari tabel ini. Yang benar: <strong>pada model ini, memperpanjang kapal menambah luas basah lebih cepat daripada penghematan gelombang yang tidak dimodelkan.</strong></li>
+</ul>
+<h3 class="subsec"><span class="h3num">5.4</span> Faktor yang tidak masuk model</h3>
+<p><code>L/B</code> juga memengaruhi:</p>
+<ul>
+<li>stabilitas melintang (<code>B</code> mengecil -&gt; <code>BM</code> mengecil -&gt; <code>GM</code> mengecil);</li>
+<li>ruang muat dan stowage;</li>
+<li>trim dan <code>MCT</code>;</li>
+<li>gerak kapal (roll, pitch);</li>
+<li>kekuatan memanjang dan getaran.</li>
+</ul>
+<p>Keputusan <code>L/B</code> adalah kompromi, bukan optimasi satu fungsi.</p>
+<h2 class="sec">6. Stabilitas: <code>GZ</code>, Luas, dan <code>KG</code></h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Kurva contoh</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ (derajat)</th>
+<th>0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>85</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GZ</code> (m)</td>
+<td>0,00</td>
+<td>0,42</td>
+<td>0,83</td>
+<td>1,10</td>
+<td>1,20</td>
+<td>1,12</td>
+<td>0,90</td>
+<td>0,58</td>
+<td>0,20</td>
+<td>0,00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Luas trapesium:</p>
+<figure class="formula formula--data"><pre><code>A(0-30)  = 0,314159 m·rad
+A(0-40)  = 0,514872 m·rad
+A(30-40) = 0,200713 m·rad
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">6.2</span> Efek perubahan <code>KG</code></h3>
+<p>Bila <code>KG</code> naik sebesar <code>ΔKG</code> dan bentuk lambung tetap, kurva bergeser:</p>
+<figure class="formula"><pre><code>GZ'(θ) = GZ(θ) − ΔKG·sin θ
+</code></pre></figure>
+<p>Ini pendekatan untuk perubahan berat vertikal kecil; <code>KB</code> dan <code>BM</code> dianggap tidak berubah.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>ΔKG</code> (m)</th>
+<th><code>GM</code> (m)</th>
+<th><code>GZ(30°)</code> (m)</th>
+<th><code>GZmax</code> (m)</th>
+<th><code>A(0-30)</code></th>
+<th><code>A(0-40)</code></th>
+<th><code>A(30-40)</code></th>
+<th>Sudut hilang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,0</td>
+<td>2,379</td>
+<td>1,100</td>
+<td>1,200</td>
+<td>0,314</td>
+<td>0,515</td>
+<td>0,201</td>
+<td>85,0°</td>
+</tr>
+<tr>
+<td>0,5</td>
+<td>1,879</td>
+<td>0,850</td>
+<td>0,879</td>
+<td>0,247</td>
+<td>0,398</td>
+<td>0,151</td>
+<td>72,7°</td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>1,379</td>
+<td>0,600</td>
+<td>0,600</td>
+<td>0,181</td>
+<td>0,282</td>
+<td>0,101</td>
+<td>60,9°</td>
+</tr>
+<tr>
+<td>1,5</td>
+<td>0,879</td>
+<td>0,350</td>
+<td>0,350</td>
+<td>0,114</td>
+<td>0,165</td>
+<td>0,051</td>
+<td>48,9°</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">6.3</span> Evaluasi</h3>
+<p>Dengan <code>ΔKG = 1,5 m</code>, <code>GM</code> masih positif dan <code>GZ(30°)</code> masih di atas 0,20 m, tetapi sudut hilang stabilitas turun ke 48,9°, gagal ambang 60°. Ini contoh penting: <strong><code>GM</code> positif tidak cukup</strong>. Kriteria besar harus diperiksa bersama.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Batas model</h3>
+<ul>
+<li>Pergeseran <code>GZ</code> menganggap <code>KB</code> dan <code>BM</code> tidak berubah. Untuk perubahan besar, kurva silang harus dihitung ulang.</li>
+<li>Tabel <code>GZ</code> adalah contoh, bukan hasil desain.</li>
+<li>Kriteria IMO bergantung pada tipe kapal dan kondisi muatan.</li>
+<li><code>ΔKG = 1,5 m</code> adalah skenario, bukan hasil pemindahan muatan nyata.</li>
+</ul>
+<h2 class="sec">7. Matriks Keputusan</h2>
+<p>Analisis menghasilkan beberapa kandidat. Pilih dengan kriteria berbobot:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Bobot</th>
+<th>Cb 0,65</th>
+<th>Cb 0,70</th>
+<th>Cb 0,75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tahanan pada 14 kn</td>
+<td>25</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Daya terpasang</td>
+<td>20</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Stabilitas awal</td>
+<td>25</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Kapasitas muatan</td>
+<td>20</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Kemudahan struktur</td>
+<td>10</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Total berbobot</strong></td>
+<td><strong>100</strong></td>
+<td><strong>3,85</strong></td>
+<td><strong>3,45</strong></td>
+<td><strong>2,60</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Skor 1-5, semakin tinggi semakin baik. Total:</p>
+<figure class="formula formula--data"><pre><code>Cb 0,65: 0,25·5 + 0,20·4 + 0,25·4 + 0,20·2 + 0,10·4 = 3,85
+Cb 0,70: 0,25·4 + 0,20·3 + 0,25·3 + 0,20·4 + 0,10·3 = 3,45
+Cb 0,75: 0,25·2 + 0,20·2 + 0,25·2 + 0,20·5 + 0,10·2 = 2,60
+</code></pre></figure>
+<p>Pada bobot ini, <code>Cb 0,65</code> menang. Tetapi bila bobot diubah menjadi tahanan 5, daya 15, stabilitas 15, kapasitas 60, dan struktur 5, totalnya menjadi <code>Cb 0,65 = 2,85</code>, <code>Cb 0,70 = 3,65</code>, <code>Cb 0,75 = 3,80</code>; pemenang berubah menjadi <code>Cb 0,75</code>. <strong>Bobot adalah kebijakan.</strong> Cantumkan bobot sebelum menilai, dan tunjukkan bahwa hasilnya sensitif terhadap bobot.</p>
+<h2 class="sec">8. Regresi dan <code>R²</code> yang Jujur</h2>
+<h3 class="subsec"><span class="h3num">8.1</span> Yang boleh diklaim</h3>
+<ul>
+<li>"Pada rentang <code>Cb</code> 0,60-0,85, hubungan <code>Psh</code> terhadap <code>Cb</code> hampir linier; kemiringan lokal 78,7 shp per 0,01."</li>
+<li>"<code>R² = 0,9997</code> berarti model linier menjelaskan 99,97 persen variasi dalam sampel ini."</li>
+</ul>
+<h3 class="subsec"><span class="h3num">8.2</span> Yang tidak boleh diklaim</h3>
+<ul>
+<li>"<code>Cb</code> menyebabkan daya naik 78,7 shp." Regresi tidak membuktikan kausalitas; rumus <code>P ∝ Cb^(2/3)</code> yang menjelaskan hubungan.</li>
+<li>"Model ini berlaku untuk semua kapal." Sampel enam titik, satu kapal, satu kecepatan.</li>
+<li>"<code>R²</code> tinggi berarti prediksi akurat." <code>R²</code> dihitung pada data yang sama; tidak ada uji luar sampel.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">8.3</span> Residual</h3>
+<p>Residual kecil bukan bukti model benar. Pada hubungan deterministik, residual hampir nol karena fungsi halus, bukan karena model linier tepat. Periksa residual terhadap <code>Cb</code>: bila berpola, model linier hanya aproksimasi lokal.</p>
+<h2 class="sec">9. Studi Kasus: Memilih <code>Cb</code> untuk 180 m</h2>
+<p>Kebutuhan: displacement sekitar 50.000 t, kecepatan 14 kn, stabilitas awal memadai, ruang muat cukup.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kandidat</th>
+<th><code>Cb</code></th>
+<th><code>Δ</code> (t)</th>
+<th>Daya Admiralty (kW)</th>
+<th><code>GM</code> (m)</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ramping</td>
+<td>0,65</td>
+<td>47.011</td>
+<td>5.842</td>
+<td>2,61</td>
+<td>daya rendah, muatan lebih kecil</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>0,70</td>
+<td>50.627</td>
+<td>6.138</td>
+<td>2,38</td>
+<td>seimbang</td>
+</tr>
+<tr>
+<td>Penuh</td>
+<td>0,75</td>
+<td>54.243</td>
+<td>6.427</td>
+<td>2,16</td>
+<td>muatan besar, daya dan <code>GM</code> lebih buruk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dari 0,70 ke 0,75: displacement +7,1 persen, daya +4,7 persen, <code>GM</code> −0,22 m, <code>MCT</code> +27,9 t·m/cm. Apakah tambahan muatan sepadan? Jawabnya bergantung pada tarif muatan, rute, dan batas sarat. Analisis performa tidak menjawab ekonomi; ia menyediakan angka untuk keputusan itu.</p>
+<h2 class="sec">10. Kesalahan Umum</h2>
+<ol>
+<li>
+<p><strong>Membandingkan <code>Cb</code> tanpa menjaga displacement.</strong>
+   Penyebab: mengubah <code>Cb</code> pada <code>L,B,T</code> tetap.
+   Perbaikan: sebut kendala; bandingkan pada <code>Δ</code> tetap bila yang diuji efisiensi.</p>
+</li>
+<li>
+<p><strong>Menganggap <code>L/B</code> punya optimum universal.</strong>
+   Penyebab: satu model diterapkan ke semua <code>Fn</code>.
+   Perbaikan: sebut rentang <code>Fn</code> dan komponen yang dimodelkan.</p>
+</li>
+<li>
+<p><strong>Merata-ratakan Admiralty dan tahanan.</strong>
+   Penyebab: dua angka dianggap dua pengukuran.
+   Perbaikan: pilih metode, sebut alasan, laporkan selisih.</p>
+</li>
+<li>
+<p><strong>Membaca <code>R²</code> sebagai bukti kausalitas.</strong>
+   Penyebab: statistik dianggap fisika.
+   Perbaikan: jelaskan rumus dan mekanisme.</p>
+</li>
+<li>
+<p><strong>Ekstrapolasi di luar rentang data.</strong>
+   Penyebab: garis lurus terlihat dapat diperpanjang.
+   Perbaikan: tandai batas <code>Cb</code> 0,60-0,85.</p>
+</li>
+<li>
+<p><strong>Menganggap <code>GM</code> positif berarti aman.</strong>
+   Penyebab: satu angka mewakili seluruh stabilitas.
+   Perbaikan: periksa <code>GZ</code>, luas, dan sudut hilang.</p>
+</li>
+<li>
+<p><strong>Mengabaikan perubahan <code>KG</code> saat memindahkan muatan.</strong>
+   Penyebab: berat dianggap tidak punya posisi vertikal.
+   Perbaikan: hitung <code>ΔKG</code> dari momen berat, lalu geser kurva.</p>
+</li>
+<li>
+<p><strong>Menilai kandidat tanpa bobot yang diumumkan.</strong>
+   Penyebab: bobot disesuaikan setelah melihat hasil.
+   Perbaikan: tetapkan bobot sebelum menilai; uji sensitivitas bobot.</p>
+</li>
+</ol>
+<h2 class="sec">11. Ringkasan</h2>
+<ul>
+<li><code>Cb</code> 0,60 -&gt; 0,85: displacement +41,7 persen, daya Admiralty +26,1 persen, <code>GM</code> −1,09 m.</li>
+<li>Kemiringan lokal: <code>Psh</code> +78,7 shp per 0,01 <code>Cb</code>; <code>GM</code> −0,044 m per 0,01 <code>Cb</code>.</li>
+<li>Pada displacement tetap, <code>L/B</code> 5,5 -&gt; 8,5 menaikkan <code>RT</code> 10,6 persen; model tidak menemukan optimum.</li>
+<li><code>A(0-30)=0,314</code>, <code>A(0-40)=0,515</code>, <code>A(30-40)=0,201</code> m·rad.</li>
+<li><code>ΔKG=1,5 m</code> menurunkan sudut hilang stabilitas ke 48,9°, gagal ambang 60°.</li>
+<li>Regresi adalah ringkasan lokal, bukan hukum fisika.</li>
+<li>Matriks keputusan bergantung pada bobot; umumkan bobot sebelum menilai.</li>
+</ul>
+<h2 class="sec">12. Latihan</h2>
+<p>Latihan ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>:</p>
+<ul>
+<li><strong>L2.1:</strong> tabel <code>Cb</code> dan regresi daya/<code>GM</code>.</li>
+<li><strong>L2.2:</strong> tabel <code>L/B</code> pada displacement tetap dan grafik tahanan.</li>
+<li><strong>L2.3:</strong> luas <code>GZ</code>, kriteria IMO, dan sensitivitas <code>KG</code>.</li>
+<li><strong>L2.4:</strong> matriks keputusan tiga kandidat dan uji sensitivitas bobot.</li>
+<li><strong>L4:</strong> mini project: laporan analisis + tiga grafik.</li>
+</ul>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Hambatan vs Kecepatan <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><line x1="80.0" y1="280" x2="80.0" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="80.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">3 kn</text><line x1="141.11111111111111" y1="280" x2="141.11111111111111" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="141.11111111111111" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">4 kn</text><line x1="202.22222222222223" y1="280" x2="202.22222222222223" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="202.22222222222223" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">5 kn</text><line x1="263.33333333333337" y1="280" x2="263.33333333333337" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="263.33333333333337" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">6 kn</text><line x1="324.44444444444446" y1="280" x2="324.44444444444446" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="324.44444444444446" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">7 kn</text><line x1="385.55555555555554" y1="280" x2="385.55555555555554" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="385.55555555555554" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">8 kn</text><line x1="446.6666666666667" y1="280" x2="446.6666666666667" y2="-480.821249864529" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="446.6666666666667" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">9 kn</text><polyline points="80.0,259.45782625365774 141.11111111111111,243.4805800065026 202.22222222222223,222.93840626016032 263.33333333333337,197.83130501463086 324.44444444444446,168.15927626991424 385.55555555555554,133.9223200260104 446.6666666666667,95.12043628291943" fill="none" stroke="#1673b8" stroke-width="2.5"/><polyline points="80.0,269.3920670914023 141.11111111111111,263.668018879135 202.22222222222223,257.17536250406414 263.33333333333337,249.99623482383447 324.44444444444446,242.19093459504057 385.55555555555554,233.8061815969027 446.6666666666667,224.87956371708054" fill="none" stroke="#f08a24" stroke-width="2.5"/><polyline points="80.0,248.84989334506 141.11111111111111,227.14859888563757 202.22222222222223,200.11376876422446 263.33333333333337,167.82753983846533 324.44444444444446,130.35021086495485 385.55555555555554,87.72850162291309 446.6666666666667,40.0" fill="none" stroke="#0b2a4a" stroke-width="3" stroke-dasharray="8,4"/>
+    <rect x="500" y="20" width="180" height="80" rx="4" fill="#fff" stroke="#d0d5dd"/>
+    <text x="510" y="40" fill="#1673b8" font-size="11">— Rf (gesek)</text>
+    <text x="510" y="60" fill="#f08a24" font-size="11">— Rw (gelombang)</text>
+    <text x="510" y="80" fill="#0b2a4a" font-size="11">- - Rt (total)</text>
+    
+    <rect x="500" y="120" width="180" height="60" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="510" y="140" fill="#f08a24" font-size="11" font-weight="bold">RUMUS</text>
+    <text x="510" y="160" fill="#0b2a4a" font-size="11" font-family="'Calibri Light','Calibri','Segoe UI',cursive">Fn = V/√(gL) = 0.178</text>
+    <text x="510" y="172" fill="#1673b8" font-size="10">L=166.5m, V=5kn</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Hambatan vs Kecepatan</text>
+    <text x="30" y="160" text-anchor="middle" fill="#1673b8" font-size="12" transform="rotate(-90,30,160)">Gaya (kN)</text>
+
+    <rect x="490" y="200" width="180" height="70" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="218" fill="#f08a24" font-size="11" font-weight="bold">DATA (kapal contoh)</text>
+    <text x="500" y="238" fill="#0b2a4a" font-size="11" font-family="Calibri Light,Calibri,Segoe UI,cursive">Rf = 304,5 kN</text>
+    <text x="500" y="253" fill="#0b2a4a" font-size="11" font-family="Calibri Light,Calibri,Segoe UI,cursive">Rw = 119,5 kN</text>
+    <text x="500" y="268" fill="#0b2a4a" font-size="11" font-family="Calibri Light,Calibri,Segoe UI,cursive">RT = 484,9 kN</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

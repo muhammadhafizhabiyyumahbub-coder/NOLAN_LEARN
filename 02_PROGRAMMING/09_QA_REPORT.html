@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAPORAN QA GATE 6 — BATCH 2 PROGRAMMING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 01</p>
+<h1>LAPORAN QA GATE 6 — BATCH 2 PROGRAMMING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 01 &middot; LAPORAN QA GATE 6 — </span><span>GEN</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>LAPORAN QA GATE 6 — BATCH 2 PROGRAMMING</h1>
+<ul>
+<li>QA: Nadia (Final QA), dijalankan sebagai subagent Nolan</li>
+<li>Tanggal: 2026-12-08</li>
+<li>Lingkup: <code>D:/NOLAN_LEARNING_CENTER/02_PROGRAMMING/</code> — <code>01_COMPUTER_FUNDAMENTALS</code>, <code>03_PYTHON_BASICS</code>, <code>05_NUMPY_PANDAS</code></li>
+<li>File diperiksa: <code>00</code>, <code>01</code>, <code>03</code>, <code>04</code>, <code>05</code>, <code>06_PRACTICAL_EXERCISE.ipynb</code> (modul 03 &amp; 05), <code>07</code>, <code>09</code>, <code>10</code> (26 file, 241 KB)</li>
+<li>Status GATE 6: <strong>tidak ada BLOCKER.</strong> Isi materi, kunci jawaban, dan notebook benar. Temuan yang tersisa bersifat dokumentasi/teks dan wajib dibereskan sebelum GATE 7.</li>
+</ul>
+<h2 class="sec">Ringkasan Status</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Isi &amp; kunci</th>
+<th>Struktur</th>
+<th>Status akhir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 Computer Fundamentals</td>
+<td>Benar (semua angka cocok)</td>
+<td>Lengkap</td>
+<td><strong>PERLU_REVISI</strong> (dokumentasi)</td>
+</tr>
+<tr>
+<td>03 Python Basics I &amp; II</td>
+<td>Benar (semua keluaran cocok)</td>
+<td>Lengkap</td>
+<td><strong>PERLU_REVISI</strong> (dokumentasi)</td>
+</tr>
+<tr>
+<td>05 NumPy &amp; Pandas</td>
+<td>Benar (semua keluaran cocok)</td>
+<td>Lengkap</td>
+<td><strong>PERLU_REVISI</strong> (satu koreksi teks + dokumentasi)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PERLU_REVISI</code> di sini berarti: tidak ada kode/kunci/soal yang salah, tetapi klaim status dan beberapa kalimat harus diperbaiki agar tidak menyesatkan guru dan reviewer berikutnya.</p>
+<h2 class="sec">Metode QA</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Alat</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baca semua file (26)</td>
+<td><code>read_file</code></td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>Jalankan seluruh cuplikan <code>01_STUDENT_MODULE.md</code> (modul 01, 03, 05)</td>
+<td>CPython 3.13.7; NumPy 2.5.5, Pandas 3.0.6 (venv bersih)</td>
+<td>Semua keluaran cocok dengan dokumen</td>
+</tr>
+<tr>
+<td>Jalankan semua contoh <code>03_WORKED_EXAMPLES.md</code> (5 per modul)</td>
+<td>sama</td>
+<td>15/15 cocok</td>
+</tr>
+<tr>
+<td>Jalankan semua kunci <code>05_ANSWER_KEY.md</code> (L1–L4)</td>
+<td>sama</td>
+<td>Semua cocok, termasuk format kolom <code>to_string</code></td>
+</tr>
+<tr>
+<td>Eksekusi notebook 03 &amp; 05 (demo + kunci + flag CHECK diubah ke True)</td>
+<td>eksekusi sel berurutan</td>
+<td>0 sel gagal; semua assertion lulus (<code>kelima soal L2 lulus</code>, <code>mini project lulus</code>)</td>
+</tr>
+<tr>
+<td>Validasi JSON notebook</td>
+<td><code>json.load</code></td>
+<td>nbformat 4.5; 30 sel (03), 34 sel (05)</td>
+</tr>
+<tr>
+<td>Audit encoding</td>
+<td>scan UTF-8 + U+FFFD/<code>Ã</code>/<code>â€</code>/BOM/control char</td>
+<td>0 temuan (tidak ada mojibake, tidak ada BOM)</td>
+</tr>
+<tr>
+<td>Glosarium</td>
+<td>hitung entri, cek duplikat, cek urutan</td>
+<td>53 / 70 / 57 entri; tidak ada duplikat; ada pelanggaran urutan</td>
+</tr>
+<tr>
+<td>Kode dijalankan ulang untuk klaim spesifik</td>
+<td><code>struct</code>, <code>math</code>, <code>csv</code>, <code>pathlib</code>, Pandas</td>
+<td><code>0x41480000</code>=12.5, <code>0x3DCCCCCD</code>=0.100000001490116, <code>0x3E8</code>=1000, <code>5e9/1024³</code>=4.657 GiB, dst.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka kunci yang diverifikasi ulang dan <strong>cocok persis</strong>: <code>bin/hex</code> 156 dan 1000; two's complement -37/-100/100+100/-58; IEEE 754 12,5 dan 0,1 single; UTF-8 <code>kapal</code>/<code>⚓</code>/<code>sarat 15,2 m</code> (5/3/12 byte); <code>sys.getsizeof</code> 28/24/42/88/184; <code>2**1000</code>; <code>round(2.675,2)=2.67</code>; <code>-7//2=-4</code>, <code>-7%2=1</code>; <code>2**3**2=512</code>; Cb 0.6675/0.6406/0.8145/0.8109/0.6208; rerata container 0.6540; merge kunci ganda 6 baris; NaN mean 51666.666666666664 vs fillna 38750.0; L4 modul 03 (valid=3, dilewati=2, 0.764); L4 modul 05 (6 kapal, 1 di luar batas, 0.7109, Kapal X Cb 0.052394).</p>
+<p>Catatan proses: <code>09_REVIEW_REPORT.md</code> ketiga modul ditulis ulang pada 10:21–10:24 saat QA berjalan. Laporan ini menilai versi terbaru (mtime 10:21:37 / 10:22:37 / 10:24:04).</p>
+<h2 class="sec">Definisi Severity</h2>
+<ul>
+<li><strong>BLOCKER</strong> — materi/kunci salah, soal tidak cocok dengan kunci, rubrik tidak bisa dipakai, file hilang/rusak. Tidak ditemukan satu pun.</li>
+<li><strong>MODERATE</strong> — tidak merusak latihan, tetapi menyesatkan guru/reviewer atau membuat klaim tidak sesuai bukti. Wajib diperbaiki sebelum GATE 7.</li>
+<li><strong>LOW</strong> — kosmetik, konsistensi format, atau kelengkapan navigasi. Boleh diperbaiki bersamaan.</li>
+</ul>
+<hr>
+<h1>01_COMPUTER_FUNDAMENTALS</h1>
+<p>Konsep (§1–§10), 5 contoh, dan 10 soal + kunci: <strong>benar semua</strong>. Tidak ada soal tanpa kunci, tidak ada nomor yang meleset, rubrik L4 40/30/20/10 konsisten antara <code>04</code> dan <code>05</code>.</p>
+<p><strong>[CF-QA-01] [MODERATE] Status dan overview menyatakan latihan/kunci belum ada, padahal ada</strong>
+- Bukti: <code>10_MODULE_STATUS.md:21</code> "Belum dibuat. Di luar lingkup batch ini (diminta hanya 5 file)"; <code>10_MODULE_STATUS.md:23</code> "Belum dilakukan review independen"; <code>10_MODULE_STATUS.md:31</code> "DRAFT, menunggu GATE 3 dan seterusnya"; <code>10_MODULE_STATUS.md:45</code> "<code>04</code>/<code>05</code> … Tidak diminta"; <code>00_MODULE_OVERVIEW.md:17</code> "Modul ini tidak memuatnya"; <code>00_MODULE_OVERVIEW.md:60</code> "Gate 4, tim lain". Kenyataannya <code>04_PRACTICE_QUESTIONS.md</code> dan <code>05_ANSWER_KEY.md</code> ada, lengkap 10 soal, dan <code>09_REVIEW_REPORT.md</code> sudah berstatus LULUS GATE 5.
+- Rekomendasi: perbarui tabel Gate, tabel file, dan baris Status setelah GATE 5/6; hapus klaim "tidak memuat latihan".</p>
+<p><strong>[CF-QA-02] [LOW] Cek Python untuk L2.1 menampilkan biner 7 bit, jawaban soal 8 bit</strong>
+- Bukti: <code>05_ANSWER_KEY.md:50</code> menjawab <code>01111101</code> (8 bit); <code>05_ANSWER_KEY.md:63</code> memeriksa dengan <code>bin(125)</code> → <code>0b1111101</code> (7 bit, tanpa nol depan). Hasil Python benar, tetapi tidak mendemonstrasikan bentuk 8 bit yang diminta.
+- Rekomendasi: ganti cek menjadi <code>format(125, "08b")</code>, atau tambahkan catatan "<code>bin()</code> membuang nol depan".</p>
+<p><strong>[CF-QA-03] [LOW] Definisi KB dan KiB saling bertabrakan</strong>
+- Bukti: <code>07_GLOSSARY.md:37</code> "KiB = 1024 byte; KB pemasaran sering 1000 byte"; <code>07_GLOSSARY.md:64</code> "<code>KB</code> pada modul ini berarti KiB (1024 byte) kecuali disebut lain"; <code>01_STUDENT_MODULE.md:65</code> mengajarkan KiB=1024 dan KB=1000 untuk kapasitas disk.
+- Rekomendasi: samakan ke satu aturan: hitung selalu dengan KiB, sebut KB hanya untuk konteks pemasaran.</p>
+<p><strong>[CF-QA-04] [LOW] Salah ketik istilah di laporan review</strong>
+- Bukti: <code>09_REVIEW_REPORT.md:24</code> "dua's complement" (seharusnya "two's complement"; istilah benar di <code>01_STUDENT_MODULE.md:38</code> dan <code>07_GLOSSARY.md:39</code>).
+- Rekomendasi: perbaiki satu kata.</p>
+<p><strong>[CF-QA-05] [LOW] Glosarium tidak urut seperti yang diklaim header</strong>
+- Bukti: <code>07_GLOSSARY.md:3</code> "Urut menurut istilah Indonesia"; pelanggaran urutan: <code>:17-18</code> Bita sebelum Bignum, <code>:27-28</code> Encoding sebelum Eksponen, <code>:45-46</code> Pengurutan sebelum Pencarian biner, <code>:55-56</code> Unsigned sebelum Unicode, <code>:58-59</code> Word sebelum Overflow. Selain itu <code>07_GLOSSARY.md:40</code> menaruh istilah Inggris "Linear search" di kolom "Istilah ID" (kolom EN berisi "Pencarian linear").
+- Rekomendasi: urutkan ulang atau ubah header menjadi "dikelompokkan menurut topik"; tukar kolom pada baris 40.</p>
+<p><strong>[CF-QA-06] [LOW] Istilah dipakai di materi tetapi tidak ada di glosarium</strong>
+- Bukti: "sign-magnitude" (<code>01_STUDENT_MODULE.md:154</code>), "bias" (<code>01_STUDENT_MODULE.md:179</code>), "floating point single/double" dijelaskan tetapi tidak ada entri "Presisi ganda" — <code>07_GLOSSARY.md</code> tidak memuat ketiganya sebagai entri.
+- Rekomendasi: tambah 2–3 entri pendek; glosarium tetap rujukan pertama pelajar.</p>
+<hr>
+<h1>03_PYTHON_BASICS</h1>
+<p>Seluruh 30 cuplikan <code>01</code>, 5 contoh <code>03</code>, kunci <code>05</code>, dan 16 sel kode notebook: <strong>dieksekusi, semua cocok</strong>. Termasuk keluaran yang mudah salah: <code>['a']</code> lalu <code>['a','b']</code> pada mutable default, <code>2.67</code>, <code>114,146.34</code>, pesan <code>KeyError: 'lbp'</code>, <code>TypeError: 'tuple' object does not support item assignment</code>, dan tabel <code>to_string(index=False)</code>.</p>
+<p><strong>[PY-QA-01] [MODERATE] Status modul basi (GATE 4/5)</strong>
+- Bukti: <code>10_MODULE_STATUS.md:21</code> "Belum dibuat (di luar lingkup batch). Notebook memuat soal L2 dan L4 … bukan pengganti format 4 level gate 4" — padahal <code>04_PRACTICE_QUESTIONS.md</code> dan <code>05_ANSWER_KEY.md</code> ada dan berisi 4 level lengkap; <code>10_MODULE_STATUS.md:23</code> "Belum ada review independen"; <code>10_MODULE_STATUS.md:31</code> "DRAFT, menunggu GATE 3"; <code>10_MODULE_STATUS.md:46</code> "Tidak diminta"; <code>00_MODULE_OVERVIEW.md:70</code> "Gate 4, tim lain".
+- Rekomendasi: perbarui checklist dan hapus kalimat "bukan pengganti format 4 level gate 4".</p>
+<p><strong>[PY-QA-02] [LOW] Notebook nbformat 4.5 tanpa <code>id</code> sel</strong>
+- Bukti: <code>06_PRACTICAL_EXERCISE.ipynb</code> — 30 sel, 30 tanpa field <code>id</code>; <code>nbformat.validate</code> lolos dengan <code>MissingIDFieldWarning</code>. Versi nbformat berikutnya menjadikannya error.
+- Rekomendasi: jalankan <code>nbformat.normalize</code> sekali; tidak mengubah isi sel.</p>
+<p><strong>[PY-QA-03] [LOW] Materi siswa tidak menunjuk bank soal <code>04</code>/<code>05</code></strong>
+- Bukti: <code>01_STUDENT_MODULE.md:973</code> hanya menyebut notebook; <code>04_PRACTICE_QUESTIONS.md:3</code> menyatakan kunci formal ada di <code>05</code>. Guru/pelajar yang hanya membaca <code>01</code> tidak tahu ada 10 soal 4 level.
+- Rekomendasi: tambah satu baris di §13: "Bank soal 4 level: <code>04_PRACTICE_QUESTIONS.md</code>, kunci <code>05_ANSWER_KEY.md</code>."</p>
+<p><strong>[PY-QA-04] [LOW] Glosarium: satu pelanggaran urutan dan headword Inggris di kolom ID</strong>
+- Bukti: <code>07_GLOSSARY.md:3</code> mengklaim urut alfabetis, tetapi <code>:28-29</code> menaruh Falsy sebelum F-string; <code>:10</code> "Assignment" dan beberapa entri lain memakai istilah Inggris di kolom "Istilah ID".
+- Rekomendasi: urutkan ulang atau longgarkan klaim header; konsistenkan bahasa kolom ID.</p>
+<p><strong>[PY-QA-05] [LOW] Istilah dipakai tetapi tidak masuk glosarium</strong>
+- Bukti: "short-circuit" (<code>01_STUDENT_MODULE.md:260</code>), "floor" / pembagian bulat ke bawah (<code>01_STUDENT_MODULE.md:213</code>), "shallow copy" ada entri tetapi "deepcopy" tidak.
+- Rekomendasi: tambah entri "Short-circuit", "Floor division", "Deep copy" (2 baris masing-masing).</p>
+<hr>
+<h1>05_NUMPY_PANDAS</h1>
+<p>Seluruh 19 cuplikan <code>01</code>, 5 contoh <code>03</code>, kunci <code>05</code> (L1–L4), dan 18 sel kode notebook: <strong>dieksekusi ulang pada NumPy 2.5.5 + Pandas 3.0.6</strong>, semua keluaran cocok termasuk format <code>to_string</code>, <code>dtype str</code>, <code>0.7109</code>, dan <code>MergeError</code>. Rubrik 40/30/20/10 konsisten. Satu temuan teks perlu diperbaiki.</p>
+<p><strong>[NP-QA-01] [MODERATE] Contoh §1.1 tidak menghasilkan klaim "+24 MB objek float"</strong>
+- Bukti: <code>01_STUDENT_MODULE.md:23</code> memakai <code>lst = [0.0] * 1_000_000</code>. Perkalian list hanya menggandakan pointer ke <strong>satu</strong> objek float: terukur <code>len({id(x) for x in lst}) = 1</code>, <code>sys.getsizeof(lst) = 8000056</code>, <code>sys.getsizeof(lst[0]) = 24</code>. Klaim di <code>01_STUDENT_MODULE.md:13</code> dan <code>:35</code> ("ditambah sekitar 24 MB objek float, total sekitar 32 MB", "memorinya seperempat") benar untuk list 1 juta float <strong>berbeda</strong>, tetapi tidak dibuktikan oleh kode yang ditampilkan. Ini satu-satunya ketidaksesuaian teks-vs-kode yang ditemukan.
+- Rekomendasi: ganti contoh menjadi <code>lst = [float(i) for i in range(1_000_000)]</code> (atau tambahkan <code>import random; [random.random() for _ in range(...)]</code>), lalu ukur ulang. Alternatif: ubah kalimat menjadi "jika setiap elemen adalah objek float terpisah".</p>
+<p><strong>[NP-QA-02] [MODERATE] Urutan kurikulum bertabrakan: NumPy minggu 6, tetapi dipakai Ship Geometry minggu 5–6</strong>
+- Bukti: <code>00_MODULE_OVERVIEW.md:54</code> "Minggu ke-6 dari 48"; <code>00_MODULE_OVERVIEW.md:57</code> "Ship Geometry (Minggu 5-6 memakai perhitungan vektor)" sebagai modul yang bergantung pada NumPy; <code>01_COMPUTER_FUNDAMENTALS/00_MODULE_OVERVIEW.md:48</code> menaruh Ship Fundamentals di Minggu 4.
+- Rekomendasi: putuskan satu: (a) Ship Geometry minggu 5–6 tidak memakai NumPy, atau (b) NumPy &amp; Pandas diajukan ke minggu 5. Ini keputusan kurikulum (Nolan), bukan revisi isi modul.</p>
+<p><strong>[NP-QA-03] [LOW] <code>ChainedAssignmentError</code> disebut "mencetak", padahal peringatan (bukan exception)</strong>
+- Bukti: <code>05_ANSWER_KEY.md:224</code> "Pandas 3 mencetak <code>ChainedAssignmentError</code>". Diuji pada Pandas 3.0.6: tidak ada exception; penugasan pada salinan diabaikan dan hanya muncul <em>warning</em> <code>ChainedAssignmentError</code> ke stderr.
+- Rekomendasi: "memunculkan peringatan <code>ChainedAssignmentError</code>; penugasan tidak berefek pada DataFrame asal".</p>
+<p><strong>[NP-QA-04] [LOW] Objective memakai istilah Pandas 2 (<code>SettingWithCopyWarning</code>)</strong>
+- Bukti: <code>00_MODULE_OVERVIEW.md:36</code> "Mendiagnosis … <code>SettingWithCopyWarning</code>/salinan"; materi sendiri (<code>01_STUDENT_MODULE.md:593</code>, <code>07_GLOSSARY.md:12</code>) memakai <code>ChainedAssignmentError</code> karena Pandas 3 memakai CoW.
+- Rekomendasi: ganti menjadi "<code>ChainedAssignmentError</code> / chained assignment".</p>
+<p><strong>[NP-QA-05] [LOW] Status matplotlib bertentangan antar file</strong>
+- Bukti: <code>00_MODULE_OVERVIEW.md:100</code> dan <code>10_MODULE_STATUS.md:51</code>, <code>:58</code>, <code>:85</code>, <code>:94</code> menyatakan matplotlib tidak terpasang dan sel grafik belum diuji; <code>09_REVIEW_REPORT.md:13</code>, <code>:29</code>, <code>:48</code> menyatakan diuji dengan matplotlib 3.11.2 dan berhasil. QA menjalankan ulang sel grafik dengan matplotlib 3.11.2 (backend Agg): berhasil, satu <code>UserWarning: FigureCanvasAgg is non-interactive</code> (wajar).
+- Rekomendasi: samakan ke "diuji dengan matplotlib 3.11.2, backend Agg; peringatan non-interactive wajar".</p>
+<p><strong>[NP-QA-06] [LOW] Notebook nbformat 4.5 tanpa <code>id</code> sel</strong>
+- Bukti: <code>06_PRACTICAL_EXERCISE.ipynb</code> — 34 sel, 34 tanpa <code>id</code>; <code>MissingIDFieldWarning</code>.
+- Rekomendasi: <code>nbformat.normalize</code>, sama seperti modul 03.</p>
+<p><strong>[NP-QA-07] [LOW] Glosarium: header mengklaim urut alfabetis, praktiknya tidak</strong>
+- Bukti: <code>07_GLOSSARY.md:3</code> "Urut menurut istilah Indonesia"; pelanggaran: <code>:16-17</code> DataFrame sebelum Data hilang, <code>:20-21</code> fillna sebelum dropna, <code>:28-29</code> loc sebelum iloc, <code>:52-53</code> View sebelum astype, <code>:59-63</code> value_counts → nunique → inplace → CoW → Broadcast error. Mayoritas headword juga Bahasa Inggris (dtype, fillna, groupby, loc, iloc, read_csv) di kolom "Istilah ID".
+- Rekomendasi: pilih satu skema (alfabetis ID, atau kelompok topik) dan tulis di header; konsisten dengan glosarium modul 01/03.</p>
+<p><strong>[NP-QA-08] [LOW] Istilah "outlier" dipakai soal tetapi tidak ada di glosarium</strong>
+- Bukti: <code>04_PRACTICE_QUESTIONS.md:226</code> ("outlier 0"), <code>01_STUDENT_MODULE.md:566</code> menjelaskan batas 0,5–0,9 tanpa menyebut istilah "outlier" secara eksplisit; <code>07_GLOSSARY.md</code> tidak memuat entri outlier.
+- Rekomendasi: tambah entri "Outlier / pencilan" dan kaitkan dengan §6.</p>
+<hr>
+<h1>Temuan Lintas Modul</h1>
+<p><strong>[XC-QA-01] [MODERATE] Tiga <code>10_MODULE_STATUS.md</code> sama-sama tidak sinkron dengan folder</strong>
+- Bukti: <code>01/10_MODULE_STATUS.md:21,23,31,45</code>; <code>03/10_MODULE_STATUS.md:21,23,31,46</code>; <code>05/10_MODULE_STATUS.md:21,23,31,46</code>. Pola sama: GATE 4 "Belum dibuat", GATE 5 "belum ada review", Status "DRAFT menunggu GATE 3", tabel file "Tidak diminta".
+- Rekomendasi: satu kali penyuntingan untuk ketiga file setelah revisi GATE 6 selesai; jangan menandai GATE 5/6 lulus sebelum temuan di laporan ini ditutup.</p>
+<p><strong>[XC-QA-02] [LOW] Kedua notebook memakai nbformat 4.5 tanpa <code>id</code></strong>
+- Bukti: <code>03_PYTHON_BASICS/06_PRACTICAL_EXERCISE.ipynb</code> (30/30 sel), <code>05_NUMPY_PANDAS/06_PRACTICAL_EXERCISE.ipynb</code> (34/34 sel). <code>nbformat.normalize</code> menyelesaikan keduanya tanpa mengubah kode.
+- Rekomendasi: normalisasi kedua notebook sekaligus.</p>
+<p><strong>[XC-QA-03] [LOW] Format glosarium tidak seragam antar modul</strong>
+- Bukti: <code>01/07_GLOSSARY.md:3</code>, <code>03/07_GLOSSARY.md:3</code>, <code>05/07_GLOSSARY.md:3</code> sama-sama mengklaim "Urut menurut istilah Indonesia", tetapi jumlah pelanggaran urutan: 5 (01), 1 (03), 8 (05); bahasa kolom ID campur (Indonesia di 01, Inggris di 03/05).
+- Rekomendasi: tetapkan satu konvensi di <code>MODULE_TEMPLATE</code> dan terapkan ke ketiga file. Tidak menyentuh materi.</p>
+<p><strong>[XC-QA-04] [INFO] <code>09_REVIEW_REPORT.md</code> ketiga modul ditulis ulang saat QA berjalan</strong>
+- Bukti: mtime 10:21:37 (01), 10:22:37 (03), 10:24:04 (05); isi lama (klaim tanpa bukti, nomor soal fiktif) sudah diganti laporan berbukti. QA menilai versi terbaru dan <strong>mengonfirmasi temuannya secara independen</strong>: <code>bin(125)</code> 7 bit, KB/KiB, status basi, <code>ChainedAssignmentError</code> sebagai warning, klaim memori §1.1, matplotlib 3.11.2, dan <code>id</code> sel notebook semuanya terbukti.
+- Rekomendasi: tidak ada aksi; catat agar GATE 7 tidak membaca versi lama.</p>
+<h1>Yang Sudah Benar (jangan diubah saat revisi)</h1>
+<ul>
+<li>Soal vs kunci: 10 soal per modul, penomoran <code>L1.1</code>–<code>L4.1</code> identik, jawaban cocok 100% (termasuk 210=<code>0xD2</code>, <code>0x7D</code>=125, -58=<code>11000110</code>, 0.6540, 0.7109, merge 6 baris).</li>
+<li>Rubrik: bobot total 100 di keenam rubrik (3 modul × bank soal + notebook), kriteria dapat dinilai.</li>
+<li>Kode kunci: semua jalan di Python 3.13.7; notebook lulus <code>CHECK</code>/<code>CHECK_L4</code> saat kunci dipasang.</li>
+<li>Encoding: UTF-8 murni, tanpa BOM, tanpa mojibake, tanpa karakter kontrol.</li>
+<li>Angka fisika: Cb, ∇, Δ konsisten internal (LBP, ρ=1,025, satuan t/m³) dan cocok dengan hitungan tangan.</li>
+</ul>
+<h1>Batasan QA</h1>
+<ul>
+<li>Tautan HTTP (8 + 10 + 10) tidak diperiksa ulang; klaim "HTTP 200" di <code>01</code>/<code>10</code> diambil dari GATE 5.</li>
+<li>Matplotlib diuji di interpreter sistem (3.11.2, backend Agg), bukan di venv QA; hasil cukup untuk membuktikan sel grafik berjalan.</li>
+<li>Notebook diuji dengan kunci terpasang; pengalaman pelajar dengan <code>CHECK = False</code> tidak diubah (memang tidak menjalankan assertion — sudah didokumentasikan).</li>
+</ul>
+<h1>Rekomendasi Urutan Perbaikan (GATE 7)</h1>
+<ol>
+<li><code>05/01_STUDENT_MODULE.md:23</code> — ganti contoh memori §1.1 (satu-satunya koreksi isi).</li>
+<li>Tiga <code>10_MODULE_STATUS.md</code> + tiga <code>00_MODULE_OVERVIEW.md</code> — sinkronkan status GATE 4/5/6 dan tabel file.</li>
+<li><code>03/01_STUDENT_MODULE.md:973</code>, <code>05/01_STUDENT_MODULE.md:619</code> — tambah rujukan ke <code>04</code>/<code>05</code>.</li>
+<li><code>05/05_ANSWER_KEY.md:224</code>, <code>05/00_MODULE_OVERVIEW.md:36</code> — perbaiki istilah Pandas 3.</li>
+<li><code>01/05_ANSWER_KEY.md:63</code>, <code>01/07_GLOSSARY.md:37,64</code>, <code>05/09</code> matplotlib, typo 01/09:24.</li>
+<li>Kedua notebook — <code>nbformat.normalize</code>.</li>
+<li>Tiga glosarium — urutan/format kolom.</li>
+<li>Keputusan Nolan: urutan minggu 5–6 (Ship Geometry vs NumPy).</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

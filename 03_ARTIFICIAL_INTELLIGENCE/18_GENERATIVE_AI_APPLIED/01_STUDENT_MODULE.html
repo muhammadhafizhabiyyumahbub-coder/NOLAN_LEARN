@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GENERATIVE AI APPLIED</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 18</p>
+<h1>GENERATIVE AI APPLIED</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 18 &middot; GENERATIVE AI APPLIE</span><span>AI-18</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>GENERATIVE AI APPLIED</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Modul Generative AI (AI-05) memperkenalkan tiga cara membangun distribusi data: autoencoder yang memampatkan, VAE yang memberi ruang laten berprobabilitas, dan GAN yang mempertemukan dua jaringan. Modul ini memakai ketiganya sebagai pijakan, lalu masuk ke metode yang dipakai di industri:</p>
+<ul>
+<li><strong>GAN</strong> untuk data yang perlu dihasilkan cepat dan beragam, dengan pelatihan yang dikenal tidak stabil.</li>
+<li><strong>Diffusion</strong> untuk kualitas tinggi dengan proses bertahap yang lebih mudah dilatih, tetapi sampling-nya lambat.</li>
+<li><strong>CLIP</strong> untuk menyambungkan citra dan teks, dasar dari text-to-image dan pencarian multimodal.</li>
+<li><strong>LoRA</strong> untuk menyesuaikan model besar tanpa melatih ulang seluruh bobot.</li>
+</ul>
+<p>Satu pertanyaan menyatukan keempatnya: <strong>berapa biaya untuk mendekati distribusi data?</strong> GAN membayar dengan ketidakstabilan, diffusion dengan waktu sampling, CLIP dengan kebutuhan pasangan data, LoRA dengan batas kapasitas adaptasi.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model generatif</td>
+<td>Generative model</td>
+<td>Model yang mempelajari distribusi data dan dapat menghasilkan sampel baru</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>Generator</td>
+<td>Jaringan yang memetakan noise menjadi sampel</td>
+</tr>
+<tr>
+<td>Discriminator</td>
+<td>Discriminator</td>
+<td>Jaringan yang membedakan sampel nyata dan palsu</td>
+</tr>
+<tr>
+<td>Minimax</td>
+<td>Minimax game</td>
+<td>Optimasi dua pihak dengan tujuan berlawanan</td>
+</tr>
+<tr>
+<td>Mode collapse</td>
+<td>Mode collapse</td>
+<td>Generator hanya menghasilkan sebagian mode dari distribusi data</td>
+</tr>
+<tr>
+<td>DCGAN</td>
+<td>Deep convolutional GAN</td>
+<td>GAN dengan konvolusi dan aturan arsitektur yang stabil</td>
+</tr>
+<tr>
+<td>Transposed convolution</td>
+<td>Transposed convolution</td>
+<td>Konvolusi yang memperbesar resolusi</td>
+</tr>
+<tr>
+<td>Cycle consistency</td>
+<td>Cycle consistency loss</td>
+<td>Syarat bahwa konversi bolak-balik mengembalikan masukan</td>
+</tr>
+<tr>
+<td>Diffusion model</td>
+<td>Diffusion model</td>
+<td>Model generatif yang membalik proses penambahan noise</td>
+</tr>
+<tr>
+<td>Forward process</td>
+<td>Forward diffusion</td>
+<td>Penambahan noise bertahap sampai data menjadi noise murni</td>
+</tr>
+<tr>
+<td>Reverse process</td>
+<td>Reverse diffusion</td>
+<td>Denoising bertahap dari noise menjadi sampel</td>
+</tr>
+<tr>
+<td>Jadwal beta</td>
+<td>Noise schedule</td>
+<td>Urutan nilai beta sepanjang langkah waktu</td>
+</tr>
+<tr>
+<td>Alpha bar</td>
+<td><code>alpha_bar</code></td>
+<td>Produk kumulatif <code>(1 - beta)</code></td>
+</tr>
+<tr>
+<td>Prediksi noise</td>
+<td>Noise prediction</td>
+<td>Target jaringan: menebak noise yang ditambahkan</td>
+</tr>
+<tr>
+<td>Score matching</td>
+<td>Score matching</td>
+<td>Melatih model memprediksi gradien log densitas</td>
+</tr>
+<tr>
+<td>DDPM</td>
+<td>Denoising diffusion probabilistic model</td>
+<td>Varian diffusion dengan rantai Markov dan prediksi noise</td>
+</tr>
+<tr>
+<td>DDIM</td>
+<td>Denoising diffusion implicit model</td>
+<td>Sampling deterministik yang lebih cepat</td>
+</tr>
+<tr>
+<td>CLIP</td>
+<td>Contrastive language-image pretraining</td>
+<td>Model yang menyelaraskan embedding citra dan teks</td>
+</tr>
+<tr>
+<td>InfoNCE</td>
+<td>InfoNCE loss</td>
+<td>Loss kontrastif lintas sampel dalam satu batch</td>
+</tr>
+<tr>
+<td>Suhu</td>
+<td>Temperature (<code>tau</code>)</td>
+<td>Pengatur ketajaman softmax pada loss kontrastif</td>
+</tr>
+<tr>
+<td>Zero-shot</td>
+<td>Zero-shot classification</td>
+<td>Klasifikasi tanpa latih ulang memakai teks sebagai kelas</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Fine-tuning</td>
+<td>Melatih ulang sebagian atau seluruh parameter model terlatih</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Low-rank adaptation</td>
+<td>Adaptasi lewat matriks berpangkat rendah yang ditambahkan ke bobot</td>
+</tr>
+<tr>
+<td>Rank</td>
+<td>Rank (<code>r</code>)</td>
+<td>Lebar matriks adaptasi LoRA</td>
+</tr>
+<tr>
+<td>Prompt tuning</td>
+<td>Prompt tuning</td>
+<td>Adaptasi lewat vektor prompt yang dilatih, bobot model dibekukan</td>
+</tr>
+<tr>
+<td>QLoRA</td>
+<td>Quantized LoRA</td>
+<td>LoRA pada model terkuantisasi 4-bit</td>
+</tr>
+<tr>
+<td>Merging</td>
+<td>Weight merging</td>
+<td>Menggabungkan <code>W0 + BA</code> setelah pelatihan</td>
+</tr>
+<tr>
+<td>Catastrophic forgetting</td>
+<td>Catastrophic forgetting</td>
+<td>Model kehilangan kemampuan lama setelah dilatih pada tugas baru</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. GAN</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Tujuan</h3>
+<p>Generator <code>G</code> memetakan noise <code>z ~ N(0, I)</code> ke sampel. Discriminator <code>D</code> menilai probabilitas sampel nyata. Tujuan:</p>
+<figure class="formula"><pre><code>min_G max_D  E_{x~p_data}[log D(x)] + E_{z}[log(1 - D(G(z)))]
+</code></pre></figure>
+<p>Untuk generator tetap, <code>D</code> optimal adalah:</p>
+<figure class="formula"><pre><code>D*(x) = p_data(x) / (p_data(x) + p_g(x))
+</code></pre></figure>
+<p>Substitusi ke tujuan menghasilkan dua kali Jarak Jensen-Shannon antara <code>p_data</code> dan <code>p_g</code>. Artinya, pada titik optimal, GAN meminimalkan divergensi yang tidak dapat dihitung langsung, dan itulah sumber kesulitannya: tidak ada target angka yang stabil per sampel.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Pelatihan yang dipakai</h3>
+<p>Praktiknya memakai binary cross-entropy dengan logits. Satu langkah berisi dua pembaruan: <code>D</code> pada data nyata dan palsu, lalu <code>G</code> pada keluaran <code>D</code> untuk sampel palsu. Modul memakai <code>betas=(0.5, 0.999)</code> pada Adam, konvensi DCGAN.</p>
+<p>Hasil pada data 1D dua mode (2.000 sampel, 128 batch, 1.000 langkah):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Loss D</th>
+<th>Loss G</th>
+<th>Mode kiri (n, mean, sd)</th>
+<th>Mode kanan (n, mean, sd)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.4825</td>
+<td>0.6482</td>
+<td>1246, -0.206, 0.148</td>
+<td>754, 0.059, 0.030</td>
+</tr>
+<tr>
+<td>500</td>
+<td>1.2815</td>
+<td>0.7270</td>
+<td>1106, -1.905, 0.798</td>
+<td>894, 1.874, 0.998</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>1.3766</td>
+<td>0.7224</td>
+<td>998, -1.968, 0.648</td>
+<td>1002, 1.934, 0.598</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data asli: mean -0.003, sd 2.061, komponen -1.988 dan 2.010.</p>
+<p>Bacaan angka ini:</p>
+<ol>
+<li>Pada langkah 1, generator menghasilkan dua gumpalan sempit di dekat nol. Belum belajar apa pun, dan loss D tinggi karena mudah membedakan.</li>
+<li>Pada langkah 500 sampai 1000, kedua mode muncul dengan mean mendekati -2 dan +2. Distribusi mendekati data asli.</li>
+<li>Simpangan baku generator (0.6 sampai 1.0) masih lebih besar dari data asli (0.5). Generator belum menangkap kerapatan penuh; ini normal pada pelatihan singkat.</li>
+<li>Loss D tidak turun ke nol. Nilai sekitar 1.28 sampai 1.38 mendekati <code>2*ln 2 = 1.386</code>, kondisi seimbang ketika <code>D</code> tidak dapat membedakan. Loss yang mendekati nol justru tanda discriminator terlalu kuat.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">3.3</span> Mode collapse</h3>
+<p>Mode collapse terjadi ketika generator menemukan satu mode yang cukup untuk menipu <code>D</code>, lalu mengabaikan mode lain. Pada data 1D ini gejalanya jelas: semua sampel muncul di satu gumpalan, atau kedua gumpalan menyatu di nol. Deteksi harus dari angka:</p>
+<ul>
+<li>jumlah sampel per mode tidak seimbang tajam (misalnya 1998 berbanding 2),</li>
+<li>simpangan baku antar mode mengecil sampai mendekati nol,</li>
+<li>loss G turun sementara loss D naik, lalu keduanya macet.</li>
+</ul>
+<p>Penanganan: arsitektur lebih seimbang, label smoothing, penalti gradien (WGAN-GP), atau menambah noise pada masukan <code>D</code>. Tidak ada satu resep yang menjamin.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> DCGAN</h3>
+<p>Aturan arsitektur DCGAN yang masih dipakai:</p>
+<ul>
+<li>generator memakai transposed convolution, batch normalization, dan ReLU (keluaran terakhir tanh),</li>
+<li>discriminator memakai convolution stride 2, batch normalization, dan LeakyReLU 0.2,</li>
+<li>tidak memakai pooling atau fully connected tersembunyi.</li>
+</ul>
+<p>Ukuran keluaran transposed convolution:</p>
+<figure class="formula"><pre><code>H_out = (H_in - 1)*s - 2p + d*(k-1) + 1
+</code></pre></figure>
+<p>Contoh: input <code>2x2</code>, <code>k=4</code>, <code>s=2</code>, <code>p=1</code>, <code>d=1</code> memberi <code>(2-1)*2 - 2 + 3 + 1 = 4</code>, keluaran <code>4x4</code>. Parameter <code>ConvTranspose2d(100, 64, 4, 2, 1)</code>: <code>100*64*4*4 + 64 = 102.464</code>.</p>
+<p>Kesalahan umum: memakai <code>k=4, s=2, p=0</code> pada input 1x1 dan berharap 4x4. Rumusnya memberi <code>(1-1)*2 - 0 + 3 + 1 = 4</code>, jadi konfigurasi itu benar untuk input 1x1. Yang salah adalah menyalin <code>padding=1</code> tanpa menghitung ulang.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> CycleGAN</h3>
+<p>CycleGAN menerjemahkan domain A ke B tanpa pasangan data. Dua generator (<code>G: A-&gt;B</code>, <code>F: B-&gt;A</code>) dan dua discriminator. Loss total:</p>
+<figure class="formula"><pre><code>L = L_GAN(G, D_B) + L_GAN(F, D_A)
+  + lambda * (E[||F(G(x)) - x||_1] + E[||G(F(y)) - y||_1])
+</code></pre></figure>
+<p><code>lambda</code> lazim 10. Tanpa cycle consistency, <code>G</code> dapat memetakan semua kuda ke zebra dengan pola yang sama dan kehilangan identitas objek. Sifat ini sama dengan syarat rekonstruksi pada autoencoder: informasi harus cukup untuk kembali.</p>
+<h2 class="sec">4. Diffusion</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Forward process</h3>
+<p>Diberikan jadwal <code>beta_1 ... beta_T</code> (misalnya linear <code>1e-4</code> sampai <code>0.02</code>, <code>T=100</code>), didefinisikan <code>alpha_t = 1 - beta_t</code> dan <code>alpha_bar_t = product_{s&lt;=t} alpha_s</code>. Maka:</p>
+<figure class="formula"><pre><code>q(x_t | x_0) = N(sqrt(alpha_bar_t) * x_0, (1 - alpha_bar_t) * I)
+</code></pre></figure>
+<p>Secara eksplisit:</p>
+<figure class="formula"><pre><code>x_t = sqrt(alpha_bar_t) * x_0 + sqrt(1 - alpha_bar_t) * eps,   eps ~ N(0, I)
+</code></pre></figure>
+<p>Sifat ini penting: <strong>tidak perlu menyimulasikan T langkah</strong> untuk mendapat <code>x_t</code>. Satu langkah, satu rumus.</p>
+<p>Jadwal pada modul (<code>T=100</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>beta_t</th>
+<th>alpha_bar_t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.000100</td>
+<td>0.999900</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0.004924</td>
+<td>0.939029</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.009949</td>
+<td>0.777180</td>
+</tr>
+<tr>
+<td>75</td>
+<td>0.014975</td>
+<td>0.566564</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.020000</td>
+<td>0.363563</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perhatikan <code>alpha_bar_100 = 0.3636</code>, bukan nol. Dengan <code>T=100</code> dan beta linear sampai 0.02, data belum sepenuhnya menjadi noise. Untuk <code>T=1000</code> dengan jadwal yang sama, <code>alpha_bar</code> turun ke sekitar <code>4e-5</code>, mendekati nol. Angka ini dihitung dari rumus, bukan dijalankan pada modul.</p>
+<p>Contoh: <code>x_0 = 1.0</code>, <code>eps = 0.5</code>:</p>
+<figure class="formula formula--data"><pre><code>t=1:   x_t = 0.9999*1 + 0.01*0.5     = 1.0049
+t=50:  x_t = 0.8816*1 + 0.4720*0.5   = 1.1176
+t=100: x_t = 0.6030*1 + 0.7978*0.5   = 1.0018
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">4.2</span> Reverse process dan target pelatihan</h3>
+<p>Model belajar membalik satu langkah:</p>
+<figure class="formula"><pre><code>p_theta(x_{t-1} | x_t) = N(mu_theta(x_t, t), beta_t I)
+</code></pre></figure>
+<p>Dengan parameterisasi prediksi noise, <code>mu_theta</code> menjadi:</p>
+<figure class="formula"><pre><code>mu_theta = (x_t - beta_t/sqrt(1 - alpha_bar_t) * eps_theta(x_t, t)) / sqrt(alpha_t)
+</code></pre></figure>
+<p>Loss yang dipakai:</p>
+<figure class="formula"><pre><code>L = E_{t, x_0, eps} [ || eps - eps_theta(x_t, t) ||^2 ]
+</code></pre></figure>
+<p>Inilah alasan diffusion lebih stabil: target pelatihan adalah noise yang <strong>diketahui</strong> saat pelatihan. Tidak ada adversary, tidak ada label yang berubah. Yang sulit adalah sampling: 100 sampai 1.000 langkah maju-mundur.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Score matching</h3>
+<p>Skor didefinisikan sebagai gradien log densitas, <code>s(x) = grad_x log p(x)</code>. Untuk distribusi Gaussian pada langkah <code>t</code>, skor dapat dihitung dari noise:</p>
+<figure class="formula"><pre><code>grad_x log q(x_t | x_0) = -eps / sqrt(1 - alpha_bar_t)
+</code></pre></figure>
+<p>Dengan <code>eps=0.5</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>t</th>
+<th><code>1 - alpha_bar</code></th>
+<th>skor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.0001</td>
+<td>-50.0000</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.222820</td>
+<td>-1.0592</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.636437</td>
+<td>-0.6267</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jadi memprediksi noise setara dengan memprediksi skor, hanya berbeda skala. Ini menjelaskan mengapa dua literatur (score-based dan DDPM) sebenarnya satu keluarga.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Sampling dan hasil</h3>
+<p>Sampling: mulai <code>x_T ~ N(0, I)</code>, lalu untuk <code>t = T..1</code> hitung <code>mu_theta</code> dan tambahkan noise <code>sqrt(beta_t) z</code> (kecuali <code>t=1</code>). Hasil pada data 1D dua mode, 1.000 langkah latih:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sebaran</th>
+<th>Kiri (n, mean, sd)</th>
+<th>Kanan (n, mean, sd)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data asli</td>
+<td>1007, -1.9875, 0.5002</td>
+<td>993, 2.0104, 0.5050</td>
+</tr>
+<tr>
+<td>Hasil sampling</td>
+<td>522, -1.726, 0.496</td>
+<td>478, 1.789, 0.505</td>
+</tr>
+</tbody>
+</table></div>
+<p>Simpangan baku cocok (0.496 dan 0.505 versus 0.5002 dan 0.5050). Mean bergeser ke dalam sekitar 0.22 sampai 0.26 (dari -1.9875 ke -1.726, dan dari 2.0104 ke 1.789), gejala khas model kecil dan 1.000 langkah latih: jaringan belum sepenuhnya memisahkan dua mode. Loss prediksi noise akhir 0.6353; nilai 1.0 berarti tidak belajar apa pun, nilai mendekati 0 berarti hafal. 0.635 menunjukkan model menangkap sebagian struktur.</p>
+<p>DDIM menghapus penambahan noise acak saat sampling dan memungkinkan 20 sampai 50 langkah, dengan sedikit penurunan kualitas. Trade-off ini yang dipakai di pipeline produksi.</p>
+<h2 class="sec">5. CLIP</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Loss kontrastif</h3>
+<p>Untuk batch <code>n</code> pasangan (citra, teks), hitung matriks kemiripan kosinus <code>S (n, n)</code>. Loss simetris:</p>
+<figure class="formula formula--data"><pre><code>L_img = mean_i( -log softmax(S/tau)[i, i] )
+L_txt = mean_i( -log softmax(S/tau)[i, i] )  pada S^T
+L = (L_img + L_txt)/2
+</code></pre></figure>
+<p>Targetnya diagonal: setiap citra harus paling mirip dengan teks pasangannya, bukan dengan <code>n-1</code> teks lain. Batch besar penting karena jumlah negatif per sampel sama dengan <code>n-1</code>. Inilah sebabnya CLIP dilatih pada batch ratusan juta pasangan.</p>
+<p>Contoh angka (embedding 3 dimensi buatan):</p>
+<figure class="formula formula--data"><pre><code>S = [[0.9827, 0.5819, 0.4471],
+     [0.7384, 0.9856, 0.4449],
+     [0.4027, 0.7362, 0.9652]]
+</code></pre></figure>
+<p>Dengan <code>tau=0.07</code>, probabilitas diagonal <code>[0.9963, 0.9711, 0.9631]</code>, loss <code>0.0235</code> (arah citra ke teks) dan <code>0.0208</code> (arah teks ke citra). Angka kecil karena matriks buatan hampir diagonal; pada data nyata loss jauh lebih tinggi.</p>
+<p>Pengaruh suhu pada contoh yang sama:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>tau</code></th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>0.6406</td>
+</tr>
+<tr>
+<td>0.07</td>
+<td>0.0235</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>0.0000</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tau</code> kecil memperkuat selisih dan membuat softmax hampir one-hot; loss bisa tampak sempurna pada data mudah sambil kehilangan gradien. <code>tau</code> besar mendatar dan tidak cukup menghukum kesalahan. Nilai 0.07 adalah default CLIP, bukan angka suci.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Zero-shot dan batas</h3>
+<p>Klasifikasi zero-shot: buat teks "foto {kelas}" untuk tiap kelas, hitung kemiripan dengan embedding citra, pilih yang tertinggi. Tidak ada latih ulang. Batasnya nyata: performa turun pada domain jauh dari data latih (citra medis, satelit), pada teks yang sangat spesifik, dan pada kelas yang mirip secara linguistik.</p>
+<h2 class="sec">6. Fine-tuning: LoRA dan Prompt Tuning</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> LoRA</h3>
+<p>Bobot asli <code>W_0 (d_out, d_in)</code> dibekukan. Ditambahkan <code>delta W = B A</code>, dengan <code>A (r, d_in)</code> dan <code>B (d_out, r)</code>, <code>r</code> jauh lebih kecil dari <code>d</code>.</p>
+<figure class="formula"><pre><code>h = W_0 x + B A x
+</code></pre></figure>
+<p>Jumlah parameter adaptasi: <code>r*(d_in + d_out)</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kasus</th>
+<th>Parameter penuh</th>
+<th>LoRA</th>
+<th>Persentase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>768x768, r=8</td>
+<td>589.824</td>
+<td>12.288</td>
+<td>2.08 persen</td>
+</tr>
+<tr>
+<td>4096x4096, r=16</td>
+<td>16.777.216</td>
+<td>131.072</td>
+<td>0.78 persen</td>
+</tr>
+<tr>
+<td>Prompt tuning 20 token, d=768, dari 7B</td>
+<td>7.000.000.000</td>
+<td>15.360</td>
+<td>0.000219 persen</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>A</code> diinisialisasi acak kecil, <code>B</code> nol, sehingga pada awal pelatihan <code>delta W = 0</code> dan model berperilaku sama seperti sebelum adaptasi. Setelah pelatihan, <code>B A</code> dapat digabung ke <code>W_0</code> untuk inferensi tanpa overhead.</p>
+<h3 class="subsec"><span class="h3num">6.2</span> Batas kapasitas LoRA</h3>
+<p>Percobaan pada matriks 8x8: target adalah <code>W_target</code> acak penuh. LoRA <code>r=2</code> mencapai MSE <code>0.028472</code> setelah 400 langkah, sedangkan fine-tuning penuh mencapai <code>0.0</code> (sistem persegi 64 sampel, 64 parameter, larutan eksak). Norma <code>delta W</code> LoRA <code>0.457</code> versus jarak target <code>1.0145</code>.</p>
+<p>Kesimpulan yang harus dibawa: LoRA hanya dapat merepresentasikan pembaruan berpangkat <code>r</code>. Jika tugas membutuhkan perubahan berpangkat penuh, LoRA akan underfit, dan menaikkan <code>r</code> menambah parameter. Untuk model bahasa, pembaruan yang dibutuhkan biasanya berpangkat rendah, sehingga LoRA bekerja. Itu temuan empiris, bukan jaminan.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Prompt tuning</h3>
+<p>Prompt tuning melatih <code>k</code> vektor kontinu di depan urutan masukan; seluruh bobot model dibekukan. Jumlah parameter <code>k * d_model</code>. Ia lebih murah dari LoRA tetapi kapasitasnya lebih kecil dan sangat bergantung pada posisi serta panjang prompt. Untuk model 7B dengan 20 token dan <code>d=768</code>, hanya 15.360 parameter, tetapi hasilnya tidak otomatis setara LoRA.</p>
+<h3 class="subsec"><span class="h3num">6.4</span> Perbandingan praktis</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Parameter dilatih</th>
+<th>Kekuatan</th>
+<th>Risiko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fine-tuning penuh</td>
+<td>100 persen</td>
+<td>Kapasitas maksimum</td>
+<td>Mahal, catastrophic forgetting, satu model per tugas</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>0.1 sampai 3 persen</td>
+<td>Murah, dapat digabung, banyak adapter per basis</td>
+<td>Underfit jika rank terlalu kecil</td>
+</tr>
+<tr>
+<td>Prompt tuning</td>
+<td>0.001 persen</td>
+<td>Sangat murah, satu model banyak prompt</td>
+<td>Kapasitas terbatas, sensitif format</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">7. Kesalahan Umum</h2>
+<ul>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: menilai GAN dari loss yang turun.</strong>
+  Penyebab: mengira loss GAN seperti loss klasifikasi.
+  Perbaikan: pantau sebaran sampel dan metrik distribusi, bukan hanya loss. Loss seimbang sekitar <code>2 ln 2 = 1.386</code>.</div>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: melatih discriminator terlalu kuat.</strong>
+  Penyebab: rasio langkah D:G tidak seimbang.
+  Perbaikan: samakan jumlah langkah atau turunkan learning rate D; pantau <code>D(real)</code> dan <code>D(fake)</code>.</div>
+</li>
+<li>
+<p><strong>Kesalahan: mengira <code>alpha_bar_T</code> selalu nol.</strong>
+  Penyebab: tidak menghitung jadwal.
+  Perbaikan: hitung <code>alpha_bar</code> untuk T yang dipakai. <code>T=100</code> dengan beta sampai 0.02 masih menyisakan 36 persen sinyal.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: sampling diffusion dengan rumus mean tanpa penskalaan.</strong>
+  Penyebab: lupa membagi dengan <code>sqrt(alpha_t)</code> atau mengalikan <code>beta_t</code>.
+  Perbaikan: tulis ulang rumus <code>mu_theta</code> dan cek pada <code>t=1</code> dengan <code>eps</code> yang diketahui.</div>
+</li>
+<li>
+<p><strong>Kesalahan: memakai <code>tau</code> sangat kecil agar loss terlihat bagus.</strong>
+  Penyebab: loss turun karena softmax saturasi, bukan karena representasi membaik.
+  Perbaikan: laporkan akurasi retrieval, bukan hanya loss.</p>
+</li>
+<li>
+<div class="callout callout--hati"><strong>Kesalahan: melaporkan LoRA setara fine-tuning penuh tanpa uji.</strong>
+  Penyebab: menggeneralisasi dari satu tugas.
+  Perbaikan: bandingkan pada tugas target dengan metrik yang sama dan rank yang dilaporkan.</div>
+</li>
+<li>
+<p><strong>Kesalahan: menggabungkan <code>B A</code> ke <code>W_0</code> tetapi lupa menyimpan <code>A</code> dan <code>B</code>.</strong>
+  Penyebab: mengira hasil gabungan dapat dibongkar.
+  Perbaikan: simpan adapter terpisah sebelum merging.</p>
+</li>
+</ul>
+<h2 class="sec">8. Ringkasan</h2>
+<ol>
+<li>GAN meminimalkan divergensi lewat permainan dua jaringan; targetnya tidak stabil, dan loss bukan metrik kualitas.</li>
+<li>Mode collapse dikenali dari sebaran sampel, bukan dari gambar.</li>
+<li>DCGAN memakai transposed convolution dengan aturan <code>k=4, s=2, p=1</code>, dan parameter layer <code>C_in*C_out*k*k + C_out</code>.</li>
+<li>CycleGAN menambahkan rekonstruksi bolak-balik dengan bobot <code>lambda</code> sekitar 10.</li>
+<li>Diffusion melatih model memprediksi noise; targetnya diketahui, sehingga pelatihan stabil.</li>
+<li><code>x_t</code> dapat dihitung satu langkah dari <code>x_0</code> dan <code>eps</code>; <code>alpha_bar</code> menentukan sisa sinyal.</li>
+<li>Skor sama dengan negatif noise dibagi <code>sqrt(1 - alpha_bar)</code>.</li>
+<li>CLIP memakai InfoNCE simetris dengan suhu; batch besar menyediakan negatif.</li>
+<li>LoRA menambahkan <code>B A</code> berpangkat rendah: 2.08 persen parameter untuk 768x768 rank 8.</li>
+<li>LoRA dibatasi rank; fine-tuning penuh tetap diperlukan bila pembaruan target berpangkat tinggi.</li>
+</ol>
+<h2 class="sec">9. Latihan</h2>
+<h2 class="sec">Lihat <code>04_PRACTICE_QUESTIONS.md</code>, lalu periksa <code>05_ANSWER_KEY.md</code> setelah selesai.</h2>
+<h2 class="sec">§14. WGAN &amp; Training Stability (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>GAN sering <strong>mode collapse</strong>: generator cuma bikin 1 jenis sample. Penyebab: loss Vanish (D terlalu baik) atau mode collapse. WGAN = GAN dengan Wasserstein distance, lebih stabil.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Mode Collapse</h3>
+<ul>
+<li>D terlalu kuat → G dapat sinyal loss konstan → tidak belajar variasi</li>
+<li>Gejala: G output 1 image, loss flat</li>
+</ul>
+<h3 class="subsec"><span class="h3num">14.3</span> WGAN (Wasserstein GAN)</h3>
+<ul>
+<li>Ganti BCE loss → Wasserstein distance (Earth Mover)</li>
+<li><strong>Gradient penalty</strong>: batasi D jadi 1-Lipschitz</li>
+<li><strong>Spectral normalization</strong>: D weights di-scale (λ_max ≤ 1)</li>
+</ul>
+<figure class="formula formula--data"><pre><code>import torch, torch.nn as nn
+
+class WGAN_D(nn.Module):
+    def __init__(self, features):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(features, 128), nn.LeakyReLU(0.2),
+                                 nn.Linear(128, 1))
+    def forward(self, x): return self.net(x)
+
+def spectral_norm(w):
+    # Sederhana: scale by max singular value
+    U, S, V = torch.linalg.svd(w, full_matrices=False)
+    return w / S[0].clamp(min=1e-8)
+
+def gradient_penalty(real, fake, D):
+    interp = 0.5*(real+fake) + 0.5*torch.randn_like(real)
+    interp.requires_grad_(True)
+    pred = D(interp)
+    grad = torch.autograd.grad(pred.sum(), interp, create_graph=True)[0]
+    grad_norm = grad.norm(2, dim=1)
+    return ((grad_norm - 1)**2).mean()
+
+# Training loop
+D_loss = D(real).mean() - D(fake).mean() + gradient_penalty(real, fake, D)
+G_loss = -D(fake).mean()
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">14.4</span> Kapan WGAN vs Vanilla</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Vanilla GAN</th>
+<th>WGAN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss</td>
+<td>BCE</td>
+<td>Wasserstein</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Softmax output</td>
+<td>Unconstrained (1-Lipschitz)</td>
+</tr>
+<tr>
+<td>Stable?</td>
+<td>Sering collapse</td>
+<td>Lebih stabil</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">14.5</span> Common Mistakes</h3>
+<ol>
+<li><strong>D terlalu kuat</strong> → G tidak belajar. WGAN: gradient penalty</li>
+<li><strong>Batch size kecil</strong> → noisy Wasserstein estimate. ≥ 64</li>
+<li><strong>Spectral norm tiap step</strong> → mahal. Alternatif: weight clipping (1e-4)</li>
+</ol>
+<hr>
+<h2 class="sec">§15. Fine-tuning Workflow</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Fine-tuning mengubah model dasar yang sudah membaca miliaran token menjadi model yang paham domain Naval. Empat tahap: siapkan data, pilih konfigurasi, latih bagian yang perlu, ukur hasil. Melewati tahap ukur berarti tidak tahu apakah hasilnya lebih baik dari model dasar.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Dataset preparation</h3>
+<p>Format instruksi sederhana, satu contoh per baris JSON:</p>
+<figure class="formula formula--data"><pre><code>{&quot;instruction&quot;: &quot;Hitung Cb untuk L=192, B=32, T=11, displacement 55418.88 t.&quot;,
+ &quot;input&quot;: &quot;&quot;,
+ &quot;output&quot;: &quot;Volume = 54067.2 m3. Cb = 54067.2/(192*32*11) = 0.800.&quot;}
+</code></pre></figure>
+<p>Aturan yang menentukan mutu:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Aturan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumlah</td>
+<td>ratusan sampai ribuan contoh untuk gaya, bukan fakta</td>
+</tr>
+<tr>
+<td>Konsistensi</td>
+<td>format jawaban seragam, istilah seragam</td>
+</tr>
+<tr>
+<td>Duplikat</td>
+<td>hapus; duplikat menggeser distribusi</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>latih/validasi/uji terpisah, tanpa kebocoran kalimat</td>
+</tr>
+<tr>
+<td>Panjang</td>
+<td>truncate konsisten pada <code>max_length</code>, jangan potong di tengah angka</td>
+</tr>
+<tr>
+<td>Kualitas</td>
+<td>contoh salah mengajarkan kesalahan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model tidak menyerap fakta baru dengan andal lewat fine-tuning. Fakta tetap lebih baik lewat RAG.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Training config</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai awal</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>learning rate</td>
+<td>1e-4 sampai 3e-4 (LoRA), 1e-5 (penuh)</td>
+<td>terlalu besar menghancurkan bobot</td>
+</tr>
+<tr>
+<td>epochs</td>
+<td>1 sampai 3</td>
+<td>lebih dari itu biasanya menghafal</td>
+</tr>
+<tr>
+<td>batch size</td>
+<td>1 sampai 8 per GPU + gradien akumulasi</td>
+<td>dibatasi memori</td>
+</tr>
+<tr>
+<td>max_length</td>
+<td>sesuai domain</td>
+<td>token terpotong = data hilang</td>
+</tr>
+<tr>
+<td>warmup ratio</td>
+<td>0.03</td>
+<td>menstabilkan awal</td>
+</tr>
+<tr>
+<td>weight decay</td>
+<td>0.01</td>
+<td>via <code>AdamW</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">15.4</span> LoRA versus full fine-tuning</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>LoRA</th>
+<th>Full fine-tuning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parameter dilatih</td>
+<td>kecil (&lt; 1 persen)</td>
+<td>semua</td>
+</tr>
+<tr>
+<td>Memori GPU</td>
+<td>rendah</td>
+<td>tinggi, butuh banyak</td>
+</tr>
+<tr>
+<td>Simpan per varian</td>
+<td>adapter puluhan MB</td>
+<td>salinan penuh beberapa GB</td>
+</tr>
+<tr>
+<td>Kecepatan latih</td>
+<td>lebih cepat</td>
+<td>lebih lambat</td>
+</tr>
+<tr>
+<td>Kekuatan adaptasi</td>
+<td>sedang</td>
+<td>tinggi</td>
+</tr>
+<tr>
+<td>Risiko</td>
+<td>rank terlalu kecil = underfit</td>
+<td>catastrophic forgetting</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mulai dari LoRA. Naik ke full fine-tuning hanya bila evaluasi menunjukkan adaptasi LoRA tidak cukup.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Evaluation</h3>
+<p>Tiga lapis yang harus dipisah:</p>
+<ol>
+<li><strong>Loss validasi.</strong> Turun tidak berarti jawaban membaik; hanya berarti contoh makin mirip.</li>
+<li><strong>Metrik otomatis.</strong> Akurasi angka, exact match, ROUGE untuk teks, atau pencocokan field kunci.</li>
+<li><strong>Evaluasi manusia bertarget.</strong> Sampel 30 sampai 50 keluaran, diperiksa kebenaran fisik dari membacanya.</li>
+</ol>
+<figure class="formula formula--data"><pre><code>def exact_match(predictions, references, normalize=lambda s: s.strip().lower()):
+    hits = sum(normalize(p) == normalize(r) for p, r in zip(predictions, references))
+    return hits / len(references)
+</code></pre></figure>
+<p>Tanpa set evaluasi yang dikunci sebelum latihan, hasil tidak bisa dibandingkan dengan model dasar.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Contoh: PEFT</h3>
+<figure class="formula formula--data"><pre><code>from datasets import load_dataset
+from peft import LoraConfig, get_peft_model
+from transformers import (AutoModelForCausalLM, AutoTokenizer,
+                          Trainer, TrainingArguments)
+
+model_id = &quot;meta-llama/Llama-3.2-1B&quot;
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id)
+
+lora = LoraConfig(
+    r=8, lora_alpha=16, lora_dropout=0.05,
+    target_modules=[&quot;q_proj&quot;, &quot;v_proj&quot;], task_type=&quot;CAUSAL_LM&quot;,
+)
+model = get_peft_model(model, lora)
+print(model.print_trainable_parameters())
+
+ds = load_dataset(&quot;json&quot;, data_files=&quot;naval_sft.jsonl&quot;, split=&quot;train&quot;)
+
+def tokenize(row):
+    text = f&quot;### Instruksi\n{row['instruction']}\n### Jawaban\n{row['output']}&quot;
+    return tokenizer(text, truncation=True, max_length=512)
+
+ds = ds.map(tokenize, remove_columns=ds.column_names)
+
+args = TrainingArguments(
+    output_dir=&quot;out/lora-naval&quot;, num_train_epochs=2,
+    learning_rate=2e-4, per_device_train_batch_size=2,
+    gradient_accumulation_steps=8, warmup_ratio=0.03,
+    weight_decay=0.01, logging_steps=10, save_strategy=&quot;epoch&quot;,
+)
+Trainer(model=model, args=args, train_dataset=ds).train()
+model.save_pretrained(&quot;out/lora-naval&quot;)
+</code></pre></figure>
+<p><code>print_trainable_parameters()</code> melaporkan rasio parameter dilatih. Angka pastinya bergantung model dasar; jangan dikutip tanpa menjalankan kode.</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Common mistakes</h3>
+<ol>
+<li><strong>LR terlalu besar.</strong> Gejala: loss meledak atau model melupakan kemampuan dasar. Mulai 2e-4 untuk LoRA.</li>
+<li><strong>Data uji ikut dilatih.</strong> Gejala: hasil evaluasi bagus, produksi buruk.</li>
+<li><strong>Padding tidak dimasking.</strong> Model belajar dari token padding. Setel <code>-100</code> pada label padding.</li>
+<li><strong>Epoch terlalu banyak.</strong> Gejala: keluaran menyalin contoh latih persis.</li>
+<li><strong>Tidak membandingkan dengan model dasar.</strong> Tanpa baseline, tidak ada bukti perbaikan.</li>
+<li><strong>Mengandalkan fine-tuning untuk fakta.</strong> Model akan mengarang bila fakta tidak stabil; pakai RAG.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.8</span> Limitasi</h3>
+<ul>
+<li>Contoh memakai <code>transformers</code> dan <code>peft</code> versi 1.x/0.x; nama argumen dapat berubah.</li>
+<li>Model dasar berlisensi; periksa izin sebelum distribusi.</li>
+<li>Evaluasi manusia butuh kriteria tertulis; tanpa itu penilaian subjektif.</li>
+</ul>
+<hr>
+<h2 class="sec">§16. LoRA Implementation</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Perubahan bobot saat fine-tuning sering berpangkat rendah. LoRA memanfaatkan itu: ia tidak mengubah <code>W</code> (dibekukan), melainkan menambahkan hasil kali dua matriks kecil <code>B·A</code> yang berpangkat rendah.</p>
+<figure class="formula"><pre><code>W' = W + (alpha / r) * B A
+</code></pre></figure>
+<p><code>A</code> berbentuk <code>(r, in)</code>, <code>B</code> berbentuk <code>(out, r)</code>, dengan <code>r &lt;&lt; min(in, out)</code>. Jumlah parameter yang dilatih turun dari <code>in*out</code> menjadi <code>r*(in+out)</code>.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Low-rank decomposition</h3>
+<p>Untuk layer <code>d_model = 768</code> dengan <code>r = 8</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Bentuk</th>
+<th>Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W</code> (beku)</td>
+<td>768 x 768</td>
+<td>589824 (tidak dilatih)</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>8 x 768</td>
+<td>6144</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>768 x 8</td>
+<td>6144</td>
+</tr>
+<tr>
+<td>Total dilatih</td>
+<td></td>
+<td>12288</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>12288 / 589824 = 0.020833...</code>, yaitu sekitar 2.08 persen. Perhitungan ini identik dengan angka yang sudah ada di §8 ringkasan modul; jangan diubah.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Rank selection</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>r</code></th>
+<th>Kapan</th>
+<th>Risiko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>tugas hampir sama dengan pra-latihan, data sedikit</td>
+<td>underfit</td>
+</tr>
+<tr>
+<td>8</td>
+<td>default aman untuk gaya dan format</td>
+<td>kadang kurang</td>
+</tr>
+<tr>
+<td>16-32</td>
+<td>adaptasi domain lebih berat, data cukup</td>
+<td>lebih mahal, mudah overfit</td>
+</tr>
+<tr>
+<td>64+</td>
+<td>jarang perlu; pertimbangkan full fine-tuning</td>
+<td>overfit, tidak efisien</td>
+</tr>
+</tbody>
+</table></div>
+<p>Naikkan <code>r</code> hanya bila loss validasi berhenti turun sementara loss latih terus turun.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Alpha</h3>
+<p><code>alpha</code> mengatur skala kontribusi <code>B·A</code>. Faktor efektifnya <code>alpha / r</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>r</code></th>
+<th><code>alpha</code></th>
+<th>Faktor</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>1.0</td>
+<td>setara tanpa penskalaan</td>
+</tr>
+<tr>
+<td>8</td>
+<td>16</td>
+<td>2.0</td>
+<td>default umum; adaptasi lebih kuat</td>
+</tr>
+<tr>
+<td>16</td>
+<td>32</td>
+<td>2.0</td>
+<td>sama kuatnya dengan baris di atas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Menaikkan <code>alpha</code> pada <code>r</code> tetap seperti menaikkan learning rate efektif untuk jalur adaptasi. Perubahan ini harus diikuti pengukuran ulang.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Trainable parameters</h3>
+<figure class="formula formula--data"><pre><code>from peft import LoraConfig, get_peft_model
+
+lora = LoraConfig(
+    r=8, lora_alpha=16, lora_dropout=0.05,
+    target_modules=[&quot;q_proj&quot;, &quot;v_proj&quot;, &quot;k_proj&quot;, &quot;o_proj&quot;],
+    bias=&quot;none&quot;, task_type=&quot;CAUSAL_LM&quot;,
+)
+model = get_peft_model(base_model, lora)
+model.print_trainable_parameters()
+</code></pre></figure>
+<p>Target module menentukan di layer mana adaptor dipasang. <code>q_proj</code> dan <code>v_proj</code> adalah pilihan minimum yang lazim; menambah <code>k_proj</code> dan <code>o_proj</code> menaikkan kapasitas.</p>
+<h3 class="subsec"><span class="h3num">16.6</span> Contoh implementasi manual</h3>
+<p>Versi kecil dari mekanisme yang sama, agar bentuknya jelas:</p>
+<figure class="formula formula--data"><pre><code>import torch, torch.nn as nn, math
+
+class LoRALinear(nn.Module):
+    def __init__(self, base: nn.Linear, r: int = 8, alpha: int = 16):
+        super().__init__()
+        self.base = base
+        for p in self.base.parameters():
+            p.requires_grad = False
+
+        self.r, self.scaling = r, alpha / r
+        self.A = nn.Parameter(torch.empty(r, base.in_features))
+        self.B = nn.Parameter(torch.zeros(base.out_features, r))
+        nn.init.kaiming_uniform_(self.A, a=math.sqrt(5))
+
+    def forward(self, x):
+        return self.base(x) + self.scaling * (x @ self.A.T @ self.B.T)
+
+layer = LoRALinear(nn.Linear(768, 768), r=8, alpha=16)
+trainable = sum(p.numel() for p in layer.parameters() if p.requires_grad)
+print(trainable)          # 12288
+</code></pre></figure>
+<p><code>B</code> diinisialisasi nol sehingga pada langkah awal <code>B·A = 0</code> dan model berperilaku persis seperti model dasar. Ini penting: adaptor tidak boleh merusak kemampuan awal sebelum latihan dimulai.</p>
+<h3 class="subsec"><span class="h3num">16.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Lupa membekukan <code>W</code>.</strong> <code>requires_grad</code> tetap <code>True</code>; parameter dilatih justru membengkak.</li>
+<li><strong><code>B</code> tidak nol di awal.</strong> Model langsung menyimpang dari perilaku dasar.</li>
+<li><strong><code>alpha / r</code> diabaikan.</strong> Mengubah <code>r</code> tanpa menyesuaikan <code>alpha</code> mengubah skala efektif tanpa disadari.</li>
+<li><strong>Target module salah nama.</strong> <code>q_proj</code> pada arsitektur lain bisa bernama <code>query</code>; periksa daftar nama modul.</li>
+<li><strong>Rank besar dengan data kecil.</strong> Overfit; loss validasi naik.</li>
+<li><strong>Menggabungkan adapter dengan <code>merge_and_unload</code> lalu tetap melatih.</strong> Penggabungan bersifat final; lakukan setelah latihan selesai.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">16.8</span> Limitasi</h3>
+<ul>
+<li>LoRA membatasi perubahan pada subruang berpangkat <code>r</code>; tugas yang butuh perubahan penuh tidak tercapai.</li>
+<li>Efisiensi memori bergantung juga pada optimizer, gradient checkpointing, dan presisi; LoRA sendiri bukan solusi memori tunggal.</li>
+<li>Angka parameter di atas berlaku untuk satu layer 768x768; total bergantung jumlah layer yang ditargetkan.</li>
+</ul>
+<hr>
+<h2 class="sec">§17. Quantization</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Bobot model disimpan sebagai bilangan. Semakin kecil bit per angka, semakin kecil model dan semakin cepat, dengan harga ketelitian. Quantization menukar sedikit akurasi dengan pengurangan memori dan peningkatan kecepatan.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Format umum</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Bit per bobot</th>
+<th>Ukuran relatif</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td>32</td>
+<td>1x</td>
+<td>presisi penuh</td>
+</tr>
+<tr>
+<td>FP16 / BF16</td>
+<td>16</td>
+<td>0.5x</td>
+<td>latihan dan inferensi GPU modern</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>8</td>
+<td>0.25x</td>
+<td>kuantisasi integer, butuh skala</td>
+</tr>
+<tr>
+<td>4-bit (NF4/GPTQ)</td>
+<td>~4</td>
+<td>~0.125x</td>
+<td>populer untuk LLM</td>
+</tr>
+<tr>
+<td>GGUF Q4_K_M</td>
+<td>~4.5</td>
+<td>~0.14x</td>
+<td>format <code>llama.cpp</code>, campuran presisi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model 1B parameter pada FP16 berukuran sekitar <code>1e9 * 2 byte = 2 GB</code>. Pada INT8 sekitar <code>1 GB</code>. Pada 4-bit sekitar <code>0.5 GB</code>. Angka ini adalah aritmetika ukuran, bukan pengukuran file nyata.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Skala dan zero-point</h3>
+<p>Kuantisasi affine memetakan float ke integer:</p>
+<figure class="formula"><pre><code>q = round(x / s) + z
+x_approx = s * (q - z)
+</code></pre></figure>
+<p><code>s</code> = skala (rentang float per rentang integer), <code>z</code> = zero-point agar nol float tepat terpetakan. Untuk INT8 simetris, <code>z = 0</code> dan <code>s = max(|x|) / 127</code>.</p>
+<p>Galat kuantisasi terbesar terjadi pada nilai jauh dari nol dan pada distribusi berekor panjang. Karena itu 4-bit memakai kelompok (blockwise) skala, bukan satu skala per matriks.</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Accuracy versus size</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Presisi</th>
+<th>Perubahan akurasi</th>
+<th>Cocok untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP16</td>
+<td>praktis nol</td>
+<td>default inferensi</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>kecil, biasanya &lt; 1 persen</td>
+<td>produksi dengan GPU</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td>bergantung model dan tugas</td>
+<td>LLM besar di perangkat terbatas</td>
+</tr>
+<tr>
+<td>2-3 bit</td>
+<td>signifikan</td>
+<td>eksperimen, bukan tugas kritis</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan: ukur akurasi pada set evaluasi sendiri, jangan mengutip klaim umum. Tugas yang sensitif terhadap angka (perhitungan teknik) paling mudah rusak oleh kuantisasi.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Contoh inferensi model terkuantisasi</h3>
+<figure class="formula formula--data"><pre><code>import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+bnb = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type=&quot;nf4&quot;,
+    bnb_4bit_compute_dtype=torch.bfloat16,
+)
+
+model_id = &quot;meta-llama/Llama-3.2-1B&quot;
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id, quantization_config=bnb, device_map=&quot;auto&quot;
+)
+
+inputs = tokenizer(&quot;Hitung Cb untuk L=192, B=32, T=11,&quot;, return_tensors=&quot;pt&quot;).to(model.device)
+with torch.no_grad():
+    out = model.generate(**inputs, max_new_tokens=64, do_sample=False)
+print(tokenizer.decode(out[0], skip_special_tokens=True))
+</code></pre></figure>
+<p>Format GGUF dipakai lewat <code>llama.cpp</code> di luar Python, misalnya file <code>model.Q4_K_M.gguf</code> yang dimuat oleh server lokal. Quantization 4-bit membutuhkan <code>bitsandbytes</code> dan GPU yang mendukung; jalur CPU memakai GGUF.</p>
+<h3 class="subsec"><span class="h3num">17.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Mengkuantisasi model yang belum dievaluasi.</strong> Tanpa baseline, penurunan akurasi tidak terlihat.</li>
+<li><strong>Menganggap INT8 selalu aman.</strong> Layer tertentu (normalisasi, keluaran) sensitif; kuantisasi selektif lebih baik.</li>
+<li><strong>Mengukur ukuran tanpa mengukur kecepatan.</strong> Model lebih kecil belum tentu lebih cepat bila operasi dekuantisasi mendominasi.</li>
+<li><strong>Memakai 4-bit untuk fine-tuning penuh.</strong> Latihan butuh presisi lebih tinggi; gunakan QLoRA dengan <code>compute_dtype</code> bf16.</li>
+<li><strong>Kesalahan kalibrasi.</strong> Skala dari data yang tidak mewakili distribusi masukan menghasilkan galat besar.</li>
+<li><strong>Mengutip klaim akurasi vendor.</strong> Selalu uji pada tugas sendiri.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">17.7</span> Limitasi</h3>
+<ul>
+<li><code>bitsandbytes</code> 4-bit terutama untuk GPU; dukungan CPU terbatas.</li>
+<li>Quantization mengubah angka; untuk modul Naval, hasil perhitungan harus diverifikasi ulang setelah kuantisasi.</li>
+<li>Ukuran file dan kecepatan bergantung perangkat, format, dan implementasi; modul ini tidak mengklaim angka terukur.</li>
+</ul>
+<hr>
+<h2 class="sec">§15. Inference Optimization (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>Inferensi = prediksi. Butuh cepat + hemat. Optimasi: compile, batching, quantization.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> ONNX</h3>
+<p>Torch → ONNX (portable). onnxruntime (fast). export torch.onnx.export(model, dummy, "m.onnx"), session = onnxruntime.InferenceSession("m.onnx").</p>
+<h3 class="subsec"><span class="h3num">15.3</span> TorchScript</h3>
+<p>torch.jit.script(model) / trace. Compile per device.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Batching</h3>
+<p>Batch N gambar → 1 forward (GPU efficient).</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Common Mistakes</h3>
+<ol>
+<li>Quantization tanpa accuracy check 2. Batch besar di CPU (RAM)</li>
+</ol>
+<hr>
+<h2 class="sec">§16. Model Compression (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">16.1</span> Intuisi</h3>
+<p>Model besar → lambat + mahal. Kompress: pruning, distillation, quantization.</p>
+<h3 class="subsec"><span class="h3num">16.2</span> Pruning</h3>
+<p>Hapus weight kecil (unimportant). torch.nn.utils.prune. Post-training pruning.</p>
+<h3 class="subsec"><span class="h3num">16.3</span> Knowledge Distillation</h3>
+<p>Student (kecil) belajar dari teacher (besar). Loss: KL divergence + task loss.</p>
+<h3 class="subsec"><span class="h3num">16.4</span> Quantization Detail</h3>
+<p>FP32 → INT8/FP16. Dynamic (runtime) vs static (calibrate). Accuracy drop: monitor.</p>
+<h3 class="subsec"><span class="h3num">16.5</span> Common Mistakes</h3>
+<ol>
+<li>Pruning berlebihan (accuracy drop) 2. Quantize tanpa calibrate 3. Tidak test pasca kompress</li>
+</ol>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

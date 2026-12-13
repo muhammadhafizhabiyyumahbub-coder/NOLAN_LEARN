@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGLISH FOR ENGINEERING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 16</p>
+<h1>ENGLISH FOR ENGINEERING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 16 &middot; ENGLISH FOR ENGINEER</span><span>ENG-16</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>ENGLISH FOR ENGINEERING</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Bahasa Inggris adalah bahasa kerja dokumentasi teknik. Manual mesin, standar ISO dan IMO, dokumentasi API, pesan commit, dan email klien hampir selalu berbahasa Inggris. Masalahnya bukan kekurangan kosakata, melainkan ketepatan: satu kata yang salah dapat mengubah kewajiban menjadi saran, atau mengubah nilai sepuluh kali lipat.</p>
+<p>Analogi: bahasa Inggris teknik seperti kode. Ada tata bahasa yang harus dipatuhi, ada tipe data yang tidak boleh dicampur, dan ada pembaca yang akan menjalankan instruksi apa adanya tanpa bertanya. Kalimat yang ambigu adalah bug.</p>
+<p>Tiga prinsip modul ini:</p>
+<ol>
+<li>Tulis untuk pembaca yang tidak bisa bertanya.</li>
+<li>Satu kalimat, satu gagasan.</li>
+<li>Angka selalu lengkap: nilai, satuan, dan acuan.</li>
+</ol>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kebutuhan</td>
+<td>Requirement</td>
+<td>Syarat yang harus dipenuhi.</td>
+</tr>
+<tr>
+<td>Spesifikasi</td>
+<td>Specification</td>
+<td>Dokumen nilai dan batas.</td>
+</tr>
+<tr>
+<td>Toleransi</td>
+<td>Tolerance</td>
+<td>Selisih yang masih diterima.</td>
+</tr>
+<tr>
+<td>Kalimat pasif</td>
+<td>Passive voice</td>
+<td>Fokus pada objek atau proses.</td>
+</tr>
+<tr>
+<td>Kata kerja bantu</td>
+<td>Modal verb</td>
+<td>must, should, may.</td>
+</tr>
+<tr>
+<td>Register formal</td>
+<td>Formal register</td>
+<td>Gaya bahasa dokumen resmi.</td>
+</tr>
+<tr>
+<td>Ambiguitas</td>
+<td>Ambiguity</td>
+<td>Makna ganda.</td>
+</tr>
+<tr>
+<td>Satuan SI</td>
+<td>SI unit</td>
+<td>Satuan baku internasional.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Daftar lengkap ada di <code>07_GLOSSARY.md</code>.</p>
+<h2 class="sec">3. Membaca Teks Teknis</h2>
+<p>Dokumen teknik jarang dibaca dari atas ke bawah. Strategi yang dipakai:</p>
+<ol>
+<li><strong>Judul dan abstrak.</strong> Menentukan apakah dokumen relevan.</li>
+<li><strong>Daftar isi dan heading.</strong> Membuat peta isi.</li>
+<li><strong>Tabel dan gambar.</strong> Biasanya memuat angka penting.</li>
+<li><strong>Satuan dan kondisi uji.</strong> Tanpa ini, angka tidak berarti.</li>
+<li><strong>Catatan kaki dan batasan.</strong> Di sinilah keterbatasan ditulis.</li>
+</ol>
+<p>Kata penanda membantu navigasi:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Penanda</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>however</code></td>
+<td>pertentangan dengan kalimat sebelumnya</td>
+</tr>
+<tr>
+<td><code>therefore</code></td>
+<td>akibat</td>
+</tr>
+<tr>
+<td><code>whereas</code></td>
+<td>perbandingan dua hal</td>
+</tr>
+<tr>
+<td><code>provided that</code></td>
+<td>syarat</td>
+</tr>
+<tr>
+<td><code>unless</code></td>
+<td>pengecualian</td>
+</tr>
+<tr>
+<td><code>shall</code></td>
+<td>kewajiban dalam dokumen standar</td>
+</tr>
+<tr>
+<td><code>may</code></td>
+<td>izin, bukan kewajiban</td>
+</tr>
+<tr>
+<td><code>should</code></td>
+<td>rekomendasi kuat</td>
+</tr>
+<tr>
+<td><code>must</code></td>
+<td>kewajiban mutlak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh membaca cepat:</p>
+<blockquote class="quote"><p>"The pump <strong>must</strong> be primed <strong>before</strong> start-up. <strong>However</strong>, the priming line <strong>may</strong> be bypassed <strong>provided that</strong> the suction head exceeds 3 m."</p></blockquote>
+<p>Yang perlu dicatat: kewajiban (<code>must</code>), urutan waktu (<code>before start-up</code>), pengecualian (<code>may be bypassed</code>), dan syarat pengecualian (<code>provided that</code>).</p>
+<h2 class="sec">4. Kosakata Domain</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Dimensi dan hidrostatika</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>length overall (LOA)</td>
+<td>panjang ujung ke ujung</td>
+<td>m</td>
+</tr>
+<tr>
+<td>beam (B)</td>
+<td>lebar maksimum</td>
+<td>m</td>
+</tr>
+<tr>
+<td>draft (T)</td>
+<td>sarat</td>
+<td>m</td>
+</tr>
+<tr>
+<td>depth (D)</td>
+<td>tinggi lambung</td>
+<td>m</td>
+</tr>
+<tr>
+<td>displacement</td>
+<td>bobot benam</td>
+<td>t</td>
+</tr>
+<tr>
+<td>deadweight (DWT)</td>
+<td>bobot mati</td>
+<td>t</td>
+</tr>
+<tr>
+<td>freeboard</td>
+<td>tinggi lambung timbul</td>
+<td>m</td>
+</tr>
+<tr>
+<td>block coefficient (Cb)</td>
+<td>koefisien blok</td>
+<td>-</td>
+</tr>
+<tr>
+<td>waterplane coefficient (Cw)</td>
+<td>koefisien bidang air</td>
+<td>-</td>
+</tr>
+<tr>
+<td>metacentric height (GM)</td>
+<td>tinggi metasentra</td>
+<td>m</td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan: <code>tonnage</code> bukan berat. <code>Gross tonnage</code> adalah volume terdaftar tanpa satuan, sedangkan <code>deadweight</code> adalah massa dalam ton. Mencampur keduanya adalah kesalahan umum.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Struktur dan mesin</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hull</td>
+<td>lambung</td>
+</tr>
+<tr>
+<td>keel</td>
+<td>lunas</td>
+</tr>
+<tr>
+<td>frame</td>
+<td>gading</td>
+</tr>
+<tr>
+<td>bulkhead</td>
+<td>sekat</td>
+</tr>
+<tr>
+<td>deck</td>
+<td>geladak</td>
+</tr>
+<tr>
+<td>bow / stern</td>
+<td>haluan / buritan</td>
+</tr>
+<tr>
+<td>propeller</td>
+<td>baling-baling</td>
+</tr>
+<tr>
+<td>rudder</td>
+<td>kemudi</td>
+</tr>
+<tr>
+<td>resistance</td>
+<td>tahanan</td>
+</tr>
+<tr>
+<td>thrust</td>
+<td>daya dorong</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">4.3</span> Perangkat lunak</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>requirement</td>
+<td>kebutuhan</td>
+</tr>
+<tr>
+<td>bug</td>
+<td>cacat</td>
+</tr>
+<tr>
+<td>patch</td>
+<td>perbaikan kecil</td>
+</tr>
+<tr>
+<td>commit</td>
+<td>rekaman perubahan</td>
+</tr>
+<tr>
+<td>branch</td>
+<td>cabang kerja</td>
+</tr>
+<tr>
+<td>merge</td>
+<td>penggabungan</td>
+</tr>
+<tr>
+<td>pull request</td>
+<td>usulan penggabungan</td>
+</tr>
+<tr>
+<td>code review</td>
+<td>tinjauan kode</td>
+</tr>
+<tr>
+<td>deploy</td>
+<td>penerapan</td>
+</tr>
+<tr>
+<td>regression test</td>
+<td>uji regresi</td>
+</tr>
+<tr>
+<td>test case</td>
+<td>kasus uji</td>
+</tr>
+<tr>
+<td>edge case</td>
+<td>keadaan tepi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">5. Tata Bahasa yang Paling Sering Salah</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Simple present untuk fakta dan spesifikasi</h3>
+<p>Fakta, definisi, dan prosedur rutin memakai simple present.</p>
+<ul>
+<li><code>The pump delivers 40 m3/h at 1 450 rpm.</code></li>
+<li><code>Water boils at 100 °C at 1 atm.</code></li>
+<li><code>The system logs every failed login.</code></li>
+</ul>
+<p>Jangan memakai present continuous untuk fakta tetap. Salah: <code>The pump is delivering 40 m3/h</code> jika yang dimaksud kapasitas nominal.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Passive voice untuk proses</h3>
+<p>Pasif dipakai ketika pelaku tidak penting atau tidak diketahui.</p>
+<ul>
+<li><code>The hull is inspected before painting.</code></li>
+<li><code>The data is stored in the double bottom.</code></li>
+<li><code>The valve must be closed before maintenance.</code></li>
+</ul>
+<p>Bentuk: <code>be</code> + past participle. Kesalahan umum: <code>The test was did</code> seharusnya <code>The test was done</code>.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Modal verb untuk requirement</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Modal</th>
+<th>Kekuatan</th>
+<th>Padanan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>must</td>
+<td>wajib, tidak boleh dilanggar</td>
+<td>shall (standar), required</td>
+</tr>
+<tr>
+<td>should</td>
+<td>rekomendasi kuat</td>
+<td>recommended</td>
+</tr>
+<tr>
+<td>may</td>
+<td>diizinkan, opsional</td>
+<td>permitted, optional</td>
+</tr>
+<tr>
+<td>must not</td>
+<td>dilarang</td>
+<td>prohibited</td>
+</tr>
+<tr>
+<td>need not</td>
+<td>tidak wajib</td>
+<td>optional</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh yang dapat diuji:</p>
+<ul>
+<li>Lemah: <code>The alarm should sound at 90 °C.</code></li>
+<li>Kuat: <code>The alarm MUST sound at 90 °C or lower.</code></li>
+</ul>
+<p>Kalimat pertama tidak bisa dipakai untuk menerima atau menolak hasil uji. Kalimat kedua bisa.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Artikel a, an, the</h3>
+<ul>
+<li><code>a</code> untuk benda tunggal yang belum spesifik: <code>a pump</code>.</li>
+<li><code>an</code> sebelum bunyi vokal: <code>an alarm</code>, <code>an hour</code>.</li>
+<li><code>the</code> untuk benda yang sudah diketahui: <code>the pump on deck 2</code>.</li>
+<li>Tanpa artikel untuk benda jamak umum dan benda tak terhitung: <code>pumps require maintenance</code>, <code>water is supplied from the tank</code>.</li>
+</ul>
+<p>Penutur Indonesia sering menghilangkan <code>the</code> dan <code>a</code>. Akibatnya kalimat terdengar seperti catatan, bukan laporan.</p>
+<h3 class="subsec"><span class="h3num">5.5</span> Kata benda tak terhitung</h3>
+<p><code>information</code>, <code>equipment</code>, <code>research</code>, <code>maintenance</code>, <code>luggage</code> tidak berjamak.</p>
+<ul>
+<li>Salah: <code>more informations</code>, <code>two equipments</code>.</li>
+<li>Benar: <code>more information</code>, <code>two pieces of equipment</code>.</li>
+</ul>
+<h2 class="sec">6. Angka, Satuan, dan Rentang</h2>
+<p>Aturan yang dipakai di modul ini:</p>
+<ol>
+<li>Selalu beri spasi antara angka dan satuan: <code>12,5 m</code>, bukan <code>12.5m</code>.</li>
+<li>Gunakan titik desimal pada teks berbahasa Inggris dan koma pada teks berbahasa Indonesia.</li>
+<li>Jangan mencampur keduanya dalam satu dokumen.</li>
+<li>Tulis pangkat dengan benar: <code>m^3</code> atau <code>m³</code>, bukan <code>m3</code> pada naskah.</li>
+<li>Rentang memakai <code>to</code> atau tanda en dash: <code>5 to 6 m</code> atau <code>5-6 m</code>.</li>
+<li>Toleransi ditulis eksplisit: <code>10,0 +- 0,2 m</code> atau <code>10,0 m +- 0,2 m</code>.</li>
+<li>Persen memakai spasi pada naskah formal: <code>15 %</code>, atau <code>15%</code> bila gaya dokumen mengizinkan.</li>
+</ol>
+<p>Perbedaan yang berbahaya:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tulisan</th>
+<th>Dibaca sebagai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.8</code> (Inggris)</td>
+<td>nol koma delapan</td>
+</tr>
+<tr>
+<td><code>0,8</code> (Inggris)</td>
+<td>nol koma delapan, tetapi bisa dibaca 8</td>
+</tr>
+<tr>
+<td><code>1,025</code> (Indonesia)</td>
+<td>satu koma nol dua lima</td>
+</tr>
+<tr>
+<td><code>1.025</code> (Inggris)</td>
+<td>seribu dua puluh lima</td>
+</tr>
+</tbody>
+</table></div>
+<p>Karena itu densitas air laut ditulis <code>1.025 kg/m^3</code> pada dokumen Inggris dan <code>1.025 kg/m3</code> dibaca berbeda di Indonesia. Solusi aman: tulis <code>rho = 1.025 t/m^3 (sea water)</code> dan sebutkan konvensi desimal di awal dokumen.</p>
+<h2 class="sec">7. Menulis Email Status</h2>
+<p>Struktur lima bagian:</p>
+<ol>
+<li><strong>Subject:</strong> hasil yang diharapkan pembaca, bukan topik.
+   <code>Stability test: 80 % complete, one blocker</code></li>
+<li><strong>Context:</strong> satu kalimat tentang pekerjaan.</li>
+<li><strong>Progress:</strong> angka, bukan kesan.</li>
+<li><strong>Blocker:</strong> apa yang menghambat dan dari siapa bantuan dibutuhkan.</li>
+<li><strong>Next step dan tenggat:</strong> kapan hasil berikutnya.</li>
+</ol>
+<p>Contoh:</p>
+<blockquote class="quote"><p>Subject: Stability test: 80 % complete, one blocker</p>
+<p>Dear Pak Budi,</p>
+<p>The stability test is 80 % complete; 12 of 15 load cases pass.
+One case fails because the tank sounding table is out of date.
+Could your team send the current table by Thursday?
+I will rerun the failed case and report on Friday.</p>
+<p>Regards,
+Sakti</p></blockquote>
+<p>Yang dihindari: <code>as soon as possible</code>, <code>urgent</code>, dan <code>please fix</code> tanpa tenggat. Pembaca tidak tahu kapan "segera" berakhir.</p>
+<h2 class="sec">8. Menulis Laporan Cacat</h2>
+<p>Struktur yang dapat ditindaklanjuti:</p>
+<figure class="formula formula--data"><pre><code>Title:        one sentence, symptom not guess
+Steps:        numbered, reproducible
+Expected:     what should happen
+Actual:       what happens instead
+Environment:  OS, version, commit, browser
+Impact:       who is affected and how badly
+</code></pre></figure>
+<p>Contoh:</p>
+<figure class="formula formula--data"><pre><code>Title: Calculate button does nothing when draft is empty
+
+Steps to reproduce:
+1. Open the calculator page.
+2. Clear the draft field.
+3. Click Calculate.
+
+Expected: An error message appears and the result area stays unchanged.
+Actual: Nothing happens; the old result remains visible.
+Environment: Chrome 131, Windows 11, commit a1b2c3d.
+Impact: Users may trust a stale result. Severity: high.
+</code></pre></figure>
+<p>Kesalahan umum: judul berisi dugaan (<code>the form state bug</code>), langkah tidak bisa diulang, dan tidak ada nilai yang diharapkan.</p>
+<h2 class="sec">9. Menulis Commit dan Ulasan Kode</h2>
+<p>Commit message memakai imperative mood, bukan past tense.</p>
+<ul>
+<li>Benar: <code>add draft validation to calculator</code></li>
+<li>Salah: <code>added draft validation</code> atau <code>adding validation</code></li>
+</ul>
+<p>Bentuk yang dipakai:</p>
+<figure class="formula formula--data"><pre><code>fix: reject empty draft input
+feat: add Cb result panel
+docs: explain decimal separator rule
+test: cover zero displacement
+</code></pre></figure>
+<p>Ulasan kode yang berguna menyebut lokasi, masalah, dan usulan.</p>
+<ul>
+<li>Lemah: <code>this is bad</code>.</li>
+<li>Kuat: <code>calcCb accepts displacement = 0 and returns Infinity; add a guard before division</code>.</li>
+</ul>
+<h2 class="sec">10. Mendeskripsikan Grafik</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Frasa</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>increase by 15 %</td>
+<td>naik sebesar 15 %</td>
+</tr>
+<tr>
+<td>increase to 151 t/day</td>
+<td>naik mencapai 151 t/hari</td>
+</tr>
+<tr>
+<td>decrease by 8 %</td>
+<td>turun sebesar 8 %</td>
+</tr>
+<tr>
+<td>remain flat</td>
+<td>tetap datar</td>
+</tr>
+<tr>
+<td>plateau at 138 t/day</td>
+<td>mendatar pada 138 t/hari</td>
+</tr>
+<tr>
+<td>peak at 151 t/day</td>
+<td>mencapai puncak 151 t/hari</td>
+</tr>
+<tr>
+<td>fluctuate between 120 and 151</td>
+<td>berfluktuasi antara 120 dan 151</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jangan menulis <code>increase 15 %</code> tanpa <code>by</code> atau <code>to</code>; pembaca tidak tahu apakah itu selisih atau nilai akhir.</p>
+<p>Contoh paragraf:</p>
+<blockquote class="quote"><p>Fuel consumption increased by 15 % from 2019 to 2020, reaching 138 tonnes per day. It plateaued for a year, then rose to 151 tonnes per day in 2022.</p></blockquote>
+<h2 class="sec">11. Kesalahan Umum Penutur Indonesia</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Salah</th>
+<th>Benar</th>
+<th>Sebab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>discuss about the plan</td>
+<td>discuss the plan</td>
+<td><code>discuss</code> transitif</td>
+</tr>
+<tr>
+<td>more informations</td>
+<td>more information</td>
+<td>tak terhitung</td>
+</tr>
+<tr>
+<td>according to me</td>
+<td>in my opinion</td>
+<td><code>according to</code> untuk sumber</td>
+</tr>
+<tr>
+<td>The test was did</td>
+<td>The test was done</td>
+<td>pasif butuh past participle</td>
+</tr>
+<tr>
+<td>He is working here since 2020</td>
+<td>He has worked here since 2020</td>
+<td><code>since</code> butuh perfect</td>
+</tr>
+<tr>
+<td>I am agree</td>
+<td>I agree</td>
+<td><code>agree</code> kata kerja</td>
+</tr>
+<tr>
+<td>The pump is consist of</td>
+<td>The pump consists of</td>
+<td><code>consist</code> kata kerja</td>
+</tr>
+<tr>
+<td>12.5m (Inggris)</td>
+<td>12.5 m</td>
+<td>spasi satuan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">12. Ringkasan</h2>
+<ul>
+<li>Baca dokumen teknik dengan peta: judul, heading, tabel, satuan, batasan.</li>
+<li>Gunakan simple present untuk fakta, pasif untuk proses, modal untuk requirement.</li>
+<li><code>must</code> wajib, <code>should</code> rekomendasi, <code>may</code> izin.</li>
+<li>Angka wajib lengkap: nilai, satuan, acuan desimal.</li>
+<li>Email status memuat subject, progress berupa angka, blocker, tenggat.</li>
+<li>Bug report memuat langkah, hasil diharapkan, hasil aktual, lingkungan.</li>
+<li>Grafik dideskripsikan dengan <code>increase by</code> dan <code>increase to</code> yang tepat.</li>
+</ul>
+<h2 class="sec">13. Latihan</h2>
+<p>Lihat <code>04_PRACTICE_QUESTIONS.md</code>. Kunci ada di <code>05_ANSWER_KEY.md</code>.</p>
+<div class="extra flashcards" id="flashcards">
+<h2 class="sec">Flashcard Istilah (tambahan)</h2>
+<p class="text-sm text-slate-500">Tambahan &mdash; ketuk kartu untuk membalik. 25 istilah dari glosarium.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">length overall (LOA)</div><div class="flashcard-face flashcard-back">panjang ujung ke ujung<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">beam (B)</div><div class="flashcard-face flashcard-back">lebar maksimum<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">draft (T)</div><div class="flashcard-face flashcard-back">sarat<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">depth (D)</div><div class="flashcard-face flashcard-back">tinggi lambung<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">displacement</div><div class="flashcard-face flashcard-back">bobot benam<br><small>t</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">deadweight (DWT)</div><div class="flashcard-face flashcard-back">bobot mati<br><small>t</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">freeboard</div><div class="flashcard-face flashcard-back">tinggi lambung timbul<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">block coefficient (Cb)</div><div class="flashcard-face flashcard-back">koefisien blok<br><small>-</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">waterplane coefficient (Cw)</div><div class="flashcard-face flashcard-back">koefisien bidang air<br><small>-</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">metacentric height (GM)</div><div class="flashcard-face flashcard-back">tinggi metasentra<br><small>m</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Modal</div><div class="flashcard-face flashcard-back">Kekuatan<br><small>Padanan</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">must</div><div class="flashcard-face flashcard-back">wajib, tidak boleh dilanggar<br><small>shall (standar), required</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">should</div><div class="flashcard-face flashcard-back">rekomendasi kuat<br><small>recommended</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">may</div><div class="flashcard-face flashcard-back">diizinkan, opsional<br><small>permitted, optional</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">must not</div><div class="flashcard-face flashcard-back">dilarang<br><small>prohibited</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">need not</div><div class="flashcard-face flashcard-back">tidak wajib<br><small>optional</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">Salah</div><div class="flashcard-face flashcard-back">Benar<br><small>Sebab</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">discuss about the plan</div><div class="flashcard-face flashcard-back">discuss the plan<br><small>`discuss` transitif</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">more informations</div><div class="flashcard-face flashcard-back">more information<br><small>tak terhitung</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">according to me</div><div class="flashcard-face flashcard-back">in my opinion<br><small>`according to` untuk sumber</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">The test was did</div><div class="flashcard-face flashcard-back">The test was done<br><small>pasif butuh past participle</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">He is working here since 2020</div><div class="flashcard-face flashcard-back">He has worked here since 2020<br><small>`since` butuh perfect</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">I am agree</div><div class="flashcard-face flashcard-back">I agree<br><small>`agree` kata kerja</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">The pump is consist of</div><div class="flashcard-face flashcard-back">The pump consists of<br><small>`consist` kata kerja</small></div></div></div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">12.5m (Inggris)</div><div class="flashcard-face flashcard-back">12.5 m<br><small>spasi satuan</small></div></div></div>
+</div></div><!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

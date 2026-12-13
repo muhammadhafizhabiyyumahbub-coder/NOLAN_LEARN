@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN — NAVAL ENGINEERING CALCULATOR</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 08</p>
+<h1>CONTOH PENGERJAAN — NAVAL ENGINEERING CALCULATOR</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 08 &middot; CONTOH PENGERJAAN — </span><span>IP-09</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN — NAVAL ENGINEERING CALCULATOR</h1>
+<p>Lima contoh memakai kapal acuan yang sama: <code>L = 180 m</code>, <code>B = 28 m</code>, <code>T = 14 m</code>, <code>Cb = 0,70</code>, <code>V = 14 kn</code>.</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma desimal, titik ribuan. Semua assert dijalankan di Python 3.13, NumPy 2.5.5, Matplotlib 3.11.2.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A — Tahanan Total</h2>
+<p><strong>Melatih:</strong> <code>Re</code>, <code>Cf</code>, <code>S</code>, <code>Rf</code>, <code>Rform</code>, <code>Rw</code>, <code>RT</code>.</p>
+<h3 class="subsec">Soal</h3>
+<p>Hitung tahanan total pada <code>V = 14 kn</code>. Asumsi: <code>ν = 1,19e-6 m²/s</code>, <code>ρ = 1.025 kg/m³</code>, <code>1+k = 1,20</code>, <code>Cw</code> mengikuti fungsi modul.</p>
+<h3 class="subsec">Langkah 1: Kecepatan SI</h3>
+<figure class="formula"><pre><code>V = 14 · 0,514444 = 7,2022 m/s
+</code></pre></figure>
+<h3 class="subsec">Langkah 2: <code>Re</code> dan <code>Fn</code></h3>
+<figure class="formula"><pre><code>Re = 7,2022 · 180 / 1,19e-6 = 1,0894e9
+Fn = 7,2022 / √(9,81 · 180) = 7,2022 / 42,038 = 0,1714
+</code></pre></figure>
+<h3 class="subsec">Langkah 3: <code>Cf</code> dan <code>S</code></h3>
+<figure class="formula"><pre><code>log10(1,0894e9) = 9,0372
+Cf = 0,075/(9,0372 − 2)² = 0,0015145
+
+S = 1,7 · 180 · 14 + 49.392/14 = 4.284 + 3.528 = 7.812 m²
+</code></pre></figure>
+<h3 class="subsec">Langkah 4: Komponen tahanan</h3>
+<figure class="formula"><pre><code>q = 0,5 · 1.025 · 7.812 · 7,2022² = 207,68 MN
+Rf = 207,68e6 · 0,0015145 = 314,5 kN
+Rform = 0,20 · 314,5 = 62,9 kN
+Cw = 0,0006 + 0,035·max(0, 0,1714 − 0,19)² = 0,0006
+Rw = 207,68e6 · 0,0006 = 124,6 kN
+RT = 314,5 + 62,9 + 124,6 = 502,0 kN
+</code></pre></figure>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>import math
+import numpy as np
+
+RHO, NU, G = 1025.0, 1.19e-6, 9.81
+
+def resistance(L, B, T, Cb, V_kn=14.0, k=0.20):
+    V = V_kn * 0.514444
+    S = 1.7*L*T + (Cb*L*B*T)/T
+    Rn = V*L/NU
+    Cf = 0.075/(math.log10(Rn)-2)**2
+    Fn = V/math.sqrt(G*L)
+    Cw = 0.0006 + 0.035*max(0.0, Fn-0.19)**2
+    q = 0.5*RHO*S*V**2
+    Rf, Rform, Rw = q*Cf, k*q*Cf, q*Cw
+    Rt = Rf+Rform+Rw
+    return dict(V=V, S=S, Rn=Rn, Cf=Cf, Fn=Fn, Cw=Cw,
+                Rf=Rf, Rform=Rform, Rw=Rw, Rt=Rt,
+                Pe=Rt*V/1000, Psh=Rt*V/1000/0.65)
+
+r = resistance(180, 28, 14, 0.70)
+for k in (&quot;S&quot;, &quot;Rn&quot;, &quot;Cf&quot;, &quot;Fn&quot;, &quot;Rf&quot;, &quot;Rform&quot;, &quot;Rw&quot;, &quot;Rt&quot;):
+    print(f&quot;{k:6s} {r[k]:.6g}&quot;)
+
+assert abs(r[&quot;S&quot;] - 7812) &lt; 1e-6
+assert abs(r[&quot;Rn&quot;] - 1.0894e9) / 1.0894e9 &lt; 1e-3
+assert abs(r[&quot;Cf&quot;] - 0.0015145) &lt; 1e-6
+assert abs(r[&quot;Rt&quot;] - 502032.48) &lt; 1.0
+print(&quot;Contoh A: tahanan total 502,03 kN&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>S      7812
+Rn     1.08941e+09
+Cf     0.00151448
+Fn     0.171394
+Rf     314522
+Rform  62904.4
+Rw     124606
+Rt     502032
+Contoh A: tahanan total 502,03 kN
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Gesekan menyumbang 62,6 persen, bentuk 12,5 persen, gelombang 24,8 persen.</li>
+<li>Pada <code>Fn</code> 0,17, tahanan gelombang masih kecil. Model <code>Cw</code> akan gagal bila kecepatan naik ke <code>Fn &gt; 0,25</code>.</li>
+<li>Luas basah 7.812 m² adalah asumsi Denny-Mumford; kesalahan 5 persen pada <code>S</code> menggeser <code>RT</code> sekitar 5 persen juga, karena <code>Rf</code> dan <code>Rw</code> keduanya linear terhadap <code>S</code>.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B — Daya dan Perbandingan dengan Admiralty</h2>
+<p><strong>Melatih:</strong> <code>PE</code>, <code>Psh</code>, <code>P_MCR</code>, dan perbedaan metode.</p>
+<h3 class="subsec">Soal</h3>
+<p>Dari <code>RT = 502,03 kN</code>, hitung <code>PE</code>, <code>Psh</code> dengan <code>ηD = 0,65</code>, dan <code>P_MCR</code> dengan sea margin 15 persen serta engine margin 10 persen. Bandingkan dengan Admiralty <code>6.137,7 kW</code>.</p>
+<h3 class="subsec">Langkah</h3>
+<figure class="formula formula--data"><pre><code>PE = 502,03 · 7,2022 = 3.615,7 kW
+Psh = 3.615,7 / 0,65 = 5.562,7 kW
+P_MCR = 5.562,7 · 1,15 · 1,10 = 7.036,8 kW
+</code></pre></figure>
+<p>Selisih terhadap Admiralty:</p>
+<figure class="formula"><pre><code>(6.137,7 − 5.562,7)/5.562,7 = 10,3 persen
+</code></pre></figure>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>def power(r, eta=0.65, sea=0.15, engine=0.10):
+    pe = r[&quot;Rt&quot;]*r[&quot;V&quot;]/1000
+    psh = pe/eta
+    return dict(PE_kW=pe, Psh_kW=psh,
+                P_MCR_kW=psh*(1+sea)*(1+engine))
+
+p = power(r)
+print({k: round(v, 2) for k, v in p.items()})
+print(f&quot;selisih vs Admiralty: {(6137.73-p['Psh_kW'])/p['Psh_kW']*100:.1f} persen&quot;)
+
+assert abs(p[&quot;PE_kW&quot;] - 3615.746) &lt; 1e-2
+assert abs(p[&quot;Psh_kW&quot;] - 5562.687) &lt; 1e-2
+assert abs(p[&quot;P_MCR_kW&quot;] - 7036.799) &lt; 1e-2
+assert 0.05 &lt; (6137.73-p[&quot;Psh_kW&quot;])/p[&quot;Psh_kW&quot;] &lt; 0.20
+print(&quot;Contoh B: daya konsisten, selisih metode wajar&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>{'PE_kW': 3615.75, 'Psh_kW': 5562.69, 'P_MCR_kW': 7036.8}
+selisih vs Admiralty: 10.3 persen
+Contoh B: daya konsisten, selisih metode wajar
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<p>Admiralty memakai displacement dan konstanta empiris; model tahanan memakai geometri dan efisiensi. Selisih 10 persen bukan alasan membuang salah satu. Yang salah adalah menyebut salah satunya sebagai "daya kapal" tanpa metode.</p>
+<hr>
+<h2 class="sec">Contoh C — Kurva <code>GZ</code> dan Kriteria IMO</h2>
+<p><strong>Melatih:</strong> luas trapesium, interpolasi, dan evaluasi ambang.</p>
+<h3 class="subsec">Soal</h3>
+<p>Pakai tabel <code>GZ</code> modul. Hitung <code>A(0-30)</code>, <code>A(0-40)</code>, <code>A(30-40)</code>, lalu periksa delapan kriteria.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>θ</th>
+<th>0</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+<th>50</th>
+<th>60</th>
+<th>70</th>
+<th>80</th>
+<th>85</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GZ</code></td>
+<td>0,00</td>
+<td>0,42</td>
+<td>0,83</td>
+<td>1,10</td>
+<td>1,20</td>
+<td>1,12</td>
+<td>0,90</td>
+<td>0,58</td>
+<td>0,20</td>
+<td>0,00</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>GZ_TABLE = [(0,0.00),(10,0.42),(20,0.83),(30,1.10),(40,1.20),
+            (50,1.12),(60,0.90),(70,0.58),(80,0.20),(85,0.00)]
+
+def gz_area(a, b, table=GZ_TABLE):
+    ang = np.array([p[0] for p in table], float)
+    gz = np.array([p[1] for p in table], float)
+    m = (ang &gt;= a) &amp; (ang &lt;= b)
+    return float(np.trapezoid(gz[m], np.radians(ang[m])))
+
+a30, a40 = gz_area(0,30), gz_area(0,40)
+a3040 = gz_area(30,40)
+print(f&quot;A(0-30)  = {a30:.6f} m.rad&quot;)
+print(f&quot;A(0-40)  = {a40:.6f} m.rad&quot;)
+print(f&quot;A(30-40) = {a3040:.6f} m.rad&quot;)
+
+checks = {
+    &quot;GM&gt;=0.15&quot;: 2.3789 &gt;= 0.15,
+    &quot;GZ30&gt;=0.20&quot;: 1.10 &gt;= 0.20,
+    &quot;GZmax&gt;=0.20&quot;: 1.20 &gt;= 0.20,
+    &quot;angle_max&gt;=30&quot;: 40 &gt;= 30,
+    &quot;A030&gt;=0.055&quot;: a30 &gt;= 0.055,
+    &quot;A040&gt;=0.090&quot;: a40 &gt;= 0.090,
+    &quot;A3040&gt;=0.030&quot;: a3040 &gt;= 0.030,
+    &quot;vanishing&gt;=60&quot;: 85 &gt;= 60,
+}
+for k, v in checks.items():
+    print(f&quot;{k:14s} {'LULUS' if v else 'GAGAL'}&quot;)
+assert all(checks.values())
+assert abs(a30 - 0.314159) &lt; 1e-5
+assert abs(a40 - 0.514872) &lt; 1e-5
+assert abs(a3040 - 0.200713) &lt; 1e-5
+print(&quot;Contoh C: delapan kriteria lulus&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>A(0-30)  = 0.314159 m.rad
+A(0-40)  = 0.514872 m.rad
+A(30-40) = 0.200713 m.rad
+GM&gt;=0.15       LULUS
+GZ30&gt;=0.20     LULUS
+GZmax&gt;=0.20    LULUS
+angle_max&gt;=30  LULUS
+A030&gt;=0.055    LULUS
+A040&gt;=0.090    LULUS
+A3040&gt;=0.030   LULUS
+vanishing&gt;=60  LULUS
+Contoh C: delapan kriteria lulus
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<p>Semua ambang lulus dengan margin besar. Itu bukan bukti kapal aman: tabel <code>GZ</code> adalah masukan contoh, bukan hasil menghitung bentuk lambung. Untuk kapal nyata, kurva <code>GZ</code> dibangun dari kurva silang dan tabel hidrostatika.</p>
+<hr>
+<h2 class="sec">Contoh D — Struktur: Momen, Modulus, Tegangan, Tekuk, Lendutan</h2>
+<p><strong>Melatih:</strong> UR S7, <code>SM</code>, tegangan geladak, tekuk pelat, lendutan.</p>
+<h3 class="subsec">Soal</h3>
+<p>Parameter: <code>D = 15,5 m</code>, <code>A_deck = 0,80 m²</code>, <code>t = 18 mm</code>, <code>b = 0,75 m</code>, <code>σ_allow = 175 MPa</code>, <code>E = 206 GPa</code>, <code>ν = 0,3</code>.</p>
+<h3 class="subsec">Langkah</h3>
+<figure class="formula"><pre><code>C = 10,75 − ((300−180)/100)^1,5 = 9,4355
+Mw = 0,19 · 9,4355 · 180² · 28 · 0,70 = 1.138.460,7 kN·m
+SM_req = 1,13846e9 / 175e6 = 6,5055 m³
+
+I_box = 0,80 · 15,5² / 2 = 96,1 m⁴
+SM_act = 96,1 / 7,75 = 12,4 m³
+σ_deck = 1,13846e9 / 12,4 = 91,81 MPa
+
+σ_cr = π²·206e9/[12(1−0,3²)] · (0,018/0,75)² = 107,24 MPa
+util tekuk = 91,81/107,24 = 0,856
+
+w = 8·1,13846e9/180² = 281,1 kN/m
+δ = 5·281,1e3·180⁴/(384·206e9·96,1) = 0,1941 m = L/927
+</code></pre></figure>
+<h3 class="subsec">Verifikasi</h3>
+<figure class="formula formula--data"><pre><code>def structure(L, B, Cb, D=15.5, A_deck=0.80, t=0.018, b=0.75,
+              sigma_allow=175.0, E=206e9, nu=0.3):
+    C = 10.75 - ((300-L)/100)**1.5
+    Mw = 0.19*C*L**2*B*Cb
+    Mw_Nm = Mw*1e3
+    SM_req = Mw_Nm/(sigma_allow*1e6)
+    I_box = A_deck*D**2/2
+    SM_act = I_box/(D/2)
+    sigma = Mw_Nm/SM_act/1e6
+    sigma_cr = math.pi**2*E/(12*(1-nu**2))*(t/b)**2/1e6
+    w = 8*Mw_Nm/L**2
+    delta = 5*w*L**4/(384*E*I_box)
+    return dict(C=C, Mw_MNm=Mw/1000, SM_req=SM_req, SM_act=SM_act,
+                sigma=sigma, sigma_cr=sigma_cr, util_b=sigma/sigma_cr,
+                sigma_allow=sigma_allow,
+                w_kNm=w/1000, delta=delta, ratio=L/delta)
+
+st = structure(180, 28, 0.70)
+for k in (&quot;C&quot;, &quot;Mw_MNm&quot;, &quot;SM_req&quot;, &quot;SM_act&quot;, &quot;sigma&quot;, &quot;sigma_cr&quot;, &quot;util_b&quot;, &quot;w_kNm&quot;, &quot;delta&quot;, &quot;ratio&quot;):
+    print(f&quot;{k:8s} {st[k]:.4f}&quot;)
+
+assert abs(st[&quot;Mw_MNm&quot;] - 1138.4607) &lt; 1e-3
+assert abs(st[&quot;SM_req&quot;] - 6.5055) &lt; 1e-3
+assert abs(st[&quot;sigma&quot;] - 91.8113) &lt; 1e-3
+assert abs(st[&quot;sigma_cr&quot;] - 107.2425) &lt; 1e-3
+assert st[&quot;sigma&quot;] &lt; st[&quot;sigma_cr&quot;]
+assert st[&quot;delta&quot;] &lt; 180/500
+print(&quot;Contoh D: struktur lolos lentur, tekuk, dan lendutan&quot;)
+</code></pre></figure>
+<p><strong>Keluaran:</strong></p>
+<figure class="formula formula--data"><pre><code>C        9.4355
+Mw_MNm   1138.4607
+SM_req   6.5055
+SM_act   12.4000
+sigma    91.8113
+sigma_cr 107.2425
+util_b   0.8561
+w_kNm    281.1014
+delta    0.1941
+ratio    927.4090
+Contoh D: struktur lolos lentur, tekuk, dan lendutan
+</code></pre></figure>
+<h3 class="subsec">Interpretasi</h3>
+<p>Margin tekuk hanya 14 persen. Bila tebal pelat turun dari 18 mm ke 16 mm, <code>σ_cr</code> turun menjadi 84,7 MPa dan pelat gagal terhadap tekuk sebelum mencapai tegangan izin. Ini contoh mengapa "lolos tegangan" belum tentu "lolos tekuk".</p>
+<hr>
+<h2 class="sec">Contoh E — CLI dan Dasbor</h2>
+<p><strong>Melatih:</strong> antarmuka tanpa menduplikasi rumus.</p>
+<blockquote class="quote"><p>Contoh ini melanjutkan fungsi <code>resistance</code> dan <code>power</code> dari Contoh A dan B. CLI lengkap (hydro, stability, structure) ada di <code>06_PRACTICAL_EXERCISE.ipynb</code>.</p></blockquote>
+<h3 class="subsec">CLI</h3>
+<figure class="formula formula--data"><pre><code>import argparse, json
+
+def build_parser():
+    p = argparse.ArgumentParser(prog=&quot;navalcalc&quot;)
+    sub = p.add_subparsers(dest=&quot;command&quot;, required=True)
+    for name in (&quot;resistance&quot;, &quot;power&quot;, &quot;all&quot;):
+        q = sub.add_parser(name)
+        q.add_argument(&quot;--L&quot;, type=float, default=180)
+        q.add_argument(&quot;--B&quot;, type=float, default=28)
+        q.add_argument(&quot;--T&quot;, type=float, default=14)
+        q.add_argument(&quot;--Cb&quot;, type=float, default=0.70)
+        q.add_argument(&quot;--speed&quot;, type=float, default=14)
+    return p
+
+def dispatch(args):
+    r = resistance(args.L, args.B, args.T, args.Cb, args.speed)
+    if args.command == &quot;resistance&quot;:
+        return r
+    if args.command == &quot;power&quot;:
+        return power(r)
+    return {&quot;resistance&quot;: r, &quot;power&quot;: power(r)}
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    out = dispatch(args)
+    print(json.dumps({k: round(v, 4) if isinstance(v, float) else v
+                      for k, v in out.items()}, indent=2))
+    return out
+
+out = main([&quot;resistance&quot;, &quot;--L&quot;, &quot;180&quot;, &quot;--B&quot;, &quot;28&quot;, &quot;--T&quot;, &quot;14&quot;, &quot;--Cb&quot;, &quot;0.70&quot;])
+assert abs(out[&quot;Rt&quot;] - 502032.48) &lt; 1.0
+print(&quot;Contoh E: CLI mengembalikan tahanan yang sama dengan inti&quot;)
+</code></pre></figure>
+<p><strong>Keluaran (dipotong):</strong></p>
+<figure class="formula formula--data"><pre><code>{
+  &quot;V&quot;: 7.2022,
+  &quot;S&quot;: 7812.0,
+  &quot;Rn&quot;: 1089410823.5294,
+  &quot;Cf&quot;: 0.0015,
+  &quot;Fn&quot;: 0.1714,
+  &quot;Cw&quot;: 0.0006,
+  &quot;Rf&quot;: 314521.8996,
+  &quot;Rform&quot;: 62904.3799,
+  &quot;Rw&quot;: 124606.1962,
+  &quot;Rt&quot;: 502032.4758,
+  &quot;Pe&quot;: 3615.7463,
+  &quot;Psh&quot;: 5562.6867
+}
+Contoh E: CLI mengembalikan tahanan yang sama dengan inti
+</code></pre></figure>
+<h3 class="subsec">Konsep dasbor</h3>
+<figure class="formula formula--data"><pre><code>import matplotlib.pyplot as plt
+
+def dashboard(h, res, stab, struct, sweep):
+    fig, ax = plt.subplots(2, 2, figsize=(11, 7))
+
+    ax[0, 0].bar([&quot;Rf&quot;, &quot;Rform&quot;, &quot;Rw&quot;],
+                 [res[&quot;Rf&quot;]/1e3, res[&quot;Rform&quot;]/1e3, res[&quot;Rw&quot;]/1e3])
+    ax[0, 0].set_ylabel(&quot;kN&quot;)
+    ax[0, 0].set_title(&quot;Komponen tahanan&quot;)
+
+    ax[0, 1].plot(stab[&quot;angle&quot;], stab[&quot;gz&quot;], marker=&quot;o&quot;)
+    ax[0, 1].axhline(0.20, color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;ambang 30 deg&quot;)
+    ax[0, 1].set_xlabel(&quot;sudut (deg)&quot;)
+    ax[0, 1].set_ylabel(&quot;GZ (m)&quot;)
+    ax[0, 1].legend()
+    ax[0, 1].set_title(&quot;Kurva GZ&quot;)
+
+    ax[1, 0].plot(sweep[&quot;cb&quot;], sweep[&quot;psh&quot;], marker=&quot;s&quot;)
+    ax[1, 0].set_xlabel(&quot;Cb&quot;)
+    ax[1, 0].set_ylabel(&quot;Psh (kW)&quot;)
+    ax[1, 0].set_title(&quot;Cb vs daya poros&quot;)
+
+    ax[1, 1].bar([&quot;tegangan&quot;, &quot;tekuk&quot;],
+                 [struct[&quot;sigma&quot;]/struct[&quot;sigma_allow&quot;], struct[&quot;util_b&quot;]])  # util_b = sigma/sigma_cr
+    ax[1, 1].axhline(1.0, color=&quot;red&quot;, ls=&quot;--&quot;)
+    ax[1, 1].set_ylim(0, 1.2)
+    ax[1, 1].set_title(&quot;Utilisasi struktur&quot;)
+
+    fig.suptitle(f&quot;L={h['L']:.0f} m  B={h['B']:.0f} m  T={h['T']:.1f} m  Cb={h['Cb']:.2f}&quot;)
+    fig.tight_layout()
+    return fig
+</code></pre></figure>
+<p><code>dashboard</code> tidak menghitung ulang. Ia menerima hasil inti dan menggambar. Itu sebabnya CLI dan dasbor tidak dapat menghasilkan angka berbeda.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

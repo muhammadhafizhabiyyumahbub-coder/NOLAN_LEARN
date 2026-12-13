@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - OPTIMIZATION BASICS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 11</p>
+<h1>CONTOH PENGERJAAN - OPTIMIZATION BASICS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 11 &middot; CONTOH PENGERJAAN - </span><span>NAV-21</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - OPTIMIZATION BASICS</h1>
+<p>Contoh berikut dikerjakan langkah demi langkah. Format perhitungan: <strong>Diketahui, Rumus, Substitusi, Hasil + satuan</strong>, diakhiri pemeriksaan (cek).</p>
+<p>Kerjakan setelah membaca §3 sampai §8 <code>01_STUDENT_MODULE.md</code>.</p>
+<p>Sumber rumus: metode tanpa turunan (Nelder-Mead, PSO, GA), penanganan kendala berbasis penalti, praktik optimasi desain. Rincian di <code>08_REFERENCES_AND_SOURCES.md</code> (GATE 1).</p>
+<blockquote class="quote"><p><strong>Aturan angka:</strong> koma untuk desimal, titik untuk ribuan. Data kapal contoh batch 1 (NAV-02): L 120 m, B 20 m, T 8 m, Cb 0,752, <code>∇</code> 14.432 m³, <code>Δ</code> 14.792,8 t. Fungsi tujuan dan kendala adalah <strong>surrogate latihan</strong> yang diberi label, bukan keluaran resistance atau weight estimate. Nilai yang diasumsikan diberi label.</p></blockquote>
+<hr>
+<h2 class="sec">Contoh A - Formulasi Masalah dan Pemeriksaan Kelayakan</h2>
+<p><strong>Melatih:</strong> §3 (formulasi, variabel, tujuan, kendala), §8.2 sampai §8.4 (geometri, tujuan, kendala).</p>
+<h3 class="subsec">Soal</h3>
+<p>Sebuah kapal dipatok pada <code>∇ = 14.432 m³</code>, <code>T = 8 m</code>, dan kecepatan dinas tetap. Rancang masalah optimasi untuk menekan daya poros <code>P_S</code> dengan mengubah <code>Cb</code> dan <code>L/B</code>, dengan kendala <code>DWT ≥ 10.500 t</code>. Nilai kelima kandidat berikut dan tentukan mana yang layak:</p>
+<ul>
+<li>Baseline <code>(Cb; L/B) = (0,752; 6,00)</code></li>
+<li>Mental <code>(0,70; 6,00)</code></li>
+<li>Kandidat day-hemat <code>(0,68; 6,50)</code></li>
+<li>Tengah <code>(0,735; 6,17)</code></li>
+<li>Ramping <code>(0,65; 7,00)</code></li>
+</ul>
+<p><strong>Ditanya:</strong> <code>P_S</code>, <code>DWT</code>, dan status kelayakan tiap kandidat.</p>
+<h3 class="subsec">Langkah 1: Tulis formulasi</h3>
+<p><strong>Variabel desain:</strong> <code>x = [Cb, L/B]</code>.
+<strong>Fungsi tujuan:</strong> <code>P_S = 2.000 · [1 + 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)²]</code> kW.
+<strong>Kendala:</strong> <code>DWT(Cb, L/B) ≥ 10.500 t</code>.
+<strong>Batas:</strong> <code>0,60 ≤ Cb ≤ 0,80</code>; <code>5,0 ≤ L/B ≤ 7,5</code>.</p>
+<p><strong>Hasil:</strong> masalah baku <code>minimum P_S(x)</code> terhadap <code>g(x) = 10.500 − DWT(x) ≤ 0</code>.</p>
+<h3 class="subsec">Langkah 2: Geometri baseline</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>L · B = ∇ / (Cb · T)</code>; <code>L = √( (L/B) · (L · B) )</code>; <code>B = L / (L/B)</code>.</p>
+<p><strong>Substitusi (baseline Cb 0,752, L/B 6,00):</strong></p>
+<figure class="formula"><pre><code>L · B = 14.432 / (0,752 × 8) = 14.432 / 6,016 = 2.398,9 m²
+L = √(6,00 × 2.398,9) = √14.393,4 = 120,0 m
+B = 120,0 / 6,00 = 20,0 m
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>L = 120,0 m</code>; <code>B = 20,0 m</code> (cocok dengan data batch 1)</p>
+<blockquote class="quote"><p><strong>Cek:</strong> <code>Cb · L · B · T = 0,752 × 120 × 20 × 8 = 14.438 m³</code>, sejalan dengan <code>∇ = 14.432 m³</code> (selisih pembulatan). Benar.</p></blockquote>
+<h3 class="subsec">Langkah 3: Daya dan DWT baseline</h3>
+<p class="lead-in"><strong>Rumus tujuan:</strong> <code>P_S = 2.000 · [1 + 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)²]</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>(Cb − 0,68) = 0,072  -&gt;  6 × 0,072² = 6 × 0,005184 = 0,031104
+(L/B − 6,5) = −0,50  -&gt;  0,02 × 0,25 = 0,005
+P_S = 2.000 × (1 + 0,031104 + 0,005) = 2.000 × 1,036104 = 2.072,2 kW
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>P_S = 2.072,2 kW</code></p>
+<p class="lead-in"><strong>Rumus kendala:</strong> <code>LWT = 1,3 · (L · B) + 9 · L</code>; <code>DWT = Δ − LWT</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>LWT = 1,3 × 2.398,9 + 9 × 120,0 ≈ 4.198,4 t   (pendekatan dari L = 119,97 m)
+DWT = 14.792,8 − 4.198,4 = 10.594,4 t
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>DWT = 10.594,4 t</code> &gt;= <code>10.500 t</code> -&gt; <strong>LAYAK</strong></p>
+<blockquote class="quote"><p><strong>Cek:</strong> baseline (data asli kapal) memang harus layak; DWT 10.594 t di atas target. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Nilai kelima kandidat</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kandidat</th>
+<th>Cb</th>
+<th>L/B</th>
+<th>P_S (kW)</th>
+<th>LWT (t)</th>
+<th>DWT (t)</th>
+<th>Layak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>0,752</td>
+<td>6,00</td>
+<td>2.072,2</td>
+<td>4.198,4</td>
+<td>10.594,4</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>Mental</td>
+<td>0,700</td>
+<td>6,00</td>
+<td>2.014,8</td>
+<td>4.469,4</td>
+<td>10.323,4</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Day-hemat</td>
+<td>0,680</td>
+<td>6,50</td>
+<td>2.000,0</td>
+<td>4.630,7</td>
+<td>10.162,1</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Tengah</td>
+<td>0,735</td>
+<td>6,17</td>
+<td>2.040,7</td>
+<td>4.298,3</td>
+<td>10.494,5</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>Ramping</td>
+<td>0,650</td>
+<td>7,00</td>
+<td>2.020,8</td>
+<td>4.862,4</td>
+<td>9.930,4</td>
+<td>tidak</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cara baca tabel:</strong> kandidat "Day-hemat" memberi <code>P_S</code> paling kecil (2.000,0 kW), tetapi <code>DWT = 10.162,1 t &lt; 10.500 t</code>, jadi <strong>tidak layak</strong>. Kandidat "Tengah" hampir layak (<code>DWT</code> 10.494,5 t) tetapi masih 5,5 t di bawah target.</p>
+<h3 class="subsec">Langkah 5: Kesimpulan</h3>
+<blockquote class="quote"><p><strong>Cek:</strong> satu-satunya kandidat layak adalah baseline. Semua kandidat yang lebih hemat daya melanggar DWT. Inilah konflik inti: menekan daya menuntut kapal lebih ramping (Cb kecil), tetapi kapal ramping lebih berat bajanya (LWT besar), sehingga DWT turun.</p>
+<p><strong>Perhatikan:</strong> kandidat "Tengah" hanya kurang 5,5 t dari target. Menambah Cb sedikit (ke arah lebih penuh) akan mengangkat DWT tepat ke batas. Optimum berkendala akan duduk di sekitar titik ini. Titik itu dihitung di Contoh B.</p></blockquote>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Formulasi sudah lengkap: variabel <code>[Cb, L/B]</code>, tujuan <code>P_S</code>, kendala <code>DWT</code>, batas variabel.</li>
+<li>Optimum tanpa kendala <code>(0,68; 6,50)</code> <strong>tidak layak</strong>; ini kejadian lazim di desain kapal.</li>
+<li>Optimum berkendala harus dicari di <strong>tepi</strong> kendala DWT.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Nelder-Mead Dua Iterasi, lalu Penalti untuk Kendala</h2>
+<p><strong>Melatih:</strong> §4 (Nelder-Mead), §7.1 (fungsi penalti), §8.5 (hasil studi kasus).</p>
+<h3 class="subsec">Soal</h3>
+<p>Jalankan dua iterasi Nelder-Mead pada tujuan tanpa kendala, lalu terapkan penalti untuk kendala DWT.</p>
+<p>Untuk keperluan iterasi, tujuan dinormalkan (dibagi 2.000 dan dikurangi 1):</p>
+<figure class="formula"><pre><code>g(Cb, L/B) = 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)²
+</code></pre></figure>
+<p>sehingga <code>P_S = 2.000 · (1 + g)</code>. Minimum <code>g = 0</code> di <code>(0,68; 6,5)</code>.</p>
+<p><strong>Simpleks awal:</strong> <code>P1 = (0,72; 6,00)</code>, <code>P2 = (0,70; 6,00)</code>, <code>P3 = (0,72; 6,50)</code>.</p>
+<h3 class="subsec">Langkah 1: Nilai dan urutan</h3>
+<p class="lead-in"><strong>Rumus:</strong> <code>g(Cb, L/B) = 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)²</code>.</p>
+<p><strong>Substitusi:</strong></p>
+<figure class="formula"><pre><code>P1: 6×(0,04)² + 0,02×(−0,50)² = 0,0096 + 0,0050 = 0,0146
+P2: 6×(0,02)² + 0,02×(−0,50)² = 0,0024 + 0,0050 = 0,0074
+P3: 6×(0,04)² + 0,02×(0,00)²  = 0,0096 + 0,0000 = 0,0096
+</code></pre></figure>
+<p><strong>Hasil:</strong> terbaik <code>P2</code> (0,0074); berikutnya <code>P3</code> (0,0096); terburuk <code>P1</code> (0,0146).</p>
+<h3 class="subsec">Langkah 2: Refleksi dan ekspansi</h3>
+<p><strong>Sentroid</strong> dari dua titik terbaik (<code>P2</code>, <code>P3</code>):</p>
+<figure class="formula"><pre><code>c = ((0,70 + 0,72)/2 ; (6,00 + 6,50)/2) = (0,71 ; 6,25)
+</code></pre></figure>
+<p><strong>Refleksi</strong> titik terburuk <code>P1</code> (<code>α = 1</code>):</p>
+<figure class="formula"><pre><code>x_r = c + 1·(c − P1) = (0,71 − 0,01 ; 6,25 + 0,25) = (0,70 ; 6,50)
+g(x_r) = 6×(0,02)² + 0,02×(0,00)² = 0,0024
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>g(x_r) = 0,0024</code>. Karena <code>g(x_r) = 0,0024 &lt; g(terbaik) = 0,0074</code>, refleksi baik -&gt; coba <strong>ekspansi</strong> (<code>γ = 2</code>):</p>
+<figure class="formula"><pre><code>x_e = c + 2·(c − P1) = (0,71 − 0,02 ; 6,25 + 0,50) = (0,69 ; 6,75)
+g(x_e) = 6×(0,01)² + 0,02×(0,25)² = 0,0006 + 0,00125 = 0,00185
+</code></pre></figure>
+<p>Karena <code>g(x_e) = 0,00185 &lt; g(x_r) = 0,0024</code>, terima <code>x_e</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> <code>P_S</code> di <code>x_e</code> = <code>2.000 × (1 + 0,00185) = 2.003,7 kW</code>, membaik dari 2.072,2 kW baseline. Benar.</p></blockquote>
+<p><strong>Simpleks baru:</strong> <code>{x_e (0,69; 6,75) = 0,00185; P2 (0,70; 6,00) = 0,0074; P3 (0,72; 6,50) = 0,0096}</code>.</p>
+<h3 class="subsec">Langkah 3: Iterasi kedua</h3>
+<p>Titik terburuk kini <code>P3</code>. <strong>Sentroid</strong> dari <code>x_e</code> dan <code>P2</code>:</p>
+<figure class="formula"><pre><code>c2 = ((0,69 + 0,70)/2 ; (6,75 + 6,00)/2) = (0,695 ; 6,375)
+</code></pre></figure>
+<p><strong>Refleksi</strong> <code>P3</code>:</p>
+<figure class="formula"><pre><code>x_r2 = c2 + 1·(c2 − P3) = (0,695 − 0,025 ; 6,375 − 0,125) = (0,67 ; 6,25)
+g(x_r2) = 6×(0,01)² + 0,02×(0,25)² = 0,0006 + 0,00125 = 0,00185
+</code></pre></figure>
+<p>Karena <code>g(x_r2) = 0,00185</code> tidak lebih kecil dari titik terbaik (<code>x_e</code>, 0,00185), terima <code>x_r2</code> tanpa ekspansi.</p>
+<p><strong>Simpleks baru:</strong> <code>{x_e (0,69; 6,75); P2 (0,70; 6,00); x_r2 (0,67; 6,25)}</code>. Simpleks menyusut ke arah <code>(0,68; 6,50)</code>. Bila iterasi diteruskan, titik-titik konvergen ke <code>g = 0</code>, yaitu minimum tanpa kendala <code>(0,68; 6,50)</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> seluruh nilai <code>g</code> menurun berurutan (0,0146 -&gt; 0,00185 -&gt; ...). Arah gerak konsisten ke minimum. Benar.</p></blockquote>
+<h3 class="subsec">Langkah 4: Masukkan kendala lewat penalti</h3>
+<p>Minimum tanpa kendala <code>(0,68; 6,50)</code> tidak layak (<code>DWT = 10.162,1 t &lt; 10.500 t</code>). Bentuk tujuan berpenalti:</p>
+<figure class="formula"><pre><code>F = P_S + w · max(0, 10.500 − DWT)²   [kW],  w = 0,01 kW/t²
+</code></pre></figure>
+<p><strong>Substitusi di titik tanpa kendala:</strong></p>
+<figure class="formula"><pre><code>DWT(0,68; 6,50) = 10.162,1 t  -&gt;  pelanggaran = 10.500 − 10.162,1 = 337,9 t
+penalti = 0,01 × 337,9² = 0,01 × 114.176 = 1.141,8 kW
+F = 2.000,0 + 1.141,8 = 3.141,8 kW
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>F = 3.141,8 kW</code> di titik tanpa kendala.</p>
+<p><strong>Substitusi di optimum berkendala</strong> <code>(0,7368; 6,21)</code>:</p>
+<figure class="formula"><pre><code>DWT(0,7368; 6,21) = 10.500,1 t  -&gt;  pelanggaran ≈ 0
+penalti ≈ 0
+P_S = 2.000 × (1 + 6×0,0568² + 0,02×(−0,29)²) = 2.000 × 1,02104 = 2.042,1 kW
+F ≈ 2.042,1 kW
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>F = 2.042,1 kW</code>, jauh lebih kecil daripada titik tanpa kendala.</p>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li>Tanpa kendala, Nelder-Mead menuju <code>(0,68; 6,50)</code>, <code>P_S = 2.000,0 kW</code>, tetapi <strong>tidak layak</strong>.</li>
+<li>Dengan penalti <code>w = 0,01</code>, tujuan titik tanpa kendala membengkak menjadi <code>3.141,8 kW</code>, sehingga pencarian pindah ke <strong>tepi kendala</strong>.</li>
+<li>Optimum berkendala: <code>(Cb; L/B) = (0,7368; 6,21)</code>, <code>P_S = 2.042,1 kW</code>, <code>DWT = 10.500,1 t</code> (<strong>kendala aktif</strong>).</li>
+<li>Terhadap baseline (<code>2.072,2 kW</code>), penurunan <code>1,45%</code>. Perbaikan kecil, khas optimasi yang dibatasi kendala.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Satu Iterasi PSO dan Satu Generasi GA</h2>
+<p><strong>Melatih:</strong> §5 (PSO), §6 (GA), §7 (penanganan kendala lewat aturan kelayakan).</p>
+<p>Masih memakai tujuan <code>g(Cb, L/B) = 6·(Cb − 0,68)² + 0,02·(L/B − 6,5)²</code> (minimum <code>g = 0</code> di <code>(0,68; 6,5)</code>).</p>
+<h3 class="subsec">Bagian C.1: PSO satu iterasi</h3>
+<p><strong>Kawanan awal (3 partikel, kecepatan awal nol):</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Partikel</th>
+<th>Cb</th>
+<th>L/B</th>
+<th><code>g</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p1</td>
+<td>0,72</td>
+<td>6,00</td>
+<td>0,0146</td>
+</tr>
+<tr>
+<td>p2</td>
+<td>0,70</td>
+<td>7,00</td>
+<td>0,0074</td>
+</tr>
+<tr>
+<td>p3</td>
+<td>0,75</td>
+<td>5,50</td>
+<td>0,0494</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>pbest</code> awal = posisi sekarang. <code>gbest</code> = <code>p2 = (0,70; 7,00)</code>, <code>g = 0,0074</code>.</p>
+<p><strong>Parameter:</strong> <code>w = 0,5</code>; <code>c1 = c2 = 1,5</code>; pilih <code>r1 = r2 = 0,5</code> agar hitungan dapat diikuti.</p>
+<p class="lead-in"><strong>Rumus:</strong> <code>v_i ← w·v_i + c1·r1·(pbest_i − x_i) + c2·r2·(gbest − x_i)</code>; lalu <code>x_i ← x_i + v_i</code>.</p>
+<p><strong>Substitusi p1</strong> (<code>pbest_1 = x_1</code>, sehingga suku kognitif nol):</p>
+<figure class="formula"><pre><code>v1 = 0,5×0 + 1,5×0,5×(x1 − x1) + 1,5×0,5×(gbest − x1)
+   = 0,75 × ((0,70; 7,00) − (0,72; 6,00)) = 0,75 × (−0,02 ; 1,00) = (−0,015 ; 0,75)
+x1_new = (0,72 − 0,015 ; 6,00 + 0,75) = (0,705 ; 6,75)
+g(x1_new) = 6×(0,025)² + 0,02×(0,25)² = 0,00375 + 0,00125 = 0,0050
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>x1_new = (0,705; 6,75)</code>, <code>g = 0,0050</code></p>
+<p><strong>Substitusi p2</strong> (<code>pbest_2 = gbest = x_2</code>, kedua suku nol):</p>
+<figure class="formula"><pre><code>x2_new = (0,70 ; 7,00),  g = 0,0074 (tidak bergerak)
+</code></pre></figure>
+<p><strong>Substitusi p3:</strong></p>
+<figure class="formula"><pre><code>v3 = 0,75 × ((0,70; 7,00) − (0,75; 5,50)) = 0,75 × (−0,05 ; 1,50) = (−0,0375 ; 1,125)
+x3_new = (0,75 − 0,0375 ; 5,50 + 1,125) = (0,7125 ; 6,625)
+g(x3_new) = 6×(0,0325)² + 0,02×(0,125)² = 0,00634 + 0,00031 = 0,00665
+</code></pre></figure>
+<p><strong>Hasil:</strong> <code>x3_new = (0,7125; 6,625)</code>, <code>g = 0,00665</code></p>
+<p><strong>gbest baru:</strong> <code>x1_new = (0,705; 6,75)</code> dengan <code>g = 0,0050</code>, membaik dari <code>0,0074</code>.</p>
+<blockquote class="quote"><p><strong>Cek:</strong> <code>g</code> terbaik turun dari <code>0,0074</code> ke <code>0,0050</code> dalam satu iterasi. Arah gerak menuju <code>(0,68; 6,5)</code>. Benar.</p></blockquote>
+<h3 class="subsec">Bagian C.2: GA satu generasi</h3>
+<p><strong>Populasi awal (4 kromosom).</strong> Fitness <code>= 1/(1 + g)</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kromosom</th>
+<th>Cb</th>
+<th>L/B</th>
+<th><code>g</code></th>
+<th>Fitness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>0,72</td>
+<td>6,00</td>
+<td>0,0146</td>
+<td>0,9856</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>0,70</td>
+<td>7,00</td>
+<td>0,0074</td>
+<td>0,9927</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>0,75</td>
+<td>5,50</td>
+<td>0,0494</td>
+<td>0,9529</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>0,68</td>
+<td>6,50</td>
+<td>0,0000</td>
+<td>1,0000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total fitness <code>= 3,9312</code>.</p>
+<p><strong>Peluang seleksi roulette</strong> (<code>p_i = fitness_i / total</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kromosom</th>
+<th>Fitness</th>
+<th>Peluang</th>
+<th>Kumulatif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>0,9856</td>
+<td>0,2507</td>
+<td>0,2507</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>0,9927</td>
+<td>0,2525</td>
+<td>0,5032</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>0,9529</td>
+<td>0,2424</td>
+<td>0,7456</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>1,0000</td>
+<td>0,2544</td>
+<td>1,0000</td>
+</tr>
+</tbody>
+</table></div>
+<p>K4 (paling bugar) punya peluang terbesar, tetapi selisihnya kecil karena semua <code>g</code> kecil (fitness mendekati 1). Inilah kelemahan fitness <code>1/(1+g)</code> saat biaya sudah kecil.</p>
+<p><strong>Kawin silang aritmetik</strong> (<code>anak = λ·a + (1−λ)·b</code>). Ambil K4 dan K2 dengan <code>λ = 0,5</code>:</p>
+<figure class="formula"><pre><code>anak1 = 0,5×K4 + 0,5×K2 = (0,5×0,68 + 0,5×0,70 ; 0,5×6,5 + 0,5×7,0) = (0,69 ; 6,75)
+g(anak1) = 6×(0,01)² + 0,02×(0,25)² = 0,0006 + 0,00125 = 0,00185
+</code></pre></figure>
+<p>Ambil K4 dan K1 dengan <code>λ = 0,3</code> (K4 sebagai <code>a</code>):</p>
+<figure class="formula"><pre><code>anak2 = 0,3×K4 + 0,7×K1 = (0,3×0,68 + 0,7×0,72 ; 0,3×6,5 + 0,7×6,0) = (0,708 ; 6,15)
+g(anak2) = 6×(0,028)² + 0,02×(0,35)² = 0,00470 + 0,00245 = 0,00715
+</code></pre></figure>
+<p><strong>Mutasi</strong> pada anak1, gen pertama dikurangi <code>0,01</code>:</p>
+<figure class="formula"><pre><code>anak1' = (0,68 ; 6,75)
+g(anak1') = 6×(0,00)² + 0,02×(0,25)² = 0,00125
+</code></pre></figure>
+<blockquote class="quote"><p><strong>Cek:</strong> anak1 (<code>0,00185</code>) dan anak1' (<code>0,00125</code>) lebih baik daripada dua induknya (K4 <code>0,0000</code>? tidak). Anak1 masih di atas K4 (<code>0</code>), tetapi lebih baik daripada K2 (<code>0,0074</code>). Mutasi pada anak1 menurunkan <code>g</code> ke <code>0,00125</code>. Benar. K4 sebagai induk terbaik tetap dibawa lewat <strong>elitisme</strong>.</p></blockquote>
+<p><strong>Populasi baru</strong> (dengan elitisme menyimpan K4): <code>{K4 (0,68; 6,50), anak1 (0,69; 6,75), anak2 (0,708; 6,15), anak1' (0,68; 6,75)}</code>. Nilai <code>g</code> menurun dibanding populasi awal.</p>
+<h3 class="subsec">Interpretasi</h3>
+<ul>
+<li><strong>PSO:</strong> satu iterasi sudah memperbaiki <code>gbest</code> dari <code>0,0074</code> ke <code>0,0050</code>. Kawanan bergerak ke arah <code>(0,68; 6,5)</code>.</li>
+<li><strong>GA:</strong> seleksi + kawin silang + mutasi menghasilkan anak dengan <code>g</code> lebih kecil; elitisme menjaga kandidat terbaik.</li>
+<li><strong>Kendala DWT</strong> (belum dimasukkan di sini) ditambahkan lewat penalti (Contoh B) atau aturan kelayakan: kandidat layak selalu menang atas kandidat tidak layak.</li>
+<li><strong>Biaya fungsi:</strong> bila setiap pemanggilan <code>g</code> berarti satu hitungan resistance atau FEA, aturan praktisnya: Nelder-Mead paling hemat evaluasi, PSO dan GA butuh lebih banyak tetapi lebih tahan jebakan minimum lokal.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Ketiga Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Topik</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Formulasi</td>
+<td>Variabel, tujuan, kendala, kelayakan</td>
+<td>Baseline layak (<code>P_S</code> 2.072,2 kW; <code>DWT</code> 10.594,4 t); optimum tanpa kendala (0,68; 6,50) tidak layak (<code>DWT</code> 10.162,1 t)</td>
+</tr>
+<tr>
+<td>B. Nelder-Mead + penalti</td>
+<td>Iterasi simpleks, penalti kendala</td>
+<td>Refleksi/ekspansi menuju (0,68; 6,50); penalti <code>w = 0,01</code> menggeser ke tepi; optimum berkendala (0,7368; 6,21), <code>P_S</code> 2.042,1 kW, <code>DWT</code> 10.500,1 t (aktif)</td>
+</tr>
+<tr>
+<td>C. PSO + GA</td>
+<td>Satu iterasi PSO, satu generasi GA</td>
+<td>PSO: <code>gbest</code> 0,0074 -&gt; 0,0050; GA: anak <code>g</code> 0,00185 dan mutasi 0,00125, elitisme simpan (0,68; 6,50)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Semua angka adalah nilai model surrogate latihan memakai data kapal batch 1 (NAV-02). Fungsi tujuan dan kendala bukan rumus resistance atau weight estimate. Koefisien LWT, batas variabel, target DWT, bobot penalti, serta parameter PSO/GA adalah asumsi label untuk latihan; nilai mengikat dari perhitungan desain nyata dan kode yang berlaku.</em></p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

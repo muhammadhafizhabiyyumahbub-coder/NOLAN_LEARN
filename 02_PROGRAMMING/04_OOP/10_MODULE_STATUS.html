@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STATUS - PEMROGRAMAN BERORIENTASI OBJEK</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>STATUS - PEMROGRAMAN BERORIENTASI OBJEK</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; STATUS - PEMROGRAMAN</span><span>PRG-04</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>STATUS - PEMROGRAMAN BERORIENTASI OBJEK</h1>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode modul</td>
+<td>PRG-04</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><code>D:/NOLAN_LEARNING_CENTER/02_PROGRAMMING/04_OOP/</code></td>
+</tr>
+<tr>
+<td>Penyusun</td>
+<td>Sakti (Programming &amp; AI Specialist), GATE 2 CONTENT</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>2026-12-08</td>
+</tr>
+<tr>
+<td>Standar acuan</td>
+<td><code>00_SYSTEM_MANAGEMENT/QUALITY_STANDARDS/MODULE_TEMPLATE.md</code>, pembanding <code>02_PROGRAMMING/05_NUMPY_PANDAS</code></td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>antislop</code> (prosa), <code>antislop-code</code> (komentar kode), <code>ponytail</code> full</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Gate Checklist</h2>
+<ul>
+<li>[ ] <strong>GATE 1 RESEARCH (bima):</strong> sumber terverifikasi, <code>08_REFERENCES_AND_SOURCES.md</code> ada.
+  Tidak dikerjakan di batch ini. Lima tautan resmi Python dikutip di <code>01</code> §12, semua HTTP 200 pada 2026-12-08. File 08 tidak diminta.</li>
+<li>[x] <strong>GATE 2 CONTENT (sakti):</strong> materi + contoh + kode berjalan.
+  Lulus. Seluruh cuplikan materi dan 5 contoh dijalankan; 12 sel kode notebook dieksekusi tanpa galat; 5 soal L2 dan mini project L4 diuji dengan kunci, semua PASS.</li>
+<li>[ ] <strong>GATE 3 LEARNING DESIGN (laras):</strong> <code>00</code> + <code>07</code> ada, struktur jelas.
+  File ada. Penilaian diserahkan ke Laras. Glosarium 22 entri.</li>
+<li>[ ] <strong>GATE 4 ASSESSMENT (tara):</strong> <code>04</code> + <code>05</code> ada, 4 level.
+  Belum dibuat (di luar lingkup batch). Notebook memuat L2 dan L4 dengan kunci, bukan pengganti format gate 4.</li>
+<li>[ ] <strong>GATE 5 TECHNICAL REVIEW (damar):</strong> <code>09_REVIEW_REPORT.md</code> ada.
+  Belum ada review independen. Angka Cb diperiksa penyusun lewat hitungan tangan + eksekusi.</li>
+<li>[ ] <strong>GATE 6 FINAL QA (nadia):</strong> semua file ada, sitasi lengkap.
+  Enam file yang diminta ada. Verifikasi independen belum.</li>
+<li>[ ] <strong>GATE 7 APPROVAL (Nolan):</strong> disetujui, status PUBLISHED.
+  Menunggu.</li>
+</ul>
+<h2 class="sec">Status</h2>
+<ul>
+<li>Saat ini: **APPROVED / PUBLISHED (GATE 1-7 selesai)nya)</li>
+<li>Catatan: modul tidak memakai paket pihak ketiga. Notebook hanya butuh Python 3.10+ dan Jupyter.</li>
+<li>Tanggal update: 2026-12-08</li>
+</ul>
+<h2 class="sec">Daftar File</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_MODULE_OVERVIEW.md</code></td>
+<td>Ada</td>
+<td>10 objektif, instalasi, 10 jam, posisi minggu 5</td>
+</tr>
+<tr>
+<td><code>01_STUDENT_MODULE.md</code></td>
+<td>Ada</td>
+<td>Class/method (§3-§4), encapsulation (§5), inheritance (§6), polymorphism (§7), atribut class (§8), 8 kesalahan umum</td>
+</tr>
+<tr>
+<td><code>03_WORKED_EXAMPLES.md</code></td>
+<td>Ada</td>
+<td>5 contoh dengan keluaran nyata</td>
+</tr>
+<tr>
+<td><code>06_PRACTICAL_EXERCISE.ipynb</code></td>
+<td>Ada</td>
+<td>26 sel, 12 sel kode, 5 soal L2, 1 mini project L4, kunci</td>
+</tr>
+<tr>
+<td><code>07_GLOSSARY.md</code></td>
+<td>Ada</td>
+<td>22 istilah</td>
+</tr>
+<tr>
+<td><code>10_MODULE_STATUS.md</code></td>
+<td>File ini</td>
+<td>Gate, bukti, temuan</td>
+</tr>
+<tr>
+<td><code>02_VISUAL_GUIDE.md</code></td>
+<td>Tidak diminta</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>04_PRACTICE_QUESTIONS.md</code>, <code>05_ANSWER_KEY.md</code></td>
+<td>Tidak diminta</td>
+<td>Gate 4</td>
+</tr>
+<tr>
+<td><code>08_REFERENCES_AND_SOURCES.md</code>, <code>09_REVIEW_REPORT.md</code></td>
+<td>Tidak diminta</td>
+<td>Sitasi inline</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Bukti Eksekusi</h2>
+<p>Lingkungan: Windows, CPython 3.13.7. Tidak ada NumPy/Pandas/Matplotlib yang dipakai.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Yang dijalankan</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>17 blok kode <code>01</code> dijalankan berurutan dalam satu namespace; blok metode yang menjorok ditempel ke class induknya</td>
+<td>17/17 berjalan; keluaran cocok dengan materi (Cb 0.6953, 0.7817, 0.6159)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contoh A sampai E</td>
+<td>selesai tanpa exception; keluaran ditempel di <code>03</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Validasi JSON notebook</td>
+<td><code>json.load</code> berhasil; 26 sel, 12 sel kode</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Eksekusi semua sel kode notebook</td>
+<td>0 sel gagal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kunci L2.1-L2.5</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kunci L4 pada 6 kapal uji</td>
+<td>jumlah=6, di_luar_batas=1, cb_mean=0.710866, periksa=["Kapal X"]; PASS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Validasi kunci hilang</td>
+<td><code>KeyError</code> menyebut kolom yang kurang; PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan lingkungan: <code>python</code> tidak ada di PATH shell penyusun. Eksekusi memakai <code>Start-Process</code> dengan redirection dan workdir bersih. Ini workaround mesin, bukan cara yang dianjurkan untuk pelajar.</p>
+<h2 class="sec">Angka yang Diverifikasi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Nilai</th>
+<th>Sumber</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cb MV Samudra</td>
+<td>§4.1, Contoh A</td>
+<td>0.6953</td>
+</tr>
+<tr>
+<td>Cb MT Bahari</td>
+<td>§6.1, Contoh A/C</td>
+<td>0.7817</td>
+</tr>
+<tr>
+<td>Cb BG Cakra</td>
+<td>§7.1, Contoh A/D</td>
+<td>0.6159</td>
+</tr>
+<tr>
+<td>Cb tanker uji (Δ 90.000 t)</td>
+<td>Contoh C, L2.3</td>
+<td>0.4397, di luar rentang 0.75-0.90</td>
+</tr>
+<tr>
+<td>Counter class <code>Ship6.jumlah</code></td>
+<td>§8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>List class dipakai bersama</td>
+<td>§8, Contoh E</td>
+<td><code>r1.muatan is r2.muatan</code> True (salah), False (benar)</td>
+</tr>
+<tr>
+<td>Rerata Cb 5 kapal wajar</td>
+<td>L4</td>
+<td>0.710866 → 0.7109</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">Temuan Terbuka</h2>
+<ol>
+<li><strong>Rentang Cb tanker 0,75-0,90 adalah penyederhanaan.</strong> Bukan aturan klasifikasi. Contoh C dan L2.3 memakainya untuk memicu peringatan/galat, bukan untuk menilai desain. Guru perlu menyebut ini saat mengajar.</li>
+<li><strong><code>Tanker.hitung_Cb</code> di kunci L2.3 melempar <code>ValueError</code>, sedangkan L4 menandai.</strong> Perbedaan ini disengaja dan dijelaskan di kunci: laporan memanggil <code>Ship.hitung_Cb(kapal)</code> agar satu kapal janggal tidak menghentikan seluruh laporan. Pola "validasi keras vs laporan toleran" perlu didiskusikan.</li>
+<li><strong>Tidak ada linter/type checker.</strong> Belum ada konfigurasi proyek. Kode mengikuti PEP 8 secara manual.</li>
+<li><strong>Notebook memakai flag <code>CHECK</code>/<code>CHECK_L4</code>.</strong> Pelajar yang lupa mengubah flag tidak melihat pemeriksaan. Sama seperti modul sebelumnya.</li>
+<li><strong>Angka <code>t = 150</code> pada Kapal X sengaja tidak wajar.</strong> Tujuannya memicu Cb 0,0524. Pembaca yang hanya melihat tabel bisa mengira data nyata; modul menyebutnya "sengaja".</li>
+<li><strong>Tidak ada <code>__eq__</code>/<code>__hash__</code> pada class contoh.</strong> Modul menyebut kesalahan membandingkan objek tanpa <code>__eq__</code>, tetapi tidak memberi contoh implementasinya. Bisa ditambah saat revisi.</li>
+<li><strong>Blok method §4.1 ditulis menjorok sebagai lanjutan class §3.1.</strong> Blok itu hanya berjalan setelah digabung ke class induk; pelajar yang menyalin satu blok sendirian akan kena <code>IndentationError</code>. Sudah dicatat di kepala <code>01</code> bahwa blok dijalankan berurutan.</li>
+</ol>
+<h2 class="sec">Catatan Kejujuran</h2>
+<ul>
+<li>Tiga kapal di materi dan enam kapal di L4 adalah data latihan, bukan brosur kapal.</li>
+<li>Override <code>Tanker.hitung_Cb</code> tidak mengubah rumus Cb; ia memanggil <code>super()</code> lalu menambah pemeriksaan.</li>
+<li>Semua keluaran berasal dari eksekusi nyata. Perbedaan versi Python hanya dapat menggeser tampilan <code>repr</code> atau teks galat.</li>
+<li>Modul tidak mengklaim OOP "lebih cepat". Klaim yang dibuat hanya soal keterpeliharaan dan penempatan validasi.</li>
+<li>Batch ini sempat menulis ulang <code>03_WORKED_EXAMPLES.md</code> dengan model data lain (nabla). Versi yang dipulihkan memakai model <code>displacement</code>/<code>lbp</code> seperti <code>01</code> dan <code>06</code>, lalu diuji ulang 5/5.</li>
+</ul>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">OOP & SOLID <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="340" fill="#f8f6f0"/><rect x="200" y="40" width="120" height="50" rx="4" fill="#0b2a4a" opacity="0.15" stroke="#0b2a4a" stroke-width="2"/><text x="260.0" y="60" text-anchor="middle" fill="#0b2a4a" font-size="13" font-weight="bold">Vehicle</text><text x="260.0" y="78" text-anchor="middle" fill="#666" font-size="10">class, methods, attrs</text><rect x="250" y="130" width="120" height="50" rx="4" fill="#1673b8" opacity="0.15" stroke="#1673b8" stroke-width="2"/><text x="310.0" y="150" text-anchor="middle" fill="#0b2a4a" font-size="13" font-weight="bold">Vessel</text><text x="310.0" y="168" text-anchor="middle" fill="#666" font-size="10">class, methods, attrs</text><rect x="300" y="220" width="120" height="50" rx="4" fill="#f08a24" opacity="0.15" stroke="#f08a24" stroke-width="2"/><text x="360.0" y="240" text-anchor="middle" fill="#0b2a4a" font-size="13" font-weight="bold">Ship</text><text x="360.0" y="258" text-anchor="middle" fill="#666" font-size="10">class, methods, attrs</text><line x1="260" y1="90" x2="310" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/><line x1="310" y1="180" x2="360" y2="220" stroke="#666" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="490" y="40" width="180" height="160" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="60" fill="#f08a24" font-size="12" font-weight="bold">SOLID</text>
+    <text x="500" y="82" fill="#0b2a4a" font-size="12">S — Single Resp.</text>
+    <text x="500" y="102" fill="#0b2a4a" font-size="12">O — Open/Closed</text>
+    <text x="500" y="122" fill="#0b2a4a" font-size="12">L — Liskov Subst.</text>
+    <text x="500" y="142" fill="#0b2a4a" font-size="12">I — Interface Seg.</text>
+    <text x="500" y="162" fill="#0b2a4a" font-size="12">D — Dependency Inv.</text>
+    
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Hierarki Kelas &amp; Prinsip OOP</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

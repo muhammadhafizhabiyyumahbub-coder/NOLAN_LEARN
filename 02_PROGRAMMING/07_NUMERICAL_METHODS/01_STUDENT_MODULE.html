@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL 07 - METODE NUMERIK</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 07</p>
+<h1>MODUL 07 - METODE NUMERIK</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 07 &middot; MODUL 07 - METODE NU</span><span>PRG-07</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL 07 - METODE NUMERIK</h1>
+<h2 class="sec">1. Pengantar</h2>
+<p>Kapal dihitung dengan angka yang datang sebagai tabel: kurva GZ pada setiap 5 atau 10 derajat, kurva tahanan pada setiap kecepatan, hidrostatik pada setiap sarat. Tabel itu tidak punya fungsi kontinu. Integral dan akar di bawahnya harus dihitung dari potongan data. Di sisi lain, gerak kapal mengikuti persamaan diferensial yang jarang punya solusi tertutup sederhana.</p>
+<p>Tiga pekerjaan yang muncul berulang:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Pertanyaan</th>
+<th>Alat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrasi</td>
+<td>Berapa luas di bawah kurva GZ?</td>
+<td>Trapesium, Simpson</td>
+</tr>
+<tr>
+<td>Akar</td>
+<td>Pada KG berapa GM habis? Pada sudut berapa GZ nol lagi?</td>
+<td>Bisection, Newton-Raphson</td>
+</tr>
+<tr>
+<td>ODE</td>
+<td>Berapa laju kapal 10 jam setelah mesin mati?</td>
+<td>Euler</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ketiga alat punya sifat galat yang bisa dihitung. Itu yang membedakan metode numerik dari menebak: jawaban selalu disertai perkiraan seberapa jauh dari nilai sebenarnya.</p>
+<h2 class="sec">2. Istilah Kunci</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akar persamaan</td>
+<td>Root</td>
+<td>Nilai x yang membuat f(x) = 0.</td>
+</tr>
+<tr>
+<td>Aturan Simpson 1/3</td>
+<td>Simpson's 1/3 rule</td>
+<td>Integrasi memakai parabola melalui tiga titik berurutan; butuh jumlah interval genap.</td>
+</tr>
+<tr>
+<td>Aturan trapesium</td>
+<td>Trapezoidal rule</td>
+<td>Integrasi dengan menghubungkan titik data memakai garis lurus.</td>
+</tr>
+<tr>
+<td>Bisection</td>
+<td>Bisection method</td>
+<td>Pencarian akar dengan membagi dua bracket yang tandanya berlawanan.</td>
+</tr>
+<tr>
+<td>Bracket</td>
+<td>Bracket</td>
+<td>Pasangan (a, b) dengan f(a) dan f(b) berlawanan tanda.</td>
+</tr>
+<tr>
+<td>Galat global</td>
+<td>Global error</td>
+<td>Selisih total solusi numerik dari solusi eksak di akhir rentang.</td>
+</tr>
+<tr>
+<td>Galat lokal</td>
+<td>Local error</td>
+<td>Galat satu langkah metode, diukur sebelum galat langkah sebelumnya menumpuk.</td>
+</tr>
+<tr>
+<td>Iterasi</td>
+<td>Iteration</td>
+<td>Satu putaran perbaikan nilai perkiraan.</td>
+</tr>
+<tr>
+<td>Konvergensi kuadratik</td>
+<td>Quadratic convergence</td>
+<td>Galat langkah berikut sebanding dengan kuadrat galat sekarang; jumlah digit benar berlipat tiap langkah.</td>
+</tr>
+<tr>
+<td>Metode Euler</td>
+<td>Euler method</td>
+<td>Penyelesaian ODE dengan menambah y menggunakan kemiringan di titik sekarang.</td>
+</tr>
+<tr>
+<td>Newton-Raphson</td>
+<td>Newton-Raphson method</td>
+<td>Pencarian akar memakai garis singgung: x baru = x - f(x)/f'(x).</td>
+</tr>
+<tr>
+<td>Orde galat</td>
+<td>Order of error</td>
+<td>Pangkat h pada suku galat dominan, mis. O(h²) untuk trapesium.</td>
+</tr>
+<tr>
+<td>Toleransi</td>
+<td>Tolerance</td>
+<td>Batas galat yang dianggap cukup; menghentikan iterasi.</td>
+</tr>
+<tr>
+<td>Ukuran langkah</td>
+<td>Step size</td>
+<td>Jarak antar titik, h; pada ODE jarak waktu, pada integrasi jarak x.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec">3. Integrasi Numerik</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Kapan dipakai</h3>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Metode Numerik <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><polyline points="60.0,280 128.75,279.45 197.5,277.8 266.25,275.05 335.0,271.2 403.75,266.25 472.5,260.2 541.25,253.05 610.0,244.8" fill="none" stroke="#f08a24" stroke-width="3"/><circle cx="197.5" cy="280" r="5" fill="#c2452d"/><text x="207.5" y="270" fill="#c2452d" font-size="12">akar x = 2</text><line x1="60.0" y1="280" x2="60.0" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="60.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">0</text><line x1="128.75" y1="280" x2="128.75" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="128.75" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">0.5</text><line x1="197.5" y1="280" x2="197.5" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="197.5" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">1</text><line x1="266.25" y1="280" x2="266.25" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="266.25" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">1.5</text><line x1="335.0" y1="280" x2="335.0" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="335.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">2</text><line x1="403.75" y1="280" x2="403.75" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="403.75" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">2.5</text><line x1="472.5" y1="280" x2="472.5" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="472.5" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">3</text><line x1="541.25" y1="280" x2="541.25" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="541.25" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">3.5</text><line x1="610.0" y1="280" x2="610.0" y2="60.0" stroke="#d0d5dd" stroke-width="0.5" stroke-dasharray="2,2"/><text x="610.0" y="295" text-anchor="middle" fill="#0b2a4a" font-size="10">4</text>
+    <rect x="490" y="20" width="190" height="80" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="500" y="40" fill="#f08a24" font-size="12" font-weight="bold">RUMUS</text>
+    <text x="500" y="60" fill="#0b2a4a" font-size="13" font-family="'Calibri Light','Calibri','Segoe UI',cursive">xₙ₊₁ = xₙ − f/f'</text>
+    <text x="500" y="82" fill="#1673b8" font-size="12">Newton-Raphson</text>
+    <text x="350" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Metode Numerik: Newton-Raphson &amp; Biseksi</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+
+<p>Integral tentu <code>∫ f(x) dx</code> dihitung analitik bila antiturunan f diketahui. Kurva GZ tidak punya rumus; yang ada hanya nilai pada sudut tertentu. Integrasi numerik mengganti luas di bawah kurva dengan jumlah luas bentuk sederhana di antara titik data.</p>
+<p>Semua metode di bawah mengasumsikan <strong>jarak antar titik sama</strong> (h konstan). Data dengan jarak tidak sama harus diinterpolasi dulu atau memakai metode lain.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Aturan trapesium</h3>
+<p>Setiap dua titik dihubungkan garis lurus, sehingga tiap potongan menjadi trapesium:</p>
+<figure class="formula"><pre><code>∫[a,b] f dx ≈ h/2 · [f0 + 2(f1 + f2 + ... + f_{n-1}) + fn]
+</code></pre></figure>
+<p>dengan n interval, h = (b - a)/n, dan f_i = f(x_i).</p>
+<p>Galat: <code>E = -(b-a)/12 · h² · f''(ξ)</code>. Orde O(h²), artinya langkah dibagi dua membuat galat kira-kira seperempat. Aturan ini <strong>tepat</strong> untuk fungsi linear, karena garis lurus memang bentuk yang dipakai.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def trapesium(y, h):
+    return h * (y[0] / 2 + y[1:-1].sum() + y[-1] / 2)
+
+sudut = np.arange(0, 81, 10, dtype=float)
+gz = np.array([0.0, 0.2970, 0.5364, 0.6894, 0.7376,
+               0.6751, 0.5094, 0.2606, -0.0413])
+print(round(trapesium(gz, np.radians(10)), 6))
+</code></pre></figure>
+<figure class="formula"><pre><code>0.643128
+</code></pre></figure>
+<h3 class="subsec"><span class="h3num">3.3</span> Aturan Simpson 1/3</h3>
+<p>Simpson mengganti setiap <strong>dua</strong> interval (tiga titik) dengan parabola. Bentuknya:</p>
+<figure class="formula"><pre><code>∫[a,b] f dx ≈ h/3 · [f0 + 4(f1 + f3 + ...) + 2(f2 + f4 + ...) + fn]
+</code></pre></figure>
+<p>Syarat: jumlah interval <strong>genap</strong>, jadi jumlah titik ganjil. Dengan 8 interval, pola koefisiennya 1, 4, 2, 4, 2, 4, 2, 4, 1.</p>
+<p>Galat: <code>E = -(b-a)/180 · h⁴ · f⁗(ξ)</code>. Orde O(h⁴): langkah dibagi dua membuat galat turun 16 kali. Aturan ini <strong>tepat</strong> untuk polinomial sampai derajat tiga.</p>
+<figure class="formula formula--data"><pre><code>def simpson(y, h):
+    n = len(y) - 1
+    if n % 2 != 0:
+        raise ValueError(&quot;jumlah interval harus genap&quot;)
+    return h / 3 * (y[0] + y[-1] + 4 * y[1:-1:2].sum() + 2 * y[2:-2:2].sum())
+
+print(round(simpson(gz, np.radians(10)), 6))
+</code></pre></figure>
+<figure class="formula"><pre><code>0.652398
+</code></pre></figure>
+<p>Trapesium memberi 0,6431 dan Simpson 0,6524 untuk tabel yang sama, selisih 1,4 persen. Model GZ di modul ini punya integral analitik sebesar 0,6523 m·rad, jadi Simpson hanya meleset 0,0126 persen pada grid 10 derajat. Selisih trapesium bukan kesalahan hitung: trapesium memang memotong sudut di antara titik, sehingga luas selalu sedikit lebih kecil pada kurva cekung.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> Memilih metode</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>Pilihan</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data kasar, sedikit titik, kurva patah-patah</td>
+<td>Trapesium</td>
+<td>Tidak butuh kelengkungan; aman untuk data tak halus.</td>
+</tr>
+<tr>
+<td>Data halus, jumlah interval genap</td>
+<td>Simpson 1/3</td>
+<td>Galat jauh lebih kecil pada jumlah titik yang sama.</td>
+</tr>
+<tr>
+<td>Jumlah interval ganjil, ingin Simpson</td>
+<td>Tambah satu titik (interpolasi) atau pakai Simpson 3/8</td>
+<td>Simpson 1/3 tidak boleh dipaksakan.</td>
+</tr>
+<tr>
+<td>Butuh batas galat</td>
+<td>Trapesium</td>
+<td>Rumus galatnya paling sederhana untuk dijelaskan.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">3.5</span> Satuan dan derajat</h3>
+<p>Rumus integrasi memakai x dalam satuan yang sama dengan h. Untuk kurva GZ, sumbu mendatar adalah sudut. Bila h dimasukkan dalam derajat, hasilnya m·derajat; bila dalam radian, hasilnya m·rad. <strong>Kriteria stabilitas IMO memakai m·rad</strong>, jadi konversi wajib:</p>
+<figure class="formula formula--data"><pre><code>h_derajat = 10.0
+h_radian = np.radians(h_derajat)
+luas_derajat = simpson(gz, h_derajat)
+luas_radian = simpson(gz, h_radian)
+print(round(luas_derajat, 4), round(luas_radian, 4))
+print(round(luas_radian * 180 / np.pi, 4))
+</code></pre></figure>
+<figure class="formula"><pre><code>37.3797 0.6524
+37.3797
+</code></pre></figure>
+<p>Satu m·rad setara 57,2958 m·derajat. Lupa konversi membuat luas tampak 57 kali lebih besar, kesalahan yang paling sering terjadi di laporan stabilitas.</p>
+<h2 class="sec">4. Pencarian Akar</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Masalah akar</h3>
+<p>Akar adalah x dengan f(x) = 0. Contoh nyata: KG yang membuat GM = 0, atau sudut oleng di mana GZ kembali nol (sudut hilang stabilitas). Untuk fungsi sederhana akar bisa diselesaikan aljabar; untuk kurva dari data, tidak.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Bisection</h3>
+<p>Syarat: f kontinu pada [a, b] dan <strong>f(a) · f(b) &lt; 0</strong> (tanda berlawanan). Maka minimal satu akar ada di dalam bracket. Algoritma:</p>
+<ol>
+<li>Hitung c = (a + b)/2.</li>
+<li>Bila f(c) = 0 atau lebar bracket sudah di bawah toleransi, berhenti.</li>
+<li>Bila f(a) · f(c) &lt; 0, akar di kiri: b = c. Bila tidak, a = c.</li>
+<li>Ulangi.</li>
+</ol>
+<p>Setiap iterasi memotong bracket menjadi separuh, sehingga galat maksimum setelah n iterasi adalah <code>(b - a) / 2^n</code>. Jumlah iterasi untuk mencapai toleransi <code>tol</code>:</p>
+<figure class="formula"><pre><code>n ≥ log2( (b - a) / (2 · tol) )
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>def bisection(f, a, b, tol=1e-3, max_iter=100):
+    fa, fb = f(a), f(b)
+    if fa * fb &gt; 0:
+        raise ValueError(&quot;f(a) dan f(b) harus berlawanan tanda&quot;)
+    for i in range(1, max_iter + 1):
+        c = (a + b) / 2
+        fc = f(c)
+        if abs(fc) &lt; tol or (b - a) / 2 &lt; tol:
+            return c, i
+        if fa * fc &lt; 0:
+            b, fb = c, fc
+        else:
+            a, fa = c, fc
+    return (a + b) / 2, max_iter
+</code></pre></figure>
+<p>Bisection selalu konvergen bila syarat bracket terpenuhi, tetapi lambat: satu bit ketelitian per iterasi. Untuk bracket selebar 2,5 m dan toleransi 0,001 m, rumus memberi n ≥ log2(1250) = 10,3, jadi 11 iterasi.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Newton-Raphson</h3>
+<p>Memakai garis singgung di titik sekarang:</p>
+<figure class="formula"><pre><code>x_{n+1} = x_n - f(x_n) / f'(x_n)
+</code></pre></figure>
+<p>Bila f' diketahui analitik, satu iterasi bisa menambah beberapa digit benar (konvergensi kuadratik). Syaratnya:</p>
+<ul>
+<li>f' tidak nol di dekat akar.</li>
+<li>Titik awal cukup dekat dengan akar yang dituju.</li>
+<li>Fungsi cukup halus (turunan kontinu).</li>
+</ul>
+<p>Kegagalan yang umum: f' = 0 (garis singgung mendatar, langkah tak hingga), start di sisi kurva yang salah sehingga melompat ke akar lain atau menjauh, dan osilasi pada fungsi dengan beberapa akar berdekatan.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Contoh GM = 0</h3>
+<p>GM dihitung dari KM dan KG:</p>
+<figure class="formula"><pre><code>GM = KM - KG
+</code></pre></figure>
+<p>dengan KM = 8,20 m (dianggap tetap untuk sarat ini) dan KG dicari. Akarnya KG = 8,20 m. Karena fungsi linear, Newton selesai satu langkah dan bisection sebenarnya berlebihan. Modul tetap memakainya sebagai latihan bracket karena pada kapal nyata fungsi yang dicari sering nonlinier, mis. saat KM berubah terhadap sarat atau ada koreksi free surface yang bergantung pada kondisi tangki.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Sudut hilang stabilitas</h3>
+<p>GZ(φ) = 0 di dua tempat: φ = 0 (kapal tegak, akar trivial) dan sudut di mana lengan penegak habis. Akar kedua inilah sudut hilang stabilitas. Dengan model <code>GZ(φ) = (GM/2)·sin 2φ - (GM/10)·(1 - cos 2φ)</code>, turunannya:</p>
+<figure class="formula"><pre><code>dGZ/dφ = GM·cos 2φ - (GM/5)·sin 2φ
+</code></pre></figure>
+<p>Turunan harus dihitung dalam radian. Membagi GZ (m) dengan dGZ/dφ (m/rad) menghasilkan radian; mengubahnya ke derajat untuk ditampilkan. Mencampur derajat dan radian di rumus Newton membuat iterasi melompat tak terkendali. Ini bukan teori: percobaan pertama penyusun modul gagal karena kesalahan yang sama.</p>
+<p>Dengan GM = 1,80 m dan start 60°, Newton mencapai akar 78,6901° dalam empat iterasi (Contoh E di <code>03_WORKED_EXAMPLES.md</code>). Akar yang sama bisa diperiksa aljabar: 5·sin t + cos t = 1 dengan t = 2φ memberi t = 157,3802°.</p>
+<h3 class="subsec"><span class="h3num">4.6</span> Perbandingan</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Bisection</th>
+<th>Newton-Raphson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syarat awal</td>
+<td>Bracket dengan tanda berlawanan</td>
+<td>Tebakan dekat akar</td>
+</tr>
+<tr>
+<td>Butuh turunan</td>
+<td>Tidak</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Kecepatan</td>
+<td>1 bit per iterasi</td>
+<td>Kuadratik</td>
+</tr>
+<tr>
+<td>Jaminan konvergen</td>
+<td>Ya, bila bracket benar</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Akar ganda / f' = 0</td>
+<td>Tetap jalan (lebih lambat)</td>
+<td>Gagal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aturan praktis: pakai bisection untuk jaminan, Newton untuk kecepatan setelah bracket memberi tebakan awal.</p>
+<h2 class="sec">5. Metode Euler untuk ODE</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Bentuk masalah</h3>
+<p>Persamaan diferensial biasa orde satu:</p>
+<figure class="formula"><pre><code>dy/dt = f(t, y),  y(t0) = y0
+</code></pre></figure>
+<p>Solusi dicari pada titik t0, t1, t2, ... dengan jarak h.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Euler eksplisit</h3>
+<p>Gunakan kemiringan di titik sekarang untuk melangkah:</p>
+<figure class="formula"><pre><code>y_{n+1} = y_n + h · f(t_n, y_n)
+</code></pre></figure>
+<p>Galat lokal O(h²) karena garis lurus dipakai untuk kurva; galat global O(h), jadi memperkecil h menjadi separuh hanya mengurangi galat akhir sekitar separuh. Euler adalah metode paling sederhana, bukan yang paling akurat. Untuk hasil lebih baik dipakai Runge-Kutta orde 4, di luar cakupan modul ini.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Kasus: laju kapal setelah mesin dimatikan</h3>
+<p>Model tahanan kuadratik:</p>
+<figure class="formula"><pre><code>dv/dt = -k · v²
+</code></pre></figure>
+<p>dengan v dalam knot, t dalam jam, k = 0,01 1/(kn·jam) (angka latihan). Solusi eksaknya:</p>
+<figure class="formula"><pre><code>v(t) = v0 / (1 + v0 · k · t)
+</code></pre></figure>
+<p>Dengan v0 = 12 kn:</p>
+<figure class="formula formula--data"><pre><code>def euler(f, y0, t_end, h):
+    n = int(round(t_end / h))
+    y = np.empty(n + 1)
+    y[0] = y0
+    t = 0.0
+    for i in range(n):
+        y[i + 1] = y[i] + h * f(t, y[i])
+        t += h
+    return y
+
+f = lambda t, v: -0.01 * v**2
+print(euler(f, 12.0, 10.0, 1.0)[-1])
+print(euler(f, 12.0, 10.0, 0.5)[-1])
+print(euler(f, 12.0, 10.0, 0.25)[-1])
+print(12 / (1 + 12 * 0.01 * 10))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>5.2064650879593835
+5.334019844938927
+5.395107148608376
+5.454545454545454
+</code></pre></figure>
+<p>Galat h = 1 sebesar -0,248 kn; h = 0,5 sebesar -0,121; h = 0,25 sebesar -0,059. Setiap langkah dibagi dua, galat ikut dibagi dua. Itulah tanda metode orde satu. Euler <strong>selalu</strong> di bawah solusi eksak pada kasus ini karena kurva cembung: garis singgung memotong di bawah kurva.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Batas langkah</h3>
+<p>Langkah terlalu besar bukan hanya tidak akurat, tetapi bisa memberi hasil yang salah tanda atau tidak stabil. Pada model peluruhan, h harus jauh lebih kecil dari 1/(k·v0) = 8,3 jam agar langkah tidak melompat melewati nol. Untuk model osilasi (kapal oleng), batasnya lebih ketat dan Euler eksplisit mudah tidak stabil; modul ini hanya memakai Euler pada peluruhan monoton.</p>
+<h2 class="sec">6. Studi Kasus: Luas Kurva GZ</h2>
+<h3 class="subsec"><span class="h3num">6.1</span> Data</h3>
+<p>Kapal latihan: displacement Δ = 12.000 t, KM = 8,20 m, KG = 6,40 m sehingga GM = 1,80 m. Kurva GZ dari model sintetis pada grid 5 derajat:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>φ (°)</th>
+<th>0</th>
+<th>5</th>
+<th>10</th>
+<th>15</th>
+<th>20</th>
+<th>25</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GZ (m)</td>
+<td>0</td>
+<td>0,1535</td>
+<td>0,2970</td>
+<td>0,4259</td>
+<td>0,5364</td>
+<td>0,6251</td>
+<td>0,6894</td>
+<td>0,7273</td>
+<td>0,7376</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>φ (°)</th>
+<th>45</th>
+<th>50</th>
+<th>55</th>
+<th>60</th>
+<th>65</th>
+<th>70</th>
+<th>75</th>
+<th>80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GZ (m)</td>
+<td>0,7200</td>
+<td>0,6751</td>
+<td>0,6042</td>
+<td>0,5094</td>
+<td>0,3937</td>
+<td>0,2606</td>
+<td>0,1141</td>
+<td>-0,0413</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">6.2</span> Perhitungan</h3>
+<p>Grid 5 derajat memberi 16 interval, jadi Simpson bisa dipakai di seluruh rentang, dan juga untuk sub-rentang 0-30 (6 interval), 0-40 (8 interval), dan 30-40 (2 interval).</p>
+<figure class="formula formula--data"><pre><code>sudut5 = np.arange(0, 81, 5, dtype=float)
+gz5 = np.array([0.0, 0.1535, 0.2970, 0.4259, 0.5364, 0.6251, 0.6894, 0.7273,
+                0.7376, 0.7200, 0.6751, 0.6042, 0.5094, 0.3937, 0.2606, 0.1141,
+                -0.0413])
+h = np.radians(5)
+
+print(&quot;0-30:&quot;, round(simpson(gz5[0:7], h), 4))
+print(&quot;0-40:&quot;, round(simpson(gz5[0:9], h), 4))
+print(&quot;30-40:&quot;, round(simpson(gz5[6:9], h), 4))
+print(&quot;0-80:&quot;, round(simpson(gz5, h), 4))
+print(&quot;GZ max:&quot;, gz5.max(), &quot;pada&quot;, sudut5[gz5.argmax()])
+print(&quot;stabilitas dinamis:&quot;, round(simpson(gz5, h) * 12000, 1), &quot;t.m&quot;)
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>0-30: 0.2087
+0-40: 0.3348
+30-40: 0.1261
+0-80: 0.6523
+GZ max: 0.7376 pada 40.0
+stabilitas dinamis: 7827.8 t.m
+</code></pre></figure>
+<p>Stabilitas dinamis adalah luas total dikali displacement: 0,6523 m·rad × 12.000 t = 7.827,8 t·m, setara sekitar 76.790 kJ (1 t·m = 9,81 kJ). Angka ini menyatakan kerja yang diperlukan untuk menolengkan kapal sampai 80 derajat, dihitung dari kurva GZ.</p>
+<h3 class="subsec"><span class="h3num">6.3</span> Kriteria IMO</h3>
+<p>IS Code 2008 Part A 2.2 (kapal ≥ 24 m) mensyaratkan:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Batas</th>
+<th>Nilai contoh</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luas GZ 0-30°</td>
+<td>≥ 0,055 m·rad</td>
+<td>0,2087</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Luas GZ 0-40°</td>
+<td>≥ 0,090 m·rad</td>
+<td>0,3348</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Luas GZ 30-40°</td>
+<td>≥ 0,030 m·rad</td>
+<td>0,1261</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>GZ pada ≥ 30°</td>
+<td>≥ 0,200 m</td>
+<td>0,7376</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>Sudut GZ maksimum</td>
+<td>≥ 25°</td>
+<td>40°</td>
+<td>Lulus</td>
+</tr>
+<tr>
+<td>GM awal</td>
+<td>≥ 0,150 m</td>
+<td>1,800</td>
+<td>Lulus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk kasus kerusakan dengan GM = 0,12 m, model yang sama memberi luas 0,0139 / 0,0223 / 0,0084 m·rad dan GZ maksimum 0,0492 m. Lima dari enam kriteria gagal: ketiga luas, GZ maksimum, dan GM. Satu kriteria lolos: sudut GZ maksimum tetap 40°, di atas 25°, tetapi GZ di sudut itu hanya 0,0492 m sehingga batas GZ tidak terpenuhi. Posisi puncak yang benar tidak menolong bila puncaknya terlalu rendah. Perhitungannya ada di notebook.</p>
+<p>Kriteria IS Code lengkap juga memuat kriteria angin dan oleng (weather criterion) yang tidak dihitung modul ini. Modul hanya memeriksa enam angka di tabel, bukan menyatakan kapal layak.</p>
+<h2 class="sec">7. Kesalahan Umum</h2>
+<p><strong>1. Lupa mengubah derajat ke radian.</strong>
+Penyebab: rumus memakai h dalam radian, tabel dalam derajat.
+Perbaikan: ubah h sekali di awal (<code>np.radians(h_derajat)</code>), lalu simpan sebagai variabel bernama <code>h_rad</code>. Luas yang 57 kali terlalu besar adalah tanda khas kesalahan ini.</p>
+<p><strong>2. Memakai Simpson pada jumlah interval ganjil.</strong>
+Penyebab: 9 titik berarti 8 interval (genap, boleh); 8 titik berarti 7 interval (ganjil, tidak boleh).
+Perbaikan: fungsi <code>simpson</code> pada modul melempar <code>ValueError</code> bila interval ganjil. Jangan memaksa dengan mengabaikan titik terakhir tanpa menyebutkannya.</p>
+<p><strong>3. Mencampur satuan pada turunan Newton.</strong>
+Penyebab: f dihitung dengan sudut derajat, f' dihitung per radian, lalu rumus x - f/f' dipakai pada x derajat.
+Perbaikan: kerjakan seluruh iterasi dalam radian, ubah ke derajat hanya untuk ditampilkan. Ini pernah menggagalkan percobaan pertama modul ini.</p>
+<p><strong>4. Bisection dengan bracket yang tidak mengurung akar.</strong>
+Penyebab: f(a) dan f(b) bertanda sama, sehingga pembagian dua tetap berjalan tetapi menuju nilai yang salah.
+Perbaikan: periksa <code>f(a) * f(b) &lt; 0</code> sebelum mulai. Jika gagal, perlebar bracket atau periksa apakah akar ada di rentang itu.</p>
+<p><strong>5. Newton dimulai dari akar yang salah.</strong>
+Penyebab: GZ punya dua akar (0° dan sudut hilang stabilitas). Start di 20° justru konvergen ke 0°.
+Perbaikan: pilih start di sisi kanan puncak kurva (di atas 30°), atau pakai bisection dulu untuk mendapatkan bracket.</p>
+<p><strong>6. Langkah Euler terlalu besar.</strong>
+Penyebab: h mendekati atau melebihi skala waktu sistem (1/(k·v0)).
+Perbaikan: bandingkan dua h yang berbeda. Bila hasil berubah banyak, h belum cukup kecil. Pada model peluruhan, h = 0,25 jam memberi galat kurang dari 1,1 persen.</p>
+<p><strong>7. Memakai trapesium lalu menyebut hasilnya "luas eksak".</strong>
+Penyebab: trapesium hanya orde dua dan selalu memotong kurva cekung.
+Perbaikan: sebut metode dan grid yang dipakai. Selisih 1,4 persen antara trapesium dan Simpson pada grid 10 derajat adalah informasi, bukan cacat.</p>
+<p><strong>8. Menjumlahkan GZ tanpa mengalikan displacement.</strong>
+Penyebab: GZ adalah lengan (m), bukan momen. Stabilitas dinamis butuh Δ × luas.
+Perbaikan: tulis satuan setiap baris: m·rad × t = t·m.</p>
+<h2 class="sec">8. Ringkasan</h2>
+<ul>
+<li>Integrasi numerik menukar ketelitian dengan kemudahan: trapesium O(h²), Simpson O(h⁴), keduanya butuh jarak data tetap.</li>
+<li>Simpson butuh interval genap dan mengasumsikan kurva halus. Jangan memakainya pada data yang patah.</li>
+<li>Luas GZ harus dalam m·rad sebelum dibandingkan dengan kriteria IMO. Kalikan displacement setelahnya.</li>
+<li>Bisection selalu konvergen bila bracket benar, tetapi lambat. Newton cepat tetapi butuh turunan, tebakan awal, dan f' ≠ 0.</li>
+<li>Newton pada GZ bisa menuju akar trivial 0° bila start di kiri puncak.</li>
+<li>Euler orde satu: langkah dibagi dua, galat dibagi dua. Selalu bandingkan dengan solusi eksak bila tersedia.</li>
+<li>Semua metode di modul ini ditulis dengan NumPy murni; SciPy boleh dipakai setelah mekanismenya dipahami.</li>
+</ul>
+<hr>
+<h2 class="sec">§9. Matrix Decomposition</h2>
+<h3 class="subsec"><span class="h3num">9.1</span> Intuisi</h3>
+<p>Menyelesaikan <code>Ax = b</code> dengan mencari <code>A⁻¹</code> lalu mengalikan adalah cara yang mahal dan tidak stabil. Dekomposisi memecah <code>A</code> menjadi matriks yang mudah diselesaikan bertahap: segitiga, ortogonal, atau diagonal.</p>
+<h3 class="subsec"><span class="h3num">9.2</span> LU (eliminasi Gauss)</h3>
+<p><code>A = P L U</code>. <code>P</code> menukar baris, <code>L</code> segitiga bawah dengan diagonal satu, <code>U</code> segitiga atas.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from scipy.linalg import lu_factor, lu_solve
+
+A = np.array([[4.0, -2.0, 1.0],
+              [-2.0, 4.0, -2.0],
+              [1.0, -2.0, 4.0]])
+b = np.array([11.0, -16.0, 17.0])
+
+lu, piv = lu_factor(A)
+x = lu_solve((lu, piv), b)
+print(x)                                     # [ 1.  -2.  3.]
+print(np.allclose(A @ x, b))                 # True
+</code></pre></figure>
+<p>Untuk contoh di atas, <code>x = [1, -2, 3]</code> dan <code>A·x</code> mengembalikan <code>b</code>. Angka ini hasil perhitungan tangan dari sistem yang sama.</p>
+<p>Penyelesaian berlangsung dua langkah: <code>Ly = Pb</code> (substitusi maju), lalu <code>Ux = y</code> (substitusi balik). Biaya <code>O(n³)</code> untuk faktorisasi, tetapi <code>O(n²)</code> per ruas kanan. Bila <code>b</code> berganti berkali-kali dengan <code>A</code> tetap, LU sekali jauh lebih murah.</p>
+<p>Kegagalan: pivot nol. Tanpa pivoting, pembagian oleh nol muncul pada matriks yang determinannya bukan nol. Karena itu selalu gunakan pivoting parsial (<code>lu_factor</code> sudah melakukannya).</p>
+<h3 class="subsec"><span class="h3num">9.3</span> SVD (konsep)</h3>
+<p><code>A = U Σ Vᵀ</code>. <code>U</code> dan <code>V</code> ortogonal, <code>Σ</code> diagonal berisi nilai singular terurut menurun.</p>
+<figure class="formula formula--data"><pre><code>U, S, Vt = np.linalg.svd(A)
+print(np.round(S, 6))
+print(np.allclose(U @ np.diag(S) @ Vt, A))
+</code></pre></figure>
+<p>Nilai singular memberi ukuran "pentingnya" tiap arah. Memangkas nilai kecil menghasilkan aproksimasi berpangkat rendah, yang menjadi dasar kompresi dan pseudoinverse. Kondisi terburuk untuk menyelesaikan sistem: rasio <code>S[0]/S[-1]</code> besar.</p>
+<h3 class="subsec"><span class="h3num">9.4</span> Kapan memakai yang mana</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Pilihan</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ax=b</code> persegi, banyak ruas kanan</td>
+<td>LU</td>
+<td>cepat, segitiga mudah diselesaikan</td>
+</tr>
+<tr>
+<td><code>Ax=b</code> simetris positif definit</td>
+<td>Cholesky</td>
+<td>setengah biaya LU, stabil</td>
+</tr>
+<tr>
+<td>sistem kurang/lebih tentu</td>
+<td>SVD atau QR</td>
+<td>pseudoinverse, solusi kuadrat terkecil</td>
+</tr>
+<tr>
+<td>kompresi, denoising, analisis pangkat</td>
+<td>SVD</td>
+<td>nilai singular terurut</td>
+</tr>
+<tr>
+<td>regresi kuadrat terkecil</td>
+<td>QR</td>
+<td>lebih stabil daripada normal equation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk matriks simetris positif definit (umum pada matriks kekakuan FEA), Cholesky adalah pilihan pertama:</p>
+<figure class="formula formula--data"><pre><code>L = np.linalg.cholesky(A)
+y = np.linalg.solve(L, b)
+x = np.linalg.solve(L.T, y)
+</code></pre></figure>
+<p>Aturan praktis yang paling penting: jangan menghitung <code>np.linalg.inv(A)</code> lalu mengalikannya. Pakai <code>np.linalg.solve</code>, yang memilih dekomposisi yang sesuai.</p>
+<h3 class="subsec"><span class="h3num">9.5</span> Common mistakes</h3>
+<ol>
+<li><strong>Menghitung invers eksplisit.</strong> Mahal dan kurang stabil; pakai <code>solve</code>.</li>
+<li><strong>LU tanpa pivoting.</strong> Gagal pada pivot nol; perbaiki dengan <code>lu_factor</code>.</li>
+<li><strong>Menganggap Cholesky selalu bisa.</strong> Hanya untuk simetris positif definit.</li>
+<li><strong>Membandingkan nilai singular tanpa normalisasi.</strong> Skala bergantung satuan kolom; standarkan dulu.</li>
+<li><strong>Menyelesaikan sistem ill-conditioned tanpa memeriksa <code>cond</code>.</strong> Hasil bisa tampak wajar dan tetap salah.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">9.6</span> Limitasi</h3>
+<ul>
+<li>Biaya <code>O(n³)</code> tidak cocok untuk matriks sangat besar; pakai solver iteratif (CG, GMRES) atau struktur sparse.</li>
+<li>Untuk matriks jarang, dekomposisi padat menghancurkan struktur; pakai <code>scipy.sparse.linalg</code>.</li>
+<li>Angka pada contoh adalah sistem 3x3 buatan; bukan hasil pengukuran kinerja.</li>
+</ul>
+<hr>
+<h2 class="sec">§10. Eigenvalue</h2>
+<h3 class="subsec"><span class="h3num">10.1</span> Intuisi</h3>
+<p>Eigenvector adalah arah yang tidak berubah saat ditransformasi matriks; eigenvalue adalah faktor peregangannya. Pada struktur kapal, arah itu adalah mode getar dan eigenvalue-nya menentukan frekuensi alami.</p>
+<h3 class="subsec"><span class="h3num">10.2</span> Persamaan karakteristik</h3>
+<figure class="formula"><pre><code>A v = lambda v    &lt;=&gt;    (A - lambda I) v = 0
+det(A - lambda I) = 0
+</code></pre></figure>
+<p>Contoh 2x2:</p>
+<figure class="formula formula--data"><pre><code>A = [[2, 1],
+     [1, 2]]
+
+det(A - lambda I) = (2-lambda)^2 - 1 = lambda^2 - 4 lambda + 3 = 0
+akar: lambda = 1 dan lambda = 3
+</code></pre></figure>
+<p>Eigenvector untuk <code>lambda = 3</code>: <code>(A - 3I)v = 0</code> memberi <code>-v1 + v2 = 0</code>, sehingga <code>v = [1, 1]</code>. Untuk <code>lambda = 1</code>: <code>v = [1, -1]</code>. Kedua nilai ini dihitung tangan dari polinomial di atas.</p>
+<h3 class="subsec"><span class="h3num">10.3</span> Power iteration</h3>
+<p>Cara paling sederhana mendapatkan eigenvalue dominan: kalikan vektor acak berulang lalu normalisasi.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def power_iteration(A, steps=100, seed=0):
+    rng = np.random.default_rng(seed)
+    v = rng.normal(size=A.shape[1])
+    for _ in range(steps):
+        v = A @ v
+        v /= np.linalg.norm(v)
+    lam = float(v @ A @ v)          # Rayleigh quotient
+    return lam, v
+
+A = np.array([[2.0, 1.0], [1.0, 2.0]])
+print(power_iteration(A))           # mendekati (3.0, [0.707, 0.707])
+</code></pre></figure>
+<p>Konvergen bila <code>|lambda1| &gt; |lambda2|</code>. Rasio <code>|lambda2/lambda1|</code> menentukan kecepatan; pada contoh ini <code>1/3</code>, sehingga galat menyusut sekitar tiga kali per iterasi.</p>
+<h3 class="subsec"><span class="h3num">10.4</span> <code>numpy.linalg.eig</code></h3>
+<figure class="formula formula--data"><pre><code>w, V = np.linalg.eig(A)
+print(np.round(w, 12))              # [3. 1.]
+print(np.allclose(A @ V, V @ np.diag(w)))
+</code></pre></figure>
+<ul>
+<li><code>eig</code> untuk matriks umum; hasil bisa kompleks.</li>
+<li><code>eigh</code> untuk simetris/Hermitian; hasil riil dan terurut, lebih cepat dan akurat.</li>
+<li><code>eigvals</code> bila hanya nilai yang dibutuhkan.</li>
+<li>Vektor eigen tidak unik: setiap kelipatan dan pembalikan tanda memberi vektor yang sama secara matematis.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">10.5</span> Contoh: mode getar lambung</h3>
+<p>Model sederhana dua massa terhubung pegas, matriks dinamika <code>K/M</code>:</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+# massa (t) dan kekakuan (kN/m) yang disederhanakan
+M = np.diag([1000.0, 1500.0])
+K = np.array([[3.0e5, -1.5e5],
+              [-1.5e5, 1.5e5]])
+
+A = np.linalg.solve(M, K)
+w2, modes = np.linalg.eigh(A)          # eigen dari M^-1 K
+freq_hz = np.sqrt(np.abs(w2)) / (2 * np.pi)
+print(np.round(freq_hz, 4))
+</code></pre></figure>
+<p><code>eigh</code> menghasilkan <code>w2</code> terurut menaik, sehingga frekuensi pertama adalah mode paling rendah (paling mudah terganggu). Satuan harus konsisten: massa dalam kg dan kekakuan dalam N/m memberi <code>rad/s</code>, bukan Hz; jangan mencampur ton dan kN tanpa konversi.</p>
+<h3 class="subsec"><span class="h3num">10.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Satuan tidak konsisten.</strong> Frekuensi bergeser faktor <code>sqrt(1000)</code> bila ton dan kN dicampur dengan kg dan N.</li>
+<li><strong>Memakai <code>eig</code> untuk matriks simetris.</strong> <code>eigh</code> lebih akurat dan hasilnya riil.</li>
+<li><strong>Power iteration pada eigenvalue dominan negatif.</strong> Arah tanda berubah; periksa tanda hasil.</li>
+<li><strong>Menganggap vektor eigen unik.</strong> Hanya arah yang bermakna; skalanya sembarang.</li>
+<li><strong>Menyimpulkan frekuensi tanpa memeriksa mode shape.</strong> Frekuensi benar dengan bentuk mode salah menandakan model massa-kekakuan keliru.</li>
+<li><strong>Lupa bahwa matriks harus simetris untuk <code>eigh</code>.</strong> Galat kecil pada simetri bisa menghasilkan galat besar.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">10.7</span> Limitasi</h3>
+<ul>
+<li>Model dua massa hanya untuk memahami mekanisme; struktur kapal nyata memakai ratusan ribu DOF.</li>
+<li>Eigenvalue numerik pada matriks besar butuh metode iteratif (Lanczos, Arnoldi), bukan dekomposisi penuh.</li>
+<li>Contoh angka adalah model sintetis, bukan hasil pengukuran getaran kapal.</li>
+</ul>
+<hr>
+<h2 class="sec">§11. Error Analysis</h2>
+<h3 class="subsec"><span class="h3num">11.1</span> Intuisi</h3>
+<p>Galat numerik punya dua sumber: rumus yang dipotong (truncation) dan angka yang dibulatkan mesin (round-off). Keduanya berperilaku berbeda. Truncation bisa dikurangi dengan langkah lebih kecil; round-off justru membesar saat langkah terlalu kecil.</p>
+<h3 class="subsec"><span class="h3num">11.2</span> Round-off versus truncation</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Sumber</th>
+<th>Asal</th>
+<th>Cara mengurangi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truncation</td>
+<td>rumus deret dipotong (misal Euler, deret Taylor)</td>
+<td>langkah lebih kecil, orde metode lebih tinggi</td>
+</tr>
+<tr>
+<td>Round-off</td>
+<td>angka disimpan terbatas (float64 ~16 digit)</td>
+<td>kurangi jumlah operasi, susun ulang rumus</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>masukan tidak akurat</td>
+<td>ukur lebih baik; tidak bisa diperbaiki oleh algoritma</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>persamaan tidak mewakili kenyataan</td>
+<td>validasi terhadap data</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh truncation: aproksimasi <code>exp(h) ≈ 1 + h</code> memiliki galat sekitar <code>h²/2</code>. Pada <code>h = 1e-3</code>, galat sekitar <code>5e-7</code>.</p>
+<h3 class="subsec"><span class="h3num">11.3</span> Big-O galat</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Galat global</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euler</td>
+<td><code>O(h)</code></td>
+<td>langkah dibagi dua, galat dibagi dua</td>
+</tr>
+<tr>
+<td>Trapesium</td>
+<td><code>O(h²)</code></td>
+<td>langkah dibagi dua, galat dibagi empat</td>
+</tr>
+<tr>
+<td>Simpson</td>
+<td><code>O(h⁴)</code></td>
+<td>langkah dibagi dua, galat dibagi enam belas</td>
+</tr>
+<tr>
+<td>Runge-Kutta 4</td>
+<td><code>O(h⁴)</code></td>
+<td>setara Simpson untuk ODE</td>
+</tr>
+</tbody>
+</table></div>
+<p>Galat global mengukur hasil akhir; galat lokal mengukur satu langkah. Orde global satu tingkat lebih rendah daripada lokal pada ODE.</p>
+<h3 class="subsec"><span class="h3num">11.4</span> Propagasi galat</h3>
+<p>Untuk fungsi beberapa variabel:</p>
+<figure class="formula"><pre><code>delta_f ≈ sum_i |df/dx_i| * delta_x_i
+galat_relatif(f) ≈ |x f'(x) / f(x)| * galat_relatif(x)
+</code></pre></figure>
+<p>Angka kondisi <code>|x f'/f|</code> besar berarti galat masukan diperbesar. Contoh: <code>f(x) = x^10</code> pada <code>x</code> dengan galat relatif <code>1e-6</code> memberi galat relatif <code>10e-6</code>; pangkat memperbesar galat.</p>
+<p>Penjumlahan: galat absolut bertambah. Perkalian: galat relatif bertambah. Pengurangan angka yang hampir sama: galat relatif meledak (lihat §12).</p>
+<h3 class="subsec"><span class="h3num">11.5</span> Contoh: sin(x) untuk x kecil</h3>
+<p>Galat relatif <code>sin(x)</code> jika dihitung sebagai <code>x - x³/6</code>:</p>
+<figure class="formula formula--data"><pre><code>import math
+
+for x in (1e-1, 1e-3, 1e-6):
+    approx = x - x**3 / 6
+    exact = math.sin(x)
+    print(f&quot;x={x:.0e}  approx={approx:.16e}  exact={exact:.16e}  rel={abs(approx-exact)/abs(exact):.3e}&quot;)
+</code></pre></figure>
+<p>Untuk <code>x = 1e-6</code>, suku <code>x³/6 = 1.667e-19</code>, jauh di bawah presisi <code>x</code> itu sendiri, sehingga aproksimasi <code>x</code> saja sudah sama baiknya. Menambahkan suku kecil tidak menambah ketelitian; dalam beberapa kasus menambah galat pembulatan.</p>
+<p>Kesimpulan praktis: gunakan <code>math.sin</code> atau ekspansi pada rentang valid. Jangan mengasumsikan suku tambahan selalu memperbaiki hasil.</p>
+<h3 class="subsec"><span class="h3num">11.6</span> Common mistakes</h3>
+<ol>
+<li><strong>Mengira galat hilang dengan langkah sangat kecil.</strong> Di bawah ambang tertentu, round-off mendominasi.</li>
+<li><strong>Membandingkan galat absolut tanpa skala.</strong> Galat <code>1e-6</code> besar untuk nilai <code>1e-9</code>, kecil untuk <code>1e9</code>.</li>
+<li><strong>Lupa galat keluaran pengukuran.</strong> Input hasil ukur membawa galat sendiri.</li>
+<li><strong>Melaporkan 12 digit dari data 3 digit.</strong> Presisi palsu.</li>
+<li><strong>Menganggap orde metode menjamin akurasi.</strong> Konstanta bisa besar; ukur pada kasus nyata.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">11.7</span> Limitasi</h3>
+<ul>
+<li>Contoh memakai float64; float32 memotong sekitar 7 digit desimal dan mengubah kesimpulan.</li>
+<li>Analisis galat di atas bersifat lokal; galat global bisa terakumulasi dengan cara berbeda.</li>
+<li>Untuk sistem dengan masukan data lapangan, galat data biasanya mendominasi galat numerik.</li>
+</ul>
+<hr>
+<h2 class="sec">§12. Numerical Stability</h2>
+<h3 class="subsec"><span class="h3num">12.1</span> Intuisi</h3>
+<p>Algoritma stabil menghasilkan jawaban yang berubah sedikit ketika masukan berubah sedikit. Algoritma tidak stabil bisa mengubah perbedaan <code>1e-12</code> menjadi perbedaan besar di hasil. Stabilitas bukan soal benar-salah matematis, melainkan soal perilaku pada angka terbatas.</p>
+<h3 class="subsec"><span class="h3num">12.2</span> Konsep stabilitas</h3>
+<ul>
+<li><strong>Stabil:</strong> galat tidak membesar sepanjang perhitungan.</li>
+<li><strong>Tidak stabil:</strong> galat tumbuh setiap langkah, sering secara eksponensial.</li>
+<li><strong>Stabil bersyarat:</strong> stabil hanya untuk rentang langkah atau parameter tertentu.</li>
+</ul>
+<p>Pada ODE, metode eksplisit punya batas langkah. Euler pada <code>y' = -lambda y</code> dengan <code>lambda</code> besar gagal bila <code>h lambda &gt; 2</code>, meskipun solusi eksaknya meluruh.</p>
+<h3 class="subsec"><span class="h3num">12.3</span> Catastrophic cancellation</h3>
+<p>Pengurangan dua angka yang hampir sama menghapus digit bermakna dan menyisakan galat pembulatan relatif besar.</p>
+<figure class="formula formula--data"><pre><code>a = 1.0000000001
+b = 1.0000000000
+a - b = 1.0000000000287557e-10     (float64, banyak digit sampah)
+</code></pre></figure>
+<p>Digit yang benar hilang; yang tersisa didominasi galat.</p>
+<h3 class="subsec"><span class="h3num">12.4</span> Contoh: a² - b² ketika a ≈ b</h3>
+<figure class="formula formula--data"><pre><code>a = 1.0 + 1e-8
+b = 1.0
+
+direct = a**2 - b**2
+factored = (a - b) * (a + b)
+
+print(f&quot;direct   = {direct:.20e}&quot;)
+print(f&quot;factored = {factored:.20e}&quot;)
+print(f&quot;exact-ish = {2*1e-8 + 1e-16:.20e}&quot;)
+</code></pre></figure>
+<p>Bentuk langsung mengurangi dua kuadrat yang sangat dekat dan kehilangan digit. Bentuk terfaktor <code>(a-b)(a+b)</code> menghindari pengurangan besar. Nilai eksaknya sekitar <code>2e-8</code>; bentuk terfaktor mendekatinya jauh lebih baik. Angka persisnya bergantung aritmetika float64; yang harus dibaca adalah selisih orde galat.</p>
+<p>Perbaikan serupa di tempat lain:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bentuk berbahaya</th>
+<th>Bentuk stabil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqrt(x+1) - sqrt(x)</code></td>
+<td><code>1 / (sqrt(x+1) + sqrt(x))</code></td>
+</tr>
+<tr>
+<td><code>(1 - cos x) / x²</code></td>
+<td><code>2 sin²(x/2) / x²</code></td>
+</tr>
+<tr>
+<td><code>log(1+x)</code> untuk <code>x</code> kecil</td>
+<td><code>log1p(x)</code></td>
+</tr>
+<tr>
+<td><code>exp(x) - 1</code> untuk <code>x</code> kecil</td>
+<td><code>expm1(x)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="subsec"><span class="h3num">12.5</span> Common mistakes</h3>
+<ol>
+<li><strong>Menyusun ulang rumus tanpa memikirkan pembatalan.</strong> Aljabar setara belum tentu numerik setara.</li>
+<li><strong>Memakai <code>1 - cos(x)</code> untuk sudut kecil.</strong> Pakai <code>2*sin(x/2)**2</code> atau <code>versin</code>.</li>
+<li><strong>Varians dengan <code>E[x²] - E[x]²</code>.</strong> Untuk data dengan rata-rata besar, ini tidak stabil; pakai algoritma dua lintasan atau <code>np.var</code>.</li>
+<li><strong>Menjumlahkan banyak angka kecil ke angka besar.</strong> Urutkan dari kecil ke besar, atau pakai <code>math.fsum</code>.</li>
+<li><strong>Menganggap float32 cukup.</strong> Untuk akumulasi panjang, galat menumpuk lebih cepat.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">12.6</span> Limitasi</h3>
+<ul>
+<li>Stabilitas tidak menjamin akurasi; algoritma stabil bisa tetap salah karena model yang keliru.</li>
+<li>Contoh di atas memakai float64; perilaku float32 dan float16 berbeda.</li>
+<li>Untuk kasus ekstrem, aritmetika presisi arbitrer (<code>decimal</code>, <code>mpmath</code>) adalah jalan keluar, dengan biaya kecepatan.</li>
+</ul>
+<hr>
+<h2 class="sec">§13. Condition Number</h2>
+<h3 class="subsec"><span class="h3num">13.1</span> Intuisi</h3>
+<p>Condition number mengukur seberapa besar jawaban berubah ketika masukan berubah sedikit. Ia sifat <strong>masalah</strong>, bukan sifat algoritma. Masalah berkondisi buruk akan tetap buruk meski diselesaikan dengan metode terbaik.</p>
+<h3 class="subsec"><span class="h3num">13.2</span> Definisi</h3>
+<figure class="formula"><pre><code>kappa(A) = ||A|| * ||A^-1||
+</code></pre></figure>
+<p>Untuk norma 2, <code>kappa(A) = sigma_max / sigma_min</code> (rasio nilai singular).</p>
+<p>Tafsiran praktis: jika <code>kappa(A) = 10^k</code>, sekitar <code>k</code> digit presisi hilang dari jawaban.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+A = np.array([[1.0, 2.0], [2.0, 4.000001]])
+print(np.linalg.cond(A))          # besar, mendekati 1e7 orde
+print(np.linalg.cond(np.eye(3)))  # 1.0, kondisi sempurna
+</code></pre></figure>
+<p><code>kappa = 1</code> untuk matriks ortogonal (termasuk identitas). Semakin besar, semakin sensitif.</p>
+<h3 class="subsec"><span class="h3num">13.3</span> Well-posed versus ill-posed</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Well-posed (Hadamard)</td>
+<td>solusi ada, unik, dan berubah kontinu terhadap data</td>
+</tr>
+<tr>
+<td>Ill-posed</td>
+<td>salah satu syarat gagal: tidak ada solusi, banyak solusi, atau sangat sensitif</td>
+</tr>
+<tr>
+<td>Ill-conditioned</td>
+<td>solusi ada dan unik, tetapi sangat sensitif (kappa besar)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ill-conditioned bukan ill-posed, tetapi dalam praktik keduanya sama-sama menuntut perhatian. Regularisasi (Tikhonov, pemangkasan nilai singular) dipakai untuk menstabilkan.</p>
+<h3 class="subsec"><span class="h3num">13.4</span> Contoh: matriks Hilbert</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+for n in (4, 6, 8, 10, 12):
+    H = np.array([[1.0 / (i + j + 1) for j in range(n)] for i in range(n)])
+    print(n, f&quot;{np.linalg.cond(H):.3e}&quot;)
+</code></pre></figure>
+<p>Condition number tumbuh sangat cepat: orde <code>10⁴</code> pada <code>n = 4</code> dan melewati <code>10¹⁶</code> mendekati <code>n = 12</code>. Pada <code>n = 12</code>, jawaban float64 kehilangan hampir seluruh digit bermakna. Angka pastinya bergantung implementasi LAPACK, tetapi pola pertumbuhannya tetap.</p>
+<p>Akibat praktis: menyelesaikan sistem Hilbert orde tinggi untuk menguji solver adalah uji yang menyesatkan. Solver bisa benar dan hasilnya tetap tidak bermakna.</p>
+<h3 class="subsec"><span class="h3num">13.5</span> Common mistakes</h3>
+<ol>
+<li><strong>Menyalahkan solver padahal matriksnya buruk.</strong> Periksa <code>cond</code> dulu.</li>
+<li><strong>Memakai matriks Hilbert sebagai uji akurasi.</strong> Ia menguji stabilitas ekstrem, bukan akurasi umum.</li>
+<li><strong>Skala kolom berbeda jauh.</strong> Condition number memburuk; lakukan scaling atau normalisasi.</li>
+<li><strong>Menganggap <code>cond</code> kecil berarti hasil benar.</strong> Model masih bisa salah.</li>
+<li><strong>Menormalisasi hanya sebagian matriks.</strong> Skala harus konsisten.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">13.6</span> Limitasi</h3>
+<ul>
+<li>Menghitung <code>cond</code> lewat SVD memakan biaya; untuk matriks besar, pakai estimasi.</li>
+<li>Condition number bergantung norma yang dipakai; sebutkan normanya saat melaporkan.</li>
+<li>Untuk sistem nonlinear, analoginya adalah sensitivitas Jacobian, bukan <code>kappa(A)</code>.</li>
+</ul>
+<hr>
+<h2 class="sec">§14. Interpolation</h2>
+<h3 class="subsec"><span class="h3num">14.1</span> Intuisi</h3>
+<p>Interpolasi membangun kurva yang melewati titik data. Tujuannya mengisi celah di antara pengukuran. Berbeda dengan regresi yang menghampiri titik dengan galat, interpolasi memaksa kurva melewati setiap titik; itu bisa menjadi kelebihan sekaligus jebakan.</p>
+<h3 class="subsec"><span class="h3num">14.2</span> Lagrange</h3>
+<p>Polinomial berderajat <code>n-1</code> melewati <code>n</code> titik:</p>
+<figure class="formula"><pre><code>P(x) = sum_i y_i * L_i(x),    L_i(x) = prod_{j != i} (x - x_j) / (x_i - x_j)
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+def lagrange(xs, ys, x):
+    total = 0.0
+    for i, xi in enumerate(xs):
+        term = ys[i]
+        for j, xj in enumerate(xs):
+            if i != j:
+                term *= (x - xj) / (xi - xj)
+        total += term
+    return total
+
+xs = [0.0, 1.0, 2.0]
+ys = [1.0, 3.0, 2.0]
+print(lagrange(xs, ys, 1.5))       # 2.875
+</code></pre></figure>
+<p>Verifikasi tangan: <code>L_0(1.5) = (0.5)(-0.5)/2 = -0.125</code>, <code>L_1(1.5) = (1.5)(-0.5)/(-1) = 0.75</code>, <code>L_2(1.5) = (1.5)(0.5)/2 = 0.375</code>. Jumlah berbobot: <code>1(-0.125) + 3(0.75) + 2(0.375) = -0.125 + 2.25 + 0.75 = 2.875</code>.</p>
+<p>Bahaya: derajat tinggi menyebabkan osilasi liar di antara titik (fenomena Runge). Untuk lebih dari sekitar 10 titik, jangan memakai polinomial tunggal.</p>
+<h3 class="subsec"><span class="h3num">14.3</span> Cubic spline</h3>
+<p>Spline kubik menyambung potongan polinomial derajat tiga dengan kontinuitas nilai, turunan pertama, dan turunan kedua. Hasilnya halus tanpa osilasi liar.</p>
+<figure class="formula formula--data"><pre><code>from scipy.interpolate import CubicSpline
+import numpy as np
+
+x = np.array([0.0, 2.0, 4.0, 6.0, 8.0])
+y = np.array([0.0, 1.2, 1.8, 1.9, 1.5])
+
+cs = CubicSpline(x, y, bc_type=&quot;natural&quot;)
+print(cs(5.0))
+print(cs(5.0, 1))        # turunan pertama
+</code></pre></figure>
+<p><code>bc_type="natural"</code> membuat turunan kedua nol di ujung. <code>"clamped"</code> memaksa turunan pertama sesuai nilai yang diberikan; pilih berdasarkan pengetahuan tentang perilaku ujung.</p>
+<h3 class="subsec"><span class="h3num">14.4</span> Contoh: interpolasi kurva kapal</h3>
+<p>Data setengah lebar (half-breadth) pada station:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>x (m)</th>
+<th>y half-breadth (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>24</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>48</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>72</td>
+<td>6.3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>96</td>
+<td>5.9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>120</td>
+<td>3.2</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from scipy.interpolate import CubicSpline
+
+x = np.array([0, 24, 48, 72, 96, 120], dtype=float)
+y = np.array([4.2, 5.4, 6.1, 6.3, 5.9, 3.2])
+
+cs = CubicSpline(x, y, bc_type=&quot;natural&quot;)
+for xs in (12, 36, 60, 108):
+    print(xs, round(float(cs(xs)), 3))
+</code></pre></figure>
+<p>Nilai di antara station dihitung dari spline, bukan dari tabel. Aturan teknik: interpolasi hanya untuk mengisi celah di dalam rentang data (interpolasi), bukan untuk memperkirakan di luar rentang (ekstrapolasi). Ekstrapolasi spline bisa memberi nilai negatif untuk half-breadth, yang mustahil secara fisik.</p>
+<h3 class="subsec"><span class="h3num">14.5</span> Common mistakes</h3>
+<ol>
+<li><strong>Polinomial derajat tinggi pada banyak titik.</strong> Osilasi Runge; pakai spline.</li>
+<li><strong>Ekstrapolasi tanpa peringatan.</strong> Hasil di luar rentang tidak dapat dipercaya.</li>
+<li><strong>Menginterpolasi data yang berderau.</strong> Interpolasi melewati setiap titik termasuk galatnya; regresi lebih tepat bila data berderau.</li>
+<li><strong>Spline tanpa syarat batas yang cocok.</strong> Ujung kurva melengkung tidak wajar.</li>
+<li><strong>Data x tidak terurut.</strong> Hasil salah; urutkan dulu.</li>
+<li><strong>Menganggap interpolasi menambah informasi.</strong> Ia hanya menebak di antara titik yang ada.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">14.6</span> Limitasi</h3>
+<ul>
+<li>Contoh angka adalah data sintetis untuk latihan, bukan offset kapal nyata.</li>
+<li>Spline butuh setidaknya tiga titik untuk kondisi batas natural yang wajar.</li>
+<li>Untuk kurva lambung, interpolasi sebaiknya dilakukan pada bentuk terparameter, bukan langsung pada koordinat, agar kelengkungan tetap wajar.</li>
+</ul>
+<hr>
+<h2 class="sec">§15. Root Finding: Konvergensi dan Praktik</h2>
+<h3 class="subsec"><span class="h3num">15.1</span> Intuisi</h3>
+<p>§4 sudah memberi dua metode dasar. Bagian ini menjawab pertanyaan yang muncul saat memakainya pada data nyata: seberapa cepat konvergen, kapan berhenti, metode mana yang dipakai bila turunan tidak tersedia, dan bagaimana memastikan akar yang ditemukan adalah akar yang dimaksud.</p>
+<h3 class="subsec"><span class="h3num">15.2</span> Orde konvergensi</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Orde</th>
+<th>Arti praktis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bisection</td>
+<td>linear (<code>0.5</code> per iterasi)</td>
+<td>satu bit per iterasi; pasti, lambat</td>
+</tr>
+<tr>
+<td>Secant</td>
+<td>sekitar 1.618</td>
+<td>cepat, tanpa turunan</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td>kuadratik</td>
+<td>digit benar berlipat tiap iterasi</td>
+</tr>
+<tr>
+<td>Brent</td>
+<td>superlinear, dijamin</td>
+<td>pilihan umum di pustaka</td>
+</tr>
+</tbody>
+</table></div>
+<p>Newton kuadratik hanya di dekat akar. Jauh dari akar, ia bisa lebih lambat daripada bisection atau melompat keluar bracket.</p>
+<p>Perbandingan pada bracket <code>[2, 3]</code>, toleransi <code>1e-9</code>, untuk <code>f(x) = x^2 - 2</code> (akar <code>sqrt(2) ≈ 1.414213562</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Iterasi kira-kira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bisection</td>
+<td>31 (lebar awal 1, <code>log2(1e9/2) ≈ 29</code>)</td>
+</tr>
+<tr>
+<td>Newton (start 2)</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Angka ini berasal dari rumus galat masing-masing metode, bukan hasil proses yang dijalankan.</p>
+<h3 class="subsec"><span class="h3num">15.3</span> Secant</h3>
+<p>Menggantikan turunan dengan selisih hingga:</p>
+<figure class="formula"><pre><code>x_{n+1} = x_n - f(x_n) * (x_n - x_{n-1}) / (f(x_n) - f(x_{n-1}))
+</code></pre></figure>
+<figure class="formula formula--data"><pre><code>def secant(f, x0, x1, tol=1e-9, max_iter=100):
+    f0, f1 = f(x0), f(x1)
+    for i in range(1, max_iter + 1):
+        if f1 == f0:
+            raise ZeroDivisionError(&quot;f bernilai sama di dua titik; secant gagal&quot;)
+        x2 = x1 - f1 * (x1 - x0) / (f1 - f0)
+        if abs(x2 - x1) &lt; tol:
+            return x2, i
+        x0, f0 = x1, f1
+        x1, f1 = x2, f(x2)
+    return x1, max_iter
+</code></pre></figure>
+<p>Butuh dua tebakan awal, tidak butuh turunan, dan tidak menjamin konvergen. Cocok bila <code>f'</code> sulit ditulis.</p>
+<h3 class="subsec"><span class="h3num">15.4</span> Brent: pilihan yang aman</h3>
+<p>Brent menggabungkan bracket yang dijamin (seperti bisection) dengan interpolasi cepat (seperti secant). Ia hampir selalu lebih baik daripada memilih satu metode tunggal.</p>
+<figure class="formula formula--data"><pre><code>from scipy.optimize import brentq
+
+root, info = brentq(lambda x: x**2 - 2, 2, 3, xtol=1e-12, full_output=True)
+print(root, info.iterations)
+</code></pre></figure>
+<p><code>brentq</code> menuntut <code>f(a) * f(b) &lt; 0</code>. Bila syarat itu tidak terpenuhi, ia melempar galat, bukan mengembalikan nilai salah.</p>
+<h3 class="subsec"><span class="h3num">15.5</span> Kriteria berhenti</h3>
+<p>Berhenti berdasarkan tiga hal, jangan hanya satu:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kriteria</th>
+<th>Rumus</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lebar bracket</td>
+<td><code>abs(b - a) &lt; xtol</code></td>
+<td>jaminan pada posisi akar</td>
+</tr>
+<tr>
+<td>Perubahan langkah</td>
+<td><code>abs(x_new - x_old) &lt; xtol</code></td>
+<td>bisa menipu bila langkah kecil karena hampir datar</td>
+</tr>
+<tr>
+<td>Nilai fungsi</td>
+<td><code>abs(f(x)) &lt; ftol</code></td>
+<td>butuh skala; <code>f</code> bersatuan</td>
+</tr>
+<tr>
+<td>Batas iterasi</td>
+<td><code>max_iter</code></td>
+<td>wajib, untuk mencegah loop tak berujung</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>xtol</code> dan <code>ftol</code> bersatuan berbeda. Mencocokkan <code>ftol</code> pada <code>f</code> yang nilainya ribuan akan berhenti terlalu awal atau tidak pernah berhenti.</p>
+<h3 class="subsec"><span class="h3num">15.6</span> Contoh: akar kurva stabilitas</h3>
+<p>Sudut hilang stabilitas adalah akar bukan-trivial dari <code>GZ(φ)</code>. Karena GZ dari data diskret, turunannya tidak tersedia; bracket dan Brent adalah pilihan tepat.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from scipy.optimize import brentq
+
+# GZ dari tabel hidrostatik, diskret terhadap sudut (derajat)
+phi_deg = np.array([0, 10, 20, 30, 40, 50, 60, 70, 80, 90], dtype=float)
+gz_m    = np.array([0, 0.35, 0.62, 0.78, 0.80, 0.68, 0.45, 0.18, -0.10, -0.42])
+
+gz = lambda deg: float(np.interp(deg, phi_deg, gz_m))
+
+# cari bracket tempat GZ berubah tanda setelah puncak
+sign_changes = [
+    (phi_deg[i], phi_deg[i + 1])
+    for i in range(len(phi_deg) - 1)
+    if gz_m[i] * gz_m[i + 1] &lt; 0
+]
+
+for a, b in sign_changes:
+    root = brentq(gz, a, b, xtol=1e-6)
+    print(f&quot;akar di antara {a} dan {b} derajat: {root:.4f} derajat&quot;)
+</code></pre></figure>
+<p>Perhatikan dua hal:</p>
+<ol>
+<li>Akar <code>0</code> sengaja dilewati: <code>0 * 0.35 = 0</code> bukan <code>&lt; 0</code>, jadi ia tidak masuk daftar perubahan tanda. Akar trivial memang bukan sudut hilang stabilitas.</li>
+<li><code>np.interp</code> melakukan interpolasi linear pada data diskret. Akar hasil Brent adalah akar dari kurva linear-terinterpolasi, bukan dari kurva sebenarnya. Untuk akurasi lebih tinggi, perhalus kurva dulu (spline, §14), lalu cari akarnya.</li>
+</ol>
+<p>Angka <code>gz_m</code> di atas adalah data sintetis untuk latihan mekanisme; bukan kurva GZ kapal nyata.</p>
+<h3 class="subsec"><span class="h3num">15.7</span> Common mistakes</h3>
+<ol>
+<li><strong>Bracket tidak diperiksa.</strong> <code>f(a) * f(b) &gt; 0</code> tetap dijalankan; hasilnya sampah atau galat.</li>
+<li><strong>Menganggap akar pertama adalah jawaban.</strong> Pada GZ, akar di nol harus dibuang.</li>
+<li><strong>Newton dengan turunan dalam derajat.</strong> Turunan dari <code>f(deg)</code> bukan <code>f(rad)</code>; campuran satuan membuat iterasi melompat (§4.5).</li>
+<li><strong>Toleransi pada <code>x</code> padahal skala <code>x</code> sangat besar.</strong> <code>xtol = 1e-9</code> pada <code>x</code> orde <code>1e6</code> tidak pernah tercapai dalam float64.</li>
+<li><strong>Tidak ada <code>max_iter</code>.</strong> Loop bisa berjalan selamanya pada fungsi yang berosilasi.</li>
+<li><strong>Mencari akar pada data berderau tanpa menghaluskan.</strong> Setiap persilangan tanda palsu menjadi akar palsu.</li>
+</ol>
+<h3 class="subsec"><span class="h3num">15.8</span> Limitasi</h3>
+<ul>
+<li>Brent hanya bekerja untuk fungsi kontinu pada bracket; diskontinuitas menghasilkan akar palsu.</li>
+<li>Akar ganda (fungsi menyentuh nol tanpa berubah tanda) tidak terdeteksi lewat perubahan tanda; perlu pemeriksaan minimum lokal.</li>
+<li>Untuk sistem persamaan (bukan satu variabel), diperlukan metode Newton multivariabel dengan Jacobian; itu di luar cakupan bagian ini.</li>
+</ul>
+<h2 class="sec">Sumber</h2>
+<ul>
+<li>Chapra, S. C. &amp; Canale, R. P. <em>Numerical Methods for Engineers</em>. McGraw-Hill. Bab integrasi numerik, akar persamaan, dan ODE.</li>
+<li>Burden, R. L. &amp; Faires, J. D. <em>Numerical Analysis</em>. Cengage. Bab 4 (integrasi), 2 (akar), 9 (ODE).</li>
+<li>Kiusalaas, J. <em>Numerical Methods in Engineering with Python</em>. Cambridge University Press. Implementasi Python untuk topik yang sama.</li>
+<li>IMO. <em>International Code on Intact Stability, 2008</em> (IS Code 2008), Part A Chapter 2.2. Kriteria stabilitas utuh yang dikutip di §6.3.</li>
+<li>USNA. <em>EN400 Principles of Naval Architecture</em>, bab stabilitas. Konteks kurva GZ dan lengan penegak.</li>
+</ul>
+<h2 class="sec">Sitasi ini merujuk bab, bukan halaman tertentu. Tautan daring tidak dicantumkan karena isi buku bisa berubah edisi; modul tidak mengklaim angka dari sumber mana pun kecuali kriteria IMO yang disebut di atas.</h2>
+<h2 class="sec">§17. Iterative Methods (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">17.1</span> Intuisi</h3>
+<p>Sistem Ax=b besar: direct (LU) mahal. Iterative: approx, converges.</p>
+<h3 class="subsec"><span class="h3num">17.2</span> Jacobi</h3>
+<p>x_i^(k+1) = (b_i - Σ a_ij x_j)/a_ii (j≠i). Convergence: if ρ(D⁻¹L) &lt; 1.</p>
+<h3 class="subsec"><span class="h3num">17.3</span> Gauss-Seidel</h3>
+<p>Update pakai nilai terbaru. 2× lebih cepat dari Jacobi (serial).</p>
+<h3 class="subsec"><span class="h3num">17.4</span> Contoh</h3>
+<p>numpy: A = np.array([[4,1],[1,3]]), b = [1,2]. Jacobi: x0=[0,0]; x1 = b/A.diag(); x2 = (b - A@x1)/A.diag() + x1.</p>
+<h3 class="subsec"><span class="h3num">17.5</span> Common Mistakes</h3>
+<ol>
+<li>Tanpa convergence check 2. Matrix tidak SPD (Gauss-Seidel) 3. Tolerance longgar</li>
+</ol>
+<hr>
+<h2 class="sec">§18. PDE Discretization (Pelengkap)</h2>
+<h3 class="subsec"><span class="h3num">18.1</span> Intuisi</h3>
+<p>PDE = fungsi turunan parsial. Discretize: grid + finite difference.</p>
+<h3 class="subsec"><span class="h3num">18.2</span> 1D Diffusion</h3>
+<p>∂u/∂t = α ∂²u/∂x². FTCS: u_i^(n+1) = u_i^n + (α k/h²)(u_{i+1} - 2u_i + u_{i-1}). Stability: α k/h² ≤ 0.5.</p>
+<h3 class="subsec"><span class="h3num">18.3</span> Contoh</h3>
+<p>numpy: h=0.01, k=1e-5, u = np.zeros(N+1); u[0]=100, u[N]=0. for t: u_new = u + (alpha*k/h**2)*np.roll(u,-2)-...</p>
+<h3 class="subsec"><span class="h3num">18.4</span> Common Mistakes</h3>
+<ol>
+<li>Stability violated (oscillate) 2. Grid terlalu kasar 3. BC salah</li>
+</ol>
+
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

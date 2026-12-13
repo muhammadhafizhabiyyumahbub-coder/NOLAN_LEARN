@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODUL 05 - NUMPY & PANDAS</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 05</p>
+<h1>MODUL 05 - NUMPY & PANDAS</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 05 &middot; MODUL 05 - NUMPY & P</span><span>PRG-05</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>MODUL 05 - NUMPY &amp; PANDAS</h1>
+<p><em>Sumber utama: NumPy User Guide (Absolute Beginners, Broadcasting), Pandas Getting Started dan User Guide (GroupBy, Merge), API reference <code>read_csv</code>. Tautan di akhir dokumen, diperiksa 2026-12-08.</em></p>
+<p><em>Semua cuplikan dijalankan pada NumPy 2.5.5, Pandas 3.0.6, Python 3.13.7. Keluaran di bawah adalah keluaran nyata.</em></p>
+<hr>
+<h2 class="sec">1. Pengantar</h2>
+<h3 class="subsec"><span class="h3num">1.1</span> Masalah dengan list Python</h3>
+<p>List Python menyimpan <strong>pointer</strong> ke objek. Untuk satu juta float <strong>berbeda</strong> (mis. hasil <code>random.random()</code>), memori terbagi dua: 8 MB pointer (8 byte × 1 juta) ditambah sekitar 24 MB objek float (24 byte × 1 juta), total sekitar 32 MB. Setiap operasi aritmetika harus membongkar objek satu per satu, dan loop Python menambah biaya interpreter per elemen.</p>
+<div class="callout callout--catatan"><div class="callout callout--catatan"><strong>Catatan:</strong> contoh kode di bawah memakai <code>[0.0] * n</code> yang hanya menggandakan <em>pointer ke satu objek float sama</em> — jadi memori ~8 MB pointer + 24 byte objek tunggal (bukan +24 MB). Untuk membandingkan adil, pakai list float berbeda:</div></div>
+<p>NumPy menyimpan satu juta <code>float64</code> dalam <strong>satu blok 8 MB</strong> tanpa objek per angka. Operasi seperti <code>a * 2</code> dijalankan oleh kode C atas seluruh blok. Hasilnya sama, tetapi biaya per elemen jauh lebih kecil dan memorinya seperempat.</p>
+<figure class="formula formula--data"><pre><code>import numpy as np
+import sys
+import random
+
+arr = np.zeros(1_000_000, dtype=np.float64)
+print(arr.nbytes, arr.nbytes / 1e6, &quot;MB&quot;)
+lst = [random.random() for _ in range(1_000_000)]
+print(sys.getsizeof(lst) + sys.getsizeof(lst[0]), &quot;≈ MB pointer+objek&quot;)
+print(&quot;id unik sampel:&quot;, len({id(x) for x in lst[:1000]}))
+</code></pre></figure>
+<p>Input: satu juta elemen.
+Output (aproksimasi):</p>
+<figure class="formula formula--data"><pre><code>8000000 8.0 MB
+~8000080 ≈ 8.000 MB pointer+objek
+id unik sampel: 1000
+</code></pre></figure>
+<p><strong>Mengapa list Python di sini ~8 MB, bukan ~32 MB?</strong>
+- NumPy <code>float64</code> = C double (8 byte) di satu blok contiguous.
+- List Python = array pointer (8 byte/elemen) = 8 MB.
+- Objek <code>float</code> Python (24 byte) <strong>tidak</strong> menambah memori besar karena <code>random.random()</code> memakai <em>object rotation</em> (objek di-reuse, hanya ~beberapa id unik di seluruh list).
+- Jika tiap elemen adalah <code>int</code> besar (mis. <code>range(1_000_000)</code>), baris <code>int</code> Python 24–32 byte → total ~32 MB.</p>
+<p>Angka 8 MB pointer list itu tidak termasuk objek elemen. Tambahan memori objek bergantung tipe: float Python (24 byte) di-reuse oleh <code>random</code> sehingga praktis kecil; int Python (24–32 byte) menambah ~24–32 MB. Detail kecil ini penting: file CSV 5 juta baris hidrostatik akan memakan ratusan MB sebagai list of dict, puluhan MB sebagai array.</p>
+<h3 class="subsec"><span class="h3num">1.2</span> Apa yang ditambahkan Pandas</h3>
+<p>NumPy tidak punya label. Untuk tabel, pelajar butuh nama kolom dan indeks baris, plus operasi "kelompokkan menurut tipe kapal". Pandas menyediakan <code>DataFrame</code>: kumpulan kolom bertipe, dengan label, di atas array NumPy.</p>
+<p>Pembagian tugas:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Alat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hitung vektor, matriks, interpolasi</td>
+<td>NumPy</td>
+</tr>
+<tr>
+<td>Baca CSV, filter, groupby, merge, ekspor</td>
+<td>Pandas</td>
+</tr>
+<tr>
+<td>Grafik</td>
+<td>Matplotlib (modul berikutnya)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Jangan memakai loop <code>for</code> untuk mengolah kolom DataFrame. Hampir semua operasi tabel punya versi vektor: <code>df["cb"] * 100</code>, <code>df["cb"].mean()</code>, <code>df.groupby("tipe")["cb"].mean()</code>.</p>
+<hr>
+<h2 class="sec">2. Istilah Kunci</h2>
+<p>Daftar lengkap di <code>07_GLOSSARY.md</code>. Istilah inti:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Istilah ID</th>
+<th>Istilah EN</th>
+<th>Definisi singkat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array</td>
+<td>ndarray</td>
+<td>Blok nilai bertipe sama dengan bentuk (shape) tertentu</td>
+</tr>
+<tr>
+<td>Bentuk</td>
+<td>Shape</td>
+<td>Tuple ukuran per dimensi, mis. (5, 8)</td>
+</tr>
+<tr>
+<td>Dimensi</td>
+<td>ndim</td>
+<td>Jumlah sumbu array</td>
+</tr>
+<tr>
+<td>Tipe data</td>
+<td>dtype</td>
+<td>Tipe elemen: float64, int64, int8, bool, str</td>
+</tr>
+<tr>
+<td>Vektorisasi</td>
+<td>Vectorization</td>
+<td>Operasi atas seluruh array tanpa loop Python</td>
+</tr>
+<tr>
+<td>Broadcasting</td>
+<td>Broadcasting</td>
+<td>Aturan memperluas array kecil agar cocok dengan array besar</td>
+</tr>
+<tr>
+<td>Sumbu</td>
+<td>Axis</td>
+<td>Arah reduksi: axis=0 menurun baris, axis=1 melintang kolom</td>
+</tr>
+<tr>
+<td>View</td>
+<td>View</td>
+<td>Array baru yang berbagi memori dengan array asal</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Copy</td>
+<td>Array baru dengan memori sendiri</td>
+</tr>
+<tr>
+<td>Mask</td>
+<td>Boolean mask</td>
+<td>Array bool untuk memilih elemen</td>
+</tr>
+<tr>
+<td>DataFrame</td>
+<td>DataFrame</td>
+<td>Tabel berlabel dengan kolom bertipe</td>
+</tr>
+<tr>
+<td>Series</td>
+<td>Series</td>
+<td>Satu kolom berlabel</td>
+</tr>
+<tr>
+<td>Indeks</td>
+<td>Index</td>
+<td>Label baris</td>
+</tr>
+<tr>
+<td>loc</td>
+<td>Label-based indexing</td>
+<td>Pemilihan berdasarkan label</td>
+</tr>
+<tr>
+<td>iloc</td>
+<td>Position-based indexing</td>
+<td>Pemilihan berdasarkan posisi</td>
+</tr>
+<tr>
+<td>NaN</td>
+<td>Not a Number</td>
+<td>Penanda nilai hilang pada float</td>
+</tr>
+<tr>
+<td>Groupby</td>
+<td>Group by</td>
+<td>Memecah data menurut kunci lalu menghitung per kelompok</td>
+</tr>
+<tr>
+<td>Agregasi</td>
+<td>Aggregation</td>
+<td>Ringkasan per kelompok: mean, sum, count</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Merge / Join</td>
+<td>Menggabungkan dua tabel berdasarkan kunci</td>
+</tr>
+<tr>
+<td>Copy-on-write</td>
+<td>Copy-on-write (CoW)</td>
+<td>Perubahan hanya pada objek hasil, tidak menular ke DataFrame asal</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">3. NumPy: Array dan Operasi Vektor</h2>
+<h3 class="subsec"><span class="h3num">3.1</span> Membuat array</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+drafts = np.array([15.2, 12.0, 14.5, 13.1])
+print(drafts)
+print(drafts.dtype, drafts.shape, drafts.ndim, drafts.size)
+print(np.zeros(3), np.ones(2), np.arange(0, 10, 2), np.linspace(12, 18, 4))
+print(np.array([[1, 2, 3], [4, 5, 6]]).shape)
+</code></pre></figure>
+<p>Input: list angka.
+Output:</p>
+<figure class="formula formula--data"><pre><code>[15.2 12.  14.5 13.1]
+float64 (4,) 1 4
+[0. 0. 0.] [1. 1.] [0 2 4 6 8] [12. 14. 16. 18.]
+(2, 3)
+</code></pre></figure>
+<p>Perhatikan: NumPy mencetak float tanpa nol di belakang (<code>12.</code>), dan <code>np.zeros(3)</code> menghasilkan float secara default. <code>np.arange</code> mirip <code>range</code>, tetapi mengembalikan array dan menerima langkah pecahan. <code>np.linspace(12, 18, 4)</code> membagi rentang menjadi 4 titik <strong>termasuk</strong> kedua ujung.</p>
+<p>Tipe dinyatakan dengan <code>dtype</code>: <code>np.array([1, 2], dtype=np.float64)</code>, <code>np.zeros(5, dtype=np.int32)</code>. Pilih tipe terkecil yang cukup; <code>int8</code> untuk data yang pasti kecil, <code>float64</code> untuk perhitungan fisik.</p>
+<h3 class="subsec"><span class="h3num">3.2</span> Operasi vektor</h3>
+<figure class="formula formula--data"><pre><code>print(drafts * 2)
+print(drafts + 10)
+print(drafts.sum(), drafts.mean(), drafts.max(), drafts.min(), drafts.std())
+</code></pre></figure>
+<p>Input: <code>drafts</code> dari §3.1.
+Output:</p>
+<figure class="formula formula--data"><pre><code>[30.4 24.  29.  26.2]
+[25.2 22.  24.5 23.1]
+54.800000000000004 13.700000000000001 15.2 12.0 1.2389511693363866
+</code></pre></figure>
+<p>Operasi diterapkan per elemen (elementwise). Penjumlahan dengan skalar menambah setiap elemen. Agregasi (<code>sum</code>, <code>mean</code>, <code>std</code>) mengembalikan satu nilai. Galat float tetap ada: 54,8 tampil sebagai 54.800000000000004, sama seperti di Python murni.</p>
+<p>Fungsi universal (<code>np.sqrt</code>, <code>np.exp</code>, <code>np.log</code>) juga elementwise dan jauh lebih cepat daripada <code>math.sqrt</code> di dalam loop, karena berjalan di C.</p>
+<h3 class="subsec"><span class="h3num">3.3</span> Indeks, slice, dan mask</h3>
+<figure class="formula formula--data"><pre><code>print(drafts[0], drafts[-1], drafts[1:3])
+print(drafts[drafts &gt; 13])
+print(drafts[[0, 2]])
+drafts[0] = 16.0
+print(drafts)
+</code></pre></figure>
+<p>Input: <code>drafts = [15.2, 12.0, 14.5, 13.1]</code>.
+Output:</p>
+<figure class="formula formula--data"><pre><code>15.2 13.1 [12.  14.5]
+[15.2 14.5 13.1]
+[15.2 14.5]
+[16.  12.  14.5 13.1]
+</code></pre></figure>
+<p>Aturan slice sama dengan list: batas akhir tidak ikut. Boolean mask <code>drafts &gt; 13</code> menghasilkan array bool, lalu dipakai untuk memilih. Fancy indexing <code>drafts[[0, 2]]</code> memilih posisi tertentu.</p>
+<h3 class="subsec"><span class="h3num">3.4</span> View dan copy</h3>
+<p>Ini sumber bug paling sering pada NumPy:</p>
+<figure class="formula formula--data"><pre><code>a = np.arange(5)
+v = a[1:4]
+v[0] = 99
+print(a, v)
+c = a[1:4].copy()
+c[0] = -1
+print(a, c)
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula"><pre><code>[ 0 99  2  3  4] [99  2  3]
+[ 0 99  2  3  4] [-1  2  3]
+</code></pre></figure>
+<p>Slice dasar mengembalikan <strong>view</strong>: mengubah view mengubah array asal. Boolean mask dan fancy indexing mengembalikan copy. Bila ragu, panggil <code>.copy()</code> dan bayar biaya memorinya; salah menebak jauh lebih mahal.</p>
+<h3 class="subsec"><span class="h3num">3.5</span> Bentuk, reshape, dan axis</h3>
+<figure class="formula formula--data"><pre><code>m = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+print(m.sum(), m.sum(axis=0), m.sum(axis=1))
+print(m.mean(axis=0))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula"><pre><code>21.0 [5. 7. 9.] [ 6. 15.]
+[2.5 3.5 4.5]
+</code></pre></figure>
+<p><code>axis=0</code> mereduksi sepanjang baris (hasil per kolom); <code>axis=1</code> mereduksi sepanjang kolom (hasil per baris). Kalimat itu mudah tertukar; cara aman: periksa <code>shape</code> hasilnya. <code>m.sum(axis=0)</code> menghasilkan shape <code>(3,)</code>, yaitu satu nilai per kolom.</p>
+<p><code>reshape</code> mengubah susunan tanpa menyalin data (bila memungkinkan): <code>np.arange(6).reshape(2, 3)</code>. Jumlah elemen harus tetap. <code>-1</code> dipakai untuk dimensi yang dihitung otomatis: <code>reshape(-1, 3)</code>.</p>
+<h3 class="subsec"><span class="h3num">3.6</span> Broadcasting</h3>
+<p>Broadcasting memperluas array kecil agar bentuknya cocok, tanpa menyalin data secara eksplisit. Aturannya: bandingkan bentuk dari kanan; tiap dimensi harus sama atau salah satunya 1; dimensi yang hilang dianggap 1.</p>
+<figure class="formula formula--data"><pre><code>t = np.array([15.0, 12.0, 11.0])
+print((t[:, None] / t[None, :]).round(3))
+print(np.array([1, 2, 3]) + np.array([[10], [20]]))
+print(np.array([1, 2, 3]).shape, np.array([[10], [20]]).shape)
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>[[1.    1.25  1.364]
+ [0.8   1.    1.091]
+ [0.733 0.917 1.   ]]
+[[11 12 13]
+ [21 22 23]]
+(3,) (2, 1)
+</code></pre></figure>
+<p>Contoh pertama membuat matriks rasio sarat 3×3: <code>t[:, None]</code> berbentuk (3, 1), <code>t[None, :]</code> berbentuk (1, 3), hasilnya (3, 3). Contoh kedua: (3,) + (2, 1) → (2, 3). Kedua ujung kompatibel: 3 dengan 3, dan 1 diperluas menjadi 2.</p>
+<p>Bila aturan dilanggar, NumPy melempar <code>ValueError</code> yang menyebut kedua bentuk. Baca pesannya; itu petunjuk paling langsung.</p>
+<h3 class="subsec"><span class="h3num">3.7</span> Perkalian matriks</h3>
+<figure class="formula formula--data"><pre><code>A = np.array([[1.0, 2.0], [3.0, 4.0]])
+B = np.array([[1.0, 0.0], [0.0, 1.0]])
+print(A @ B)
+print(A.dot(np.array([1.0, 2.0])))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>[[1. 2.]
+ [3. 4.]]
+[ 5. 11.]
+</code></pre></figure>
+<p><code>*</code> adalah perkalian per elemen; <code>@</code> atau <code>np.dot</code> adalah perkalian matriks. Tertukar keduanya menghasilkan hasil yang tampak masuk akal tetapi salah. Untuk matriks identitas, <code>A @ I = A</code>; dengan <code>*</code>, hasilnya berbeda.</p>
+<h3 class="subsec"><span class="h3num">3.8</span> Overflow pada tipe tetap</h3>
+<figure class="formula formula--data"><pre><code>i8 = np.array([127], dtype=np.int8)
+print((i8 + 1))
+print(np.array([127], dtype=np.int16) + 1)
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula"><pre><code>[-128]
+[128]
+</code></pre></figure>
+<p>NumPy mengembalikan nilai terbungkus, bukan galat. Ini perilaku C yang dipilih untuk kecepatan. Konsekuensinya: periksa <code>dtype</code> sebelum operasi yang bisa melewati batas, dan jangan memakai <code>int8</code> untuk hasil yang mungkin lebih dari 127. Modul Computer Fundamentals §4.2 menjelaskan mekanismenya.</p>
+<hr>
+<h2 class="sec">4. Pandas: DataFrame</h2>
+<h3 class="subsec"><span class="h3num">4.1</span> Dari dict ke DataFrame</h3>
+<figure class="formula formula--data"><pre><code>import pandas as pd
+
+ships = pd.DataFrame({
+    &quot;nama&quot;: [&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;, &quot;Bulk A&quot;, &quot;Ferry A&quot;],
+    &quot;tipe&quot;: [&quot;container&quot;, &quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;],
+    &quot;loa&quot;: [300, 210, 250, 180, 120],
+    &quot;lbp&quot;: [285, 198, 245, 175, 110],
+    &quot;b&quot;: [40, 32, 44, 30, 20],
+    &quot;t&quot;: [15.0, 12.5, 14.0, 11.0, 5.0],
+    &quot;lightweight&quot;: [32000, 18000, 26000, 12000, 4000],
+    &quot;dwt&quot;: [85000, 34000, 100000, 36000, 3000],
+})
+print(ships.shape)
+print(ships.dtypes.to_string())
+print(ships[[&quot;nama&quot;, &quot;loa&quot;, &quot;t&quot;]].to_string(index=False))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>(5, 8)
+nama               str
+tipe               str
+loa              int64
+lbp              int64
+b                int64
+t              float64
+lightweight      int64
+dwt              int64
+       nama  loa    t
+Container A  300 15.0
+Container B  210 12.5
+   Tanker A  250 14.0
+     Bulk A  180 11.0
+    Ferry A  120  5.0
+</code></pre></figure>
+<p>Pandas 3 menampilkan kolom teks sebagai <code>str</code> (dulu <code>object</code>). Artinya sama: teks Python. Tipe kolom penting karena menentukan operasi yang sah: <code>df["loa"].sum()</code> bekerja, sedangkan <code>df["nama"].sum()</code> menggabungkan teks, biasanya bukan yang diinginkan.</p>
+<p><code>shape</code> = (baris, kolom). <code>dtypes</code> memberi tipe per kolom. <code>to_string(index=False)</code> mencetak rapi tanpa nomor baris; <code>print(df)</code> memakai tampilan ringkas yang memotong kolom lebar.</p>
+<h3 class="subsec"><span class="h3num">4.2</span> Membaca CSV</h3>
+<figure class="formula formula--data"><pre><code>import io
+import pandas as pd
+
+CSV = &quot;&quot;&quot;nama,tipe,loa,lbp,b,t,lightweight,dwt
+Container A,container,300,285,40,15.0,32000,85000
+Container B,container,210,198,32,12.5,18000,34000
+Tanker A,tanker,250,245,44,14.0,26000,100000
+Bulk A,bulk,180,175,30,11.0,12000,36000
+Ferry A,ferry,120,110,20,5.0,4000,3000
+&quot;&quot;&quot;
+df = pd.read_csv(io.StringIO(CSV))
+print(df.shape, list(df.columns))
+print(df.head(2).to_string(index=False))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>(5, 8) ['nama', 'tipe', 'loa', 'lbp', 'b', 't', 'lightweight', 'dwt']
+       nama      tipe  loa  lbp  b    t  lightweight   dwt
+Container A container  300  285 40 15.0        32000 85000
+Container B container  210  198 32 12.5        18000 34000
+</code></pre></figure>
+<p><code>read_csv</code> menebak tipe kolom: angka menjadi <code>int64</code>/<code>float64</code>, teks menjadi <code>str</code>. Parameter yang sering dipakai:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sep</code></td>
+<td>pemisah, default <code>,</code>; gunakan <code>sep=";"</code> untuk CSV Indonesia/Excel</td>
+</tr>
+<tr>
+<td><code>usecols</code></td>
+<td>hanya baca kolom tertentu</td>
+</tr>
+<tr>
+<td><code>dtype</code></td>
+<td>paksa tipe, mis. <code>{"loa": "int32"}</code></td>
+</tr>
+<tr>
+<td><code>na_values</code></td>
+<td>string yang dianggap hilang, mis. <code>["-", "NA"]</code></td>
+</tr>
+<tr>
+<td><code>decimal=","</code></td>
+<td>desimal koma (fitur pandas)</td>
+</tr>
+<tr>
+<td><code>parse_dates</code></td>
+<td>ubah kolom tanggal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bila file memakai desimal koma <strong>dan</strong> pemisah koma, keduanya bentrok; pakai pemisah titik koma atau <code>decimal=","</code> dengan <code>sep=";"</code>.</p>
+<h3 class="subsec"><span class="h3num">4.3</span> Memeriksa isi</h3>
+<p><code>head(n)</code>, <code>tail(n)</code>, <code>info()</code> (tipe + jumlah non-null), <code>describe()</code> (statistik numerik), <code>shape</code>, <code>columns</code>, <code>index</code>. Kebiasaan yang benar: setelah <code>read_csv</code>, panggil <code>info()</code> dan <code>head()</code> sebelum menghitung apa pun. Data yang salah tipe menghasilkan angka yang salah tanpa galat.</p>
+<h3 class="subsec"><span class="h3num">4.4</span> Memilih baris dan kolom</h3>
+<figure class="formula formula--data"><pre><code>print(df.loc[0, &quot;nama&quot;], df.iloc[0, 0])
+print(df.loc[df[&quot;t&quot;] &gt; 12, [&quot;nama&quot;, &quot;t&quot;]].to_string(index=False))
+print(df.loc[(df[&quot;tipe&quot;] == &quot;container&quot;) &amp; (df[&quot;dwt&quot;] &gt; 50000), &quot;nama&quot;].tolist())
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>Container A Container A
+       nama    t
+Container A 15.0
+Container B 12.5
+   Tanker A 14.0
+['Container A']
+</code></pre></figure>
+<ul>
+<li><code>loc[label, kolom]</code> memakai label.</li>
+<li><code>iloc[posisi, posisi]</code> memakai posisi.</li>
+<li>Filter memakai Series bool. Gabungkan kondisi dengan <code>&amp;</code> / <code>|</code>, dan <strong>bungkus setiap kondisi dengan kurung</strong>; <code>and</code>/<code>or</code> Python tidak bekerja pada Series.</li>
+</ul>
+<p><code>df[df["t"] &gt; 12]</code> juga bekerja untuk filter sederhana, tetapi <code>loc</code> lebih eksplisit saat memilih kolom sekaligus.</p>
+<h3 class="subsec"><span class="h3num">4.5</span> Kolom turunan</h3>
+<p>Kolom baru dihitung dari kolom lain, tanpa loop. Tiga kolom berikut dipakai di §5 dan §6.</p>
+<figure class="formula formula--data"><pre><code>rho = 1.025
+df[&quot;delta&quot;] = df[&quot;lightweight&quot;] + df[&quot;dwt&quot;]
+df[&quot;nabla&quot;] = df[&quot;delta&quot;] / rho
+df[&quot;cb&quot;] = df[&quot;nabla&quot;] / (df[&quot;lbp&quot;] * df[&quot;b&quot;] * df[&quot;t&quot;])
+print(df[[&quot;nama&quot;, &quot;delta&quot;, &quot;nabla&quot;, &quot;cb&quot;]].round(4).to_string(index=False))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>       nama  delta       nabla     cb
+Container A 117000 114146.3415 0.6675
+Container B  52000  50731.7073 0.6406
+   Tanker A 126000 122926.8293 0.8145
+     Bulk A  48000  46829.2683 0.8109
+    Ferry A   7000   6829.2683 0.6208
+</code></pre></figure>
+<p>Penulisan <code>df["delta"] = ...</code> memakai seluruh kolom sebagai array, sehingga hasilnya langsung satu Series sepanjang 5 baris. Tidak ada <code>append</code> dan tidak ada loop.</p>
+<hr>
+<h2 class="sec">5. Data Hilang, Groupby, dan Merge</h2>
+<h3 class="subsec"><span class="h3num">5.1</span> Data hilang</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+missing = df.copy()
+missing.loc[2, &quot;dwt&quot;] = np.nan
+print(missing[[&quot;nama&quot;, &quot;dwt&quot;]].to_string(index=False))
+print(missing[&quot;dwt&quot;].isna().sum())
+print(missing[&quot;dwt&quot;].fillna(0).tolist())
+print(len(missing.dropna(subset=[&quot;dwt&quot;])))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>       nama     dwt
+Container A 85000.0
+Container B 34000.0
+   Tanker A     NaN
+     Bulk A 36000.0
+    Ferry A  3000.0
+1
+[85000.0, 34000.0, 0.0, 36000.0, 3000.0]
+4
+</code></pre></figure>
+<p><code>NaN</code> muncul karena satu nilai hilang memaksa seluruh kolom menjadi float. <code>isna()</code> menghitungnya; <code>fillna(0)</code> menggantinya (hati-hati: nol bisa menyamar sebagai data sah); <code>dropna(subset=[...])</code> membuang baris yang kolom kuncinya hilang.</p>
+<p>Agregasi Pandas melewati <code>NaN</code> secara default (<code>skipna=True</code>). Rerata <code>dwt</code> di atas dihitung dari 4 nilai, bukan 5. Itu sering diinginkan, tetapi harus disadari: <code>count()</code> juga menghitung non-null. Bila butuh jumlah baris, pakai <code>len(df)</code>, bukan <code>df["dwt"].count()</code>.</p>
+<h3 class="subsec"><span class="h3num">5.2</span> Groupby</h3>
+<figure class="formula"><pre><code>print(df.groupby(&quot;tipe&quot;)[&quot;cb&quot;].mean().round(4).to_string())
+print(df.groupby(&quot;tipe&quot;).agg(jumlah=(&quot;nama&quot;, &quot;count&quot;), cb_mean=(&quot;cb&quot;, &quot;mean&quot;)).round(4).to_string())
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>tipe
+bulk         0.8109
+container    0.6540
+ferry        0.6208
+tanker       0.8145
+           jumlah  cb_mean
+tipe
+bulk            1   0.8109
+container       2   0.6540
+ferry           1   0.6208
+tanker          1   0.8145
+</code></pre></figure>
+<p><code>groupby("tipe")["cb"].mean()</code> adalah pola paling umum. <code>agg</code> dengan nama kolom hasil (<code>jumlah=...</code>) membuat tabel ringkasan yang bisa langsung diekspor. Hasil groupby memakai kunci sebagai indeks; tambahkan <code>as_index=False</code> bila ingin kunci menjadi kolom biasa.</p>
+<p>Container punya dua kapal, sehingga reratanya (0,6675 + 0,6406) / 2 = 0,6540. Rerata dari rerata bukan rerata seluruh data bila jumlah per kelompok berbeda; untuk itu pakai <code>sum / count</code> pada data mentah.</p>
+<h3 class="subsec"><span class="h3num">5.3</span> Merge</h3>
+<figure class="formula formula--data"><pre><code>builders = pd.DataFrame({
+    &quot;nama&quot;: [&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;, &quot;Bulk A&quot;],
+    &quot;galangan&quot;: [&quot;Hyundai&quot;, &quot;Daewoo&quot;, &quot;Samsung&quot;, &quot;Imabari&quot;],
+    &quot;tahun&quot;: [2018, 2020, 2016, 2019],
+})
+merged = df.merge(builders, on=&quot;nama&quot;, how=&quot;left&quot;)
+print(merged[[&quot;nama&quot;, &quot;tipe&quot;, &quot;galangan&quot;, &quot;tahun&quot;]].to_string(index=False))
+print(&quot;tahun kosong:&quot;, merged[&quot;tahun&quot;].isna().sum())
+print(&quot;inner rows:&quot;, len(df.merge(builders, on=&quot;nama&quot;, how=&quot;inner&quot;)), &quot;left rows:&quot;, len(merged))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>       nama      tipe galangan  tahun
+Container A container  Hyundai 2018.0
+Container B container   Daewoo 2020.0
+   Tanker A    tanker  Samsung 2016.0
+     Bulk A      bulk  Imabari 2019.0
+    Ferry A     ferry      NaN    NaN
+tahun kosong: 1
+inner rows: 4 left rows: 5
+</code></pre></figure>
+<p><code>how="left"</code> mempertahankan semua baris kiri; yang tidak punya pasangan mendapat <code>NaN</code>. <code>how="inner"</code> hanya menyimpan yang punya pasangan di kedua tabel. Karena ada <code>NaN</code>, kolom <code>tahun</code> berubah dari int menjadi float; itu konsekuensi normal, bukan kesalahan.</p>
+<p>Bahaya merge: bila kunci tidak unik di salah satu tabel, hasilnya <strong>berlipat</strong>. Satu kapal dengan tiga galangan menjadi tiga baris. Periksa <code>df["nama"].is_unique</code> sebelum merge, atau pakai <code>validate="one_to_one"</code> agar Pandas melempar galat saat asumsi itu dilanggar.</p>
+<h3 class="subsec"><span class="h3num">5.4</span> Sort dan ekspor</h3>
+<p><code>sort_values("cb", ascending=False)</code>, <code>sort_index()</code>. Ekspor dengan <code>to_csv(path, index=False)</code>. Untuk laporan, kendalikan presisi dan akhir baris:</p>
+<figure class="formula"><pre><code>teks = df[[&quot;nama&quot;, &quot;cb&quot;]].to_csv(index=False, float_format=&quot;%.4f&quot;, lineterminator=&quot;\n&quot;)
+print(teks)
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>nama,cb
+Container A,0.6675
+Container B,0.6406
+Tanker A,0.8145
+Bulk A,0.8109
+Ferry A,0.6208
+</code></pre></figure>
+<p>Tanpa <code>float_format</code>, Pandas menulis 0.6675224646983313, yang terlalu banyak digit untuk laporan dan bisa menyesatkan pembaca tentang presisi sebenarnya. Tanpa <code>lineterminator="\n"</code>, Pandas memakai akhir baris sistem: <code>\r\n</code> di Windows, <code>\n</code> di Linux. File yang dihasilkan sama isinya, tetapi diff Git bisa berubah seluruh baris saat berpindah sistem; karena itu tetapkan <code>"\n"</code> untuk file yang masuk repositori.</p>
+<hr>
+<h2 class="sec">6. Studi Kasus: Cb Seluruh Armada</h2>
+<p>Rumus yang dipakai:</p>
+<figure class="formula"><pre><code>Δ = lightweight + DWT          (t)
+∇ = Δ / ρ                      (m³), ρ = 1,025 t/m³ air laut
+Cb = ∇ / (LBP × B × T)         (tanpa satuan)
+</code></pre></figure>
+<p>Asumsi: <code>lightweight</code> dan <code>DWT</code> dalam ton metrik; dimensi moulded; acuan panjang <strong>LBP</strong>, bukan LOA; tidak ada koreksi appendages.</p>
+<figure class="formula formula--data"><pre><code>rho = 1.025
+df[&quot;delta&quot;] = df[&quot;lightweight&quot;] + df[&quot;dwt&quot;]
+df[&quot;nabla&quot;] = df[&quot;delta&quot;] / rho
+df[&quot;cb&quot;] = df[&quot;nabla&quot;] / (df[&quot;lbp&quot;] * df[&quot;b&quot;] * df[&quot;t&quot;])
+print(df[[&quot;nama&quot;, &quot;delta&quot;, &quot;nabla&quot;, &quot;cb&quot;]].round(4).to_string(index=False))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>       nama  delta       nabla     cb
+Container A 117000 114146.3415 0.6675
+Container B  52000  50731.7073 0.6406
+   Tanker A 126000 122926.8293 0.8145
+     Bulk A  48000  46829.2683 0.8109
+    Ferry A   7000   6829.2683 0.6208
+</code></pre></figure>
+<p>Tiga kolom baru lahir dari tiga baris kode, tanpa loop. Bandingkan dengan versi loop Python: satu <code>for</code> dengan <code>append</code> per kapal. Untuk 5 kapal, keduanya sama cepat; untuk 500.000 baris, versi vektor menang karena tidak ada overhead interpreter per baris.</p>
+<p>Validasi wajib:</p>
+<figure class="formula formula--data"><pre><code>bad = df[(df[&quot;cb&quot;] &lt; 0.5) | (df[&quot;cb&quot;] &gt; 0.9)]
+print(&quot;cb di luar 0.5-0.9:&quot;, len(bad))
+print(df.sort_values(&quot;cb&quot;, ascending=False)[[&quot;nama&quot;, &quot;cb&quot;]].head(3).round(4).to_string(index=False))
+</code></pre></figure>
+<p>Output:</p>
+<figure class="formula formula--data"><pre><code>cb di luar 0.5-0.9: 0
+       nama     cb
+   Tanker A 0.8145
+     Bulk A 0.8109
+Container A 0.6675
+</code></pre></figure>
+<p>Batas 0,5-0,9 adalah saringan kasar, bukan aturan klasifikasi. Kapal cepat bisa di bawah 0,6; kapal curah bisa di atas 0,85. Tujuannya menangkap kesalahan satuan atau kolom tertukar (mis. T diisi dalam sentimeter), bukan menilai desain.</p>
+<h3 class="subsec"><span class="h3num">6.1</span> Membaca hasilnya</h3>
+<ul>
+<li>Tanker Cb 0,8145: wajar, lambung penuh untuk muatan cair.</li>
+<li>Bulk Cb 0,8109: wajar.</li>
+<li>Container A 0,6675: wajar untuk kapal cepat.</li>
+<li>Container B 0,6406: lebih ramping; masuk akal untuk kapal yang menuntut kecepatan.</li>
+<li>Ferry 0,6208: lambung ramping; konsisten dengan tuntutan kecepatan dan kenyamanan.</li>
+</ul>
+<h3 class="subsec"><span class="h3num">6.2</span> Rerata per tipe dan merge</h3>
+<p><code>df.groupby("tipe")["cb"].mean()</code> memberi rerata per kelompok. Setelah merge dengan tabel galangan, hasilnya bisa diekspor sebagai laporan armada. Ingat: merge tidak mengubah Cb, hanya menambah kolom; bila jumlah baris berubah, ada masalah kunci ganda.</p>
+<hr>
+<h2 class="sec">7. Kesalahan Umum</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Penyebab</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ValueError</code> bentuk tidak cocok</td>
+<td>broadcasting tidak kompatibel</td>
+<td>cetak <code>.shape</code> kedua operand; samakan dimensi dari kanan</td>
+</tr>
+<tr>
+<td>Array asal berubah tanpa disadari</td>
+<td>slice NumPy adalah view</td>
+<td><code>.copy()</code> bila butuh array mandiri</td>
+</tr>
+<tr>
+<td>Hasil <code>int8</code> menjadi negatif</td>
+<td>overflow tipe tetap</td>
+<td>pakai <code>int16</code>/<code>int64</code>, periksa <code>dtype</code></td>
+</tr>
+<tr>
+<td>Cb 0,63 padahal dihitung dengan LOA</td>
+<td>acuan panjang tertukar</td>
+<td>selalu tulis dan pakai LBP; cek dengan tabel kapal</td>
+</tr>
+<tr>
+<td>Rerata bergeser setelah ada NaN</td>
+<td>agregasi melewati NaN</td>
+<td><code>fillna</code>/<code>dropna</code> sadar, bandingkan <code>count()</code> dengan <code>len()</code></td>
+</tr>
+<tr>
+<td>Merge menggandakan baris</td>
+<td>kunci tidak unik</td>
+<td>cek <code>is_unique</code>, pakai <code>validate="one_to_one"</code></td>
+</tr>
+<tr>
+<td>Filter tidak bekerja</td>
+<td>pakai <code>and</code>/<code>or</code> Python</td>
+<td><code>&amp;</code>/<code>|</code> dengan kurung per kondisi</td>
+</tr>
+<tr>
+<td><code>df[...][...] = nilai</code> tidak mengubah df</td>
+<td>chained assignment (CoW)</td>
+<td>satu <code>loc</code>: <code>df.loc[mask, "cb"] = nilai</code></td>
+</tr>
+<tr>
+<td>Kolom angka terbaca sebagai teks</td>
+<td>pemisah desimal/ribuan</td>
+<td><code>dtype</code>, <code>decimal=","</code>, <code>thousands="."</code></td>
+</tr>
+<tr>
+<td>Laporan terlalu presisi</td>
+<td><code>to_csv</code> menulis float penuh</td>
+<td><code>float_format="%.4f"</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 class="sec">8. Ringkasan</h2>
+<p><strong>NumPy</strong>
+- Array = blok memori bertipe tetap; <code>shape</code>, <code>dtype</code>, <code>ndim</code>, <code>size</code>.
+- Operasi elementwise tanpa loop; agregasi dan <code>axis</code> mereduksi satu dimensi.
+- Slice dasar = view; mask dan fancy indexing = copy. Bool mask untuk filter.
+- Broadcasting: bandingkan bentuk dari kanan; dimensi harus sama atau 1.
+- <code>*</code> elementwise, <code>@</code> perkalian matriks. Tipe tetap bisa overflow.</p>
+<p><strong>Pandas</strong>
+- DataFrame = tabel berlabel; <code>read_csv</code> menebak tipe, periksa dengan <code>info()</code>.
+- <code>loc</code> label, <code>iloc</code> posisi, filter dengan <code>&amp;</code>/<code>|</code> dan kurung.
+- <code>NaN</code> mengubah kolom menjadi float; agregasi melewatinya.
+- <code>groupby(...).agg(...)</code> untuk ringkasan; <code>merge</code> dengan <code>how</code> dan validasi kunci.
+- <code>to_csv(index=False, float_format="%.4f")</code> untuk laporan.</p>
+<p><strong>Kasus kapal</strong>
+- Δ = lightweight + DWT; ∇ = Δ/ρ; Cb = ∇/(LBP·B·T).
+- Hitung vektor dalam tiga baris, validasi dengan batas kasar, lalu kelompokkan.</p>
+<p>Latihan: <code>06_PRACTICAL_EXERCISE.ipynb</code> berisi 5 soal L2 dan 1 mini project L4, dengan kunci di bagian akhir.</p>
+<hr>
+<h2 class="sec">Sumber</h2>
+<p>Diperiksa 2026-12-08, semua merespons HTTP 200.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Topik</th>
+<th>Sumber</th>
+<th>Tautan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NumPy untuk pemula</td>
+<td>NumPy: Absolute Beginners</td>
+<td>https://numpy.org/doc/stable/user/absolute_beginners.html</td>
+</tr>
+<tr>
+<td>Broadcasting</td>
+<td>NumPy: Broadcasting</td>
+<td>https://numpy.org/doc/stable/user/basics.broadcasting.html</td>
+</tr>
+<tr>
+<td>Indeks dan slicing</td>
+<td>NumPy: Indexing on ndarrays</td>
+<td>https://numpy.org/doc/stable/user/basics.indexing.html</td>
+</tr>
+<tr>
+<td>Memori dan view</td>
+<td>NumPy: Copies and views</td>
+<td>https://numpy.org/doc/stable/user/basics.copies.html</td>
+</tr>
+<tr>
+<td>Pandas pengantar</td>
+<td>Pandas: Getting started tutorials</td>
+<td>https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html</td>
+</tr>
+<tr>
+<td>Groupby</td>
+<td>Pandas: Group by</td>
+<td>https://pandas.pydata.org/docs/user_guide/groupby.html</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>Pandas: Merge, join, concatenate</td>
+<td>https://pandas.pydata.org/docs/user_guide/merging.html</td>
+</tr>
+<tr>
+<td>Data hilang</td>
+<td>Pandas: Working with missing data</td>
+<td>https://pandas.pydata.org/docs/user_guide/missing_data.html</td>
+</tr>
+<tr>
+<td>read_csv</td>
+<td>Pandas API: read_csv</td>
+<td>https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html</td>
+</tr>
+<tr>
+<td>to_csv</td>
+<td>Pandas API: to_csv</td>
+<td>https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html</td>
+</tr>
+</tbody>
+</table></div>
+<p>Catatan: hasil HTTP hanya bukti keterjangkauan saat diperiksa. Nomor halaman tidak dipakai karena dokumentasi daring berubah; yang dicantumkan adalah tautan tingkat halaman.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

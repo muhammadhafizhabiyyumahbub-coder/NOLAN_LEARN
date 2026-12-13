@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - MATHEMATICS FOR ML</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 02</p>
+<h1>CONTOH PENGERJAAN - MATHEMATICS FOR ML</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 02 &middot; CONTOH PENGERJAAN - </span><span>AI-02</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - MATHEMATICS FOR ML</h1>
+<p>Delapan contoh berikut adalah program utuh. Setiap contoh memuat <strong>masalah, kode, keluaran nyata, dan pemeriksaan</strong>. Keluaran diambil dari Python 3.14.9, NumPy 2.5.5, scikit-learn 1.9.1 pada 2026-12-08.</p>
+<p>Jalankan di notebook atau file <code>.py</code>; tidak ada data eksternal yang dibutuhkan.</p>
+<hr>
+<h2 class="sec">Contoh A - Dot Product, Norm, Cosine, dan Matriks-Vektor</h2>
+<p><strong>Melatih:</strong> §3.3-§3.4.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Dua vektor bobot dan fitur: $\mathbf{w} = (1{,}5; -2; 0{,}5)$, $\mathbf{x} = (2; 1; -1)$. Hitung dot product, panjang masing-masing, cosine similarity, lalu kalikan matriks 2x3 dengan vektor kolom.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+w = np.array([1.5, -2.0, 0.5])
+x = np.array([2.0, 1.0, -1.0])
+print(&quot;dot&quot;, np.dot(w, x))
+print(&quot;norms&quot;, round(np.linalg.norm(w), 4), round(np.linalg.norm(x), 4))
+print(&quot;cos&quot;, round(np.dot(w, x) / (np.linalg.norm(w) * np.linalg.norm(x)), 4))
+
+A = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+b = np.array([1.0, 0.0, -1.0])
+print(&quot;Av&quot;, A @ b, &quot;shape&quot;, (A @ b).shape)
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>dot 0.5
+norms 2.5495 2.4495
+cos 0.0801
+Av [-2. -2.] shape (2,)
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>Dot product: $1{,}5(2) + (-2)(1) + 0{,}5(-1) = 0{,}5$.</li>
+<li>Norm: $\sqrt{6{,}5} = 2{,}5495$ dan $\sqrt{6} = 2{,}4495$.</li>
+<li>Cosine: $0{,}5 / (2{,}5495 \times 2{,}4495) = 0{,}0801$. Sudut 85,4 derajat, hampir tegak lurus. Dot product kecil di sini berarti arah berbeda, bukan panjang kecil (keduanya di atas 2).</li>
+<li><code>A @ b</code> menjumlahkan tiap baris dikali $b$: baris 1 = $1 + 0 - 3 = -2$; baris 2 = $4 + 0 - 6 = -2$.</li>
+<li>Hasil berbentuk <code>(2,)</code>, bukan <code>(2,1)</code>. Secara matematis vektor kolom; NumPy membuang dimensi 1.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>$1{,}5 \times 2 = 3$; $-2 \times 1 = -2$; $0{,}5 \times (-1) = -0{,}5$. Jumlah $0{,}5$. Norm kuadrat $w$ = 2,25 + 4 + 0,25 = 6,5.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Membandingkan vektor dengan dot product saja. Pada data dengan panjang berbeda (mis. dokumen panjang vs pendek), dot product besar bisa berasal dari panjang, bukan kemiripan. Pakai cosine.</p>
+<hr>
+<h2 class="sec">Contoh B - Bayes: Tes Cacat dengan Prevalensi Rendah</h2>
+<p><strong>Melatih:</strong> §4.4.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Prevalensi cacat 2 persen. Tes mendeteksi 95 persen cacat (sensitivitas) dan menyatakan negatif pada 90 persen pelat sehat (spesifisitas). Bila tes positif, berapa peluang pelat benar-benar cacat?</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>prev, sens, spec = 0.02, 0.95, 0.90
+p_pos = sens * prev + (1 - spec) * (1 - prev)
+print(&quot;P(+)&quot;, round(p_pos, 4))
+print(&quot;P(D|+)&quot;, round(sens * prev / p_pos, 4))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>P(+) 0.117
+P(D|+) 0.1624
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>Tes positif bisa berasal dari dua jalur: cacat dan tertangkap ($0{,}95 \times 0{,}02 = 0{,}019$) atau sehat tetapi alarm palsu ($0{,}10 \times 0{,}98 = 0{,}098$).</li>
+<li>Total $P(+) = 0{,}117$.</li>
+<li>Posterior $P(D \mid +) = 0{,}019 / 0{,}117 = 0{,}1624$.</li>
+</ol>
+<p>Dari 1.000 pelat: 20 cacat, 19 tertangkap; 980 sehat, 98 alarm palsu. Dari 117 hasil positif, hanya 19 yang benar. Precision 19/117 = 0,1624.</p>
+<h3 class="subsec">Cek manual</h3>
+<p>$0{,}95 \times 0{,}02 = 0{,}019$. $(1 - 0{,}90) \times 0{,}98 = 0{,}098$. Jumlah 0,117. Bagi 0,019/0,117 = 0,16239.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Menganggap sensitivitas 95 persen berarti "95 persen hasil positif benar". Sensitivitas adalah $P(+ \mid D)$, bukan $P(D \mid +)$. Arah bersyarat tidak bisa ditukar.</p>
+<hr>
+<h2 class="sec">Contoh C - Gradien Analitik vs Beda Hingga</h2>
+<p><strong>Melatih:</strong> §5.1-§5.2, §5.5.</p>
+<h3 class="subsec">Masalah</h3>
+<p>$f(w) = (w-3)^2 + 2w$. Hitung gradien di $w = 0$ secara analitik, bandingkan dengan beda hingga pusat, lalu jalankan gradient descent 30 langkah dengan $\eta = 0{,}1$. Hitung juga gradien 2D di titik $(1, 2)$.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+f = lambda w: (w - 3)**2 + 2*w
+df = lambda w: 2*(w - 3) + 2
+
+w0, h = 0.0, 1e-6
+num = (f(w0 + h) - f(w0 - h)) / (2*h)
+print(&quot;analytic&quot;, df(w0), &quot;numeric&quot;, round(num, 6))
+
+w, lr = 0.0, 0.1
+for _ in range(30):
+    w -= lr * df(w)
+print(&quot;w after 30 steps&quot;, round(w, 4), &quot;f&quot;, round(f(w), 4))
+
+g = lambda v: v[0]**2 + 3*v[1]**2
+print(&quot;grad 2D&quot;, np.array([2*1.0, 6*2.0]))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>analytic -4.0 numeric -4.0
+w after 30 steps 1.9975 f 5.0
+grad 2D [ 2. 12.]
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>$f'(w) = 2(w-3) + 2 = 2w - 4$; di $w=0$ hasilnya -4. Beda hingga pusat memberi -4,0 (cocok 6 desimal).</li>
+<li>Iterasi $w \leftarrow w - 0{,}1(2w - 4)$ menuju titik stasioner $2w - 4 = 0$, yaitu $w = 2$. Setelah 30 langkah $w = 1{,}9975$; $f(2) = (2-3)^2 + 4 = 5$.</li>
+<li>Gradien $g$ di $(1,2)$: $(2w_1, 6w_2) = (2, 12)$.</li>
+<li>Konvergensi tidak persis 2 karena langkah terbatas; galat 0,0025 setelah 30 iterasi.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>$f(0) = 9$; $f(-10^{-6}) = (-3 - 10^{-6})^2 - 2 \times 10^{-6} \approx 9 + 6 \times 10^{-6}$; $f(10^{-6}) \approx 9 - 6 \times 10^{-6}$. Selisih dibagi $2 \times 10^{-6}$ = -4.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Mempercayai turunan yang ditulis sendiri tanpa cek numerik. Satu tanda salah pada gradien membuat loss naik setiap iterasi, dan kode tidak melempar galat.</p>
+<hr>
+<h2 class="sec">Contoh D - Aturan Rantai pada MSE</h2>
+<p><strong>Melatih:</strong> §5.3, §6.1.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Data $x = (1, 2, 3)$, $y = (2, 4, 6{,}5)$. Model $w = 0{,}5$, $b = 0$. Hitung gradien MSE terhadap $w$ dan $b$, lalu satu langkah gradient descent dengan $\eta = 0{,}01$. Tunjukkan loss sebelum dan sesudah.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+x = np.array([1.0, 2.0, 3.0])
+y = np.array([2.0, 4.0, 6.5])
+w, b = 0.5, 0.0
+
+pred = w*x + b
+res = pred - y
+loss = np.mean(res**2)
+gw = 2*np.mean(res*x)
+gb = 2*np.mean(res)
+print(&quot;loss&quot;, round(loss, 4), &quot;gw&quot;, round(gw, 4), &quot;gb&quot;, round(gb, 4))
+
+w2, b2 = w - 0.01*gw, b - 0.01*gb
+print(&quot;next&quot;, round(w2, 4), round(b2, 4),
+      &quot;loss&quot;, round(np.mean((w2*x + b2 - y)**2), 4))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>loss 12.0833 gw -15.0 gb -6.3333
+next 0.65 0.0633 loss 9.5792
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>Residual: $(0{,}5 - 2;\ 1 - 4;\ 1{,}5 - 6{,}5) = (-1{,}5; -3; -5)$.</li>
+<li>$\partial L/\partial w = \frac{2}{3}[1(-1{,}5) + 2(-3) + 3(-5)] = -15$.</li>
+<li>$\partial L/\partial b = \frac{2}{3}(-9{,}5) = -6{,}3333$.</li>
+<li>Langkah: $w = 0{,}5 + 0{,}15 = 0{,}65$; $b = 0 + 0{,}0633 = 0{,}0633$. Tanda minus bertemu gradien negatif, jadi parameter naik.</li>
+<li>Loss baru 9,5792; turun 20,7 persen.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>Loss awal: $(2{,}25 + 9 + 25)/3 = 36{,}25/3 = 12{,}0833$. Prediksi baru: $0{,}65(1) + 0{,}0633 = 0{,}7133$; residual $-1{,}2867$; kuadrat 1,6556. Tiga suku: 1,6556 + 6,9522 + 20,1302 = 28,738; dibagi 3 = 9,5793 (selisih 0,0001 karena pembulatan).</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Menghitung gradien per sampel lalu lupa membagi $n$. Faktor $1/n$ mengubah skala langkah; tanpa itu, learning rate yang sama berperilaku berbeda saat jumlah data berubah.</p>
+<hr>
+<h2 class="sec">Contoh E - Batch GD, SGD, dan Solusi Kuadrat Terkecil</h2>
+<p><strong>Melatih:</strong> §5.4, §5.6.</p>
+<h3 class="subsec">Masalah</h3>
+<p>100 titik dari $y = 3 + 2{,}5x$ ditambah noise normal. Bandingkan tiga cara mencari $w, b$: batch gradient descent (500 iterasi), SGD (200 epoch, learning rate lebih kecil), dan <code>LinearRegression</code> scikit-learn (solusi kuadrat terkecil). Ukur MSE akhir.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+
+rng = np.random.default_rng(3)
+xs = np.sort(rng.uniform(0, 10, 100))
+ys = 3.0 + 2.5*xs + rng.normal(0, 1.0, 100)
+
+def mse(w, b):
+    return np.mean((w*xs + b - ys)**2)
+
+def gd(lr, epochs):
+    w, b = 0.0, 0.0
+    for _ in range(epochs):
+        r = (w*xs + b) - ys
+        w -= lr * 2*np.mean(r*xs)
+        b -= lr * 2*np.mean(r)
+    return w, b, mse(w, b)
+
+def sgd(lr, epochs, seed=0):
+    w, b = 0.0, 0.0
+    rng = np.random.default_rng(seed)
+    for _ in range(epochs):
+        for i in rng.permutation(len(xs)):
+            r = (w*xs[i] + b) - ys[i]
+            w -= lr * 2*r*xs[i]
+            b -= lr * 2*r
+    return w, b, mse(w, b)
+
+print(&quot;GD &quot;, [float(round(v, 4)) for v in gd(0.01, 500)])
+print(&quot;SGD&quot;, [float(round(v, 4)) for v in sgd(0.0005, 200)])
+ols = LinearRegression().fit(xs[:, None], ys)
+print(&quot;OLS&quot;, round(ols.coef_[0], 4), round(ols.intercept_, 4),
+      round(mse(ols.coef_[0], ols.intercept_), 4))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>GD  [2.532, 2.9325, 0.9849]
+SGD [2.4905, 3.2021, 0.9646]
+OLS 2.4861 3.2329 0.9644
+</code></pre></figure>
+<p>Urutan keluaran: kemiringan, intersep, MSE.</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong>GD</strong> memakai gradien dari seluruh 100 titik per langkah, 500 langkah. Hasilnya belum sepenuhnya konvergen: MSE 0,9849 masih di atas OLS.</li>
+<li><strong>SGD</strong> memakai satu titik per langkah, 200 epoch = 20.000 pembaruan. Hasilnya sangat dekat OLS (MSE 0,9646 vs 0,9644), meski learning rate 20 kali lebih kecil.</li>
+<li><strong>OLS</strong> menyelesaikan persamaan normal langsung, bukan iterasi. Ia menjadi acuan.</li>
+<li>SGD lebih berisik per langkah tetapi jauh lebih banyak langkah dalam jumlah epoch yang sama. Perbandingan adil harus menyebut satuan: epoch, pembaruan, atau detik.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>Data dibangkitkan dengan kemiringan 2,5 dan intersep 3,0. Ketiga estimasi berada dalam ±0,25 dari nilai itu; sisanya efek noise 100 titik. MSE minimum yang bisa dicapai kira-kira sama dengan variance noise, sekitar 1,0; nilai 0,964 sedikit di bawah karena noise sampel kebetulan lebih kecil dari 1.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Menyimpulkan "SGD lebih baik" atau "GD lebih buruk" dari satu tabel. Yang berbeda adalah biaya per langkah dan jumlah langkah, bukan rumus gradien.</p>
+<hr>
+<h2 class="sec">Contoh F - Learning Rate dan Stabilitas</h2>
+<p><strong>Melatih:</strong> §5.5.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Minimalkan $f(w) = w^2$ dari $w = 1$. Gradien $2w$, sehingga iterasi menjadi $w \leftarrow w(1 - 2\eta)$. Coba $\eta = 0{,}1$; $0{,}4$; $1{,}0$; $1{,}1$ selama 5 langkah.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>for lr in (0.1, 0.4, 1.0, 1.1):
+    w = 1.0
+    traj = []
+    for i in range(5):
+        w = w - lr*2*w
+        traj.append(round(w, 4))
+    print(lr, traj, &quot;f&quot;, round(w**2, 4))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>0.1 [0.8, 0.64, 0.512, 0.4096, 0.3277] f 0.1074
+0.4 [0.2, 0.04, 0.008, 0.0016, 0.0003] f 0.0
+1.0 [-1.0, 1.0, -1.0, 1.0, -1.0] f 1.0
+1.1 [-1.2, 1.44, -1.728, 2.0736, -2.4883] f 6.1917
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>$\eta = 0{,}1$: faktor 0,8 per langkah, turun pelan tetapi pasti.</li>
+<li>$\eta = 0{,}4$: faktor 0,2, hampir nol dalam 5 langkah.</li>
+<li>$\eta = 1{,}0$: faktor -1, berayun antara 1 dan -1 tanpa pernah turun.</li>
+<li>$\eta = 1{,}1$: faktor -1,2, amplitudo membesar; loss akhir 6,19 lebih besar dari awal 1,0. <strong>Divergen.</strong></li>
+</ol>
+<p>Batas konvergensi: $|1 - 2\eta| &lt; 1$, jadi $0 &lt; \eta &lt; 1$. Untuk fungsi dengan kelengkungan lebih tajam, batasnya lebih kecil.</p>
+<h3 class="subsec">Cek manual</h3>
+<p>$\eta = 1{,}1$: langkah 1 $= 1 - 2{,}2 = -1{,}2$; langkah 2 $= -1{,}2(1 - 2{,}2) = -1{,}2 \times -1{,}2 = 1{,}44$; benar.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Memilih learning rate dari tutorial tanpa melihat skala loss. Nilai 0,01 aman untuk satu model belum tentu aman untuk model lain. Selalu pantau kurva loss; kenaikan loss adalah sinyal pertama.</p>
+<hr>
+<h2 class="sec">Contoh G - Gradien $f(x) = x^2 + 3x$ di $x = 2$</h2>
+<p><strong>Melatih:</strong> §5.1-§5.2.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Hitung gradien $f(x) = x^2 + 3x$ di $x = 2$ secara analitik dan dengan beda hingga pusat, lalu jalankan satu langkah gradient descent dengan $\eta = 0{,}1$.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>import numpy as np
+
+f = lambda x: x**2 + 3*x
+df = lambda x: 2*x + 3
+
+print(&quot;f(2)&quot;, f(2.0), &quot;df(2)&quot;, df(2.0))
+h = 1e-6
+print(&quot;numeric&quot;, round((f(2+h) - f(2-h)) / (2*h), 6))
+
+x, lr = 2.0, 0.1
+x = x - lr*df(x)
+print(&quot;x1&quot;, round(x, 4), &quot;f&quot;, round(f(x), 4))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>f(2) 10.0 df(2) 7.0
+numeric 7.0
+x1 1.3 f 5.59
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>$f(2) = 4 + 6 = 10$.</li>
+<li>Turunan analitik: $f'(x) = 2x + 3$, jadi $f'(2) = 7$.</li>
+<li>Beda hingga pusat memberi 7,0, cocok sampai 6 desimal.</li>
+<li>Satu langkah: $x = 2 - 0{,}1(7) = 1{,}3$; $f(1{,}3) = 1{,}69 + 3{,}9 = 5{,}59$.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>$f(2+h) = 10 + 7h + h^2$ dan $f(2-h) = 10 - 7h + h^2$. Selisihnya $14h$, dibagi $2h$ menjadi 7. Untuk fungsi kuadratik hasilnya tepat 7, bukan pendekatan, karena suku $h^2$ saling menghapus.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Menghitung beda hingga satu sisi, $(f(2+h)-f(2))/h$, yang galatnya orde $h$ dan tidak simetris. Juga ingat minimum $f$ ada di $x = -1{,}5$, jadi $x = 1{,}3$ masih jauh dari minimum; satu langkah belum selesai.</p>
+<hr>
+<h2 class="sec">Contoh H - Satu Langkah SGD, $w = 1$ dan $\eta = 0{,}1$</h2>
+<p><strong>Melatih:</strong> §5.4-§5.6.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Loss $L(w) = \tfrac{1}{2}w^2$ (konvensi setengah MSE, minimum di $w = 0$). Mulai $w = 1$ dengan learning rate $0{,}1$. Hitung satu langkah, lalu tiga langkah.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>w, lr = 1.0, 0.1
+w = w - lr*w
+print(round(w, 4))
+
+w, traj = 1.0, []
+for _ in range(3):
+    w = w - lr*w
+    traj.append(round(w, 4))
+print(traj, &quot;loss&quot;, round(0.5*w*w, 6))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>0.9
+[0.9, 0.81, 0.729] loss 0.265721
+</code></pre></figure>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li>Gradien $dL/dw = w$; di $w = 1$ nilainya 1.</li>
+<li>Update: $w \leftarrow 1 - 0{,}1(1) = 0{,}9$.</li>
+<li>Tiga langkah: 0,9; 0,81; 0,729. Setiap langkah mengalikan $w$ dengan 0,9.</li>
+<li>Loss akhir 0,265721, turun dari 0,5.</li>
+</ol>
+<h3 class="subsec">Cek manual</h3>
+<p>$L(0{,}9) = 0{,}405$; $L(0{,}81) = 0{,}32805$; $L(0{,}729) = 0{,}2657205$.</p>
+<h3 class="subsec">Kesalahan yang dicegah</h3>
+<p>Memakai gradien $2w$ pada loss yang sudah dibagi dua, atau sebaliknya. Skala langkah menjadi dua kali lipat dan hasilnya 0,8, bukan 0,9. Tentukan konvensi faktor $\tfrac{1}{2}$ sebelum menulis kode.</p>
+<hr>
+<h2 class="sec">Pola yang Sama di Delapan Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Rumus inti</th>
+<th>Yang dibuktikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Dot product, norm</td>
+<td>Kemiripan arah vs panjang</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Bayes</td>
+<td>Base rate mengubah kesimpulan</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Turunan, GD</td>
+<td>Gradien analitik = numerik</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Aturan rantai</td>
+<td>Satu langkah menurunkan loss</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Gradien batch vs per sampel</td>
+<td>Biaya vs jumlah langkah</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Faktor $(1 - 2\eta)$</td>
+<td>Batas stabilitas learning rate</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Turunan $x^2+3x$, GD</td>
+<td>Gradien analitik 7 di $x=2$</td>
+</tr>
+<tr>
+<td>H</td>
+<td>$L = \tfrac{1}{2}w^2$</td>
+<td>Satu langkah SGD $1 \to 0{,}9$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Satu prinsip: setiap rumus diverifikasi dengan angka yang bisa dihitung ulang dengan tangan.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

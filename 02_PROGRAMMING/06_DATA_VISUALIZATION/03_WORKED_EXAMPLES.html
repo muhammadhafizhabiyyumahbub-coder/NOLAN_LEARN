@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN - DATA VISUALIZATION</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 06</p>
+<h1>CONTOH PENGERJAAN - DATA VISUALIZATION</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 06 &middot; CONTOH PENGERJAAN - </span><span>PRG-06</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN - DATA VISUALIZATION</h1>
+<p>Lima contoh berikut adalah program utuh yang bisa dijalankan. Setiap contoh punya <strong>masalah, kode, keluaran nyata, dan penjelasan</strong>. Keluaran diambil dari eksekusi Matplotlib 3.11.2, NumPy 2.5.5, Python 3.13.7 dengan backend <code>Agg</code> pada 2026-12-08, bukan dikarang.</p>
+<p>Cara memakai: jalankan <strong>Blok Data</strong> sekali, lalu salin satu contoh ke berkas <code>.py</code> dan jalankan <code>python nama_file.py</code>. Setelah paham, tutup dokumen dan tulis ulang dari nol.</p>
+<blockquote class="quote"><p><strong>Aturan:</strong> semua contoh memakai blok data yang sama. Jangan mengubah angka di blok data saat membandingkan keluaran; kalau diubah, keluaran juga berubah.</p></blockquote>
+<hr>
+<h2 class="sec">Blok Data (jalankan sekali)</h2>
+<figure class="formula formula--data"><pre><code>import matplotlib
+matplotlib.use(&quot;Agg&quot;)          # mesin tanpa layar; di Jupyter baris ini tidak perlu
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Kurva GZ latihan, 13 titik dari 0 sampai 60 derajat
+sudut = np.array([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60], dtype=float)
+gz = np.array([0.00, 0.21, 0.47, 0.76, 1.02, 1.21, 1.30, 1.29, 1.17, 0.96, 0.66, 0.30, 0.00])
+
+# Armada latihan, 12 kapal
+nama = np.array([&quot;Container A&quot;, &quot;Container B&quot;, &quot;Tanker A&quot;, &quot;Bulk A&quot;, &quot;Ferry A&quot;,
+                 &quot;Container C&quot;, &quot;Tanker B&quot;, &quot;Bulk B&quot;, &quot;Ferry B&quot;, &quot;Container D&quot;,
+                 &quot;Tanker C&quot;, &quot;Bulk C&quot;])
+tipe = np.array([&quot;container&quot;, &quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;,
+                 &quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;, &quot;container&quot;,
+                 &quot;tanker&quot;, &quot;bulk&quot;])
+lbp = np.array([285, 198, 245, 175, 110, 230, 260, 190, 95, 170, 220, 170], float)
+b = np.array([40, 32, 44, 30, 20, 36, 46, 32, 18, 28, 44, 28], float)
+t = np.array([15.0, 12.5, 14.0, 11.0, 5.0, 13.5, 15.5, 12.0, 4.2, 10.0, 14.0, 10.0])
+lightweight = np.array([32000, 18000, 26000, 12000, 4000, 25000, 30000, 15000, 3000, 13000, 22000, 9000], float)
+dwt = np.array([85000, 34000, 100000, 36000, 3000, 60000, 115000, 45000, 1800, 25000, 80000, 28000], float)
+
+delta = lightweight + dwt
+cb = (delta / 1.025) / (lbp * b * t)
+jenis = [&quot;container&quot;, &quot;tanker&quot;, &quot;bulk&quot;, &quot;ferry&quot;]
+rerata_cb = np.array([cb[tipe == k].mean() for k in jenis])
+warna = {&quot;container&quot;: &quot;#2a6f97&quot;, &quot;tanker&quot;: &quot;#c1666b&quot;, &quot;bulk&quot;: &quot;#4d8b31&quot;, &quot;ferry&quot;: &quot;#e0a458&quot;}
+</code></pre></figure>
+<p>Angka Cb yang dihasilkan blok ini sudah diperiksa: 0,6208 sampai 0,8145, rerata armada 0,7321. Data latihan, bukan kapal nyata.</p>
+<hr>
+<h2 class="sec">Contoh A - Kurva GZ Lengkap</h2>
+<p><strong>Melatih:</strong> §3 (<code>plot</code>, label, grid, legenda, anotasi puncak).</p>
+<h3 class="subsec">Masalah</h3>
+<p>Tampilkan kurva GZ 13 titik. Tandai puncaknya dengan panah dan teks, beri label sumbu bersatuan, dan simpan sebagai PNG 120 DPI.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>i = int(np.argmax(gz))
+
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(sudut, gz, color=&quot;#1f4e79&quot;, marker=&quot;o&quot;, linewidth=2, label=&quot;GZ&quot;)
+ax.axhline(0, color=&quot;black&quot;, linewidth=0.8, linestyle=&quot;--&quot;)
+ax.axvline(sudut[i], color=&quot;gray&quot;, linewidth=0.8, linestyle=&quot;:&quot;)
+ax.annotate(f&quot;GZ maks = {gz[i]:.2f} m&quot;, xy=(sudut[i], gz[i]), xytext=(36, 0.55),
+            arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;black&quot;})
+ax.set_xlabel(&quot;Sudut oleng (derajat)&quot;)
+ax.set_ylabel(&quot;Lengan stabilitas GZ (m)&quot;)
+ax.set_title(&quot;Kurva GZ - MV Samudra (data latihan)&quot;)
+ax.set_xticks(np.arange(0, 61, 10))
+ax.set_ylim(0, 1.5)
+ax.grid(alpha=0.3)
+ax.legend(loc=&quot;lower left&quot;)
+fig.savefig(&quot;contoh_a_gz.png&quot;, dpi=120)
+print(f&quot;puncak: {gz[i]:.2f} m pada {sudut[i]:.0f} derajat&quot;)
+print(&quot;jumlah titik:&quot;, len(sudut), &quot;| sumbu:&quot;, len(fig.axes))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>puncak: 1.30 m pada 30 derajat
+jumlah titik: 13 | sumbu: 1
+</code></pre></figure>
+<p>Berkas <code>contoh_a_gz.png</code> dibuat. Isinya: kurva naik dari 0, puncak di 30°, turun kembali ke 0 pada 60°, dengan panah menunjuk puncak dan legenda "GZ" di kiri bawah.</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong><code>ax.plot</code> menggambar garis.</strong> <code>marker="o"</code> menambahkan titik di setiap data, sehingga pembaca tahu posisi pengukuran, bukan hanya interpolasi.</li>
+<li><strong><code>axhline(0)</code></strong> menandai garis air (GZ = 0). Tanpa itu, titik potong kurva dengan nol sulit dilihat.</li>
+<li><strong><code>axvline(sudut[i])</code></strong> menarik garis bantu tipis di sudut puncak, menghubungkan puncak dengan sumbu X.</li>
+<li><strong><code>ax.annotate</code></strong> menaruh teks di <code>xytext=(36, 0.55)</code> dan panah ke <code>xy=(30, 1.30)</code>. Posisi teks bukan puncak, jadi panah wajib ada.</li>
+<li><strong><code>set_ylim(0, 1.5)</code></strong> memberi ruang di atas puncak. Batas bawah nol masuk akal karena GZ negatif tidak ada di data ini.</li>
+<li><strong><code>set_xticks</code></strong> memaksa tick tiap 10°, bukan tick otomatis yang bisa jatuh di angka tidak bulat.</li>
+</ol>
+<h3 class="subsec">Cek</h3>
+<ul>
+<li>Puncak data: 1,30 pada indeks ke-6, yaitu 30°. <code>np.argmax</code> mengembalikan 6, <code>sudut[6] = 30</code>. Benar.</li>
+<li><code>set_ylim(0, 1.5)</code> tidak memotong data karena nilai minimum 0 dan maksimum 1,30. Benar.</li>
+<li>Jumlah tick X: 0, 10, 20, 30, 40, 50, 60 = 7 tick.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh B - Sebaran Armada</h2>
+<p><strong>Melatih:</strong> §4 (<code>scatter</code>, warna per kategori, legenda, korelasi).</p>
+<h3 class="subsec">Masalah</h3>
+<p>Gambarkan hubungan LBP dan displacement untuk 12 kapal. Warna titik mewakili jenis kapal, dan hitung korelasi Pearson. Jelaskan apakah hubungan itu sebab-akibat.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots(figsize=(6, 4))
+for k in warna:
+    mask = tipe == k
+    ax.scatter(lbp[mask], delta[mask] / 1000, s=60, color=warna[k],
+               edgecolor=&quot;black&quot;, label=k, alpha=0.85)
+
+ax.set_xlabel(&quot;LBP (m)&quot;)
+ax.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+ax.set_title(&quot;LBP vs displacement, 12 kapal latihan&quot;)
+ax.grid(alpha=0.3)
+ax.legend(title=&quot;Jenis&quot;)
+fig.savefig(&quot;contoh_b_scatter.png&quot;, dpi=120)
+
+r = np.corrcoef(lbp, delta)[0, 1]
+print(&quot;titik:&quot;, sum(len(c.get_offsets()) for c in ax.collections), &quot;| seri:&quot;, len(ax.collections))
+print(&quot;korelasi:&quot;, round(float(r), 3))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>titik: 12 | seri: 4
+korelasi: 0.941
+</code></pre></figure>
+<p>Berkas <code>contoh_b_scatter.png</code> dibuat. Titik membentuk pola naik dari kiri bawah (Ferry B, LBP 95 m, 4,8 ribu ton) ke kanan atas (Tanker B, LBP 260 m, 145 ribu ton).</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong>Loop empat kategori</strong> memanggil <code>scatter</code> empat kali. Masing-masing menghasilkan <code>PathCollection</code>; itulah sebabnya <code>ax.collections</code> berisi 4, bukan 1.</li>
+<li><strong><code>delta[mask] / 1000</code></strong> mengubah ton menjadi ribu ton supaya angka sumbu Y pendek. Satuan di label ikut berubah.</li>
+<li><strong><code>edgecolor="black"</code></strong> memisahkan titik yang berdekatan. <code>alpha=0.85</code> mengurangi tumpukan tanpa membuat titik pucat.</li>
+<li><strong><code>ax.legend(title="Jenis")</code></strong> wajib karena warna mewakili kategori. Tanpa legenda, warna hanya dekorasi.</li>
+<li><strong>Korelasi 0,941</strong> dihitung pada 12 data latihan. Angka ini kuat, tetapi bukan bukti sebab-akibat dan bukan angka populasi kapal.</li>
+</ol>
+<h3 class="subsec">Cek</h3>
+<ul>
+<li>Jumlah titik: 4 container + 3 tanker + 3 bulk + 2 ferry = 12. Benar.</li>
+<li>Korelasi positif berarti LBP naik bersama displacement. Arah ini masuk akal karena kapal lebih panjang biasanya memang lebih berat, tetapi data latihan ini dirancang, bukan disurvei.</li>
+<li>Satu titik ekstrem tidak ada; semua Cb tetap dalam 0,62-0,82.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh C - Batang Cb per Jenis</h2>
+<p><strong>Melatih:</strong> §5 (<code>bar</code>, batas sumbu, label nilai, warna kategori).</p>
+<h3 class="subsec">Masalah</h3>
+<p>Bandingkan rerata Cb empat jenis kapal. Tampilkan nilai di atas batang dengan tiga desimal dan pakai batas Y 0 sampai 1.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>fig, ax = plt.subplots(figsize=(6, 4))
+ax.bar(jenis, rerata_cb, color=[warna[k] for k in jenis], edgecolor=&quot;black&quot;, linewidth=0.6)
+ax.set_xlabel(&quot;Jenis kapal&quot;)
+ax.set_ylabel(&quot;Rerata Cb (-)&quot;)
+ax.set_title(&quot;Rerata Cb per jenis kapal&quot;)
+ax.set_ylim(0, 1.0)
+ax.grid(axis=&quot;y&quot;, alpha=0.3)
+for i, v in enumerate(rerata_cb):
+    ax.text(i, v + 0.02, f&quot;{v:.3f}&quot;, ha=&quot;center&quot;, fontsize=9)
+
+fig.savefig(&quot;contoh_c_bar.png&quot;, dpi=120)
+print([f&quot;{k}: {v:.4f}&quot; for k, v in zip(jenis, rerata_cb)])
+print(&quot;batang:&quot;, len(ax.patches), &quot;| label nilai:&quot;, len(ax.texts))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>['container: 0.7072', 'tanker: 0.7706', 'bulk: 0.7905', 'ferry: 0.6364']
+batang: 4 | label nilai: 4
+</code></pre></figure>
+<p>Berkas <code>contoh_c_bar.png</code> dibuat. Urutan batang dari kiri: container, tanker, bulk, ferry. Bulk paling tinggi (0,791), ferry paling rendah (0,636).</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong><code>ax.bar</code> menerima daftar kategori dan array nilai.</strong> Panjang kedua argumen harus sama; kalau tidak, <code>ValueError</code>.</li>
+<li><strong><code>set_ylim(0, 1.0)</code></strong> membuat panjang batang proporsional dengan Cb. Sumbu yang dimulai dari 0,6 akan melebih-lebihkan selisih.</li>
+<li><strong><code>ax.text</code></strong> menaruh nilai 0,02 di atas batang. <code>ha="center"</code> memusatkan teks pada posisi kategori.</li>
+<li><strong><code>ax.patches</code></strong> berisi 4 objek batang; <code>ax.texts</code> berisi 4 label nilai. Dua angka ini berguna untuk pemeriksaan otomatis.</li>
+<li><strong>Warna mengikuti jenis</strong> dan konsisten dengan Contoh B, sehingga pembaca yang melihat dua gambar tidak perlu belajar ulang kode warna.</li>
+</ol>
+<h3 class="subsec">Cek</h3>
+<ul>
+<li>Container: (0,6675 + 0,6406 + 0,7419 + 0,7788) / 4 = 2,8288 / 4 = 0,7072. Benar.</li>
+<li>Tanker: (0,8145 + 0,7631 + 0,7343) / 3 = 2,3119 / 3 = 0,7706. Benar.</li>
+<li>Bulk: (0,8109 + 0,8023 + 0,7584) / 3 = 2,3716 / 3 = 0,7905. Benar.</li>
+<li>Ferry: (0,6208 + 0,6520) / 2 = 1,2728 / 2 = 0,6364. Benar.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh D - Panel 2x2 Ringkasan Armada</h2>
+<p><strong>Melatih:</strong> §7 (<code>subplots</code>, <code>axes.flat</code>, <code>suptitle</code>, histogram).</p>
+<h3 class="subsec">Masalah</h3>
+<p>Susun satu gambar 2x2 berisi kurva GZ, batang Cb per jenis, sebaran LBP-displacement, dan histogram Cb. Simpan pada 110 DPI.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>fig, axes = plt.subplots(2, 2, figsize=(10, 7))
+ax1, ax2, ax3, ax4 = axes.flat
+
+ax1.plot(sudut, gz, color=&quot;#1f4e79&quot;, marker=&quot;o&quot;, markersize=3)
+ax1.set_title(&quot;(a) Kurva GZ&quot;)
+ax1.set_xlabel(&quot;Sudut (deg)&quot;)
+ax1.set_ylabel(&quot;GZ (m)&quot;)
+ax1.grid(alpha=0.3)
+
+ax2.bar(jenis, rerata_cb, color=[warna[k] for k in jenis])
+ax2.set_title(&quot;(b) Cb per jenis&quot;)
+ax2.set_xlabel(&quot;Jenis&quot;)
+ax2.set_ylabel(&quot;Cb (-)&quot;)
+ax2.set_ylim(0, 1.0)
+ax2.grid(axis=&quot;y&quot;, alpha=0.3)
+
+ax3.scatter(lbp, delta / 1000, color=&quot;#c1666b&quot;)
+ax3.set_title(&quot;(c) LBP vs displacement&quot;)
+ax3.set_xlabel(&quot;LBP (m)&quot;)
+ax3.set_ylabel(&quot;Displacement (ribu ton)&quot;)
+ax3.grid(alpha=0.3)
+
+ax4.hist(cb, bins=6, color=&quot;#4d8b31&quot;, edgecolor=&quot;white&quot;)
+ax4.set_title(&quot;(d) Sebaran Cb&quot;)
+ax4.set_xlabel(&quot;Cb (-)&quot;)
+ax4.set_ylabel(&quot;Jumlah kapal&quot;)
+ax4.set_yticks(np.arange(0, 4))
+ax4.grid(axis=&quot;y&quot;, alpha=0.3)
+
+fig.suptitle(&quot;Ringkasan armada latihan&quot;)
+fig.tight_layout()
+fig.savefig(&quot;contoh_d_subplots.png&quot;, dpi=110)
+
+counts, edges = np.histogram(cb, bins=6)
+print(&quot;panel:&quot;, len(fig.axes), &quot;| bentuk:&quot;, axes.shape)
+print(&quot;hist:&quot;, counts.tolist(), &quot;| tepi:&quot;, [round(float(e), 3) for e in edges])
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula"><pre><code>panel: 4 | bentuk: (2, 2)
+hist: [3, 1, 0, 2, 3, 3] | tepi: [0.621, 0.653, 0.685, 0.718, 0.75, 0.782, 0.815]
+</code></pre></figure>
+<p>Berkas <code>contoh_d_subplots.png</code> dibuat, berisi empat panel dengan satu judul utama.</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong><code>axes.flat</code> meratakan array 2x2</strong> menjadi urutan: kiri atas, kanan atas, kiri bawah, kanan bawah. <code>ax1, ax2, ax3, ax4 = axes</code> akan gagal karena <code>axes</code> bukan empat objek terpisah.</li>
+<li><strong>Setiap panel diberi judul (a), (b), (c), (d).</strong> Nomor ini dipakai di caption laporan, bukan hiasan.</li>
+<li><strong><code>suptitle</code></strong> memberi judul keseluruhan. Jangan mengulang judul yang sama di setiap panel.</li>
+<li><strong><code>tight_layout</code></strong> mencegah label sumbu panel bawah menabrak panel atas. Panggil sebelum <code>savefig</code>.</li>
+<li><strong><code>hist</code> dengan <code>bins=6</code></strong> membagi rentang Cb 0,621-0,815 menjadi enam interval selebar sekitar 0,032. Jumlah semua batang harus 12.</li>
+</ol>
+<h3 class="subsec">Cek</h3>
+<ul>
+<li>Jumlah panel: 4. <code>len(fig.axes)</code> menghitung semua panel, termasuk yang kosong.</li>
+<li>Jumlah histogram: 3 + 1 + 0 + 2 + 3 + 3 = 12. Benar.</li>
+<li>Tepi interval: 0,621 sampai 0,815, selisih total 0,194 dibagi 6 = 0,0323 per bin. Benar.</li>
+<li>Tidak ada panel yang memakai skala berbeda untuk besaran yang sama, jadi perbandingan antar panel tidak menyesatkan.</li>
+</ul>
+<hr>
+<h2 class="sec">Contoh E - Grafik Menyesatkan vs Grafik Jujur</h2>
+<p><strong>Melatih:</strong> §5 dan §6 (batas sumbu, etika penyajian), §9 kesalahan nomor 1.</p>
+<h3 class="subsec">Masalah</h3>
+<p>Dua analis membuat grafik batang dari data Cb yang sama. Analis pertama memotong sumbu Y dari 0,6 sampai 0,85. Analis kedua memakai 0 sampai 1. Tunjukkan mengapa hasilnya berbeda, lalu hitung rasio tinggi batang yang dilihat pembaca.</p>
+<h3 class="subsec">Kode</h3>
+<figure class="formula formula--data"><pre><code>fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+for ax, batas, judul in [
+    (axes[0], (0.6, 0.85), &quot;(a) Menyesatkan: sumbu dipotong&quot;),
+    (axes[1], (0, 1.0), &quot;(b) Jujur: sumbu dari nol&quot;),
+]:
+    ax.bar(jenis, rerata_cb, color=[warna[k] for k in jenis])
+    ax.set_ylim(*batas)
+    ax.set_xlabel(&quot;Jenis kapal&quot;)
+    ax.set_ylabel(&quot;Rerata Cb (-)&quot;)
+    ax.set_title(judul)
+
+fig.tight_layout()
+fig.savefig(&quot;contoh_e_jujur.png&quot;, dpi=110)
+
+tinggi_kiri = (rerata_cb - 0.6) / 0.25
+tinggi_kanan = rerata_cb / 1.0
+rasio_kiri = tinggi_kiri[1] / tinggi_kiri[3]
+rasio_kanan = tinggi_kanan[1] / tinggi_kanan[3]
+print(&quot;tinggi kiri:&quot;, [round(float(x), 3) for x in tinggi_kiri])
+print(&quot;rasio tanker/ferry kiri:&quot;, round(float(rasio_kiri), 2))
+print(&quot;rasio tanker/ferry kanan:&quot;, round(float(rasio_kanan), 2))
+</code></pre></figure>
+<h3 class="subsec">Keluaran</h3>
+<figure class="formula formula--data"><pre><code>tinggi kiri: [0.429, 0.683, 0.762, 0.146]
+rasio tanker/ferry kiri: 4.68
+rasio tanker/ferry kanan: 1.21
+</code></pre></figure>
+<p>Berkas <code>contoh_e_jujur.png</code> dibuat. Di panel kiri, batang tanker terlihat hampir lima kali batang ferry. Di panel kanan, keduanya hanya berbeda sekitar 21%.</p>
+<h3 class="subsec">Penjelasan</h3>
+<ol>
+<li><strong>Tinggi batang yang terlihat bukan nilai asli.</strong> Pada sumbu (0,6, 0,85), tinggi visual = <code>(nilai - 0,6) / 0,25</code>. Ferry 0,6364 menjadi 0,146; tanker 0,7706 menjadi 0,683.</li>
+<li><strong>Rasio 4,68 vs 1,21.</strong> Pembaca panel kiri akan menyimpulkan tanker jauh lebih besar, padahal Cb sebenarnya hanya berbeda 0,134.</li>
+<li><strong>Sumbu terpotong bukan selalu curang.</strong> Kadang dipakai untuk memperlihatkan perubahan kecil, misalnya suhu 24,8 ke 25,1. Syaratnya: alasan ditulis, batas disebut, dan grafik tidak dipakai untuk membandingkan proporsi.</li>
+<li><strong>Untuk batang, mulai dari nol adalah aturan.</strong> Panjang batang adalah pesan utamanya; memotong sumbu memutus hubungan panjang dengan nilai.</li>
+<li><strong>Garis boleh dipotong</strong> bila fokus pada perubahan, asal batas Y ditulis di caption. Contoh A memakai <code>ylim(0, 1.5)</code> karena nol memang titik acuan GZ.</li>
+</ol>
+<h3 class="subsec">Cek</h3>
+<ul>
+<li>Ferry: (0,6364 - 0,6) / 0,25 = 0,0364 / 0,25 = 0,1456 → 0,146. Benar.</li>
+<li>Tanker: (0,7706 - 0,6) / 0,25 = 0,1706 / 0,25 = 0,6824 → 0,683. Benar.</li>
+<li>Rasio kiri: 0,6824 / 0,1456 = 4,687 → 4,68. Benar.</li>
+<li>Rasio kanan: 0,7706 / 0,6364 = 1,211 → 1,21. Benar.</li>
+</ul>
+<hr>
+<h2 class="sec">Ringkasan Lima Contoh</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Contoh</th>
+<th>Grafik</th>
+<th>Yang dilatih</th>
+<th>Keluaran kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Garis</td>
+<td>GZ, anotasi, label</td>
+<td>Puncak 1,30 m pada 30°</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Sebaran</td>
+<td>Kategori warna, legenda</td>
+<td>Korelasi 0,941</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Batang</td>
+<td>Cb per jenis, label nilai</td>
+<td>Bulk 0,7905 tertinggi</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2x2</td>
+<td><code>subplots</code>, histogram</td>
+<td>4 panel, 12 data</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Batang ganda</td>
+<td>Sumbu jujur vs dipotong</td>
+<td>Rasio 4,68 vs 1,21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setelah kelima contoh, lanjut ke <code>06_PRACTICAL_EXERCISE.ipynb</code>. Soal L2 meminta fungsi yang mengembalikan <code>Axes</code>; mini project L4 meminta satu dashboard yang disimpan ke PNG.</p>
+<!-- kalkulator dilewati: tidak ada contoh angka dengan rumus di materi ini -->
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>

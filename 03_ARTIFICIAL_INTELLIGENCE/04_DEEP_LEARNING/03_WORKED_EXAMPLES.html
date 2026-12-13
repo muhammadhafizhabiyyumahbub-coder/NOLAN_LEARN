@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTOH PENGERJAAN: DEEP LEARNING</title>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial,sans-serif}.container-modul{max-width:48rem;margin-inline:auto}
+:root {
+  --navy:#0b2a4a; --biru:#1673b8; --oranye:#f08a24;
+  --ink:#14181f; --paper:#ffffff; --muted:#5b6472; --hairline:#d8dde5;
+}
+html,body { background:var(--paper); color:var(--ink); }
+/* Section heading bar (reference design: navy full-width bar, white bold sans) */
+h2.sec {
+  background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  font-weight:700; font-size:1.25rem; letter-spacing:.02em;
+  padding:.55rem .9rem; margin:1.6rem 0 .9rem;
+}
+/* H3: orange tick + orange number (reference design) */
+h3.subsec { color:var(--ink); font-weight:700; padding-left:.65rem;
+  border-left:4px solid var(--oranye); margin:1.1rem 0 .5rem; font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+h3.subsec .h3num { color:var(--oranye); }
+h4 { color:var(--navy); font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+/* Formula cards — handwritten style (user rule: not typed code) */
+figure.formula {
+  background:linear-gradient(180deg,#fffdf5,#fbf6e9);
+  border-left:4px solid var(--oranye);
+  padding:.85rem 1.1rem; margin:1rem 0;
+  font-family:"Calibri Light","Calibri","Segoe UI",cursive;
+  font-size:1.15rem; line-height:1.7; color:var(--navy);
+  white-space:pre-wrap; border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(240,138,36,.15);
+  position:relative;
+}
+figure.formula::before {
+  content:"RUMUS"; position:absolute; top:-9px; left:10px;
+  font:700 .58rem/1 ui-sans-serif,system-ui; letter-spacing:.16em;
+  background:var(--oranye); color:#fff; padding:2px 7px; border-radius:3px;
+}
+figure.formula pre { display:inline; background:none; padding:0; margin:0; font:inherit; }
+figure.formula pre code { font:inherit; background:none; padding:0; color:inherit; }
+figure.formula--data {
+  background:linear-gradient(180deg,#f7fafd,#eef4fb);
+  border-left-color:var(--biru);
+  box-shadow:inset 0 0 0 1px rgba(22,115,184,.15);
+}
+figure.formula--data::before { background:var(--biru); content:"DATA"; }
+/* Callouts */
+.callout { border-left:4px solid; padding:.55rem .85rem; margin:.8rem 0; border-radius:0 4px 4px 0; }
+.callout p { margin:0; }
+.callout--contoh { background:#fff3e2; border-color:var(--oranye); }
+.callout--contoh::before { content:"CONTOH"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--oranye); }
+.callout--hati { background:#fde8e4; border-color:#c2452d; }
+.callout--hati::before { content:"PERHATIKAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:#c2452d; }
+.callout--analogi { background:#e8f1fb; border-color:var(--biru); }
+.callout--analogi::before { content:"ANALOGI"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--biru); }
+.callout--catatan { background:#f1f3f6; border-color:var(--muted); }
+.callout--catatan::before { content:"CATATAN"; display:block; font:700 .65rem/1.6 ui-sans-serif; letter-spacing:.14em; color:var(--muted); }
+/* Bold-in-table yellow highlight (user rule 7: no word added) */
+.tbl td strong, .tbl th strong { background:#fff3c4; padding:0 .18em; }
+/* Tables: header navy, scrollable on phone */
+.tbl { overflow-x:auto; margin:.9rem 0; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+thead { display:table-header-group; }
+th { background:var(--navy); color:#fff; font-family:ui-sans-serif,system-ui; text-align:left;
+  padding:.45rem .65rem; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; }
+td { padding:.45rem .65rem; vertical-align:top; border-bottom:1px solid var(--hairline); }
+tr { break-inside:avoid; }
+tbody tr:last-child td { border-bottom:2px solid var(--navy); }
+/* Inline code */
+code { font-family:ui-monospace,Consolas,monospace; font-size:.85em; color:var(--biru);
+  background:#eef4fb; padding:0 .2em; border-radius:3px; }
+pre { background:#f4f6f9; padding:.6rem; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; color:var(--ink); }
+/* Running header + footer (print chrome) */
+.runhead { position:absolute; top:28mm; left:12mm; right:12mm; display:flex; justify-content:space-between;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border-bottom:1px solid var(--hairline); padding-bottom:2mm;
+  font:600 6.5pt ui-sans-serif,system-ui; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.runfoot { position:fixed; bottom:8mm; left:20mm; right:20mm; display:flex; justify-content:space-between;
+  font:7pt ui-sans-serif,system-ui; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+/* Cover (print page 1) */
+.cover { min-height:275mm; background:var(--navy); color:#fff; padding:26mm 22mm;
+  position:relative; page-break-after:always; }
+.cover .org { font:600 10pt ui-sans-serif; letter-spacing:.22em; color:var(--oranye); }
+.cover .eyebrow { font:700 12pt ui-sans-serif; letter-spacing:.2em; color:#fff; margin-top:60mm; }
+.cover h1 { font:700 24pt/28pt ui-sans-serif; margin:.4rem 0; color:#fff; word-wrap:break-word; }
+.cover .sub { font:italic 11pt/15pt Georgia,serif; color:#c9d6e6; }
+.cover .waterline { position:absolute; bottom:24mm; left:22mm; right:22mm; height:0;
+  border-top:1px solid rgba(255,255,255,.35); }
+.cover .waterline::after { content:""; position:absolute; left:0; top:-3px; width:24mm; height:4px;
+  background:var(--oranye); }
+/* Quiz & flashcard (extra, screen-only) */
+.extra { }
+.quiz-q { border:1px solid var(--hairline); border-radius:6px; padding:.7rem .9rem; margin:.7rem 0; background:#fff; }
+.quiz-opt { display:block; padding:.35rem .6rem; border-radius:4px; cursor:pointer; }
+.quiz-opt:hover { background:#f1f5fb; }
+.quiz-opt.correct { background:#e2f6e5; outline:2px solid #2e9e4f; }
+.quiz-opt.wrong { background:#fde8e4; outline:2px solid #c2452d; }
+.flashcard { perspective:600px; height:120px; cursor:pointer; }
+.flashcard-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+.flashcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; padding:1rem; font-weight:700; }
+.flashcard-front { background:var(--navy); color:#fff; }
+.flashcard-back { background:#e8f1fb; color:var(--navy); transform:rotateY(180deg); font-weight:400; font-size:.85rem; }
+.calc-input { font-family:ui-monospace,Consolas,monospace; border:1px solid var(--hairline);
+  border-radius:4px; padding:.3rem .5rem; width:6rem; }
+/* Dark mode (screen only, user toggle) */
+html.dark body { background:#0e1420; color:#dbe3ef; }
+html.dark .quiz-q, html.dark .flashcard-front { background:#161e2c; }
+html.dark .flashcard-back { background:#1d2739; color:#cdd8ea; }
+html.dark figure.formula { background:linear-gradient(180deg,#1c2333,#1a2130); color:#dfe8f5; }
+html.dark figure.formula--data { background:linear-gradient(180deg,#13202f,#101a27); }
+html.dark .tbl td, html.dark pre { background:#121926; }
+html.dark .tbl th { background:var(--navy); }
+/* PRINT: hide interactive, show quiz answers at end */
+@media print {
+  .extra, .runhead, .runfoot, .no-print { display:none !important; }
+  .cover { min-height:275mm; }
+  @page { size:A4; margin:20mm 18mm; }
+  body { background:#fff; }
+}
+@media print { .quiz-answers { display:block !important; } }
+.quiz-answers { display:none; }
+.quiz-answers h2 { background:var(--navy); color:#fff; padding:.5rem .9rem; font-family:ui-sans-serif; }
+</style>
+</head>
+<body>
+<button id="themeBtn" class="no-print fixed top-3 right-3 z-50 rounded-full px-3 py-1 text-xs font-bold shadow" style="background:#0b2a4a;color:#fff">Mode gelap</button>
+<section class="cover">
+<div class="org">NOLAN LEARNING CENTER</div>
+<p class="eyebrow">MODUL 04</p>
+<h1>CONTOH PENGERJAAN: DEEP LEARNING</h1>
+<p class="sub">Modul belajar bergambar &mdash; edisi interaktif.</p>
+<div class="waterline"></div>
+</section>
+<header class="runhead no-print"><span>MODUL 04 &middot; CONTOH PENGERJAAN: D</span><span>AI-04</span></header>
+<footer class="runfoot no-print"><span>NOLAN LEARNING CENTER</span><span class="folio"></span></footer>
+<main class="doc px-4 md:px-8 py-6 max-w-4xl mx-auto">
+<h1>CONTOH PENGERJAAN: DEEP LEARNING</h1>
+<p>Lima contoh berikut memakai angka nyata dari eksekusi. Setiap contoh menyebutkan apa yang dihitung, langkahnya, keluaran, dan cara membaca keluaran. Kode dijalankan pada Python 3.14.9, PyTorch 2.15.0+cpu, NumPy 2.5.5, scikit-learn 1.9.1.</p>
+<p>Jangan hanya membaca. Hitung Contoh A dan B dengan tangan, lalu jalankan kodenya untuk memeriksa.</p>
+<hr>
+<h2 class="sec">Contoh A: Forward dan Backward Satu Neuron</h2>
+<p><strong>Tujuan:</strong> memahami satu langkah gradient descent tanpa library.</p>
+<p><strong>Data:</strong> <code>x = [0.5, -0.2, 1.0]</code>, <code>w = [0.4, -0.3, 0.2]</code>, <code>b = 0.1</code>, target <code>y = 0.35</code>, aktivasi identitas, loss <code>L = 0.5*(z-y)^2</code>, learning rate <code>0.5</code>.</p>
+<p><strong>Langkah 1. Forward pass.</strong></p>
+<figure class="formula formula--data"><pre><code>z = 0.4*0.5 + (-0.3)*(-0.2) + 0.2*1.0 + 0.1
+  = 0.2 + 0.06 + 0.2 + 0.1
+  = 0.56
+</code></pre></figure>
+<p><strong>Langkah 2. Loss.</strong></p>
+<figure class="formula"><pre><code>L = 0.5*(0.56 - 0.35)^2 = 0.5*0.0441 = 0.02205
+</code></pre></figure>
+<p><strong>Langkah 3. Gradien.</strong></p>
+<figure class="formula formula--data"><pre><code>dL/dz = z - y = 0.21
+dL/dw = 0.21 * x = [0.105, -0.042, 0.21]
+dL/db = 0.21
+</code></pre></figure>
+<p><strong>Langkah 4. Update.</strong></p>
+<figure class="formula formula--data"><pre><code>w = [0.4, -0.3, 0.2] - 0.5*[0.105, -0.042, 0.21]
+  = [0.3475, -0.279, 0.095]
+b = 0.1 - 0.5*0.21 = -0.005
+</code></pre></figure>
+<p><strong>Langkah 5. Cek forward baru.</strong></p>
+<figure class="formula formula--data"><pre><code>z = 0.5*0.3475 + (-0.2)*(-0.279) + 1.0*0.095 - 0.005
+  = 0.17375 + 0.0558 + 0.095 - 0.005
+  = 0.31955
+L = 0.5*(0.31955 - 0.35)^2 = 0.0004636
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>z 0.56 loss 0.022050000000000018
+dz 0.21000000000000008 dw [ 0.105 -0.042  0.21 ] db 0.21000000000000008
+w_new [ 0.3475 -0.279   0.095 ] b_new -0.005000000000000032
+z_new 0.31955 loss_new 0.0004636012499999993
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Satu langkah menurunkan loss sekitar 98 persen. Angka ini tidak boleh digeneralisasi: masalahnya satu sampel, satu neuron, dan learning rate besar. Pada jaringan sebenarnya, satu langkah hanya mengubah loss sedikit.</p>
+<p><strong>Uji learning rate.</strong> Dengan data yang sama:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Learning rate</th>
+<th>z setelah update</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>0.51191</td>
+<td>0.0131074</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.31955</td>
+<td>0.0004636</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>-0.40180</td>
+<td>0.2826016</td>
+</tr>
+</tbody>
+</table></div>
+<p>Learning rate 2.0 melewati titik minimum (y = 0.35) sampai ke sisi lain. Inilah overshoot.</p>
+<hr>
+<h2 class="sec">Contoh B: Aktivasi, Softmax, dan Batch Normalization</h2>
+<p><strong>Tujuan:</strong> menghitung fungsi aktivasi dan normalisasi dengan angka, bukan rumus kosong.</p>
+<p><strong>Data:</strong> <code>z = 0.56</code>, batch aktivasi <code>[0.5, 1.5, 2.5, 3.5]</code>, logits <code>[2.0, 1.0, 0.1]</code>.</p>
+<p><strong>Langkah 1. Sigmoid dan tanh.</strong></p>
+<figure class="formula"><pre><code>sigmoid(0.56) = 1/(1+exp(-0.56)) = 1/(1+0.5712) = 0.6365
+tanh(0.56)    = 0.5080
+</code></pre></figure>
+<p>Sigmoid memampatkan ke (0, 1), tanh ke (-1, 1). Keduanya mendekati datar untuk <code>|z|</code> besar, dan di situlah gradien menghilang.</p>
+<p><strong>Langkah 2. ReLU.</strong></p>
+<figure class="formula"><pre><code>relu(-0.4) = 0
+turunan relu(-0.4) = 0
+</code></pre></figure>
+<p>Neuron dengan <code>z</code> negatif tidak menerima gradien. Jika keadaan itu permanen, neuron mati.</p>
+<p><strong>Langkah 3. Softmax.</strong></p>
+<p>Logits <code>[2.0, 1.0, 0.1]</code>:</p>
+<figure class="formula formula--data"><pre><code>exp  = [7.3891, 2.7183, 1.1052]
+sum  = 11.2126
+p    = [0.6590, 0.2424, 0.0986]
+</code></pre></figure>
+<p>Jumlah probabilitas 1. Kelas pertama paling mungkin, tetapi bukan kepastian.</p>
+<p><strong>Langkah 4. Batch normalization.</strong></p>
+<p>Batch <code>[0.5, 1.5, 2.5, 3.5]</code>:</p>
+<figure class="formula formula--data"><pre><code>mean = 2.0
+var  = ((-1.5)^2 + (-0.5)^2 + 0.5^2 + 1.5^2)/4 = (2.25+0.25+0.25+2.25)/4 = 1.25
+xhat = (x - 2.0)/akar(1.25 + 1e-5)
+     = [-1.3416, -0.4472, 0.4472, 1.3416]
+</code></pre></figure>
+<p>Dengan <code>gamma = 1</code>, <code>beta = 0</code>, keluaran BatchNorm sama dengan <code>xhat</code>. Rata-rata keluaran 0, varians mendekati 1.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula"><pre><code>C relu 0.0
+C mu var bn 2.0 1.25 [-1.34163542 -0.44721181  0.44721181  1.34163542]
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Normalisasi mengubah skala aktivasi, bukan informasi. <code>gamma</code> dan <code>beta</code> yang dipelajari memungkinkan jaringan membatalkan normalisasi jika memang perlu. Pada batch kecil, mean dan variansnya berisik; itulah sebabnya BatchNorm bermasalah pada dataset 20 baris seperti Contoh E.</p>
+<hr>
+<h2 class="sec">Contoh C: Memeriksa Autograd dengan Finite Difference</h2>
+<p><strong>Tujuan:</strong> membuktikan bahwa gradien autograd benar, bukan sekadar mempercayai <code>.backward()</code>.</p>
+<p><strong>Model:</strong> 3 masukan -&gt; 2 hidden dengan tanh -&gt; 1 keluaran. Bobot ditetapkan manual:</p>
+<figure class="formula formula--data"><pre><code>W1 = [[0.2, -0.1, 0.05], [-0.3, 0.25, 0.1]]
+b1 = [0.05, -0.02]
+W2 = [[0.4, -0.6]]
+b2 = [0.1]
+</code></pre></figure>
+<p><strong>Langkah 1. Forward.</strong></p>
+<figure class="formula formula--data"><pre><code>h = tanh(W1 x + b1) = [0.21652, -0.11943]
+yhat = W2 h + b2 = 0.4*0.21652 + (-0.6)*(-0.11943) + 0.1
+     = 0.08661 + 0.07166 + 0.1
+     = 0.25826
+L = 0.5*(0.25826 - 0.35)^2 = 0.0042078
+</code></pre></figure>
+<p><strong>Langkah 2. Autograd.</strong></p>
+<figure class="formula"><pre><code>loss.backward()
+m.l1.weight.grad
+</code></pre></figure>
+<p><strong>Langkah 3. Finite difference</strong> untuk <code>W1[0,0]</code>: naikkan bobot sebesar <code>eps = 1e-6</code>, hitung loss, turunkan sebesar <code>eps</code>, hitung loss, lalu bagi selisihnya dengan <code>2*eps</code>.</p>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>loss 0.004207783201418466
+grads [[-0.01748716  0.00699486 -0.03497432]
+       [ 0.02712839 -0.01085136  0.05425678]]
+grad l1 w00 -0.017487157503100894
+numeric      -0.017487157504166018
+forward value 0.25826360371784307
+hidden [[ 0.21651806 -0.1194273 ]]
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Gradien autograd dan finite difference cocok sampai 12 angka penting. Perbedaan terakhir berasal dari galat pembulatan. Pola ini dipakai setiap kali meragukan implementasi loss atau layer buatan sendiri: bandingkan autograd dengan finite difference pada satu bobot.</p>
+<hr>
+<h2 class="sec">Contoh D: Jaringan Linear versus scikit-learn</h2>
+<p><strong>Tujuan:</strong> menunjukkan bahwa jaringan satu layer tanpa aktivasi setara regresi linear.</p>
+<p><strong>Data:</strong> <code>buat_data_kapal(n=140, seed=42)</code>, split 80/20 <code>random_state=42</code>, standardisasi memakai statistik data latih.</p>
+<p><strong>Kode inti:</strong></p>
+<figure class="formula formula--data"><pre><code>model = nn.Linear(3, 1)
+opt = torch.optim.Adam(model.parameters(), lr=0.05)
+loss_fn = nn.MSELoss()
+
+for epoch in range(300):
+    opt.zero_grad()
+    loss = loss_fn(model(X_train), y_train)
+    loss.backward()
+    opt.step()
+</code></pre></figure>
+<p><strong>Keluaran nyata:</strong></p>
+<figure class="formula formula--data"><pre><code>E torch w b [-0.04813104  0.00426812  0.00537041] 0.789470911026001
+E torch train r2 rmse 0.9358187086140702 0.01269291427675016
+E torch test r2 rmse 0.9523542336584958 0.00969937763751325
+E sklearn w b [-0.04813097  0.00426815  0.00537041] 0.7894709135992664
+E sklearn test r2 rmse 0.9523543460754414 0.00969936619499553
+</code></pre></figure>
+<p><strong>Interpretasi.</strong> Bobot, bias, dan RMSE uji sama sampai empat desimal. Jaringan linear tidak memberi kemampuan tambahan. Karena itu, jika data tabular dan hubungannya kira-kira linear, regresi linear adalah pilihan pertama yang lebih murah dan lebih mudah dijelaskan.</p>
+<p><strong>Bobot dalam satuan asli.</strong> <code>w_asli = w_ternormalisasi / sd</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>w ternormalisasi</th>
+<th>sd data latih</th>
+<th>w asli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOA</td>
+<td>-0.048131</td>
+<td>52.9601</td>
+<td>-0.0009088</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.004268</td>
+<td>8.5593</td>
+<td>0.0004987</td>
+</tr>
+<tr>
+<td>T</td>
+<td>0.005370</td>
+<td>2.3219</td>
+<td>0.002313</td>
+</tr>
+<tr>
+<td>Intersep</td>
+<td>-</td>
+<td>-</td>
+<td>0.9622</td>
+</tr>
+</tbody>
+</table></div>
+<p>Koefisien LOA mendekati nilai yang ditanam (-0.0009). Koefisien B dan T tidak persis sama karena korelasi antar fitur dan noise. Modul Machine Learning I menunjukkan gejala yang sama pada regresi linear.</p>
+<hr>
+<h2 class="sec">Contoh E: Overfitting dan Tiga Penangkalnya</h2>
+<p><strong>Tujuan:</strong> mengukur overfitting, lalu membandingkan dropout, weight decay, dan BatchNorm pada kondisi yang sama.</p>
+<p><strong>Data:</strong> 140 baris Cb, ditambah 10 fitur noise dari <code>default_rng(0)</code>. Split 80/20. Model dilatih hanya pada <strong>20 baris pertama data latih</strong> dan diuji pada seluruh 28 baris uji. Arsitektur: 13 -&gt; 64 ReLU -&gt; 64 ReLU -&gt; 1, Adam <code>lr=0.01</code>, 1500 epoch, full batch.</p>
+<p><strong>Kode inti:</strong></p>
+<figure class="formula formula--data"><pre><code>class Big(nn.Module):
+    def __init__(self, dropout=0.0):
+        super().__init__()
+        layers = [nn.Linear(13, 64), nn.ReLU()]
+        if dropout:
+            layers.append(nn.Dropout(dropout))
+        layers += [nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 1)]
+        self.net = nn.Sequential(*layers)
+
+    def forward(self, x):
+        return self.net(x)
+</code></pre></figure>
+<p><strong>Keluaran nyata, tanpa penangkal:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>RMSE latih</th>
+<th>RMSE uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.1492</td>
+<td>0.2078</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.001242</td>
+<td>0.1970</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.0000000424</td>
+<td>0.1966</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>0.0000000493</td>
+<td>0.1966</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata, weight decay 1e-2:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>RMSE latih</th>
+<th>RMSE uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.1668</td>
+<td>0.2346</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.008128</td>
+<td>0.07738</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.01377</td>
+<td>0.02706</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>0.02105</td>
+<td>0.03049</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata, dropout 0.5:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>RMSE latih</th>
+<th>RMSE uji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0.3552</td>
+<td>0.3859</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.1038</td>
+<td>0.1252</td>
+</tr>
+<tr>
+<td>500</td>
+<td>0.04947</td>
+<td>0.04900</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>0.02696</td>
+<td>0.03266</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keluaran nyata, BatchNorm:</strong></p>
+<figure class="formula"><pre><code>BN train/test rmse 0.02835020736689626 0.2587111538347993
+</code></pre></figure>
+<p><strong>Interpretasi.</strong></p>
+<ol>
+<li>Tanpa penangkal, RMSE latih menjadi nol sementara RMSE uji tetap 0.197. Model menghafal.</li>
+<li>Weight decay menahan bobot sehingga RMSE uji turun ke 0.0305, 6.4 kali lebih baik.</li>
+<li>Dropout memberi RMSE uji 0.0327, hampir sama baiknya, tetapi kurva latihnya lebih lambat.</li>
+<li>BatchNorm tidak menyelamatkan model ini (0.2587). Batch 20 sampel terlalu kecil untuk statistik yang stabil. BatchNorm adalah alat stabilitas latihan, bukan regularisasi.</li>
+</ol>
+<p><strong>Batas eksperimen.</strong> Angka ini bergantung pada seed, arsitektur, dan pembagian data. Tujuannya menunjukkan arah, bukan memberi resep universal. Pada dataset nyata, urutan yang dianjurkan tetap: tambah data, sederhanakan model, baru tambahkan regularisasi.</p>
+<hr>
+<h2 class="sec">Ringkasan Angka yang Wajib Bisa Dihitung Ulang</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z neuron contoh</td>
+<td>0.56</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Loss setelah 1 langkah</td>
+<td>0.0004636</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Softmax logits [2, 1, 0.1]</td>
+<td>[0.6590, 0.2424, 0.0986]</td>
+<td>B</td>
+</tr>
+<tr>
+<td>BatchNorm batch [0.5..3.5]</td>
+<td>[-1.3416, -0.4472, 0.4472, 1.3416]</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Gradien autograd vs numerik</td>
+<td>-0.01748716 vs -0.01748716</td>
+<td>C</td>
+</tr>
+<tr>
+<td>RMSE uji jaringan linear</td>
+<td>0.00970</td>
+<td>D</td>
+</tr>
+<tr>
+<td>RMSE uji 20 baris tanpa penangkal</td>
+<td>0.1966</td>
+<td>E</td>
+</tr>
+<tr>
+<td>RMSE uji dengan weight decay</td>
+<td>0.03049</td>
+<td>E</td>
+</tr>
+<tr>
+<td>RMSE uji dengan dropout</td>
+<td>0.03266</td>
+<td>E</td>
+</tr>
+<tr>
+<td>RMSE uji dengan BatchNorm</td>
+<td>0.2587</td>
+<td>E</td>
+</tr>
+</tbody>
+</table></div>
+<div class="diagram" style="margin:1.5rem 0">
+<h3 class="sec" style="font-size:1.05rem">Neural Network <span style="font-size:.7em;color:#f08a24">(tambahan)</span></h3>
+<div style="background:#fff;border:1px solid #d0d5dd;border-radius:6px;padding:1rem;overflow-x:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="100%" style="max-width:700px;background:#f8f6f0;font-family:'Calibri Light','Calibri','Segoe UI',cursive;font-size:11px">
+<rect x="0" y="0" width="700" height="320" fill="#f8f6f0"/><circle cx="130" cy="100" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="130" y="70" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Input</text><circle cx="130" cy="150" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="130" cy="200" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="300" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="330" y="270" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Hidden</text><circle cx="330" cy="350" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="400" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="330" cy="450" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><circle cx="530" cy="500" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><text x="530" y="470" text-anchor="middle" fill="#0b2a4a" font-size="11" font-weight="bold">Output</text><circle cx="530" cy="550" r="20" fill="#1673b8" opacity="0.2" stroke="#1673b8" stroke-width="2"/><line x1="160" y1="100" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="100" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="150" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="200" stroke="#d0d5dd" stroke-width="1"/><line x1="160" y1="200" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="100" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="150" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="200" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="100" stroke="#d0d5dd" stroke-width="1"/><line x1="360" y1="250" x2="530" y2="150" stroke="#d0d5dd" stroke-width="1"/><polyline points="560.0,82.0 584.0,151.42857142857142 608.0,200.0 632.0,225.71428571428572 656.0,240.0 680.0,248.57142857142856" fill="none" stroke="#f08a24" stroke-width="2.5"/><circle cx="560.0" cy="82.0" r="3" fill="#c2452d"/><circle cx="584.0" cy="151.42857142857142" r="3" fill="#c2452d"/><circle cx="608.0" cy="200.0" r="3" fill="#c2452d"/><circle cx="632.0" cy="225.71428571428572" r="3" fill="#c2452d"/><circle cx="656.0" cy="240.0" r="3" fill="#c2452d"/><circle cx="680.0" cy="248.57142857142856" r="3" fill="#c2452d"/><text x="620" y="310" text-anchor="middle" fill="#0b2a4a" font-size="10">Epoch</text><text x="555" y="200" text-anchor="middle" fill="#1673b8" font-size="10" transform="rotate(-90,555,200)">Loss</text>
+    <text x="300" y="20" text-anchor="middle" fill="#0b2a4a" font-size="14" font-weight="bold">Jaringan Saraf &amp; Kurva Loss</text>
+    <rect x="560" y="30" width="120" height="60" rx="4" fill="#fffdf5" stroke="#f08a24" stroke-width="2"/>
+    <text x="570" y="50" fill="#f08a24" font-size="10" font-weight="bold">RUMUS</text>
+    <text x="570" y="70" fill="#0b2a4a" font-size="10" font-family="'Calibri Light','Calibri','Segoe UI',cursive">z = w·x + b</text>
+    <text x="570" y="82" fill="#1673b8" font-size="10">LR = 0.1</text>
+</svg>
+<p style="font-size:.85rem;color:#666;margin-top:.5rem">Diagram SVG digambar dari angka di materi, bukan dikarang.</p>
+</div>
+</div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    document.documentElement.classList.toggle('dark');
+  });
+})();
+</script>
+</body>
+</html>
